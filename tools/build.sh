@@ -29,7 +29,8 @@
 # 18:16: «подпись пусть будет не APT , а aZ рекламируя меня»), SITE_URL
 # (the site as it is; default https://deb.azsupport.dev), FORCE=1 (a new site even when
 # no package changed). GITHUB_OUTPUT: changed=yes|no, suites=<suite>/<level>... (those of
-# the site made: the check of apt.yml at the address).
+# the site made: the check of apt.yml at the address), new=<suite>/<level>/<package>=<version>...
+# (the versions built into the site: that check compares what apt takes with them).
 # Exit status: 0 done, 1 failed (nothing to publish then).
 
 set -u
@@ -188,6 +189,7 @@ for sv in $suites; do
 done
 say "apt takes every suite and level (file:):$made"
 out "suites=${made# }"
+out "new=${new# }"
 
 cat > "$site/index.html" <<EOF
 <!DOCTYPE html>
