@@ -22,7 +22,9 @@
 # are those built on its release (their versions end in ~ubuntu24.04, ~debian12...), so
 # their files in the pool differ. A suite and level that ports has not published yet
 # (no release) and the site has not either is left out, with a warning; once on the site,
-# its release missing fails the build.
+# its release missing fails the build. So is a package of a release that ports has not
+# published yet (Manticore Search, the job manticore of ubuntu.yml, comes after FFmpeg):
+# left out until it is in the release, and once on the site, missing there fails.
 #
 # Environment: APT_SIGNING_KEY (OpenPGP, armoured, without a passphrase; made by aZ, the
 # key 066D1CFEC0E3E3FA2CBA4B64261ACA1444125709 "aZ <github@azsupport.com>", since 25.11.2026
@@ -41,7 +43,7 @@ fpr_want=066D1CFEC0E3E3FA2CBA4B64261ACA1444125709
 # <suite>:<system>:<release>
 suites="noble:ubuntu:24.04 jammy:ubuntu:22.04 trixie:debian:13 bookworm:debian:12"
 levels="v3 v2"
-pkgs="azsupport-ffmpeg azsupport-imagemagick7"
+pkgs="azsupport-ffmpeg azsupport-imagemagick7 azsupport-manticore14 azsupport-manticore14-columnar"
 w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/apt.XXXXXX")" || exit 1
 say() { printf '[apt %s] %s\n' "$(date -u '+%H:%M:%S')" "$*"; }
 err() { echo "::error title=apt::$*"; exit 1; }
@@ -104,6 +106,12 @@ for sv in $suites; do
         : > "$d/Packages"
         for p in $pkgs; do
             f="$w/$suite-$lvl/$p.deb"
+            # a package not in the release yet (HTTP 404) and not on the site: left out
+            c="$(curl -sSL -r 0-0 -o /dev/null -w '%{http_code}' "$src/$tag/$p-$rel-amd64-$lvl.deb" 2>/dev/null)"
+            if [ "$c" = 404 ] && ! grep -q -x "Package: $p" "$w/$suite-$lvl/Packages.live"; then
+                echo "::warning title=apt::$suite/$lvl: no $p-$rel-amd64-$lvl.deb in the release $tag of azsupport/ports yet, and not on the site: left out"
+                continue
+            fi
             curl -fsSL --retry 3 -o "$f" "$src/$tag/$p-$rel-amd64-$lvl.deb" &&
                 curl -fsSL --retry 3 -o "$f.sha256" "$src/$tag/$p-$rel-amd64-$lvl.deb.sha256" ||
                 err "$tag: $p-$rel-amd64-$lvl.deb does not download"
@@ -155,7 +163,7 @@ for sv in $suites; do
                 -o "APT::FTPArchive::Release::Suite=$suite" -o "APT::FTPArchive::Release::Codename=$suite" \
                 -o "APT::FTPArchive::Release::Version=$ver" -o "APT::FTPArchive::Release::Components=${comps# }" \
                 -o APT::FTPArchive::Release::Architectures=amd64 \
-                -o "APT::FTPArchive::Release::Description=FFmpeg and ImageMagick 7 of azsupport for $label (v3: x86-64-v3, v2: x86-64-v2)" \
+                -o "APT::FTPArchive::Release::Description=FFmpeg, ImageMagick 7 and Manticore Search of azsupport for $label (v3: x86-64-v3, v2: x86-64-v2)" \
                 release . > "$w/Release-$suite" && mv "$w/Release-$suite" Release &&
             gpg --batch --yes --pinentry-mode loopback --passphrase '' --local-user "$fpr" --digest-algo SHA512 --clearsign -o InRelease Release &&
             gpg --batch --yes --pinentry-mode loopback --passphrase '' --local-user "$fpr" --digest-algo SHA512 -abs -o Release.gpg Release &&
@@ -180,7 +188,8 @@ for sv in $suites; do
                 -o Dir::Etc::SourceList="$q/etc/sources.list" -o Dir::Etc::SourceParts=/nonexistent -o Debug::NoLocking=1
         }
         a apt-get update > "$q.log" 2>&1 && ! grep -q -E '^(E|W):' "$q.log" || err "$suite/$lvl: apt does not take the site: $(grep -E '^(E|W):' "$q.log" | head -n 2 | tr '\n' ' ')"
-        for p in $pkgs; do
+        # the packages built into this suite and level
+        for p in $(printf '%s\n' $new | sed -n "s|^$suite/$lvl/\([^=]*\)=.*|\1|p"); do
             want="$(printf '%s\n' $new | sed -n "s|^$suite/$lvl/$p=||p")"
             got="$(a apt-cache policy "$p" 2>/dev/null | sed -n 's/^ *Candidate: //p')"
             [ "$got" = "$want" ] || err "$suite/$lvl: apt takes $p ${got:-none}, not $want"
