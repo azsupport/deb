@@ -218,10 +218,15 @@ page() {
         printf '<h1>deb.azsupport.dev</h1>\n<p>%s</p>\n' "$miss" > "$w/body.html"
     fi
     # the links of the README: the other language, the files of this repository on GitHub; the anchors
-    # of the headings without the prefix GitHub gives them in its pages
-    sed -E -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
+    # of the headings without the prefix GitHub gives them in its pages, on the heading itself: the API
+    # puts the id on an empty <a class="anchor"> after it, which only the CSS of GitHub shows, and a
+    # link of the contents to an element not drawn goes nowhere (04.12.2026, on an iPhone)
+    sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(user-content-)?([^"]*)" class="anchor"[^>]*>(<span[^>]*></span>)?</a>#<div class="markdown-heading"><\1 id="\5"\2>\3</\1>#' \
+        -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
         -e 's#href="([^"\#/:][^":]*)"#href="https://github.com/azsupport/deb/blob/main/\1"#g' \
         -e 's#(id|name)="user-content-#\1="#g' "$w/body.html" > "$w/body2.html" || return 1
+    n="$(grep -c 'class="anchor"' "$w/body2.html")"
+    [ "$n" = 0 ] || echo "::warning title=apt::$md: $n headings keep their id on <a class=\"anchor\"> (a new form of the markdown API?): the links of the contents go there"
     {
         cat <<EOF
 <!DOCTYPE html>
@@ -231,7 +236,6 @@ page() {
 body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:#1f2328;max-width:62rem;margin:2rem auto;padding:0 1rem}
 a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
 h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h1,h2,h3{line-height:1.25;margin:1.5em 0 1em}
-.anchor{display:none}.markdown-heading{position:relative}
 code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#818b981f;padding:.2em .4em;border-radius:6px}
 pre{background:#f6f8fa;padding:16px;overflow:auto;border-radius:6px;line-height:1.45}pre code{background:none;padding:0;font-size:85%}
 table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow:auto;margin:0 0 16px}
