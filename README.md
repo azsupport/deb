@@ -18,6 +18,15 @@ gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own security noti
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 6.9.12-98, no ImageMagick 7 |
 | CVEs Ubuntu has fixed, open without Pro (ffmpeg, ImageMagick and the libraries they load) | <!--n:ubuntu_2204-->223<!--/n--> | <!--n:ubuntu_2404-->180<!--/n--> |
 
+On Debian, `ffmpeg` and `imagemagick` are in main, but the security tracker of Debian keeps many of their
+vulnerabilities open in a release: no fixed version for it at all. By the tracker, counted on <!--n:debian_day-->25.11.2026<!--/n-->:
+
+| What | Debian 12 | Debian 13 |
+|---|---|---|
+| ffmpeg | 5.1.9 | 7.1.5 |
+| ImageMagick | 6.9.11-60, no ImageMagick 7 | 7.1.1-43 |
+| CVEs open in the release, with no fix at all (ffmpeg, ImageMagick and the libraries they load) | <!--n:debian_12-->638<!--/n--> | <!--n:debian_13-->482<!--/n--> |
+
 A server that turns uploaded files into video and pictures also needs fewer formats, not more: the ffmpeg of Ubuntu
 reads 341 (22.04) and 367 (24.04) formats and speaks 35 and 40 network protocols; its ImageMagick opens SVG, MSL
 scripts and the text files of the server (`text:`), and on 24.04 PostScript through Ghostscript.
