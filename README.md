@@ -136,7 +136,8 @@ that ports has not published yet, and the site has not either, is left out with 
   [aZsupport.com](https://azsupport.com): lease, setup and administration of FreeBSD and Linux dedicated web servers
   since 2004, with monthly managed support (24/7 monitoring, security patching, backups) for projects where
   downtime costs money.
-- FFmpeg, ImageMagick and their libraries: each under its own licence, in the package
-  (`/usr/local/share/licenses/`, `/usr/local/share/doc/<package>/licenses/`); the note on the licence of FFmpeg is
-  in [What you get](#what-you-get).
+- FFmpeg and ImageMagick: each under its own licence, in its package (`/usr/local/share/licenses/ffmpeg/`,
+  `/usr/local/share/licenses/ImageMagick7/`); the libraries built into them (x264, dav1d, libheif...): each under its
+  own, in `/usr/local/share/doc/<package>/licenses/<library>/` of every package that has the library inside; the
+  note on the licence of FFmpeg is in [What you get](#what-you-get).
 - The files of this repository written for it: BSD-2-Clause, see [LICENSE](LICENSE).
