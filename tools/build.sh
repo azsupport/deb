@@ -11,7 +11,7 @@
 #   dists/<suite>/<v3|v2>/binary-amd64/Packages, Packages.gz, Packages.xz
 #   dists/<suite>/Release, InRelease, Release.gpg         signed with APT_SIGNING_KEY
 #   azsupport.gpg, azsupport.asc                          the public key (signed-by)
-#   index.html                                            how to install, for people
+#   index.html, ru/index.html                             README.md and README.ru.md, for people
 #
 # A suite per release of Ubuntu (noble 24.04, jammy 22.04) and of Debian (trixie 13,
 # bookworm 12; aZ, 25.11.2026: «на deb можно ещё варианты для дебияна положить вместе с
@@ -46,7 +46,7 @@ w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/apt.XXXXXX")" || exit 1
 say() { printf '[apt %s] %s\n' "$(date -u '+%H:%M:%S')" "$*"; }
 err() { echo "::error title=apt::$*"; exit 1; }
 out() { [ -z "${GITHUB_OUTPUT:-}" ] || echo "$1" >> "$GITHUB_OUTPUT"; }
-for t in apt-ftparchive gpg gpgv dpkg-deb curl sha256sum md5sum sha1sum xz gzip; do
+for t in apt-ftparchive gpg gpgv dpkg-deb curl gh sha256sum md5sum sha1sum xz gzip; do
     command -v "$t" > /dev/null 2>&1 || err "no $t"
 done
 mkdir -p "$site" || exit 1
@@ -191,33 +191,60 @@ say "apt takes every suite and level (file:):$made"
 out "suites=${made# }"
 out "new=${new# }"
 
-cat > "$site/index.html" <<EOF
+# the pages for people: README.md as index.html and README.ru.md as ru/index.html, drawn by
+# the markdown API of GitHub (the renderer of the page of the repository; GH_TOKEN of the run),
+# with the copyright of aZsupport.com (aZ, 04.12.2026: «копирайт ссылкой https://azsupport.com
+# везде, в каждом документе»), the key and the builds of this site. A README that cannot be
+# drawn leaves a short page with a link to it: the repository itself never waits on a page.
+built="$(date -u '+%Y-%m-%d %H:%M UTC')"
+vers="$(printf ' %s' $new | sed 's/ \([^ ]*\)/<br><code>\1<\/code>/g')"
+page() {
+    # page <README> <output> <lang>
+    md="$1" html="$2" lang="$3"
+    if [ "$lang" = ru ]; then
+        foot="© <a href=\"https://azsupport.com\">aZsupport.com</a> — аренда, настройка и администрирование выделенных веб-серверов на FreeBSD и Linux с 2004 года."
+        keyl="Ключ: <code>$fpr</code> ($uid). Собрано $built:"
+        miss="README не отрисован: <a href=\"https://github.com/azsupport/deb/blob/main/README.ru.md\">README.ru.md</a>."
+    else
+        foot="© <a href=\"https://azsupport.com\">aZsupport.com</a>: lease, setup and administration of FreeBSD and Linux dedicated web servers since 2004."
+        keyl="The key: <code>$fpr</code> ($uid). Built $built:"
+        miss="The README is not drawn: <a href=\"https://github.com/azsupport/deb/blob/main/README.md\">README.md</a>."
+    fi
+    mkdir -p "$(dirname "$html")" || return 1
+    if ! gh api -X POST markdown -F "text=@$md" -f mode=gfm -f context=azsupport/deb > "$w/body.html" 2> "$w/body.err" ||
+            ! grep -q '<h1' "$w/body.html"; then
+        echo "::warning title=apt::$md not drawn: $(head -c 200 "$w/body.err")"
+        printf '<h1>deb.azsupport.dev</h1>\n<p>%s</p>\n' "$miss" > "$w/body.html"
+    fi
+    # the links of the README: the other language, the files of this repository on GitHub; the anchors
+    # of the headings without the prefix GitHub gives them in its pages
+    sed -E -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
+        -e 's#href="([^"\#/:][^":]*)"#href="https://github.com/azsupport/deb/blob/main/\1"#g' \
+        -e 's#(id|name)="user-content-#\1="#g' "$w/body.html" > "$w/body2.html" || return 1
+    {
+        cat <<EOF
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>deb.azsupport.dev</title>
+<html lang="$lang"><head><meta charset="utf-8"><title>deb.azsupport.dev</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem}pre{background:#f4f4f4;padding:1rem;overflow-x:auto}</style>
+<style>
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:#1f2328;max-width:62rem;margin:2rem auto;padding:0 1rem}
+a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h1,h2,h3{line-height:1.25;margin:1.5em 0 1em}
+.anchor{display:none}.markdown-heading{position:relative}
+code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#818b981f;padding:.2em .4em;border-radius:6px}
+pre{background:#f6f8fa;padding:16px;overflow:auto;border-radius:6px;line-height:1.45}pre code{background:none;padding:0;font-size:85%}
+table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow:auto;margin:0 0 16px}
+th,td{border:1px solid #d1d9e0;padding:6px 13px}th{background:#f6f8fa;font-weight:600}tr:nth-child(2n){background:#f6f8fa}
+footer{margin-top:3rem;border-top:1px solid #d1d9e0;padding-top:1rem;color:#59636e;font-size:90%}
+</style>
 </head><body>
-<h1>deb.azsupport.dev</h1>
-<p>FFmpeg and ImageMagick 7 of azsupport for Ubuntu 24.04 (noble) and 22.04 (jammy) and for Debian 13
-(trixie) and 12 (bookworm), amd64:
-<code>azsupport-ffmpeg</code>, <code>azsupport-imagemagick7</code> (into /usr/local). Built by
-<a href="https://github.com/azsupport/ports">azsupport/ports</a> (tools/ubuntu), this repository by
-<a href="https://github.com/azsupport/deb">azsupport/deb</a>.</p>
-<p>The level of the processor: <code>/lib64/ld-linux-x86-64.so.2 --help | grep supported</code> &mdash;
-x86-64-v3 (or v4): the component <code>v3</code>; x86-64-v2 only: <code>v2</code>.</p>
-<pre>sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.dev/azsupport.gpg
-echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev \$(. /etc/os-release &amp;&amp; echo \$VERSION_CODENAME) v3" | sudo tee /etc/apt/sources.list.d/azsupport.list
-sudo apt-get update
-sudo apt-get install -y azsupport-ffmpeg azsupport-imagemagick7</pre>
-<p>The release (noble, jammy, trixie, bookworm) is that of <code>/etc/os-release</code>. As root where
-sudo is not installed (Debian with a root password): the same lines without <code>sudo</code>; where curl
-is missing, <code>apt-get install -y curl ca-certificates</code> first.</p>
-<p>The key: <code>$fpr</code> ($uid):
-<code>gpg --show-keys /etc/apt/keyrings/azsupport.gpg</code>.</p>
-<p>Built $(date -u '+%Y-%m-%d %H:%M UTC'):$(printf ' %s' $new | sed 's/ \([^ ]*\)/<br><code>\1<\/code>/g')</p>
-</body></html>
 EOF
+        cat "$w/body2.html"
+        printf '<footer>\n<p>%s</p>\n<p>%s%s</p>\n</footer>\n</body></html>\n' "$foot" "$keyl" "$vers"
+    } > "$html"
+}
+page README.md "$site/index.html" en || err "index.html"
+page README.ru.md "$site/ru/index.html" ru || err "ru/index.html"
 : > "$site/.nojekyll"
 
 # changed: a version built now that the site has not

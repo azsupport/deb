@@ -4,12 +4,15 @@
 formats a site needs, updated with `apt upgrade`.**
 [README.ru.md](README.ru.md): по-русски.
 
+Not affiliated with Canonical, the Debian Project, FFmpeg or ImageMagick. Provided as is, without warranty, by
+[aZsupport.com](https://azsupport.com).
+
 ## Why
 
 On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them no security fixes, Ubuntu
 gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own security notices (USN), counted on <!--n:ubuntu_day-->25.11.2026<!--/n-->:
 
-| | Ubuntu 22.04 | Ubuntu 24.04 |
+| What | Ubuntu 22.04 | Ubuntu 24.04 |
 |---|---|---|
 | ffmpeg | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 6.9.12-98, no ImageMagick 7 |
@@ -21,7 +24,7 @@ scripts and the text files of the server (`text:`), and on 24.04 PostScript thro
 
 ## What you get
 
-| | |
+| What | In detail |
 |---|---|
 | **Current** | FFmpeg 9.1 and ImageMagick 7.1.2, and their libraries current too (libheif, libde265, dav1d, SVT-AV1, x264, FreeType, libpng, libwebp, ...), all inside the programs: of the system ffmpeg takes only libc, libm and zlib |
 | **Hardened** | PIE, full RELRO (BIND_NOW), `_FORTIFY_SOURCE=2`, the stack protector and the stack clash protection in every program; the ffmpeg of Ubuntu 24.04 loads 215 libraries, 80 of them without BIND_NOW, its ImageMagick 232 libraries and modules, 164 without |
@@ -44,6 +47,7 @@ it is here on the owner's responsibility until the nonfree part goes, as its pac
 - [Install](#install)
 - [The key](#the-key)
 - [Layout](#layout)
+- [Credits and licenses](#credits-and-licenses)
 
 ## The packages
 
@@ -105,3 +109,14 @@ azsupport.gpg, azsupport.asc
 The version before the newest stays in the pool and in `Packages` until the next one. The files of each suite are
 its own builds (the versions end in `~ubuntu24.04`, `~ubuntu22.04`, `~debian13`, `~debian12`). A suite and level
 that ports has not published yet, and the site has not either, is left out with a warning.
+
+## Credits and licenses
+
+- This repository and the builds (the build of [azsupport/ports](https://github.com/azsupport/ports), `tools/ubuntu`):
+  [aZsupport.com](https://azsupport.com): lease, setup and administration of FreeBSD and Linux dedicated web servers
+  since 2004, with monthly managed support (24/7 monitoring, security patching, backups) for projects where
+  downtime costs money.
+- FFmpeg, ImageMagick and their libraries: each under its own licence, in the package
+  (`/usr/local/share/licenses/`, `/usr/local/share/doc/<package>/licenses/`); the note on the licence of FFmpeg is
+  in [What you get](#what-you-get).
+- The files of this repository written for it: BSD-2-Clause, see [LICENSE](LICENSE).

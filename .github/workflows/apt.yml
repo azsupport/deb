@@ -47,6 +47,7 @@ jobs:
         id: site
         env:
           APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
           FORCE: ${{ inputs.force && '1' || '' }}
         run: sh tools/build.sh site
 
