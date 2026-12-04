@@ -233,7 +233,7 @@ page() {
 <html lang="$lang"><head><meta charset="utf-8"><title>deb.azsupport.dev</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:#1f2328;max-width:62rem;margin:2rem auto;padding:0 1rem}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:#1f2328;max-width:62rem;margin:2rem auto;padding:0 1rem;overflow-wrap:break-word}
 a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
 h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h1,h2,h3{line-height:1.25;margin:1.5em 0 1em}
 code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#818b981f;padding:.2em .4em;border-radius:6px}
