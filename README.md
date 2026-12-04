@@ -6,6 +6,16 @@ formats a site needs, updated with `apt upgrade`.**
 
 Not affiliated with Canonical, the Debian Project, FFmpeg or ImageMagick. Provided as is, without warranty, by [aZsupport.com](https://azsupport.com).
 
+## Contents
+
+- [Why](#why)
+- [What you get](#what-you-get)
+- [The packages](#the-packages)
+- [Install](#install)
+- [The key](#the-key)
+- [Layout](#layout)
+- [Credits and licenses](#credits-and-licenses)
+
 ## Why
 
 On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them no security fixes, Ubuntu
@@ -49,16 +59,6 @@ scripts and the text files of the server (`text:`), and on 24.04 PostScript thro
 FFmpeg is built with the AAC encoder `libfdk_aac` (`--enable-nonfree`): FFmpeg calls such a build unredistributable;
 it is here on the owner's responsibility until the nonfree part goes, as its package for FreeBSD in
 [azsupport/ports](https://github.com/azsupport/ports#a-server-of-the-repository-az).
-
-## Contents
-
-- [Why](#why)
-- [What you get](#what-you-get)
-- [The packages](#the-packages)
-- [Install](#install)
-- [The key](#the-key)
-- [Layout](#layout)
-- [Credits and licenses](#credits-and-licenses)
 
 ## The packages
 
