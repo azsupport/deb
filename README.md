@@ -1,5 +1,52 @@
 # deb.azsupport.dev
 
+**FFmpeg 9.1 and ImageMagick 7 for Ubuntu 24.04 and 22.04 and Debian 13 and 12: current, hardened, limited to the
+formats a site needs, updated with `apt upgrade`.**
+[README.ru.md](README.ru.md): по-русски.
+
+## Why
+
+On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them no security fixes, Ubuntu
+gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own security notices (USN), counted on 25.11.2026:
+
+| | Ubuntu 22.04 | Ubuntu 24.04 |
+|---|---|---|
+| ffmpeg | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
+| ImageMagick | 6.9.11-60, no ImageMagick 7 | 6.9.12-98, no ImageMagick 7 |
+| CVEs Ubuntu has fixed, open without Pro (ffmpeg, ImageMagick and the libraries they load) | 223 | 180 |
+
+A server that turns uploaded files into video and pictures also needs fewer formats, not more: the ffmpeg of Ubuntu
+reads 341 (22.04) and 367 (24.04) formats and speaks 35 and 40 network protocols; its ImageMagick opens SVG, MSL
+scripts and the text files of the server (`text:`), and on 24.04 PostScript through Ghostscript.
+
+## What you get
+
+| | |
+|---|---|
+| **Current** | FFmpeg 9.1 and ImageMagick 7.1.2, and their libraries current too (libheif, libde265, dav1d, SVT-AV1, x264, FreeType, libpng, libwebp, ...), all inside the programs: of the system ffmpeg takes only libc, libm and zlib |
+| **Hardened** | PIE, full RELRO (BIND_NOW), `_FORTIFY_SOURCE=2`, the stack protector and the stack clash protection in every program; the ffmpeg of Ubuntu 24.04 loads 215 libraries, 80 of them without BIND_NOW, its ImageMagick 232 libraries and modules, 164 without |
+| **Only what a site needs** | ffmpeg: a short list of formats and decoders, the protocols `file` and `pipe` only; ImageMagick: JPEG, PNG, WebP, GIF, BMP, HEIC and AVIF, and a policy that refuses the rest (SVG, PDF, PostScript, MSL, TIFF, `text:`, URLs, `@` files) |
+| **Lighter JPEG** | ImageMagick and an own JPEG encoder of ffmpeg on mozjpeg: at the same quality a file is 6.5% smaller than with libjpeg-turbo (the median of 24 photos); the accurate DCT at any quality; a thumbnail straight from the frame of a video, compressed once and in its colours |
+| **Plays everywhere** | H.264 always 8-bit 4:2:0 in the limited range, which phones and Safari play, also from a 10-bit or 4:2:2 source |
+| **NVIDIA** | NVENC (H.264, HEVC, AV1), NVDEC and the CUDA filters with a driver 530.41 or newer; without a GPU ffmpeg works as usual |
+| **Tested** | the tests of the FreeBSD packages of [azsupport/ports](https://github.com/azsupport/ports), about 200 checks of ffmpeg and 80 of ImageMagick, on all eight builds (four releases, two processor levels) |
+| **Updated by apt** | the repository is made anew right after each build and comes with `apt upgrade`; the version before the newest stays in the pool for a way back |
+
+FFmpeg is built with the AAC encoder `libfdk_aac` (`--enable-nonfree`): FFmpeg calls such a build unredistributable;
+it is here on the owner's responsibility until the nonfree part goes, as its package for FreeBSD in
+[azsupport/ports](https://github.com/azsupport/ports#a-server-of-the-repository-az).
+
+## Contents
+
+- [Why](#why)
+- [What you get](#what-you-get)
+- [The packages](#the-packages)
+- [Install](#install)
+- [The key](#the-key)
+- [Layout](#layout)
+
+## The packages
+
 The apt repository of azsupport for Ubuntu 24.04 (noble) and 22.04 (jammy) and for Debian 13 (trixie) and 12
 (bookworm), amd64:
 
