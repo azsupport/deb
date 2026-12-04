@@ -4,8 +4,7 @@
 formats a site needs, updated with `apt upgrade`.**
 [README.ru.md](README.ru.md): по-русски.
 
-Not affiliated with Canonical, the Debian Project, FFmpeg or ImageMagick. Provided as is, without warranty, by
-[aZsupport.com](https://azsupport.com).
+Not affiliated with Canonical, the Debian Project, FFmpeg or ImageMagick. Provided as is, without warranty, by [aZsupport.com](https://azsupport.com).
 
 ## Why
 

@@ -192,7 +192,8 @@ out "suites=${made# }"
 out "new=${new# }"
 
 # the pages for people: README.md as index.html and README.ru.md as ru/index.html, drawn by
-# the markdown API of GitHub (the renderer of the page of the repository; GH_TOKEN of the run),
+# the markdown API of GitHub in its mode markdown, as it draws a README (the mode gfm of the
+# comments makes every line break of the text a <br>: 04.12.2026; GH_TOKEN of the run),
 # with the copyright of aZsupport.com (aZ, 04.12.2026: «копирайт ссылкой https://azsupport.com
 # везде, в каждом документе»), the key and the builds of this site. A README that cannot be
 # drawn leaves a short page with a link to it: the repository itself never waits on a page.
@@ -211,7 +212,7 @@ page() {
         miss="The README is not drawn: <a href=\"https://github.com/azsupport/deb/blob/main/README.md\">README.md</a>."
     fi
     mkdir -p "$(dirname "$html")" || return 1
-    if ! gh api -X POST markdown -F "text=@$md" -f mode=gfm -f context=azsupport/deb > "$w/body.html" 2> "$w/body.err" ||
+    if ! gh api -X POST markdown -F "text=@$md" -f mode=markdown -f context=azsupport/deb > "$w/body.html" 2> "$w/body.err" ||
             ! grep -q '<h1' "$w/body.html"; then
         echo "::warning title=apt::$md not drawn: $(head -c 200 "$w/body.err")"
         printf '<h1>deb.azsupport.dev</h1>\n<p>%s</p>\n' "$miss" > "$w/body.html"
