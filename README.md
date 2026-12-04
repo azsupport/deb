@@ -7,13 +7,13 @@ formats a site needs, updated with `apt upgrade`.**
 ## Why
 
 On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them no security fixes, Ubuntu
-gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own security notices (USN), counted on 25.11.2026:
+gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own security notices (USN), counted on <!--n:ubuntu_day-->25.11.2026<!--/n-->:
 
 | | Ubuntu 22.04 | Ubuntu 24.04 |
 |---|---|---|
 | ffmpeg | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 6.9.12-98, no ImageMagick 7 |
-| CVEs Ubuntu has fixed, open without Pro (ffmpeg, ImageMagick and the libraries they load) | 223 | 180 |
+| CVEs Ubuntu has fixed, open without Pro (ffmpeg, ImageMagick and the libraries they load) | <!--n:ubuntu_2204-->223<!--/n--> | <!--n:ubuntu_2404-->180<!--/n--> |
 
 A server that turns uploaded files into video and pictures also needs fewer formats, not more: the ffmpeg of Ubuntu
 reads 341 (22.04) and 367 (24.04) formats and speaks 35 and 40 network protocols; its ImageMagick opens SVG, MSL
