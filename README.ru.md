@@ -132,6 +132,8 @@ azsupport.gpg, azsupport.asc
   [aZsupport.com](https://azsupport.com) — аренда, настройка и администрирование выделенных веб-серверов на FreeBSD
   и Linux с 2004 года, с ежемесячным сопровождением (мониторинг 24/7, обновления безопасности, резервные копии) для
   проектов, где простой стоит денег.
-- FFmpeg, ImageMagick и их библиотеки: у каждого своя лицензия, она в пакете (`/usr/local/share/licenses/`,
-  `/usr/local/share/doc/<пакет>/licenses/`); о лицензии FFmpeg — в разделе [Что вы получаете](#что-вы-получаете).
+- FFmpeg и ImageMagick: у каждого своя лицензия, она в его пакете (`/usr/local/share/licenses/ffmpeg/`,
+  `/usr/local/share/licenses/ImageMagick7/`); у библиотек, встроенных в программы (x264, dav1d, libheif…), — свои, в
+  `/usr/local/share/doc/<пакет>/licenses/<библиотека>/` каждого пакета, внутри которого библиотека; о лицензии FFmpeg —
+  в разделе [Что вы получаете](#что-вы-получаете).
 - Файлы этого репозитория, написанные для него: BSD-2-Clause, см. [LICENSE](LICENSE).
