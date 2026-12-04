@@ -10,13 +10,16 @@ Not affiliated with Canonical, the Debian Project, FFmpeg or ImageMagick. Provid
 ## Why
 
 On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them no security fixes, Ubuntu
-gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own security notices (USN), counted on <!--n:ubuntu_day-->25.11.2026<!--/n-->:
+gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own data (its security notices, USN, and its CVE records, OSV and VEX), counted on <!--n:ubuntu_day-->25.11.2026<!--/n-->:
 
 | What | Ubuntu 22.04 | Ubuntu 24.04 |
 |---|---|---|
 | ffmpeg | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 6.9.12-98, no ImageMagick 7 |
 | CVEs Ubuntu has fixed, open without Pro (ffmpeg, ImageMagick and the libraries they load) | <!--n:ubuntu_2204-->223<!--/n--> | <!--n:ubuntu_2404-->180<!--/n--> |
+| CVEs vulnerable by Ubuntu and fixed nowhere, not even in Pro | <!--n:ubuntu_2204_vuln-->102<!--/n--> | <!--n:ubuntu_2404_vuln-->122<!--/n--> |
+| **CVEs open without Pro in all** | **<!--n:ubuntu_2204_open-->322<!--/n-->** | **<!--n:ubuntu_2404_open-->302<!--/n-->** |
+| CVEs Ubuntu has not evaluated yet (needs-triage) | <!--n:ubuntu_2204_triage-->445<!--/n--> | <!--n:ubuntu_2404_triage-->480<!--/n--> |
 
 On Debian, `ffmpeg` and `imagemagick` are in main, but the security tracker of Debian keeps many of their
 vulnerabilities open in a release: no fixed version for it at all. By the tracker, counted on <!--n:debian_day-->25.11.2026<!--/n-->:
