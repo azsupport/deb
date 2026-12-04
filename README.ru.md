@@ -74,7 +74,10 @@ FFmpeg собран с AAC-кодером `libfdk_aac` (`--enable-nonfree`): т�
 Репозиторий apt azsupport для Ubuntu 24.04 (noble) и 22.04 (jammy) и для Debian 13 (trixie) и 12 (bookworm), amd64:
 
 - `azsupport-ffmpeg` — FFmpeg 9.1 (`/usr/local/bin/ffmpeg`, `ffprobe`), с кодеками NVIDIA и фильтрами CUDA;
-- `azsupport-imagemagick7` — ImageMagick 7 (`/usr/local/bin/magick` и `convert`, `identify`…), со строгой политикой.
+- `azsupport-imagemagick7` — ImageMagick 7 (`/usr/local/bin/magick` и `convert`, `identify`…), со строгой политикой;
+- `azsupport-manticore14` — Manticore Search 14 (`/usr/local/bin/searchd`, `indexer`, `indextool`…) с репликацией Galera,
+  службы systemd `manticore` и `manticore@<имя>`, конфиг `/usr/local/etc/manticore.conf` на 127.0.0.1;
+- `azsupport-manticore14-columnar` — его колоночное хранение, вторичные индексы и векторный поиск (KNN, embeddings).
 
 Их собирает [azsupport/ports](https://github.com/azsupport/ports) (`tools/ubuntu/`, workflow `ubuntu.yml`: версии,
 патчи и опции его пакетов FreeBSD, библиотеки внутри программ) и публикует в своих релизах
@@ -103,7 +106,16 @@ sudo apt-get install -y azsupport-ffmpeg azsupport-imagemagick7
 Выпуск (`noble`, `jammy`, `trixie`, `bookworm`) — из `/etc/os-release`. От root, где `sudo` не установлен (Debian с
 паролем root), — те же строки без `sudo`; где нет `curl` — сначала `apt-get install -y curl ca-certificates`.
 
-Обновления приходят с `apt-get upgrade`. Удалить: `sudo apt-get remove -y azsupport-ffmpeg azsupport-imagemagick7`.
+Manticore Search (вместо пакетов Manticore Software, `manticore-server` и других, с которыми он конфликтует: та же
+служба, порты и каталог данных `/var/lib/manticore`):
+
+```
+sudo apt-get install -y azsupport-manticore14 azsupport-manticore14-columnar
+sudo systemctl enable --now manticore
+```
+
+Обновления приходят с `apt-get upgrade`. Удалить: `sudo apt-get remove -y azsupport-ffmpeg azsupport-imagemagick7`
+(и `azsupport-manticore14-columnar azsupport-manticore14`; данные в `/var/lib/manticore` остаются).
 
 ## Ключ
 
