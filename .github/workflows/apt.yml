@@ -13,6 +13,11 @@ name: apt
 on:
   schedule:
     - cron: '23 * * * *'
+  # the pages of the site are README.md and README.ru.md (tools/build.sh): a change of them, or of
+  # the script, publishes the site again, as force does
+  push:
+    branches: [main]
+    paths: ['README.md', 'README.ru.md', 'tools/build.sh']
   workflow_dispatch:
     inputs:
       force:
@@ -48,7 +53,7 @@ jobs:
         env:
           APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
           GH_TOKEN: ${{ github.token }}
-          FORCE: ${{ inputs.force && '1' || '' }}
+          FORCE: ${{ (inputs.force || github.event_name == 'push') && '1' || '' }}
         run: sh tools/build.sh site
 
       - name: The site, for Pages
