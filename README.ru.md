@@ -4,8 +4,7 @@
 что нужны сайту, обновляются через `apt upgrade`.**
 [README.md](README.md): по-английски.
 
-Не связано с Canonical, проектом Debian, FFmpeg и ImageMagick. Предоставляется как есть, без гарантий, —
-[aZsupport.com](https://azsupport.com).
+Не связано с Canonical, проектом Debian, FFmpeg и ImageMagick. Предоставляется как есть, без гарантий, — [aZsupport.com](https://azsupport.com).
 
 ## Зачем
 
