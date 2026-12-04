@@ -1,8 +1,9 @@
 # deb.azsupport.dev
 
+**English** · [Русский](README.ru.md)
+
 **FFmpeg 9.1 and ImageMagick 7 for Ubuntu 24.04 and 22.04 and Debian 13 and 12: current, hardened, limited to the
 formats a site needs, updated with `apt upgrade`.**
-[README.ru.md](README.ru.md): по-русски.
 
 Not affiliated with Canonical, the Debian Project, FFmpeg or ImageMagick. Provided as is, without warranty, by [aZsupport.com](https://azsupport.com).
 
