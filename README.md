@@ -30,6 +30,7 @@ gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own data (its sec
 | CVEs vulnerable by Ubuntu and fixed nowhere, not even in Pro | <!--n:ubuntu_2204_vuln-->102<!--/n--> | <!--n:ubuntu_2404_vuln-->122<!--/n--> |
 | **CVEs open without Pro in all** | **<!--n:ubuntu_2204_open-->322<!--/n-->** | **<!--n:ubuntu_2404_open-->302<!--/n-->** |
 | CVEs Ubuntu has not evaluated yet (needs-triage) | <!--n:ubuntu_2204_triage-->445<!--/n--> | <!--n:ubuntu_2404_triage-->480<!--/n--> |
+| More CVEs, not counted by Ubuntu's tracker: Debian's data or the CVE record show this version affected (our cross-check) | <!--n:ubuntu_2204_extra-->3<!--/n--> (and possibly <!--n:ubuntu_2204_extra_possible-->43<!--/n--> more) | <!--n:ubuntu_2404_extra-->12<!--/n--> (and possibly <!--n:ubuntu_2404_extra_possible-->49<!--/n--> more) |
 
 On Debian, `ffmpeg` and `imagemagick` are in main, but the security tracker of Debian keeps many of their
 vulnerabilities open in a release: no fixed version for it at all. By the tracker, counted on <!--n:debian_day-->25.11.2026<!--/n-->:
@@ -39,6 +40,13 @@ vulnerabilities open in a release: no fixed version for it at all. By the tracke
 | ffmpeg | 5.1.9 | 7.1.5 |
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 7.1.1-43 |
 | CVEs open in the release, with no fix at all (ffmpeg, ImageMagick and the libraries they load) | <!--n:debian_12-->638<!--/n--> | <!--n:debian_13-->482<!--/n--> |
+| More CVEs, not counted by Debian's tracker: Ubuntu's data or the CVE record show this version affected (our cross-check) | <!--n:debian_12_extra-->3<!--/n--> (and possibly <!--n:debian_12_extra_possible-->28<!--/n--> more) | <!--n:debian_13_extra-->4<!--/n--> (and possibly <!--n:debian_13_extra_possible-->18<!--/n--> more) |
+
+The last row of each table is our cross-check, counted apart from the rows above and never added to them: CVEs of
+the same source packages that the tracker of the distribution has no entry for in that release (or calls not
+affecting it), which the other distribution (Debian for Ubuntu, Ubuntu for Debian) finds in the same upstream
+version, or whose record in the CVE List covers that version. "Possibly" are those the data cannot settle: no
+versions in the record, a bound in another line of versions, or sources that disagree.
 
 A server that turns uploaded files into video and pictures also needs fewer formats, not more: the ffmpeg of Ubuntu
 reads 341 (22.04) and 367 (24.04) formats and speaks 35 and 40 network protocols; its ImageMagick opens SVG, MSL
