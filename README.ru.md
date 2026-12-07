@@ -2,15 +2,17 @@
 
 [English](README.md) · **Русский**
 
-**FFmpeg 9.1 и ImageMagick 7 для Ubuntu 24.04 и 22.04 и Debian 13 и 12: свежие, защищённые, только с теми форматами,
-что нужны сайту, обновляются через `apt upgrade`.**
+**FFmpeg 9.1, ImageMagick 7 и Manticore Search 32 и 14 для Ubuntu 24.04 и 22.04 и Debian 13 и 12: свежие, защищённые,
+только с тем, что нужно сайту, обновляются через `apt upgrade`.**
 
-Не связано с Canonical, проектом Debian, FFmpeg и ImageMagick. Предоставляется как есть, без гарантий, — [aZsupport.com](https://azsupport.com).
+Не связано с Canonical, проектом Debian, FFmpeg, ImageMagick и Manticore Software. Предоставляется как есть, без гарантий, — [aZsupport.com](https://azsupport.com).
 
 ## Содержание
 
 - [Зачем](#зачем)
 - [Что вы получаете](#что-вы-получаете)
+- [Manticore Search: зачем](#manticore-search-зачем)
+- [Manticore Search: что вы получаете](#manticore-search-что-вы-получаете)
 - [Пакеты](#пакеты)
 - [Установка](#установка)
 - [Ключ](#ключ)
@@ -68,6 +70,54 @@ MSL и текстовые файлы сервера (`text:`), а на 24.04 —
 FFmpeg собран с AAC-кодером `libfdk_aac` (`--enable-nonfree`): такую сборку FFmpeg называет нераспространяемой; она
 здесь под ответственность владельца, пока не уйдёт несвободная часть, как и его пакет для FreeBSD в
 [azsupport/ports](https://github.com/azsupport/ports/blob/main/README.ru.md#сервер-репозитория-az).
+
+## Manticore Search: зачем
+
+В Debian и Ubuntu Manticore Search нет: только Sphinx 2.2.11 от 19.07.2016 (Debian main, Ubuntu universe) —
+поисковый сервер, продолжением которого Manticore стал в 2017 году. Manticore Software даёт Manticore в своём
+репозитории apt и образом Docker; в Snap Store нет ни того, ни другого. Проверено 07.12.2026 на Ubuntu 24.04 и 22.04 и
+Debian 13 и 12: apt — версии и размеры, `readelf` — каждая программа и библиотека пакетов:
+
+| Что | Sphinx в Debian и Ubuntu | Manticore Software (repo.manticoresearch.com) | Здесь |
+|---|---|---|---|
+| Версия | 2.2.11 от 19.07.2016 | 32.1.3 от 20.11.2026 (32.2.4 от 03.12.2026 — только сборкой dev); Ubuntu 24.04 и Debian 13 получают сборки для 22.04 и 12 | 32.2.4 и 14.7.6 — последний выпуск линии 14; собраны на каждом выпуске |
+| Скачать, на диске | 1,9–2,2 МБ, 8–19 МБ | 149 МБ, 607 МБ: один пакет `manticore` с Buddy, колоночными библиотеками, backup, load и Galera | 32 с колоночными библиотеками: 56–57 МБ, 376–388 МБ; 14: 50–51 МБ, 324–332 МБ |
+| OpenSSL | не использует | OpenSSL 3.6.1 вкомпилирован в searchd, 3.5.9 — в `manticore-executor` (PHP для Buddy): обновления OpenSSL системы до них не доходят | системный, у searchd и Galera: его обновления до них доходят |
+| Полный RELRO (BIND_NOW) | Ubuntu: да; Debian: нет | ни в одной из 6 программ (searchd, indexer…), ни в библиотеках колоночной, вторичной, KNN и Galera | в каждой программе и библиотеке |
+| Защита стека | в каждой программе | Ubuntu: 6 программ; Debian: ни одной; из библиотек — только embeddings | в каждой программе и библиотеке |
+| `_FORTIFY_SOURCE` (вызовов функций `__*_chk`) | 12–13 в searchd | 2 в searchd на Ubuntu, 0 на Debian, 0 в остальных программах; из библиотек — только embeddings (7) | 15–17 в searchd, 13–15 в остальных программах, 3–10 в каждой библиотеке |
+| Метки CET (IBT, SHSTK) | Ubuntu: да; Debian: нет | нет | Ubuntu 24.04: программы и библиотеки на C++; 22.04: библиотеки на C++; Debian: нет |
+| Логи | раз в неделю, 4 файла | раз в неделю, 10 файлов, `copytruncate`: что searchd пишет между копированием и обрезкой, теряется | каждый день в 00:00, 14 файлов, searchd переоткрывает их (USR1) |
+| Конфиг | только образец (`sphinx-min.conf.dist`) | `/etc/manticoresearch/manticore.conf` пользователя `manticore`, читают все (644) | `/usr/local/etc/manticore.conf` у root, читает группа `manticore` (640) |
+| Каталоги данных и логов | — | открыты всем (755) | 750 |
+| Ядро | — | `vm.max_map_count=262144` на всю машину (`/etc/sysctl.d/70-manticore.conf`) | как есть |
+
+Образ Docker `manticoresearch/manticore:latest` от 20.11.2026 — тот же пакет 32.1.3 с теми же итогами `readelf`:
+726 МБ, внутри Ubuntu 24.04.
+
+## Manticore Search: что вы получаете
+
+| Что | Подробно |
+|---|---|
+| **Свежие, две линии** | Manticore Search 32.2.4, текущая линия, и 14.7.6, последний выпуск линии 14, ставится одна из двух; их колоночные библиотеки 14.5.9 и 9.0.0; версии, патчи и опции их пакетов FreeBSD из [azsupport/ports](https://github.com/azsupport/ports) |
+| **Защищённые** | PIE, полный RELRO (BIND_NOW), защита стека и `_FORTIFY_SOURCE` в каждой программе и библиотеке, защита от stack clash, метки CET на Ubuntu; OpenSSL, zlib и среда C++ — системные; ICU 76.1, RE2, zstd 1.6.0, expat 2.11.0, xxHash 0.8.4 и Oniguruma 6.9.10 — внутри, символы ICU, zstd и expat наружу не видны (не подменяют системные) |
+| **Репликация** | Galera (`CREATE CLUSTER`), её модуль — в пакете |
+| **Колоночные — по процессору** | колоночное хранение, вторичные индексы и библиотека KNN, каждая собрана под уровень пакета (v3, v2), под AVX2 и, у 32, под AVX-512 (F и VPOPCNTDQ): searchd берёт ту, что тянет процессор; какую он взял, проверяется в каждой сборке |
+| **Векторы** | KNN (HNSW) и автоэмбеддинги: локальные модели Hugging Face, скачиваются при первом использовании (Sentence Transformers; у 32 и GGUF), или API OpenAI, Voyage и Jina |
+| **Конфиг** | `/usr/local/etc/manticore.conf` — скрипт, печатает `searchd`, `indexer` и таблицы из `/usr/local/etc/manticore.d/*.conf`: root:manticore, конфиг 640, каталог 750, пишет только root; таблицы plain, режим RT описан в нём; только 127.0.0.1 (9312, 9306 MySQL, 9308 HTTP) |
+| **Логи** | каждый день в 00:00 своим таймером `manticore-logrotate.timer` (и после загрузки, если время пропущено), 14 файлов, сжатые; searchd переоткрывает логи, ни одна строка не теряется |
+| **systemd** | `manticore.service` и `manticore@<имя>.service` для других searchd, у каждого свои конфиг, порты, данные и pid-файл; конфиг, чей `pid_file` не тот, что у юнита, отвергается сразу; при установке не включается; обновление перезапускает работающие searchd |
+| **Проверены** | каждая из восьми сборок каждой линии ставится через apt и запускается: 36 проверок на Ubuntu (с systemd), 34 в контейнерах Debian (07.12.2026): пользователь и права, библиотеки, которые грузит searchd, RT-таблица со stem_enru, icu_chinese и jieba_chinese, ротация, обновление, кластер Galera, колоночная таблица с KNN, сборка библиотек под процессор, удаление |
+| **Обновляются через apt** | как FFmpeg и ImageMagick: новая сборка приходит с `apt upgrade` |
+
+Не собрано, как и в портах FreeBSD:
+
+- Buddy: по руководству Manticore он нужен поиску `fuzzy`, автосхеме, автошардингу, переименованию таблицы,
+  `SHOW QUERIES`, `SHOW VERSION`, `BACKUP` и Kafka; searchd работает без него и пишет в лог
+  `[BUDDY] no … found at …, disabled`;
+- ONNX Runtime, который апстрим скачивает готовым: модель только с весами ONNX даёт ошибку, хотя руководство называет
+  такие модели в 10–20 раз быстрее на процессоре, чем ту же модель в safetensors;
+- источники ODBC и PostgreSQL для `indexer`.
 
 ## Пакеты
 
@@ -151,4 +201,8 @@ azsupport.gpg, azsupport.asc
   `/usr/local/share/licenses/ImageMagick7/`); у библиотек, встроенных в программы (x264, dav1d, libheif…), — свои, в
   `/usr/local/share/doc/<пакет>/licenses/<библиотека>/` каждого пакета, внутри которого библиотека; о лицензии FFmpeg —
   в разделе [Что вы получаете](#что-вы-получаете).
+- Manticore Search (GPL-3.0-or-later) и Manticore Columnar (Apache-2.0): лицензии — в их пакетах
+  (`/usr/local/share/licenses/manticore<линия>/`, `/usr/local/share/licenses/manticore<линия>-columnar/`), с
+  библиотеками, встроенными в них (`/usr/local/share/doc/<пакет>/licenses/<библиотека>/`), и крейтами embeddings
+  (`crates.txt`).
 - Файлы этого репозитория, написанные для него: BSD-2-Clause, см. [LICENSE](LICENSE).
