@@ -20,27 +20,27 @@ Not affiliated with Canonical, the Debian Project, FFmpeg or ImageMagick. Provid
 ## Why
 
 On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them no security fixes, Ubuntu
-gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own data (its security notices, USN, and its CVE records, OSV and VEX), counted on <!--n:ubuntu_day-->04.12.2026<!--/n-->:
+gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own data (its security notices, USN, and its CVE records, OSV and VEX), counted on <!--n:ubuntu_day-->07.12.2026<!--/n-->:
 
 | What | Ubuntu 22.04 | Ubuntu 24.04 |
 |---|---|---|
 | ffmpeg | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 6.9.12-98, no ImageMagick 7 |
 | CVEs Ubuntu has fixed, open without Pro (ffmpeg, ImageMagick and the libraries they load) | <!--n:ubuntu_2204-->352<!--/n--> | <!--n:ubuntu_2404-->327<!--/n--> |
-| CVEs vulnerable by Ubuntu and fixed nowhere, not even in Pro | <!--n:ubuntu_2204_vuln-->144<!--/n--> | <!--n:ubuntu_2404_vuln-->163<!--/n--> |
-| **CVEs open without Pro in all** | **<!--n:ubuntu_2204_open-->493<!--/n-->** | **<!--n:ubuntu_2404_open-->489<!--/n-->** |
-| CVEs Ubuntu has not evaluated yet (needs-triage) | <!--n:ubuntu_2204_triage-->287<!--/n--> | <!--n:ubuntu_2404_triage-->269<!--/n--> |
-| More CVEs, not counted by Ubuntu's tracker: Debian's data or the CVE record show this version affected (our cross-check) | <!--n:ubuntu_2204_extra-->3<!--/n--> (and possibly <!--n:ubuntu_2204_extra_possible-->43<!--/n--> more) | <!--n:ubuntu_2404_extra-->12<!--/n--> (and possibly <!--n:ubuntu_2404_extra_possible-->49<!--/n--> more) |
+| CVEs vulnerable by Ubuntu and fixed nowhere, not even in Pro | <!--n:ubuntu_2204_vuln-->157<!--/n--> | <!--n:ubuntu_2404_vuln-->179<!--/n--> |
+| **CVEs open without Pro in all** | **<!--n:ubuntu_2204_open-->506<!--/n-->** | **<!--n:ubuntu_2404_open-->505<!--/n-->** |
+| CVEs Ubuntu has not evaluated yet (needs-triage) | <!--n:ubuntu_2204_triage-->273<!--/n--> | <!--n:ubuntu_2404_triage-->262<!--/n--> |
+| More CVEs, not counted by Ubuntu's tracker: Debian's data or the CVE record show this version affected (our cross-check) | <!--n:ubuntu_2204_extra-->3<!--/n--> (and possibly <!--n:ubuntu_2204_extra_possible-->43<!--/n--> more) | <!--n:ubuntu_2404_extra-->30<!--/n--> (and possibly <!--n:ubuntu_2404_extra_possible-->43<!--/n--> more) |
 
 On Debian, `ffmpeg` and `imagemagick` are in main, but the security tracker of Debian keeps many of their
-vulnerabilities open in a release: no fixed version for it at all. By the tracker, counted on <!--n:debian_day-->04.12.2026<!--/n-->:
+vulnerabilities open in a release: no fixed version for it at all. By the tracker, counted on <!--n:debian_day-->07.12.2026<!--/n-->:
 
 | What | Debian 12 | Debian 13 |
 |---|---|---|
 | ffmpeg | 5.1.9 | 7.1.5 |
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 7.1.1-43 |
-| CVEs open in the release, with no fix at all (ffmpeg, ImageMagick and the libraries they load) | <!--n:debian_12-->640<!--/n--> | <!--n:debian_13-->524<!--/n--> |
-| More CVEs, not counted by Debian's tracker: Ubuntu's data or the CVE record show this version affected (our cross-check) | <!--n:debian_12_extra-->3<!--/n--> (and possibly <!--n:debian_12_extra_possible-->28<!--/n--> more) | <!--n:debian_13_extra-->4<!--/n--> (and possibly <!--n:debian_13_extra_possible-->18<!--/n--> more) |
+| CVEs open in the release, with no fix at all (ffmpeg, ImageMagick and the libraries they load) | <!--n:debian_12-->664<!--/n--> | <!--n:debian_13-->359<!--/n--> |
+| More CVEs, not counted by Debian's tracker: Ubuntu's data or the CVE record show this version affected (our cross-check) | <!--n:debian_12_extra-->1<!--/n--> (and possibly <!--n:debian_12_extra_possible-->29<!--/n--> more) | <!--n:debian_13_extra-->2<!--/n--> (and possibly <!--n:debian_13_extra_possible-->19<!--/n--> more) |
 
 The last row of each table is our cross-check, counted apart from the rows above and never added to them: CVEs of
 the same source packages that the tracker of the distribution has no entry for in that release (or calls not
