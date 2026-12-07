@@ -82,7 +82,7 @@ The apt repository of azsupport for Ubuntu 24.04 (noble) and 22.04 (jammy) and f
 
 They are built by [azsupport/ports](https://github.com/azsupport/ports) (`tools/ubuntu/`, the workflow
 `ubuntu.yml`: the versions, patches and options of its FreeBSD packages, the libraries inside the programs) and
-published in its releases `azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64-<v3|v2>` (each built on its release); this
+published in its releases `azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2>` (each built on its release); this
 repository makes the apt repository of them
 (`tools/build.sh`, the workflow `apt.yml`, on GitHub Pages: run right after each new build, and by an hourly
 schedule, which GitHub runs every few hours).

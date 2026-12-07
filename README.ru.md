@@ -81,7 +81,7 @@ FFmpeg собран с AAC-кодером `libfdk_aac` (`--enable-nonfree`): т�
 
 Их собирает [azsupport/ports](https://github.com/azsupport/ports) (`tools/ubuntu/`, workflow `ubuntu.yml`: версии,
 патчи и опции его пакетов FreeBSD, библиотеки внутри программ) и публикует в своих релизах
-`azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64-<v3|v2>` (каждый собран на своём выпуске); этот репозиторий
+`azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2>` (каждый собран на своём выпуске); этот репозиторий
 делает из них репозиторий apt (`tools/build.sh`, workflow `apt.yml`, на GitHub Pages: сразу после каждой новой сборки
 и по ежечасному расписанию, которое GitHub запускает раз в несколько часов).
 

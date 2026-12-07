@@ -5,7 +5,8 @@
 # until 17:51 that day: «может зря назвали домен apt ? может надо было .deb раз файлы там
 # deb?»; deb.azsupport.com until 18:36: «пакеты на azsupport.dev ... делаем так»): the Debian packages
 # that the workflow ubuntu.yml of azsupport/ports publishes in its releases
-# azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64-<v3|v2>, as a repository of the usual layout:
+# azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2> (azsupport-<...>-amd64-<v3|v2> before
+# 07.12.2026, read until the first publish of the new name), as a repository of the usual layout:
 #
 #   pool/<v3|v2>/a/<package>/<package>_<version>_amd64.deb
 #   dists/<suite>/<v3|v2>/binary-amd64/Packages, Packages.gz, Packages.xz
@@ -90,14 +91,25 @@ for sv in $suites; do
     case "$os" in ubuntu) label="Ubuntu $ver" ;; *) label="Debian $ver" ;; esac
     comps=""
     for lvl in $levels; do
-        tag="azsupport-$rel-amd64-$lvl"
+        # the release: azsupport-<rel>-amd64<lvl> (amd64v3) since 07.12.2026 (aZ: the architecture
+        # and its level as one token, as Ubuntu names its variants), its packages
+        # <package>-<rel>-amd64<lvl>.deb; until its first publish the release of the old name,
+        # azsupport-<rel>-amd64-<lvl>, which stays as it was
+        tag="azsupport-$rel-amd64$lvl"; fs="$rel-amd64$lvl"
         d="$site/dists/$suite/$lvl/binary-amd64"
         mkdir -p "$w/$suite-$lvl" || exit 1
         # the site as it is: its Packages of this suite and level (none the first time)
         curl -fsSL -o "$w/$suite-$lvl/Packages.live" "$live/dists/$suite/$lvl/binary-amd64/Packages" 2>/dev/null || : > "$w/$suite-$lvl/Packages.live"
         # not published yet: no release in ports (HTTP 404 of its first package) and nothing
         # of it on the site
-        c="$(curl -sSL -r 0-0 -o /dev/null -w '%{http_code}' "$src/$tag/${pkgs%% *}-$rel-amd64-$lvl.deb" 2>/dev/null)"
+        c="$(curl -sSL -r 0-0 -o /dev/null -w '%{http_code}' "$src/$tag/${pkgs%% *}-$fs.deb" 2>/dev/null)"
+        if [ "$c" = 404 ]; then
+            co="$(curl -sSL -r 0-0 -o /dev/null -w '%{http_code}' "$src/azsupport-$rel-amd64-$lvl/${pkgs%% *}-$rel-amd64-$lvl.deb" 2>/dev/null)"
+            if [ "$co" != 404 ]; then
+                echo "$suite/$lvl: no release $tag yet: azsupport-$rel-amd64-$lvl, its name before 07.12.2026"
+                tag="azsupport-$rel-amd64-$lvl"; fs="$rel-amd64-$lvl"; c="$co"
+            fi
+        fi
         if [ "$c" = 404 ] && [ ! -s "$w/$suite-$lvl/Packages.live" ]; then
             echo "::warning title=apt::$suite/$lvl: no release $tag in azsupport/ports yet, and not on the site: left out"
             continue
@@ -107,14 +119,14 @@ for sv in $suites; do
         for p in $pkgs; do
             f="$w/$suite-$lvl/$p.deb"
             # a package not in the release yet (HTTP 404) and not on the site: left out
-            c="$(curl -sSL -r 0-0 -o /dev/null -w '%{http_code}' "$src/$tag/$p-$rel-amd64-$lvl.deb" 2>/dev/null)"
+            c="$(curl -sSL -r 0-0 -o /dev/null -w '%{http_code}' "$src/$tag/$p-$fs.deb" 2>/dev/null)"
             if [ "$c" = 404 ] && ! grep -q -x "Package: $p" "$w/$suite-$lvl/Packages.live"; then
-                echo "::warning title=apt::$suite/$lvl: no $p-$rel-amd64-$lvl.deb in the release $tag of azsupport/ports yet, and not on the site: left out"
+                echo "::warning title=apt::$suite/$lvl: no $p-$fs.deb in the release $tag of azsupport/ports yet, and not on the site: left out"
                 continue
             fi
-            curl -fsSL --retry 3 -o "$f" "$src/$tag/$p-$rel-amd64-$lvl.deb" &&
-                curl -fsSL --retry 3 -o "$f.sha256" "$src/$tag/$p-$rel-amd64-$lvl.deb.sha256" ||
-                err "$tag: $p-$rel-amd64-$lvl.deb does not download"
+            curl -fsSL --retry 3 -o "$f" "$src/$tag/$p-$fs.deb" &&
+                curl -fsSL --retry 3 -o "$f.sha256" "$src/$tag/$p-$fs.deb.sha256" ||
+                err "$tag: $p-$fs.deb does not download"
             [ "$(cut -d ' ' -f 1 "$f.sha256")" = "$(sha256sum < "$f" | cut -d ' ' -f 1)" ] || err "$tag: $p does not match its .sha256"
             [ "$(dpkg-deb -f "$f" Package)" = "$p" ] && [ "$(dpkg-deb -f "$f" Architecture)" = amd64 ] || err "$tag: the file of $p is not $p for amd64"
             v="$(dpkg-deb -f "$f" Version)"
