@@ -212,62 +212,39 @@ say "apt takes every suite and level (file:):$made"
 out "suites=${made# }"
 out "new=${new# }"
 
-# the pages for people: README.md as index.html and README.ru.md as ru/index.html, drawn by
-# the markdown API of GitHub in its mode markdown, as it draws a README (the mode gfm of the
-# comments makes every line break of the text a <br>: 04.12.2026; GH_TOKEN of the run),
-# with the copyright of aZsupport.com (aZ, 04.12.2026: «копирайт ссылкой https://azsupport.com
-# везде, в каждом документе»), the key and the builds of this site. A README that cannot be
-# drawn leaves a short page with a link to it: the repository itself never waits on a page.
+# the pages for people: since the site azsupport.com has a page of these packages (https://azsupport.com/deb and
+# /ru/deb, made from README.md and README.ru.md), index.html and ru/index.html only send there: a refresh at once and
+# the canonical address, for people and for search engines (GitHub Pages has no redirect of its own). The apt
+# repository itself stays here. The key and the day of the build stay on the page, for who reads it before going on.
 built="$(date -u '+%Y-%m-%d %H:%M UTC')"
-vers="$(printf ' %s' $new | sed 's/ \([^ ]*\)/<br><code>\1<\/code>/g')"
 page() {
-    # page <README> <output> <lang>
-    md="$1" html="$2" lang="$3"
+    # page <README> <output> <lang>: the README is drawn by the site now
+    html="$2" lang="$3"
+    uidh="$(printf '%s' "$uid" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g')"
     if [ "$lang" = ru ]; then
+        to="https://azsupport.com/ru/deb"
+        text="Страница этих пакетов теперь на сайте: <a href=\"$to\">azsupport.com/ru/deb</a>. Сам apt-репозиторий остаётся здесь, deb.azsupport.dev."
+        keyl="Ключ: <code>$fpr</code> ($uidh). Собрано $built."
         foot="© <a href=\"https://azsupport.com\">aZsupport.com</a> — аренда, настройка и администрирование выделенных веб-серверов на FreeBSD и Linux с 2004 года."
-        keyl="Ключ: <code>$fpr</code> ($uid). Собрано $built:"
-        miss="README не отрисован: <a href=\"https://github.com/azsupport/deb/blob/main/README.ru.md\">README.ru.md</a>."
     else
+        to="https://azsupport.com/deb"
+        text="The page of these packages is on the site now: <a href=\"$to\">azsupport.com/deb</a>. The apt repository itself stays here, deb.azsupport.dev."
+        keyl="The key: <code>$fpr</code> ($uidh). Built $built."
         foot="© <a href=\"https://azsupport.com\">aZsupport.com</a>: lease, setup and administration of FreeBSD and Linux dedicated web servers since 2004."
-        keyl="The key: <code>$fpr</code> ($uid). Built $built:"
-        miss="The README is not drawn: <a href=\"https://github.com/azsupport/deb/blob/main/README.md\">README.md</a>."
     fi
     mkdir -p "$(dirname "$html")" || return 1
-    if ! gh api -X POST markdown -F "text=@$md" -f mode=markdown -f context=azsupport/deb > "$w/body.html" 2> "$w/body.err" ||
-            ! grep -q '<h1' "$w/body.html"; then
-        echo "::warning title=apt::$md not drawn: $(head -c 200 "$w/body.err")"
-        printf '<h1>deb.azsupport.dev</h1>\n<p>%s</p>\n' "$miss" > "$w/body.html"
-    fi
-    # the links of the README: the other language, the files of this repository on GitHub; the anchors
-    # of the headings without the prefix GitHub gives them in its pages, on the heading itself: the API
-    # puts the id on an empty <a class="anchor"> after it, which only the CSS of GitHub shows, and a
-    # link of the contents to an element not drawn goes nowhere (04.12.2026, on an iPhone)
-    sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(user-content-)?([^"]*)" class="anchor"[^>]*>(<span[^>]*></span>)?</a>#<div class="markdown-heading"><\1 id="\5"\2>\3</\1>#' \
-        -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
-        -e 's#href="([^"\#/:][^":]*)"#href="https://github.com/azsupport/deb/blob/main/\1"#g' \
-        -e 's#(id|name)="user-content-#\1="#g' "$w/body.html" > "$w/body2.html" || return 1
-    n="$(grep -c 'class="anchor"' "$w/body2.html")"
-    [ "$n" = 0 ] || echo "::warning title=apt::$md: $n headings keep their id on <a class=\"anchor\"> (a new form of the markdown API?): the links of the contents go there"
-    {
-        cat <<EOF
+    cat > "$html" <<EOF
 <!DOCTYPE html>
 <html lang="$lang"><head><meta charset="utf-8"><title>deb.azsupport.dev</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:#1f2328;max-width:62rem;margin:2rem auto;padding:0 1rem;overflow-wrap:break-word}
-a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
-h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h1,h2,h3{line-height:1.25;margin:1.5em 0 1em}
-code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#818b981f;padding:.2em .4em;border-radius:6px}
-pre{background:#f6f8fa;padding:16px;overflow:auto;border-radius:6px;line-height:1.45}pre code{background:none;padding:0;font-size:85%}
-table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow:auto;margin:0 0 16px}
-th,td{border:1px solid #d1d9e0;padding:6px 13px}th{background:#f6f8fa;font-weight:600}tr:nth-child(2n){background:#f6f8fa}
-footer{margin-top:3rem;border-top:1px solid #d1d9e0;padding-top:1rem;color:#59636e;font-size:90%}
-</style>
+<link rel="canonical" href="$to">
+<meta http-equiv="refresh" content="0; url=$to">
+<style>body{font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#483F3E;background:#F2EDEC;max-width:46em;margin:3rem auto;padding:0 1rem}a{color:#CC0000}code{font-size:85%}footer{margin-top:2rem;font-size:90%;color:#6D6462}</style>
 </head><body>
+<p>$text</p>
+<footer><p>$keyl</p><p>$foot</p></footer>
+</body></html>
 EOF
-        cat "$w/body2.html"
-        printf '<footer>\n<p>%s</p>\n<p>%s%s</p>\n</footer>\n</body></html>\n' "$foot" "$keyl" "$vers"
-    } > "$html"
 }
 page README.md "$site/index.html" en || err "index.html"
 page README.ru.md "$site/ru/index.html" ru || err "ru/index.html"
