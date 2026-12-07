@@ -24,8 +24,8 @@
 # their files in the pool differ. A suite and level that ports has not published yet
 # (no release) and the site has not either is left out, with a warning; once on the site,
 # its release missing fails the build. So is a package of a release that ports has not
-# published yet (Manticore Search, the job manticore of ubuntu.yml, comes after FFmpeg):
-# left out until it is in the release, and once on the site, missing there fails.
+# published yet (Manticore Search 14 and 32, the job manticore of ubuntu.yml, come after
+# FFmpeg): left out until it is in the release, and once on the site, missing there fails.
 #
 # Environment: APT_SIGNING_KEY (OpenPGP, armoured, without a passphrase; made by aZ, the
 # key 066D1CFEC0E3E3FA2CBA4B64261ACA1444125709 "aZ <github@azsupport.com>", since 25.11.2026
@@ -44,7 +44,7 @@ fpr_want=066D1CFEC0E3E3FA2CBA4B64261ACA1444125709
 # <suite>:<system>:<release>
 suites="noble:ubuntu:24.04 jammy:ubuntu:22.04 trixie:debian:13 bookworm:debian:12"
 levels="v3 v2"
-pkgs="azsupport-ffmpeg azsupport-imagemagick7 azsupport-manticore14 azsupport-manticore14-columnar"
+pkgs="azsupport-ffmpeg azsupport-imagemagick7 azsupport-manticore14 azsupport-manticore14-columnar azsupport-manticore32 azsupport-manticore32-columnar"
 w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/apt.XXXXXX")" || exit 1
 say() { printf '[apt %s] %s\n' "$(date -u '+%H:%M:%S')" "$*"; }
 err() { echo "::error title=apt::$*"; exit 1; }

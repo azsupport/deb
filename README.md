@@ -76,9 +76,11 @@ The apt repository of azsupport for Ubuntu 24.04 (noble) and 22.04 (jammy) and f
 
 - `azsupport-ffmpeg` — FFmpeg 9.1 (`/usr/local/bin/ffmpeg`, `ffprobe`), with the NVIDIA codecs and CUDA filters;
 - `azsupport-imagemagick7` — ImageMagick 7 (`/usr/local/bin/magick` and `convert`, `identify`…), with a strict policy;
-- `azsupport-manticore14` — Manticore Search 14 (`/usr/local/bin/searchd`, `indexer`, `indextool`…) with Galera replication,
-  the systemd services `manticore` and `manticore@<name>`, the config `/usr/local/etc/manticore.conf` on 127.0.0.1;
-- `azsupport-manticore14-columnar` — its columnar storage, secondary indexes and vector search (KNN, embeddings).
+- `azsupport-manticore32` and `azsupport-manticore14` — Manticore Search 32 (the current line) and 14 (the last release of
+  the line 14), one of the two (`/usr/local/bin/searchd`, `indexer`, `indextool`…), with Galera replication, the systemd
+  services `manticore` and `manticore@<name>`, the config `/usr/local/etc/manticore.conf` on 127.0.0.1;
+- `azsupport-manticore32-columnar` and `azsupport-manticore14-columnar` — their columnar storage, secondary indexes and
+  vector search (KNN, embeddings).
 
 They are built by [azsupport/ports](https://github.com/azsupport/ports) (`tools/ubuntu/`, the workflow
 `ubuntu.yml`: the versions, patches and options of its FreeBSD packages, the libraries inside the programs) and
@@ -110,16 +112,17 @@ The release (`noble`, `jammy`, `trixie`, `bookworm`) is that of `/etc/os-release
 (Debian with a root password): the same lines without `sudo`; where `curl` is missing,
 `apt-get install -y curl ca-certificates` first.
 
-Manticore Search (in the place of the packages of Manticore Software, `manticore-server` and the others, which it
-conflicts with: the same service, ports and data directory `/var/lib/manticore`):
+Manticore Search 32 (in the place of the packages of Manticore Software, `manticore-server` and the others, which it
+conflicts with: the same service, ports and data directory `/var/lib/manticore`; the line 14:
+`azsupport-manticore14 azsupport-manticore14-columnar`):
 
 ```
-sudo apt-get install -y azsupport-manticore14 azsupport-manticore14-columnar
+sudo apt-get install -y azsupport-manticore32 azsupport-manticore32-columnar
 sudo systemctl enable --now manticore
 ```
 
 The updates come with `apt-get upgrade`. To remove: `sudo apt-get remove -y azsupport-ffmpeg azsupport-imagemagick7`
-(and `azsupport-manticore14-columnar azsupport-manticore14`; the data in `/var/lib/manticore` stays).
+(and `azsupport-manticore32-columnar azsupport-manticore32`, or those of 14; the data in `/var/lib/manticore` stays).
 
 ## The key
 

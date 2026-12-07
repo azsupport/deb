@@ -1,8 +1,8 @@
 name: apt
 
 # The apt repository https://deb.azsupport.dev on the GitHub Pages of this repository:
-# tools/build.sh takes the packages azsupport-ffmpeg, azsupport-imagemagick7, azsupport-manticore14 and
-# azsupport-manticore14-columnar that azsupport/ports
+# tools/build.sh takes the packages azsupport-ffmpeg, azsupport-imagemagick7, azsupport-manticore14,
+# azsupport-manticore14-columnar, azsupport-manticore32 and azsupport-manticore32-columnar that azsupport/ports
 # publishes (its workflow ubuntu.yml, releases azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2>),
 # makes the suites noble, jammy, trixie and bookworm with the components v3 and v2 (those
 # published), signs them with the key of the
@@ -105,7 +105,7 @@ jobs:
             for l in v3 v2; do
               case " $SUITES " in *" $s/$l "*) ;; *) echo "$s $l: not made (not published by azsupport/ports yet)"; continue ;; esac
               # the packages tools/build.sh put into this suite and level (azsupport-ffmpeg and
-              # azsupport-imagemagick7, azsupport-manticore14 and -columnar once published)
+              # azsupport-imagemagick7, azsupport-manticore14 and 32 and their -columnar once published)
               pk="$(printf '%s\n' $NEW | sed -n "s|^$s/$l/\([^=]*\)=.*|\1|p" | tr '\n' ' ')"
               case " $pk " in *" azsupport-ffmpeg "*) ;; *) echo "::error title=apt::$s $l: no azsupport-ffmpeg from tools/build.sh"; rc=1; continue ;; esac
               n=0
