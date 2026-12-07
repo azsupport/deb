@@ -90,6 +90,7 @@ for the versions and sizes, `readelf` on every program and library of the packag
 | Logs | weekly, 4 kept | weekly, 10 kept, `copytruncate`: what searchd writes between the copy and the truncation is lost | every day at 00:00, 14 kept, searchd reopens them (USR1) |
 | Config | a sample only (`sphinx-min.conf.dist`) | `/etc/manticoresearch/manticore.conf` of the user `manticore`, readable by all (644) | `/usr/local/etc/manticore.conf` of root, read by the group `manticore` (640) |
 | The directories of data and logs | — | open to all (755) | 750 |
+| The user `manticore` | — | the ids the system gives (in the clean containers of the check: the uid 100–101, the gid 101–102) | the uid and gid 312 on every server, as in the FreeBSD packages; 312 taken: the ids of the system and a warning |
 | The kernel | — | `vm.max_map_count=262144` for the whole machine (`/etc/sysctl.d/70-manticore.conf`) | as it is |
 
 The Docker image `manticoresearch/manticore:latest` of 20.11.2026 holds the same package 32.1.3, with the same
@@ -105,9 +106,10 @@ The Docker image `manticoresearch/manticore:latest` of 20.11.2026 holds the same
 | **Columnar, by the processor** | the columnar storage, the secondary indexes and the KNN library, each built for the level of the package (v3, v2), for AVX2 and, in 32, for AVX-512 (F and VPOPCNTDQ): searchd takes the one the processor runs; which one it took is checked on every build |
 | **Vectors** | KNN (HNSW) and auto embeddings: local models of Hugging Face, downloaded on first use (Sentence Transformers; in 32 also GGUF), or the APIs of OpenAI, Voyage and Jina |
 | **Config** | `/usr/local/etc/manticore.conf` is a script that prints `searchd`, `indexer` and the tables of `/usr/local/etc/manticore.d/*.conf`: root:manticore, the config 640, the directory 750, only root writes them; plain tables, RT mode noted in it; on 127.0.0.1 only (9312, 9306 MySQL, 9308 HTTP) |
+| **The user** | `manticore` with the uid and gid 312, as in the FreeBSD packages, the same on every server; when 312 is another's, the ids of the system and a warning naming who has it; a user `manticore` already there (such as that of the packages of Manticore Software) is kept with its ids |
 | **Logs** | every day at 00:00 by its own timer `manticore-logrotate.timer` (also after a boot that missed it), 14 kept, compressed; searchd reopens its logs, no line lost |
 | **systemd** | `manticore.service`, and `manticore@<name>.service` for more searchd, each with its config, ports, data and pid file; a config whose `pid_file` is not that of its unit is refused at once; not enabled on install; an upgrade restarts the searchd that run |
-| **Tested** | each of the eight builds of each line installed by apt and run: 36 checks on Ubuntu (with systemd), 34 in the containers of Debian (07.12.2026): the user and its rights, the libraries searchd loads, an RT table with stem_enru, icu_chinese and jieba_chinese, the rotation, an upgrade, a Galera cluster, a columnar table with KNN, the build of the libraries the processor takes, the removal |
+| **Tested** | each of the eight builds of each line installed by apt and run: 38 checks on Ubuntu (with systemd), 36 in the containers of Debian (07.12.2026): the user (312) and its rights, the libraries searchd loads, an RT table with stem_enru, icu_chinese and jieba_chinese, the rotation, an upgrade, a Galera cluster, a columnar table with KNN, the build of the libraries the processor takes, the removal, and 312 taken by another user (the ids of the system and the warning) |
 | **Updated by apt** | as FFmpeg and ImageMagick: a new build comes with `apt upgrade` |
 
 Not packaged, as in the FreeBSD ports:
