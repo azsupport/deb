@@ -3,7 +3,7 @@ name: apt
 # The apt repository https://deb.azsupport.dev on the GitHub Pages of this repository:
 # tools/build.sh takes the packages azsupport-ffmpeg, azsupport-imagemagick7, azsupport-manticore14 and
 # azsupport-manticore14-columnar that azsupport/ports
-# publishes (its workflow ubuntu.yml, releases azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64-<v3|v2>),
+# publishes (its workflow ubuntu.yml, releases azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2>),
 # makes the suites noble, jammy, trixie and bookworm with the components v3 and v2 (those
 # published), signs them with the key of the
 # secret APT_SIGNING_KEY (made by aZ) and, when a package changed, publishes the site;
