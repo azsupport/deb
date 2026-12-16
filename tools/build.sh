@@ -8,7 +8,7 @@
 # azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2> (azsupport-<...>-amd64-<v3|v2> before
 # 07.12.2026, read until the first publish of the new name), as a repository of the usual layout:
 #
-#   pool/<v3|v2>/a/<package>/<package>_<version>_amd64.deb
+#   pool/<v3|v2>/a/<package>/<package>_<version>_<amd64|all>.deb
 #   dists/<suite>/<v3|v2>/binary-amd64/Packages, Packages.gz, Packages.xz
 #   dists/<suite>/Release, InRelease, Release.gpg         signed with APT_SIGNING_KEY
 #   azsupport.gpg, azsupport.asc                          the public key (signed-by)
@@ -44,7 +44,9 @@ fpr_want=066D1CFEC0E3E3FA2CBA4B64261ACA1444125709
 # <suite>:<system>:<release>
 suites="noble:ubuntu:24.04 jammy:ubuntu:22.04 trixie:debian:13 bookworm:debian:12"
 levels="v3 v2"
-pkgs="azsupport-ffmpeg azsupport-imagemagick7 azsupport-manticore14 azsupport-manticore14-columnar azsupport-manticore32 azsupport-manticore32-columnar"
+# azsupport-manticore-lemmatizer: the dictionaries of the lemmatizers of both lines of Manticore Search, data alone
+# (Architecture all; ubuntu.yml of ports since 16.12.2026)
+pkgs="azsupport-ffmpeg azsupport-imagemagick7 azsupport-manticore14 azsupport-manticore14-columnar azsupport-manticore32 azsupport-manticore32-columnar azsupport-manticore-lemmatizer"
 w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/apt.XXXXXX")" || exit 1
 say() { printf '[apt %s] %s\n' "$(date -u '+%H:%M:%S')" "$*"; }
 err() { echo "::error title=apt::$*"; exit 1; }
@@ -128,10 +130,12 @@ for sv in $suites; do
                 curl -fsSL --retry 3 -o "$f.sha256" "$src/$tag/$p-$fs.deb.sha256" ||
                 err "$tag: $p-$fs.deb does not download"
             [ "$(cut -d ' ' -f 1 "$f.sha256")" = "$(sha256sum < "$f" | cut -d ' ' -f 1)" ] || err "$tag: $p does not match its .sha256"
-            [ "$(dpkg-deb -f "$f" Package)" = "$p" ] && [ "$(dpkg-deb -f "$f" Architecture)" = amd64 ] || err "$tag: the file of $p is not $p for amd64"
+            # amd64, or all for a package of data alone (listed in binary-amd64 as the archives of Debian list theirs)
+            pa="$(dpkg-deb -f "$f" Architecture)"
+            [ "$(dpkg-deb -f "$f" Package)" = "$p" ] && { [ "$pa" = amd64 ] || [ "$pa" = all ]; } || err "$tag: the file of $p is not $p for amd64 (or all)"
             v="$(dpkg-deb -f "$f" Version)"
             case "$v" in *"~$sys") ;; *) err "$tag: $p $v is not a build for $label (~$sys)" ;; esac
-            path="pool/$lvl/a/$p/${p}_${v}_amd64.deb"
+            path="pool/$lvl/a/$p/${p}_${v}_$pa.deb"
             mkdir -p "$site/pool/$lvl/a/$p" && cp "$f" "$site/$path" || exit 1
             entry "$site/$path" "$path" >> "$d/Packages"
             new="$new $suite/$lvl/$p=$v"

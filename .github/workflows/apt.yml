@@ -2,7 +2,8 @@ name: apt
 
 # The apt repository https://deb.azsupport.dev on the GitHub Pages of this repository:
 # tools/build.sh takes the packages azsupport-ffmpeg, azsupport-imagemagick7, azsupport-manticore14,
-# azsupport-manticore14-columnar, azsupport-manticore32 and azsupport-manticore32-columnar that azsupport/ports
+# azsupport-manticore14-columnar, azsupport-manticore32, azsupport-manticore32-columnar and
+# azsupport-manticore-lemmatizer (the dictionaries of the lemmatizers, Architecture all) that azsupport/ports
 # publishes (its workflow ubuntu.yml, releases azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2>),
 # makes the suites noble, jammy, trixie and bookworm with the components v3 and v2 (those
 # published), signs them with the key of the

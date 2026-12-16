@@ -80,7 +80,7 @@ Debian 13 и 12: apt — версии и размеры, `readelf` — кажд�
 
 | Что | Sphinx в Debian и Ubuntu | Manticore Software (repo.manticoresearch.com) | Здесь |
 |---|---|---|---|
-| Версия | 2.2.11 от 19.07.2016 | 32.1.3 от 20.11.2026 (32.2.4 от 03.12.2026 — только сборкой dev); Ubuntu 24.04 и Debian 13 получают сборки для 22.04 и 12 | 32.2.4 и 14.7.6 — последний выпуск линии 14; собраны на каждом выпуске |
+| Версия | 2.2.11 от 19.07.2016 | 32.1.3 от 20.11.2026 (32.2.4 от 03.12.2026 — только сборкой dev); Ubuntu 24.04 и Debian 13 получают сборки для 22.04 и 12 | 32.2.19 и 14.7.6 — последний выпуск линии 14; собраны на каждом выпуске |
 | Скачать, на диске | 1,9–2,2 МБ, 8–19 МБ | 149 МБ, 607 МБ: один пакет `manticore` с Buddy, колоночными библиотеками, backup, load и Galera | 32 с колоночными библиотеками: 56–57 МБ, 376–388 МБ; 14: 50–51 МБ, 324–332 МБ |
 | OpenSSL | не использует | OpenSSL 3.6.1 вкомпилирован в searchd, 3.5.9 — в `manticore-executor` (PHP для Buddy): обновления OpenSSL системы до них не доходят | системный, у searchd и Galera: его обновления до них доходят |
 | Полный RELRO (BIND_NOW) | Ubuntu: да; Debian: нет | ни в одной из 6 программ (searchd, indexer…), ни в библиотеках колоночной, вторичной, KNN и Galera | в каждой программе и библиотеке |
@@ -100,17 +100,17 @@ Debian 13 и 12: apt — версии и размеры, `readelf` — кажд�
 
 | Что | Подробно |
 |---|---|
-| **Свежие, две линии** | Manticore Search 32.2.4, текущая линия, и 14.7.6, последний выпуск линии 14, ставится одна из двух; их колоночные библиотеки 14.5.9 и 9.0.0; версии, патчи и опции их пакетов FreeBSD из [azsupport/ports](https://github.com/azsupport/ports) |
-| **Защищённые** | PIE, полный RELRO (BIND_NOW), защита стека и `_FORTIFY_SOURCE` в каждой программе и библиотеке, защита от stack clash, метки CET на Ubuntu; OpenSSL, zlib и среда C++ — системные; ICU 76.1, RE2, zstd 1.6.0, expat 2.11.0, xxHash 0.8.4 и Oniguruma 6.9.10 — внутри, символы ICU, zstd и expat наружу не видны (не подменяют системные) |
+| **Свежие, две линии** | Manticore Search 32.2.19, текущая линия, и 14.7.6, последний выпуск линии 14, ставится одна из двух; их колоночные библиотеки 14.5.10 и 9.0.0; версии, патчи и опции их пакетов FreeBSD из [azsupport/ports](https://github.com/azsupport/ports) |
+| **Защищённые** | PIE, полный RELRO (BIND_NOW), защита стека и `_FORTIFY_SOURCE` в каждой программе и библиотеке, защита от stack clash, метки CET на Ubuntu; OpenSSL, zlib и среда C++ — системные; ICU 79.1, RE2, zstd 1.6.0, expat 2.11.0, xxHash 0.8.4 и Oniguruma 6.9.10 — внутри, символы ICU, zstd и expat наружу не видны (не подменяют системные) |
 | **Репликация** | Galera (`CREATE CLUSTER`), её модуль — в пакете |
 | **Колоночные — по процессору** | колоночное хранение, вторичные индексы и библиотека KNN, каждая собрана под уровень пакета (v3, v2), под AVX2 и, у 32, под AVX-512 (F и VPOPCNTDQ): searchd берёт ту, что тянет процессор; какую он взял, проверяется в каждой сборке |
 | **Векторы** | KNN (HNSW) и автоэмбеддинги: локальные модели Hugging Face, скачиваются при первом использовании (Sentence Transformers; у 32 и GGUF), или API OpenAI, Voyage и Jina |
-| **Конфиг** | `/usr/local/etc/manticore.conf` — скрипт, печатает `searchd`, `indexer` и таблицы из `/usr/local/etc/manticore.d/*.conf`: root:manticore, конфиг 640, каталог 750, пишет только root; таблицы plain, режим RT описан в нём; только 127.0.0.1 (9312, 9306 MySQL, 9308 HTTP) |
+| **Конфиг** | `/usr/local/etc/manticore.conf` — скрипт, печатает `searchd` и `/usr/local/etc/manticore.d/*.conf`: там разделы `common` и `indexer` в любом режиме (`indexer.conf` с `mem_limit` 1024M — при установке, если в конфиге нет `indexer`; каждый раздел один раз) и таблицы в режиме plain: root:manticore, конфиг 640, каталог 750, пишет только root; таблицы plain, режим RT описан в нём; только 127.0.0.1 (9312, 9306 MySQL, 9308 HTTP) |
 | **Пользователь** | `manticore` с uid и gid 312, как в пакетах FreeBSD, одинаковыми на каждом сервере; если 312 у другого — номера системы и предупреждение, у кого 312; пользователь `manticore`, который уже есть (например, от пакетов Manticore Software), остаётся со своими номерами |
 | **Ядро** | `vm.max_map_count` 262144, который нужен searchd для многих или больших таблиц (он отображает их файлы в память), только если у системы меньше, сейчас или после перезагрузки: `/etc/sysctl.d/70-azsupport-manticore.conf`, если файлы sysctl системы дают меньше при загрузке (читаются, как их читает systemd-sysctl), а значение сейчас меньше — ставится сразу; 262144 и больше не трогается; purge удаляет файл, если он не изменён |
 | **Логи** | каждый день в 00:00 своим таймером `manticore-logrotate.timer` (и после загрузки, если время пропущено), 14 файлов, сжатые; searchd переоткрывает логи, ни одна строка не теряется |
 | **systemd** | `manticore.service` и `manticore@<имя>.service` для других searchd, у каждого свои конфиг, порты, данные и pid-файл; конфиг, чей `pid_file` не тот, что у юнита, отвергается сразу; при установке не включается; обновление перезапускает работающие searchd |
-| **Проверены** | каждая из восьми сборок каждой линии ставится через apt и запускается: 51 проверка на Ubuntu (с systemd), 47 в контейнерах Debian (07.12.2026): пользователь (312) и права, библиотеки, которые грузит searchd, RT-таблица со stem_enru, icu_chinese и jieba_chinese, ротация, обновление, кластер Galera, колоночная таблица с KNN, сборка библиотек под процессор, удаление, 312, занятый другим пользователем (номера системы и предупреждение), и `vm.max_map_count`: значение при загрузке, как его читает systemd-sysctl, ни один файл его не задаёт (файл записан; 65530 поставлен в 262144 сразу), файл системы с 1048576 (файла нет), смена линии через `apt-get install --purge` и в два шага (файл на месте), `/proc/sys` только для чтения (предупреждение, установка идёт дальше), обновление (изменённый файл остаётся, записанный удаляется, когда не нужен), файл, читаемый после, с меньшим значением (предупреждение), purge (записанный удаляется, изменённый остаётся) |
+| **Проверены** | каждая из восьми сборок каждой линии ставится через apt и запускается: 61 (14) и 63 (32) проверки на Ubuntu (с systemd), 57 и 59 в контейнерах Debian (16.12.2026): пользователь (312) и права, библиотеки, которые грузит searchd, RT-таблица со stem_enru, icu_chinese и jieba_chinese, лемматизаторы со словарями `azsupport-manticore-lemmatizer` (en, ru_all и de; de_v2 и uk в 32), разделы `manticore.d` и перенесённый конфиг, ротация, обновление, кластер Galera, колоночная таблица с KNN, сборка библиотек под процессор, удаление, 312, занятый другим пользователем (номера системы и предупреждение), и `vm.max_map_count`: значение при загрузке, как его читает systemd-sysctl, ни один файл его не задаёт (файл записан; 65530 поставлен в 262144 сразу), файл системы с 1048576 (файла нет), смена линии через `apt-get install --purge` и в два шага (файл на месте), `/proc/sys` только для чтения (предупреждение, установка идёт дальше), обновление (изменённый файл остаётся, записанный удаляется, когда не нужен), файл, читаемый после, с меньшим значением (предупреждение), purge (записанный удаляется, изменённый остаётся) |
 | **Обновляются через apt** | как FFmpeg и ImageMagick: новая сборка приходит с `apt upgrade` |
 
 Не собрано, как и в портах FreeBSD:
@@ -132,7 +132,10 @@ Debian 13 и 12: apt — версии и размеры, `readelf` — кажд�
   ставится один из двух (`/usr/local/bin/searchd`, `indexer`, `indextool`…), с репликацией Galera, службы systemd
   `manticore` и `manticore@<имя>`, конфиг `/usr/local/etc/manticore.conf` на 127.0.0.1;
 - `azsupport-manticore32-columnar` и `azsupport-manticore14-columnar` — их колоночное хранение, вторичные индексы и
-  векторный поиск (KNN, embeddings).
+  векторный поиск (KNN, embeddings);
+- `azsupport-manticore-lemmatizer` — словари лемматизаторов обеих линий (`/usr/local/share/manticore/`: `de.pak`,
+  `en.pak`, `ru.pak`, `uk.pak`) для `morphology = lemmatize_en` и других; если в конфиге нет раздела `common`, делает
+  `/usr/local/etc/manticore.d/lemmatizer.conf` с `lemmatizer_base`.
 
 Их собирает [azsupport/ports](https://github.com/azsupport/ports) (`tools/ubuntu/`, workflow `ubuntu.yml`: версии,
 патчи и опции его пакетов FreeBSD, библиотеки внутри программ) и публикует в своих релизах
@@ -170,8 +173,12 @@ sudo apt-get install -y azsupport-manticore32 azsupport-manticore32-columnar
 sudo systemctl enable --now manticore
 ```
 
+Словари лемматизаторов (`lemmatize_en`, `lemmatize_ru`, `lemmatize_de`…) — там, где они нужны таблицам:
+`sudo apt-get install -y azsupport-manticore-lemmatizer`.
+
 Обновления приходят с `apt-get upgrade`. Удалить: `sudo apt-get remove -y azsupport-ffmpeg azsupport-imagemagick7`
-(и `azsupport-manticore32-columnar azsupport-manticore32` или пакеты линии 14; данные в `/var/lib/manticore` остаются).
+(и `azsupport-manticore32-columnar azsupport-manticore32` или пакеты линии 14, и `azsupport-manticore-lemmatizer`; данные
+в `/var/lib/manticore` остаются).
 
 ## Ключ
 
@@ -208,4 +215,7 @@ azsupport.gpg, azsupport.asc
   (`/usr/local/share/licenses/manticore<линия>/`, `/usr/local/share/licenses/manticore<линия>-columnar/`), с
   библиотеками, встроенными в них (`/usr/local/share/doc/<пакет>/licenses/<библиотека>/`), и крейтами embeddings
   (`crates.txt`).
+- Словари лемматизаторов (`azsupport-manticore-lemmatizer`): de, en и ru — словари AOT Алексея Сокирко и других
+  ([sokirko74/aot](https://github.com/sokirko74/aot)), LGPL-2.1; uk — LGPL-2.1-or-later; лицензии — в пакете
+  (`/usr/local/share/licenses/manticore-lemmatizer/`).
 - Файлы этого репозитория, написанные для него: BSD-2-Clause, см. [LICENSE](LICENSE).
