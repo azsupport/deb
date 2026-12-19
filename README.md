@@ -80,7 +80,7 @@ for the versions and sizes, `readelf` on every program and library of the packag
 
 | What | Sphinx of Debian and Ubuntu | Manticore Software (repo.manticoresearch.com) | Here |
 |---|---|---|---|
-| Version | 2.2.11 of 19.07.2016 | 32.1.3 of 20.11.2026 (32.2.4 of 03.12.2026 only as a dev build); Ubuntu 24.04 and Debian 13 get the builds for 22.04 and 12 | 32.2.19, and 14.7.6, the last release of the line 14; built on each release |
+| Version | 2.2.11 of 19.07.2016 | 32.1.3 of 20.11.2026 (32.2.4 of 03.12.2026 only as a dev build); Ubuntu 24.04 and Debian 13 get the builds for 22.04 and 12 | 32.2.25, and 14.7.6, the last release of the line 14; built on each release |
 | To download, installed | 1.9–2.2 MB, 8–19 MB | 149 MB, 607 MB: one package `manticore` with Buddy, the columnar libraries, backup, load and Galera | 32 with its columnar libraries: 56–57 MB, 376–388 MB; 14: 50–51 MB, 324–332 MB |
 | OpenSSL | not used | OpenSSL 3.6.1 compiled into searchd and 3.5.9 into `manticore-executor` (the PHP of Buddy): the updates of the OpenSSL of the system do not reach them | the system's, for searchd and Galera: its updates reach them |
 | Full RELRO (BIND_NOW) | Ubuntu: yes; Debian: no | none of the 6 programs (searchd, indexer...), nor the columnar, secondary, KNN and Galera libraries | every program and library |
@@ -100,10 +100,10 @@ The Docker image `manticoresearch/manticore:latest` of 20.11.2026 holds the same
 
 | What | In detail |
 |---|---|
-| **Current, two lines** | Manticore Search 32.2.19, the current line, and 14.7.6, the last release of the line 14, one of the two; their columnar libraries 14.5.10 and 9.0.0; the versions, patches and options of their FreeBSD packages in [azsupport/ports](https://github.com/azsupport/ports) |
+| **Current, two lines** | Manticore Search 32.2.25, the current line, and 14.7.6, the last release of the line 14, one of the two; their columnar libraries 14.5.10 and 9.0.0; the versions, patches and options of their FreeBSD packages in [azsupport/ports](https://github.com/azsupport/ports) |
 | **Hardened** | PIE, full RELRO (BIND_NOW), the stack protector and `_FORTIFY_SOURCE` in every program and library, the stack clash protection, CET marks on Ubuntu; OpenSSL, zlib and the C++ runtime of the system; ICU 79.1, RE2, zstd 1.6.0, expat 2.11.0, xxHash 0.8.4 and Oniguruma 6.9.10 inside, the symbols of ICU, zstd and expat not exported (they do not stand in for those of the system) |
 | **Replication** | Galera (`CREATE CLUSTER`), its module in the package |
-| **Columnar, by the processor** | the columnar storage, the secondary indexes and the KNN library, each built for the level of the package (v3, v2), for AVX2 and, in 32, for AVX-512 (F and VPOPCNTDQ): searchd takes the one the processor runs; which one it took is checked on every build |
+| **Columnar, by the processor** | the columnar storage, the secondary indexes and the KNN library, each built for the level of the package (v3, v2), for AVX2 and, in 32, for AVX-512 (F and VPOPCNTDQ): searchd takes the one the processor runs; which one it took is checked on every build, and that the builds for AVX2 and for the level hold no instruction of AVX-512: those of 32.2.22 for Ubuntu 24.04, Debian 12 v2 and Debian 13 v3 had some (so had builds of 32.2.19), which stopped searchd and indexer with SIGILL on a processor without AVX-512 (fixed in 32.2.25) |
 | **Vectors** | KNN (HNSW) and auto embeddings: local models of Hugging Face, downloaded on first use (Sentence Transformers; in 32 also GGUF), or the APIs of OpenAI, Voyage and Jina |
 | **Config** | `/usr/local/etc/manticore.conf` is a script that prints `searchd` and `/usr/local/etc/manticore.d/*.conf`, which holds the sections `common` and `indexer` in any mode (`indexer.conf` with `mem_limit` 1024M, made on install where the config has no `indexer`; a section once) and the tables in plain mode: root:manticore, the config 640, the directory 750, only root writes them; plain tables, RT mode noted in it; on 127.0.0.1 only (9312, 9306 MySQL, 9308 HTTP) |
 | **The user** | `manticore` with the uid and gid 312, as in the FreeBSD packages, the same on every server; when 312 is another's, the ids of the system and a warning naming who has it; a user `manticore` already there (such as that of the packages of Manticore Software) is kept with its ids |
