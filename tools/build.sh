@@ -35,6 +35,7 @@
 # the site made: the check of apt.yml at the address), new=<suite>/<level>/<package>=<version>...
 # (the versions built into the site: that check compares what apt takes with them).
 # Exit status: 0 done, 1 failed (nothing to publish then).
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 
 set -u
 site="${1:?usage: sh tools/build.sh <site directory>}"
@@ -50,6 +51,11 @@ pkgs="azsupport-ffmpeg azsupport-imagemagick7 azsupport-manticore14 azsupport-ma
 w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/apt.XXXXXX")" || exit 1
 say() { printf '[apt %s] %s\n' "$(date -u '+%H:%M:%S')" "$*"; }
 err() { echo "::error title=apt::$*"; exit 1; }
+# our names in the footer of the pages: tools/azbsd-brand.mk, a copy of the file of azsupport/ports, the one place
+# of them (DEB: the one name of the .deb and of this repository)
+brand() { sh "$(dirname "$0")/azbsd-brand.sh" DEB "$@"; }
+foot_html="$(brand CR_FOOT_HTML)" && about_en="$(brand ABOUT_AZSUPPORT_EN)" && about_ru="$(brand ABOUT_AZSUPPORT_RU)" ||
+    err "no names of ours (tools/azbsd-brand.sh)"
 # live_packages <url> <file>: a Packages of the site as it is: 0 and the file (HTTP 200); 1 and an empty file when
 # it is not there (404) or does not come (lp: the answer, 000 for none), asked three times 10 seconds apart
 live_packages() {
@@ -235,7 +241,7 @@ out "new=${new# }"
 # the pages for people: README.md as index.html and README.ru.md as ru/index.html, drawn by
 # the markdown API of GitHub in its mode markdown, as it draws a README (the mode gfm of the
 # comments makes every line break of the text a <br>: 04.12.2026; GH_TOKEN of the run),
-# with the copyright of aZsupport.com (aZ, 04.12.2026: «копирайт ссылкой https://azsupport.com
+# with our copyright in the footer (aZ, 04.12.2026: «копирайт ссылкой https://azsupport.com
 # везде, в каждом документе»), the key and the builds of this site. A README that cannot be
 # drawn leaves a short page with a link to it: the repository itself never waits on a page.
 built="$(date -u '+%Y-%m-%d %H:%M UTC')"
@@ -244,11 +250,11 @@ page() {
     # page <README> <output> <lang>
     md="$1" html="$2" lang="$3"
     if [ "$lang" = ru ]; then
-        foot="© <a href=\"https://azsupport.com\">aZsupport.com</a> — аренда, настройка и администрирование выделенных веб-серверов на FreeBSD и Linux с 2004 года."
+        foot="$foot_html — $about_ru."
         keyl="Ключ: <code>$fpr</code> ($uid). Собрано $built:"
         miss="README не отрисован: <a href=\"https://github.com/azsupport/deb/blob/main/README.ru.md\">README.ru.md</a>."
     else
-        foot="© <a href=\"https://azsupport.com\">aZsupport.com</a>: lease, setup and administration of FreeBSD and Linux dedicated web servers since 2004."
+        foot="$foot_html: $about_en."
         keyl="The key: <code>$fpr</code> ($uid). Built $built:"
         miss="The README is not drawn: <a href=\"https://github.com/azsupport/deb/blob/main/README.md\">README.md</a>."
     fi
