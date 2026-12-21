@@ -1,16 +1,19 @@
 name: apt
 
-# The apt repository https://deb.azsupport.dev on the GitHub Pages of this repository:
-# tools/build.sh takes the packages azsupport-ffmpeg, azsupport-imagemagick7, azsupport-manticore14,
-# azsupport-manticore14-columnar, azsupport-manticore32, azsupport-manticore32-columnar and
-# azsupport-manticore-lemmatizer (the dictionaries of the lemmatizers, Architecture all) that azsupport/ports
-# publishes (its workflow ubuntu.yml, releases azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2>),
-# makes the suites noble, jammy, trixie and bookworm with the components v3 and v2 (those
-# published), signs them with the key of the
-# secret APT_SIGNING_KEY (made by aZ) and, when a package changed, publishes the site;
-# then apt reads it at its address. Run by hand right after each new build of ports; the
-# hourly schedule is the fallback (GitHub drops most runs of such schedules: every few
-# hours).
+# The apt repository https://deb.azsupport.com on the GitHub Pages of this repository (https://deb.azsupport.dev
+# before 21.12.2026, which sends there): tools/build.sh takes the packages azsupport-ffmpeg,
+# azsupport-imagemagick7, azsupport-manticore14, azsupport-manticore14-columnar, azsupport-manticore32,
+# azsupport-manticore32-columnar and azsupport-manticore-lemmatizer (the dictionaries of the lemmatizers,
+# Architecture all) that azsupport/ports publishes (its workflow ubuntu.yml, releases
+# azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2>), makes a flat repository per system and level,
+# <ubuntu24|ubuntu22|debian13|debian12>/amd64<v3|v2>/, and for a while the suites noble, jammy, trixie and
+# bookworm with the components v3 and v2 of the layout before 21.12.2026 (the same files), signs them with the
+# key of the secret APT_SIGNING_KEY (made by aZ) and, when a package changed, publishes the site; then apt
+# reads it at its address. Run by hand right after each new build of ports; the hourly schedule is the
+# fallback (GitHub drops most runs of such schedules: every few hours). The address is that of the Pages of
+# this repository (its custom domain), read in each run: the move of the domain needs no change here.
+# With local: the check of a branch, nothing published: the site made in the run is served in the run
+# (tools/check-local.sh) and apt of Ubuntu 24.04 and 22.04 and Debian 13 and 12 installs from it in containers.
 
 on:
   schedule:
@@ -26,47 +29,79 @@ on:
         description: 'Publish even when no package changed'
         type: boolean
         default: false
+      local:
+        description: 'Publish nothing: check the site of this ref here, by apt in containers (tools/check-local.sh)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# a publish waits for the one before; the check of a branch waits for nothing and holds up no publish
 concurrency:
-  group: apt
+  group: ${{ inputs.local && format('apt-local-{0}', github.ref_name) || 'apt' }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: ${{ inputs.local && 60 || 30 }}
     outputs:
       changed: ${{ steps.site.outputs.changed }}
       suites: ${{ steps.site.outputs.suites }}
       new: ${{ steps.site.outputs.new }}
+      old_layout: ${{ steps.site.outputs.old_layout }}
+      url: ${{ steps.address.outputs.url }}
     steps:
       - uses: actions/checkout@v5
 
       - name: apt-ftparchive
         run: command -v apt-ftparchive > /dev/null || sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends apt-utils
 
+      # the address of the site: that of the Pages of this repository (deb.azsupport.dev until the move of its
+      # domain, deb.azsupport.com after it); when the API does not answer, deb.azsupport.dev, which serves the site
+      # before the move and sends to it after
+      - name: The address of the site
+        id: address
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          u="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url' 2> "$RUNNER_TEMP/pages.err")"
+          case "$u" in
+            http://*|https://*) ;;
+            *) echo "::warning title=apt::the address of the Pages is not known ($(head -c 200 "$RUNNER_TEMP/pages.err")): https://deb.azsupport.dev"; u=https://deb.azsupport.dev ;;
+          esac
+          echo "the site: ${u%/}"
+          echo "url=${u%/}" >> "$GITHUB_OUTPUT"
+
       - name: The site
         id: site
         env:
           APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
           GH_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ steps.address.outputs.url }}
           FORCE: ${{ (inputs.force || github.event_name == 'push') && '1' || '' }}
         run: sh tools/build.sh site
 
+      - name: The site here, by apt in containers (local)
+        if: inputs.local
+        env:
+          NEW: ${{ steps.site.outputs.new }}
+          SUITES: ${{ steps.site.outputs.suites }}
+          OLD_LAYOUT: ${{ steps.site.outputs.old_layout }}
+        run: sh tools/check-local.sh site
+
       - name: The site, for Pages
-        if: steps.site.outputs.changed == 'yes'
+        if: steps.site.outputs.changed == 'yes' && !inputs.local
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
     needs: build
-    if: needs.build.outputs.changed == 'yes'
+    if: needs.build.outputs.changed == 'yes' && !inputs.local
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
@@ -79,64 +114,84 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # apt at the address of the site, every run (also when nothing was published: the site
-  # as servers see it): each suite and level that tools/build.sh made, each package it put
-  # there downloaded, and they are the versions tools/build.sh put there. Right after a deploy
-  # the site can still answer with the index of before (02.12.2026: the first three of the
-  # eight, seconds after the deploy, got the builds of the night, and the check passed):
-  # asked again, up to 9 times 20 seconds apart; the versions of before then fail the run
+  # as servers see it): each suite and level that tools/build.sh made, by the line of the flat
+  # repository (each package downloaded, the versions tools/build.sh put there) and by the line of
+  # the layout before (the candidates); when the address is not https://deb.azsupport.dev any more,
+  # both lines there too, through its 301 (the candidates, and one package downloaded). Right after a
+  # deploy the site can still answer with the index of before (02.12.2026: the first three of the
+  # eight, seconds after the deploy, got the builds of the night, and the check passed): asked again,
+  # up to 9 times 20 seconds apart; the versions of before then fail the run
   check:
     needs: [build, deploy]
-    if: ${{ always() && needs.build.result == 'success' && needs.deploy.result != 'failure' }}
+    if: ${{ always() && !inputs.local && needs.build.result == 'success' && needs.deploy.result != 'failure' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: apt at the address of the site
         env:
-          URL: https://deb.azsupport.dev
+          URL: ${{ needs.build.outputs.url }}
           SUITES: ${{ needs.build.outputs.suites }}
           NEW: ${{ needs.build.outputs.new }}
+          OLD_LAYOUT: ${{ needs.build.outputs.old_layout }}
+          BEFORE: https://deb.azsupport.dev
         run: |
           u="${URL%/}"
+          [ -n "$u" ] || u="$BEFORE"
           [ -n "$SUITES" ] || { echo "::error title=apt::no suite from tools/build.sh"; exit 1; }
           curl -fsSL -o "$RUNNER_TEMP/azsupport.gpg" "$u/azsupport.gpg"
           # want <suite> <level> <package>: its version in the site tools/build.sh made
           want() { printf '%s\n' $NEW | sed -n "s|^$1/$2/$3=||p" | head -n 1; }
+          # rel <suite>: the directory of its system
+          rel() { case "$1" in noble) echo ubuntu24 ;; jammy) echo ubuntu22 ;; trixie) echo debian13 ;; bookworm) echo debian12 ;; esac; }
           rc=0
+          t=0
+          # look <suite> <level> <name> <how: all|one|none> <the line>: apt-get update, the candidates of the
+          # packages built there, and those downloaded (all, the first one, none)
+          look() {
+            s="$1"; l="$2"; nm="$3"; how="$4"; line="$5"
+            pk="$(printf '%s\n' $NEW | sed -n "s|^$s/$l/\([^=]*\)=.*|\1|p" | tr '\n' ' ')"
+            case " $pk " in *" azsupport-ffmpeg "*) ;; *) echo "::error title=apt::$s $l: no azsupport-ffmpeg from tools/build.sh"; rc=1; return ;; esac
+            case "$how" in all) dl="$pk" ;; one) dl="azsupport-imagemagick7" ;; *) dl="" ;; esac
+            n=0
+            t=$((t + 1))
+            while :; do
+              n=$((n + 1))
+              q="$RUNNER_TEMP/q$t-$s-$l-$n"
+              mkdir -p "$q/lists/partial" "$q/archives/partial" "$q/etc"
+              echo "$line" > "$q/etc/sources.list"
+              o="-q -o Dir::State::Lists=$q/lists -o Dir::Cache=$q -o Dir::Cache::archives=$q/archives -o Dir::Etc::SourceList=$q/etc/sources.list -o Dir::Etc::SourceParts=/nonexistent -o Debug::NoLocking=1"
+              got=""; ok=""
+              if apt-get $o update > "$q.log" 2>&1 && ! grep -q -E '^(E|W):' "$q.log"; then
+                ok=1
+                for p in $pk; do
+                  g="$(apt-cache $o policy "$p" | sed -n 's/^ *Candidate: //p')"
+                  got="$got, $p ${g:-none}"
+                  [ "$g" = "$(want "$s" "$l" "$p")" ] || ok=""
+                done
+                [ -z "$ok" ] || [ -z "$dl" ] || (cd "$q" && apt-get $o download $dl >> "$q.log" 2>&1) || ok=""
+              fi
+              if [ -n "$ok" ]; then
+                echo "$s $l, $nm: ${got#, }; downloaded: $(ls "$q" | grep -c '\.deb$')$([ "$n" -gt 1 ] && echo "; asked $n times")"
+                return
+              fi
+              if [ "$n" -ge 9 ]; then
+                echo "::error title=apt::$s $l, $nm («$line») after $n times: apt takes ${got#, }, built: $(printf '%s\n' $NEW | sed -n "s|^$s/$l/||p" | tr '\n' ' '); $(grep -E '^(E|W):' "$q.log" | head -n 2 | tr '\n' ' ')"
+                rc=1
+                return
+              fi
+              sleep 20
+            done
+          }
+          k="$RUNNER_TEMP/azsupport.gpg"
+          echo "the site: $u$([ "$u" = "$BEFORE" ] || echo "; and $BEFORE, which sends there")"
           for s in noble jammy trixie bookworm; do
             for l in v3 v2; do
               case " $SUITES " in *" $s/$l "*) ;; *) echo "$s $l: not made (not published by azsupport/ports yet)"; continue ;; esac
-              # the packages tools/build.sh put into this suite and level (azsupport-ffmpeg and
-              # azsupport-imagemagick7, azsupport-manticore14 and 32 and their -columnar once published)
-              pk="$(printf '%s\n' $NEW | sed -n "s|^$s/$l/\([^=]*\)=.*|\1|p" | tr '\n' ' ')"
-              case " $pk " in *" azsupport-ffmpeg "*) ;; *) echo "::error title=apt::$s $l: no azsupport-ffmpeg from tools/build.sh"; rc=1; continue ;; esac
-              n=0
-              while :; do
-                n=$((n + 1))
-                q="$RUNNER_TEMP/q-$s-$l-$n"
-                mkdir -p "$q/lists/partial" "$q/archives/partial" "$q/etc"
-                echo "deb [signed-by=$RUNNER_TEMP/azsupport.gpg] $u $s $l" > "$q/etc/sources.list"
-                o="-q -o Dir::State::Lists=$q/lists -o Dir::Cache=$q -o Dir::Cache::archives=$q/archives -o Dir::Etc::SourceList=$q/etc/sources.list -o Dir::Etc::SourceParts=/nonexistent -o Debug::NoLocking=1"
-                got=""; ok=""
-                if apt-get $o update > "$q.log" 2>&1 && ! grep -q -E '^(E|W):' "$q.log"; then
-                  ok=1
-                  for p in $pk; do
-                    g="$(apt-cache $o policy "$p" | sed -n 's/^ *Candidate: //p')"
-                    got="$got, $p ${g:-none}"
-                    [ "$g" = "$(want "$s" "$l" "$p")" ] || ok=""
-                  done
-                  [ -n "$ok" ] && (cd "$q" && apt-get $o download $pk >> "$q.log" 2>&1) || ok=""
-                fi
-                if [ -n "$ok" ]; then
-                  echo "$s $l: ${got#, }; downloaded: $(ls "$q" | grep -c '\.deb$')$([ "$n" -gt 1 ] && echo "; asked $n times")"
-                  break
-                fi
-                if [ "$n" -ge 9 ]; then
-                  echo "::error title=apt::$s $l at $u after $n times: apt takes ${got#, }, built: $(printf '%s\n' $NEW | sed -n "s|^$s/$l/||p" | tr '\n' ' '); $(grep -E '^(E|W):' "$q.log" | head -n 2 | tr '\n' ' ')"
-                  rc=1
-                  break
-                fi
-                sleep 20
-              done
+              look "$s" "$l" "$(rel "$s")/amd64$l" all "deb [signed-by=$k] $u $(rel "$s")/\$(ARCH)$l/"
+              [ "$OLD_LAYOUT" != yes ] || look "$s" "$l" "the layout before" none "deb [signed-by=$k] $u $s $l"
+              [ "$u" != "$BEFORE" ] || continue
+              look "$s" "$l" "$(rel "$s")/amd64$l at $BEFORE" one "deb [signed-by=$k] $BEFORE $(rel "$s")/\$(ARCH)$l/"
+              [ "$OLD_LAYOUT" != yes ] || look "$s" "$l" "the layout before at $BEFORE" none "deb [signed-by=$k] $BEFORE $s $l"
             done
           done
           exit $rc

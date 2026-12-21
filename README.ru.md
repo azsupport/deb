@@ -1,4 +1,4 @@
-# deb.azsupport.dev
+# deb.azsupport.com
 
 [English](README.md) · **Русский**
 
@@ -15,6 +15,7 @@
 - [Manticore Search: что вы получаете](#manticore-search-что-вы-получаете)
 - [Пакеты](#пакеты)
 - [Установка](#установка)
+- [Сервер со строкой до 21.12.2026](#сервер-со-строкой-до-21122026)
 - [Ключ](#ключ)
 - [Раскладка](#раскладка)
 - [Авторы и лицензии](#авторы-и-лицензии)
@@ -151,18 +152,21 @@ Debian 13 и 12: apt — версии и размеры, `readelf` — кажд�
 /lib64/ld-linux-x86-64.so.2 --help | grep supported
 ```
 
-`x86-64-v3` (или `x86-64-v4`) — компонент `v3`; только `x86-64-v2` — `v2`. Пакет не того уровня не встанет.
+`x86-64-v3` (или `x86-64-v4`) — `v3` в конце строки ниже; только `x86-64-v2` — `v2`. Пакет не того уровня не встанет.
 
 ```
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.dev/azsupport.gpg
-echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev $(. /etc/os-release && echo $VERSION_CODENAME) v3" | sudo tee /etc/apt/sources.list.d/azsupport.list
+sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.com/azsupport.gpg
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $(. /etc/os-release && echo "$ID${VERSION_ID%%.*}")/\$(ARCH)v3/" | sudo tee /etc/apt/sources.list.d/azsupport.list
 sudo apt-get update
 sudo apt-get install -y azsupport-ffmpeg azsupport-imagemagick7
 ```
 
-Выпуск (`noble`, `jammy`, `trixie`, `bookworm`) — из `/etc/os-release`. От root, где `sudo` не установлен (Debian с
-паролем root), — те же строки без `sudo`; где нет `curl` — сначала `apt-get install -y curl ca-certificates`.
+Каталог системы (`ubuntu24`, `ubuntu22`, `debian13`, `debian12`) складывается из `ID` и `VERSION_ID` файла
+`/etc/os-release`, а на место `$(ARCH)` apt подставляет архитектуру (`amd64`): на Ubuntu 24.04 строка —
+`deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com ubuntu24/$(ARCH)v3/`, и apt читает
+`https://deb.azsupport.com/ubuntu24/amd64v3/InRelease`. От root, где `sudo` не установлен (Debian с паролем root), —
+те же строки без `sudo`; где нет `curl` — сначала `apt-get install -y curl ca-certificates`.
 
 Manticore Search 32 (вместо пакетов Manticore Software, `manticore-server` и других, с которыми он конфликтует: та же
 служба, порты и каталог данных `/var/lib/manticore`; линия 14 —
@@ -180,6 +184,20 @@ sudo systemctl enable --now manticore
 (и `azsupport-manticore32-columnar azsupport-manticore32` или пакеты линии 14, и `azsupport-manticore-lemmatizer`; данные
 в `/var/lib/manticore` остаются).
 
+## Сервер со строкой до 21.12.2026
+
+Строка `deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev noble v3` (выпуски `noble`, `jammy`,
+`trixie`, `bookworm`, компоненты `v3` и `v2`) ещё какое-то время работает: deb.azsupport.dev отправляет на
+deb.azsupport.com, а сайт держит и ту раскладку, с теми же пакетами. Строка сейчас — того же уровня, ключ тот же:
+
+```
+l="$(sed -n -E 's/.*[ )](v[23])\/?$/\1/p' /etc/apt/sources.list.d/azsupport.list)"
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $(. /etc/os-release && echo "$ID${VERSION_ID%%.*}")/\$(ARCH)${l:-v3}/" | sudo tee /etc/apt/sources.list.d/azsupport.list
+sudo apt-get update
+```
+
+Пакеты остаются как есть: по новой строке приходят те же версии, а `apt-get upgrade` берёт следующие.
+
 ## Ключ
 
 `066D1CFEC0E3E3FA2CBA4B64261ACA1444125709` — `aZ <github@azsupport.com>`, RSA 4096:
@@ -191,15 +209,23 @@ gpg --show-keys /etc/apt/keyrings/azsupport.gpg
 ## Раскладка
 
 ```
-pool/<v3|v2>/a/<package>/<package>_<version>_amd64.deb
-dists/<noble|jammy|trixie|bookworm>/<v3|v2>/binary-amd64/Packages(.gz, .xz)
-dists/<noble|jammy|trixie|bookworm>/Release, InRelease, Release.gpg
+<ubuntu24|ubuntu22|debian13|debian12>/amd64<v3|v2>/Packages(.gz, .xz), Release, InRelease, Release.gpg
+<ubuntu24|ubuntu22|debian13|debian12>/<package>_<version>_amd64<v3|v2>.deb
 azsupport.gpg, azsupport.asc
 ```
 
-Версия перед самой новой остаётся в пуле и в `Packages` до следующей. Файлы каждого выпуска — его собственные сборки
-(версии кончаются на `~ubuntu24.04`, `~ubuntu22.04`, `~debian13`, `~debian12`). Выпуск и уровень, которые ports ещё не
-опубликовал и которых нет и на сайте, пропускаются с предупреждением.
+Плоский репозиторий apt на систему и уровень; файлы обоих уровней системы лежат рядом, уровень — в имени
+(`_all<v3|v2>` у словарей лемматизаторов, Architecture `all`). Версия перед самой новой остаётся рядом с ней и в
+`Packages` до следующей. Файлы каждой системы — её собственные сборки (версии кончаются на `~ubuntu24.04`,
+`~ubuntu22.04`, `~debian13`, `~debian12`). Система и уровень, которые ports ещё не опубликовал и которых нет и на сайте,
+пропускаются с предупреждением.
+
+Какое-то время сайт держит и раскладку до 21.12.2026 — для серверов с её строкой, с теми же пакетами (те же файлы):
+
+```
+dists/<noble|jammy|trixie|bookworm>/<v3|v2>/binary-amd64/Packages(.gz, .xz)
+dists/<noble|jammy|trixie|bookworm>/Release, InRelease, Release.gpg
+```
 
 ## Авторы и лицензии
 

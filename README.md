@@ -1,4 +1,4 @@
-# deb.azsupport.dev
+# deb.azsupport.com
 
 **English** · [Русский](README.ru.md)
 
@@ -15,6 +15,7 @@ Not affiliated with Canonical, the Debian Project, FFmpeg, ImageMagick or Mantic
 - [Manticore Search: what you get](#manticore-search-what-you-get)
 - [The packages](#the-packages)
 - [Install](#install)
+- [A server with the line of before 21.12.2026](#a-server-with-the-line-of-before-21122026)
 - [The key](#the-key)
 - [Layout](#layout)
 - [Credits and licenses](#credits-and-licenses)
@@ -153,20 +154,22 @@ The level of the processor:
 /lib64/ld-linux-x86-64.so.2 --help | grep supported
 ```
 
-`x86-64-v3` (or `x86-64-v4`) — the component `v3`; only `x86-64-v2` — `v2`. A package of the wrong level refuses to
-install.
+`x86-64-v3` (or `x86-64-v4`) — `v3` at the end of the line below; only `x86-64-v2` — `v2`. A package of the wrong level
+refuses to install.
 
 ```
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.dev/azsupport.gpg
-echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev $(. /etc/os-release && echo $VERSION_CODENAME) v3" | sudo tee /etc/apt/sources.list.d/azsupport.list
+sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.com/azsupport.gpg
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $(. /etc/os-release && echo "$ID${VERSION_ID%%.*}")/\$(ARCH)v3/" | sudo tee /etc/apt/sources.list.d/azsupport.list
 sudo apt-get update
 sudo apt-get install -y azsupport-ffmpeg azsupport-imagemagick7
 ```
 
-The release (`noble`, `jammy`, `trixie`, `bookworm`) is that of `/etc/os-release`. As root where `sudo` is not installed
-(Debian with a root password): the same lines without `sudo`; where `curl` is missing,
-`apt-get install -y curl ca-certificates` first.
+The directory of the system (`ubuntu24`, `ubuntu22`, `debian13`, `debian12`) is made of `ID` and `VERSION_ID` of
+`/etc/os-release`, and apt puts the architecture (`amd64`) in the place of `$(ARCH)`: on Ubuntu 24.04 the line is
+`deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com ubuntu24/$(ARCH)v3/`, and apt reads
+`https://deb.azsupport.com/ubuntu24/amd64v3/InRelease`. As root where `sudo` is not installed (Debian with a root
+password): the same lines without `sudo`; where `curl` is missing, `apt-get install -y curl ca-certificates` first.
 
 Manticore Search 32 (in the place of the packages of Manticore Software, `manticore-server` and the others, which it
 conflicts with: the same service, ports and data directory `/var/lib/manticore`; the line 14:
@@ -184,6 +187,21 @@ The updates come with `apt-get upgrade`. To remove: `sudo apt-get remove -y azsu
 (and `azsupport-manticore32-columnar azsupport-manticore32`, or those of 14, and `azsupport-manticore-lemmatizer`; the data in
 `/var/lib/manticore` stays).
 
+## A server with the line of before 21.12.2026
+
+The line `deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev noble v3` (the suites `noble`,
+`jammy`, `trixie`, `bookworm`, the components `v3` and `v2`) keeps working for a while: deb.azsupport.dev sends to
+deb.azsupport.com, and the site keeps that layout with the same packages. The line of now, at the same level, the key
+the same:
+
+```
+l="$(sed -n -E 's/.*[ )](v[23])\/?$/\1/p' /etc/apt/sources.list.d/azsupport.list)"
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $(. /etc/os-release && echo "$ID${VERSION_ID%%.*}")/\$(ARCH)${l:-v3}/" | sudo tee /etc/apt/sources.list.d/azsupport.list
+sudo apt-get update
+```
+
+The packages stay as they are: the same versions come by the new line, and `apt-get upgrade` takes the next ones.
+
 ## The key
 
 `066D1CFEC0E3E3FA2CBA4B64261ACA1444125709` — `aZ <github@azsupport.com>`, RSA 4096:
@@ -195,15 +213,24 @@ gpg --show-keys /etc/apt/keyrings/azsupport.gpg
 ## Layout
 
 ```
-pool/<v3|v2>/a/<package>/<package>_<version>_amd64.deb
-dists/<noble|jammy|trixie|bookworm>/<v3|v2>/binary-amd64/Packages(.gz, .xz)
-dists/<noble|jammy|trixie|bookworm>/Release, InRelease, Release.gpg
+<ubuntu24|ubuntu22|debian13|debian12>/amd64<v3|v2>/Packages(.gz, .xz), Release, InRelease, Release.gpg
+<ubuntu24|ubuntu22|debian13|debian12>/<package>_<version>_amd64<v3|v2>.deb
 azsupport.gpg, azsupport.asc
 ```
 
-The version before the newest stays in the pool and in `Packages` until the next one. The files of each suite are
-its own builds (the versions end in `~ubuntu24.04`, `~ubuntu22.04`, `~debian13`, `~debian12`). A suite and level
-that ports has not published yet, and the site has not either, is left out with a warning.
+A flat repository of apt per system and level; the files of both levels of a system lie side by side, the level in
+their names (`_all<v3|v2>` for the dictionaries of the lemmatizers, Architecture `all`). The version before the newest
+stays next to it and in `Packages` until the next one. The files of each system are its own builds (the versions end
+in `~ubuntu24.04`, `~ubuntu22.04`, `~debian13`, `~debian12`). A system and level that ports has not published yet, and
+the site has not either, is left out with a warning.
+
+For a while the site keeps the layout before 21.12.2026 too, for the servers with its line, with the same packages
+(the same files):
+
+```
+dists/<noble|jammy|trixie|bookworm>/<v3|v2>/binary-amd64/Packages(.gz, .xz)
+dists/<noble|jammy|trixie|bookworm>/Release, InRelease, Release.gpg
+```
 
 ## Credits and licenses
 
