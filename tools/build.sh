@@ -50,6 +50,17 @@ pkgs="azsupport-ffmpeg azsupport-imagemagick7 azsupport-manticore14 azsupport-ma
 w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/apt.XXXXXX")" || exit 1
 say() { printf '[apt %s] %s\n' "$(date -u '+%H:%M:%S')" "$*"; }
 err() { echo "::error title=apt::$*"; exit 1; }
+# live_packages <url> <file>: a Packages of the site as it is: 0 and the file (HTTP 200); 1 and an empty file when
+# it is not there (404) or does not come (lp: the answer, 000 for none), asked three times 10 seconds apart
+live_packages() {
+    for lpn in 1 2 3; do
+        lp="$(curl -sSL --retry 2 -o "$2" -w '%{http_code}' "$1" 2>/dev/null)"
+        case "$lp" in 200) return 0 ;; 404) break ;; esac
+        [ "$lpn" = 3 ] || sleep 10
+    done
+    : > "$2"
+    return 1
+}
 out() { [ -z "${GITHUB_OUTPUT:-}" ] || echo "$1" >> "$GITHUB_OUTPUT"; }
 for t in apt-ftparchive gpg gpgv dpkg-deb curl gh sha256sum md5sum sha1sum xz gzip; do
     command -v "$t" > /dev/null 2>&1 || err "no $t"
@@ -100,8 +111,13 @@ for sv in $suites; do
         tag="azsupport-$rel-amd64$lvl"; fs="$rel-amd64$lvl"
         d="$site/dists/$suite/$lvl/binary-amd64"
         mkdir -p "$w/$suite-$lvl" || exit 1
-        # the site as it is: its Packages of this suite and level (none the first time)
-        curl -fsSL -o "$w/$suite-$lvl/Packages.live" "$live/dists/$suite/$lvl/binary-amd64/Packages" 2>/dev/null || : > "$w/$suite-$lvl/Packages.live"
+        # the site as it is: its Packages of this suite and level; none the first time (HTTP 404). Any other
+        # answer fails the run, nothing published: until 21.12.2026 a failed read was taken for no Packages,
+        # and the publish of the scheduled run 50713393100 (21.12.2026 02:18 UTC) left noble/v3 without its
+        # versions before
+        if ! live_packages "$live/dists/$suite/$lvl/binary-amd64/Packages" "$w/$suite-$lvl/Packages.live" && [ "$lp" != 404 ]; then
+            err "$suite/$lvl: the site answers $live/dists/$suite/$lvl/binary-amd64/Packages with ${lp:-nothing}: nothing published"
+        fi
         # not published yet: no release in ports (HTTP 404 of its first package) and nothing
         # of it on the site
         c="$(curl -sSL -r 0-0 -o /dev/null -w '%{http_code}' "$src/$tag/${pkgs%% *}-$fs.deb" 2>/dev/null)"
