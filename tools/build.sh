@@ -120,6 +120,18 @@ release() {
     ) || err "$rn: the Release is not made or not signed"
 }
 
+# live_packages <url> <file>: a Packages of the site as it is: 0 and the file (HTTP 200); 1 and an empty file when
+# it is not there (404) or does not come (lp: the answer, 000 for none), asked three times 10 seconds apart
+live_packages() {
+    for lpn in 1 2 3; do
+        lp="$(curl -sSL --retry 2 -o "$2" -w '%{http_code}' "$1" 2>/dev/null)"
+        case "$lp" in 200) return 0 ;; 404) break ;; esac
+        [ "$lpn" = 3 ] || sleep 10
+    done
+    : > "$2"
+    return 1
+}
+
 new=""
 old=""
 made=""
@@ -141,14 +153,19 @@ for sv in $suites; do
         idx="$rel/amd64$lvl"; d="$site/$idx"; od="$site/dists/$suite/$lvl/binary-amd64"
         mkdir -p "$w/$suite-$lvl" || exit 1
         # the site as it is: the Packages of this system and level, or of this suite and level in the
-        # layout before (the first publish of this layout); none the first time
-        if curl -fsSL -o "$w/$suite-$lvl/Packages.live" "$live/$idx/Packages" 2>/dev/null; then
+        # layout before (the first publish of this layout); none the first time (HTTP 404 of both). Any
+        # other answer fails the run, nothing published: until 21.12.2026 a failed read was taken for no
+        # Packages, and the publish of the run 50713393100 (21.12.2026 02:18 UTC) left noble/v3 without
+        # its versions before
+        if live_packages "$live/$idx/Packages" "$w/$suite-$lvl/Packages.live"; then
             :
-        elif curl -fsSL -o "$w/$suite-$lvl/Packages.live" "$live/dists/$suite/$lvl/binary-amd64/Packages" 2>/dev/null; then
+        elif [ "$lp" != 404 ]; then
+            err "$suite/$lvl: the site answers $live/$idx/Packages with ${lp:-nothing}: nothing published"
+        elif live_packages "$live/dists/$suite/$lvl/binary-amd64/Packages" "$w/$suite-$lvl/Packages.live"; then
             say "$suite/$lvl: on the site in the layout before 21.12.2026 only (dists/$suite/$lvl)"
             relayout="$relayout $suite/$lvl"
-        else
-            : > "$w/$suite-$lvl/Packages.live"
+        elif [ "$lp" != 404 ]; then
+            err "$suite/$lvl: the site answers $live/dists/$suite/$lvl/binary-amd64/Packages with ${lp:-nothing}: nothing published"
         fi
         # not published yet: no release in ports (HTTP 404 of its first package) and nothing
         # of it on the site

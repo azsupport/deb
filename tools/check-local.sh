@@ -148,8 +148,9 @@ old)
     {
         printf '%s\n' "$new" > "$L"
         upd "the move to the line of this layout" && cand "the move to the line of this layout" &&
-            s="$(apt-get -s upgrade 2>&1 | grep -E '^[0-9]+ upgraded')" &&
-            case "$s" in "0 upgraded"*) say "the move: $s" ;; *) bad "the move: $s" ;; esac
+            { u="$(apt-get -s upgrade 2>&1 | grep -c '^Inst azsupport-')"
+              [ "$u" = 0 ] && say "the move: no package azsupport-* to upgrade (the system: $(apt-get -s upgrade 2>&1 | grep -E '^[0-9]+ upgraded'))" ||
+                  bad "the move: $u packages azsupport-* to upgrade: $(apt-get -s upgrade 2>&1 | grep '^Inst azsupport-' | head -n 2 | tr '\n' ' ')"; }
         inst "the move: a reinstall by the line of this layout" --reinstall
         printf '%s\n' "deb [signed-by=$k] https://deb.azsupport.dev $rel/\$(ARCH)$lvl/" > "$L"
         upd "the line of this layout through the 301" && cand "the line of this layout through the 301" &&
