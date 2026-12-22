@@ -9,6 +9,8 @@
 # Environment: KEY (the fingerprint of the key), KEY_UID (its user ID, as HTML), BUILT (the time), VERS (the versions, as
 # HTML); BODY=<file>: the page drawn already (a preview where the API does not answer).
 set -u
+# the letters of the text are those of UTF-8, whatever the machine has
+export LC_ALL=C.UTF-8
 md="${1:?usage: sh tools/page.sh <README> <output> <en|ru>}" html="${2:?}" lang="${3:?}"
 w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/page.XXXXXX")" || exit 1
 # our name in the footer: tools/azbsd-brand.mk, a copy of the file of azsupport/ports, the one place of our names (DEB: that
@@ -38,7 +40,7 @@ fi
 # puts the id on an empty <a class="anchor"> after it, which only the CSS of GitHub shows, and a
 # link of the contents to an element not drawn goes nowhere (04.12.2026, on an iPhone); a paragraph that is a link alone
 # (how it was counted) is a small one. A picture and what follows it up to <br clear="left"> - its table, a line or two - are
-# a pair: side by side on a wide page, as GitHub shows them too, one under the other on a phone. A short word of code (-strip) is never broken
+# a pair: side by side on a wide page, as GitHub shows them too, one under the other on a phone. A short word of code (-strip) and a range (209–225) are never broken
 sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(user-content-)?([^"]*)" class="anchor"[^>]*>(<span[^>]*></span>)?</a>#<div class="markdown-heading"><\1 id="\5"\2>\3</\1>#' \
     -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
     -e 's#(src|srcset|href)="charts/#\1="/charts/#g' \
@@ -48,6 +50,7 @@ sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(use
     -e 's#^<p( dir="auto")?>(<a [^>]*>)?<img align="left" ([^>]*)>(</a>)?</p>$#<div class="pair"><img \3>#' \
     -e 's#^<br clear="left">$#</div><!-- pair -->#' \
     -e 's#<code>([^<]{1,16})</code>#<code class="short">\1</code>#g' \
+    -e '/<[^>]*[0-9]–[0-9][^>]*>/!s#[0-9]+–[0-9]+#<span class="short">&</span>#g' \
     -e '/^<td/{/href=/!s#CVE-[0-9]{4}-[0-9]{4,}#<span class="short">&</span>#g;}' "$w/body.html" > "$w/body1.html" || exit 1
 # every cell with the name of its column: on a phone a table of three columns and more stands as a list, row by row. And code
 # (inline, and the commands): a line of it ends at a space or after a slash, never inside a word - its pieces are kept whole,
@@ -82,7 +85,9 @@ pre { match($0, /^(.*<pre[^>]*>)?(<code[^>]*>)?/); a = substr($0, 1, RLENGTH); t
 /<\/pre>/ { pre = 0; next }
 !pre { print code($0, sep ? sep : "/") }
 EOF
-awk -f "$w/page.awk" "$w/body1.html" > "$w/body2.html" || exit 1
+# the bytes of a letter are counted as they are, whichever awk it is (gawk in a UTF-8 locale takes no [\200-\277])
+code() { LC_ALL=C awk -f "$w/page.awk" "$@"; }
+code "$w/body1.html" > "$w/body2.html" || exit 1
 # a picture without its table and its <br clear="left"> (or a new form of the API): no pairs then, the table under its picture
 if [ "$(grep -c '^<div class="pair">' "$w/body2.html")" != "$(grep -c '^</div><!-- pair -->' "$w/body2.html")" ]; then
     echo "::warning title=apt::$md: the pictures and the ends of their pairs do not match: the page is made without pairs"
@@ -139,5 +144,5 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 </head><body>
 EOF
     cat "$w/body2.html"
-    printf '<footer>\n<p>%s</p>\n<p>%s%s</p>\n</footer>\n</body></html>\n' "$foot" "$keyl" "${VERS:-}" | awk -f "$w/page.awk"
+    printf '<footer>\n<p>%s</p>\n<p>%s%s</p>\n</footer>\n</body></html>\n' "$foot" "$keyl" "${VERS:-}" | code
 } > "$html"

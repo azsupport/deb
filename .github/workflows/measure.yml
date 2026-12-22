@@ -43,7 +43,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sh tools/page.sh README.md site/index.html en && sh tools/page.sh README.ru.md site/ru/index.html ru
+          sh tools/page.sh README.md site/index.html en
+          sh tools/page.sh README.ru.md site/ru/index.html ru
           echo "-----BEGIN RESULTS page-----"
           tar -C site -cJf - . | base64 -w 180
           echo "-----END RESULTS-----"

@@ -233,15 +233,21 @@ say "apt takes every suite and level (file:):$made"
 out "suites=${made# }"
 out "new=${new# }"
 
-# the pages for people: README.md as index.html and README.ru.md as ru/index.html (tools/page.sh), with their charts:
-# the repository itself never waits on a page
+# the pages for people: README.md as index.html and README.ru.md as ru/index.html (tools/page.sh), with their charts. The
+# packages never wait on a page: one that cannot be made stays as the site has it
 KEY="$fpr"
 KEY_UID="$uid"
 BUILT="$(date -u '+%Y-%m-%d %H:%M UTC')"
 VERS="$(printf ' %s' $new | sed 's/ \([^ ]*\)/<br><code>\1<\/code>/g')"
 export KEY KEY_UID BUILT VERS
-sh tools/page.sh README.md "$site/index.html" en || err "index.html"
-sh tools/page.sh README.ru.md "$site/ru/index.html" ru || err "ru/index.html"
+page() {
+    # page <README> <path in the site> <language>
+    sh tools/page.sh "$1" "$site/$2" "$3" && return 0
+    echo "::error title=apt::$1: its page is not made (tools/page.sh): the site keeps that of before"
+    mkdir -p "$(dirname "$site/$2")" && curl -fsSL --retry 3 -o "$site/$2" "$live/${2%index.html}"
+}
+page README.md index.html en || err "index.html"
+page README.ru.md ru/index.html ru || err "ru/index.html"
 mkdir -p "$site/charts" && cp charts/*.svg "$site/charts/" || err "charts/"
 : > "$site/.nojekyll"
 

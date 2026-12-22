@@ -231,7 +231,7 @@ configured as they are, do not:
   the <!--n:coders_ours-->32<!--/n--> formats a site needs against <!--n:coders_his-->247–271<!--/n-->: no SVG, PDF, TIFF and PSD ([the full lists](facts/formats.tsv)).
 - **JPEG takes longer, and so does WebP of a large photo**; thumbnails of small photos take no less of the processor either: the price of mozjpeg and of one thread.
 - **AVIF and AV1 weigh more** at the same quality: the price of the speed of SVT-AV1.
-- **ImageMagick needs more memory**: <!--n:photo_rss_ours-->160<!--/n--> MB against <!--n:photo_rss_his-->109<!--/n--> for the same photo on Ubuntu 24.04. ffmpeg needs less: <!--n:x264_rss_ours-->304<!--/n--> against <!--n:x264_rss_his-->361<!--/n--> MB for a video of 720p.
+- **ImageMagick needs more memory**: <!--n:photo_rss_ours-->160<!--/n-->&nbsp;MB against <!--n:photo_rss_his-->109<!--/n--> for the same photo on Ubuntu 24.04. ffmpeg needs less: <!--n:x264_rss_ours-->304<!--/n--> against <!--n:x264_rss_his-->361<!--/n-->&nbsp;MB for a video of&nbsp;720p.
 - **Programs alone, no libraries.** The PHP extension imagick, libvips and others need the libraries of the distribution, with all their
   vulnerabilities.
 - **FFmpeg with a nonfree part.** It is built with the AAC encoder `libfdk_aac` (`--enable-nonfree`): FFmpeg calls such a build
