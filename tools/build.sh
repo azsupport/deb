@@ -12,7 +12,7 @@
 #   dists/<suite>/<v3|v2>/binary-amd64/Packages, Packages.gz, Packages.xz
 #   dists/<suite>/Release, InRelease, Release.gpg         signed with APT_SIGNING_KEY
 #   azsupport.gpg, azsupport.asc                          the public key (signed-by)
-#   index.html, ru/index.html                             README.md and README.ru.md, for people
+#   index.html, ru/index.html, charts/                    README.md and README.ru.md, for people
 #
 # A suite per release of Ubuntu (noble 24.04, jammy 22.04) and of Debian (trixie 13,
 # bookworm 12; aZ, 25.11.2026: «на deb можно ещё варианты для дебияна положить вместе с
@@ -232,65 +232,16 @@ say "apt takes every suite and level (file:):$made"
 out "suites=${made# }"
 out "new=${new# }"
 
-# the pages for people: README.md as index.html and README.ru.md as ru/index.html, drawn by
-# the markdown API of GitHub in its mode markdown, as it draws a README (the mode gfm of the
-# comments makes every line break of the text a <br>: 04.12.2026; GH_TOKEN of the run),
-# with the copyright of aZsupport.com (aZ, 04.12.2026: «копирайт ссылкой https://azsupport.com
-# везде, в каждом документе»), the key and the builds of this site. A README that cannot be
-# drawn leaves a short page with a link to it: the repository itself never waits on a page.
-built="$(date -u '+%Y-%m-%d %H:%M UTC')"
-vers="$(printf ' %s' $new | sed 's/ \([^ ]*\)/<br><code>\1<\/code>/g')"
-page() {
-    # page <README> <output> <lang>
-    md="$1" html="$2" lang="$3"
-    if [ "$lang" = ru ]; then
-        foot="© <a href=\"https://azsupport.com\">aZsupport.com</a> — аренда, настройка и администрирование выделенных веб-серверов на FreeBSD и Linux с 2004 года."
-        keyl="Ключ: <code>$fpr</code> ($uid). Собрано $built:"
-        miss="README не отрисован: <a href=\"https://github.com/azsupport/deb/blob/main/README.ru.md\">README.ru.md</a>."
-    else
-        foot="© <a href=\"https://azsupport.com\">aZsupport.com</a>: lease, setup and administration of FreeBSD and Linux dedicated web servers since 2004."
-        keyl="The key: <code>$fpr</code> ($uid). Built $built:"
-        miss="The README is not drawn: <a href=\"https://github.com/azsupport/deb/blob/main/README.md\">README.md</a>."
-    fi
-    mkdir -p "$(dirname "$html")" || return 1
-    if ! gh api -X POST markdown -F "text=@$md" -f mode=markdown -f context=azsupport/deb > "$w/body.html" 2> "$w/body.err" ||
-            ! grep -q '<h1' "$w/body.html"; then
-        echo "::warning title=apt::$md not drawn: $(head -c 200 "$w/body.err")"
-        printf '<h1>deb.azsupport.dev</h1>\n<p>%s</p>\n' "$miss" > "$w/body.html"
-    fi
-    # the links of the README: the other language, the files of this repository on GitHub; the anchors
-    # of the headings without the prefix GitHub gives them in its pages, on the heading itself: the API
-    # puts the id on an empty <a class="anchor"> after it, which only the CSS of GitHub shows, and a
-    # link of the contents to an element not drawn goes nowhere (04.12.2026, on an iPhone)
-    sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(user-content-)?([^"]*)" class="anchor"[^>]*>(<span[^>]*></span>)?</a>#<div class="markdown-heading"><\1 id="\5"\2>\3</\1>#' \
-        -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
-        -e 's#href="([^"\#/:][^":]*)"#href="https://github.com/azsupport/deb/blob/main/\1"#g' \
-        -e 's#(id|name)="user-content-#\1="#g' "$w/body.html" > "$w/body2.html" || return 1
-    n="$(grep -c 'class="anchor"' "$w/body2.html")"
-    [ "$n" = 0 ] || echo "::warning title=apt::$md: $n headings keep their id on <a class=\"anchor\"> (a new form of the markdown API?): the links of the contents go there"
-    {
-        cat <<EOF
-<!DOCTYPE html>
-<html lang="$lang"><head><meta charset="utf-8"><title>deb.azsupport.dev</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:#1f2328;max-width:62rem;margin:2rem auto;padding:0 1rem;overflow-wrap:break-word}
-a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
-h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h1,h2,h3{line-height:1.25;margin:1.5em 0 1em}
-code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#818b981f;padding:.2em .4em;border-radius:6px}
-pre{background:#f6f8fa;padding:16px;overflow:auto;border-radius:6px;line-height:1.45}pre code{background:none;padding:0;font-size:85%}
-table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow:auto;margin:0 0 16px}
-th,td{border:1px solid #d1d9e0;padding:6px 13px}th{background:#f6f8fa;font-weight:600}tr:nth-child(2n){background:#f6f8fa}
-footer{margin-top:3rem;border-top:1px solid #d1d9e0;padding-top:1rem;color:#59636e;font-size:90%}
-</style>
-</head><body>
-EOF
-        cat "$w/body2.html"
-        printf '<footer>\n<p>%s</p>\n<p>%s%s</p>\n</footer>\n</body></html>\n' "$foot" "$keyl" "$vers"
-    } > "$html"
-}
-page README.md "$site/index.html" en || err "index.html"
-page README.ru.md "$site/ru/index.html" ru || err "ru/index.html"
+# the pages for people: README.md as index.html and README.ru.md as ru/index.html (tools/page.sh), with their charts:
+# the repository itself never waits on a page
+KEY="$fpr"
+KEY_UID="$uid"
+BUILT="$(date -u '+%Y-%m-%d %H:%M UTC')"
+VERS="$(printf ' %s' $new | sed 's/ \([^ ]*\)/<br><code>\1<\/code>/g')"
+export KEY KEY_UID BUILT VERS
+sh tools/page.sh README.md "$site/index.html" en || err "index.html"
+sh tools/page.sh README.ru.md "$site/ru/index.html" ru || err "ru/index.html"
+mkdir -p "$site/charts" && cp charts/*.svg "$site/charts/" || err "charts/"
 : > "$site/.nojekyll"
 
 # changed: a version built now that the site has not

@@ -9,7 +9,8 @@ to <!--/chart-->: the pictures with a text of their numbers for who does not see
   python3 -I tools/charts.py --palette azsupport --out <directory> [--name <chart>]
                                              the same charts in the colours of azsupport.com, for the page of it
 
-Bars begin at zero. The packages of the distribution are gray, ours in one colour, the same in every chart. Python alone.
+Bars begin at zero. The packages of the distribution are gray, ours in one colour, the same in every chart; what both load
+alike (glibc) has a third colour, and stands first in both bars. Python alone.
 """
 import argparse
 import html
@@ -23,13 +24,14 @@ import facts  # noqa: E402
 
 ROOT = facts.ROOT
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-# text: the ink of names and values; soft: of the rest; grid, base: the lines; his: the distribution; ours. The pages are
-# white and #0d1117 (GitHub and deb.azsupport.dev), both colours stand 3:1 against them and apart for the colour-blind
+# text: the ink of names and values; soft: of the rest; grid, base: the lines; his: the distribution; ours; both: what is the
+# same on both sides. The pages are white and #0d1117 (GitHub and deb.azsupport.dev), the three colours stand 3:1 against them
+# and apart for the colour-blind
 PALETTES = {
-    "github": {"light": {"text": "#1f2328", "soft": "#59636e", "grid": "#e4e8ec", "base": "#afb8c1", "his": "#8c959f", "ours": "#0969da"},
-               "dark": {"text": "#f0f6fc", "soft": "#9198a1", "grid": "#262c36", "base": "#4a525c", "his": "#6e7681", "ours": "#4493f8"}},
-    "azsupport": {"light": {"text": "#1a1a1a", "soft": "#595959", "grid": "#e2e2e2", "base": "#aaaaaa", "his": "#8f8f8f", "ours": "#b5010f"},
-                  "dark": {"text": "#f2f2f2", "soft": "#a6a6a6", "grid": "#2e2e2e", "base": "#555555", "his": "#757575", "ours": "#f0525a"}},
+    "github": {"light": {"text": "#1f2328", "soft": "#59636e", "grid": "#e4e8ec", "base": "#afb8c1", "his": "#8c959f", "ours": "#0969da", "both": "#bf8700"},
+               "dark": {"text": "#f0f6fc", "soft": "#9198a1", "grid": "#262c36", "base": "#4a525c", "his": "#6e7681", "ours": "#4493f8", "both": "#c69026"}},
+    "azsupport": {"light": {"text": "#1a1a1a", "soft": "#595959", "grid": "#e2e2e2", "base": "#aaaaaa", "his": "#8f8f8f", "ours": "#b5010f", "both": "#0a6fc2"},
+                  "dark": {"text": "#f2f2f2", "soft": "#a6a6a6", "grid": "#2e2e2e", "base": "#555555", "his": "#9c9c9c", "ours": "#f0525a", "both": "#3b82f6"}},
 }
 # the width of a letter in parts of the size (Arial; the letters not here: 0.56), and a reserve for wider fonts
 NARROW = {**dict.fromkeys("ijl.,:;|!'", .26), **dict.fromkeys(" frtI()-/", .33), **dict.fromkeys("mwMWшщжюфмыЖШЩЮФМЫ—", .82),
@@ -85,6 +87,10 @@ class Svg:
         self.out.append('<path d="M%.1f %.1fh%.2fa%.2f %.2f 0 0 1 %.2f %.2fv%.2fa%.2f %.2f 0 0 1 -%.2f %.2fh-%.2fz" fill="%s"/>' % (
             x, y, max(w - r, 0), r, r, r, r, h - 2 * r, r, r, r, r, max(w - r, 0), self.pal[fill]))
 
+    def block(self, x, y, w, h, fill):
+        """The first part of a bar of two: square on both sides."""
+        self.out.append('<path d="M%.1f %.1fh%.2fv%.2fh-%.2fz" fill="%s"/>' % (x, y, w, h, w, self.pal[fill]))
+
     def swatch(self, x, y, fill):
         self.out.append('<rect x="%.1f" y="%.1f" width="12" height="12" rx="3" fill="%s"/>' % (x, y, self.pal[fill]))
 
@@ -95,7 +101,8 @@ class Svg:
 
 def bars(c, lang, pal, narrow):
     """A chart of pairs of bars: c = {title, legend: (his, ours), note, panels: [{title, unit, digits, rows: [(name, his,
-    ours)]}]}, one or two panels on one line of names; on a phone one under the other, the names over their bars."""
+    ours)]}]}, one or two panels on one line of names; on a phone one under the other, the names over their bars. With
+    part = "of them %s in ...": his and ours are (all, the part both have alike), and the legend has a third name."""
     w = 400 if narrow else 840
     s = Svg(w, pal, c["title"], describe(c, lang))
     y = 0
@@ -104,7 +111,7 @@ def bars(c, lang, pal, narrow):
         s.text(0, y - 4, x, 16, bold=True)
     # the legend: on one line where it fits
     x, y = 0, y + 9
-    for fill, name in zip(("his", "ours"), c["legend"]):
+    for fill, name in zip(("his", "ours", "both"), c["legend"]):
         need = 18 + width(name, 13)
         if x and x + need > w:
             x, y = 0, y + 20
@@ -115,7 +122,11 @@ def bars(c, lang, pal, narrow):
     th, pair, gap = 16, 2, 20
     names = max(width(r[0], 14) for p in c["panels"] for r in p["rows"]) + 14
     n = len(c["panels"])
-    room = lambda p: max(width(number(v, lang, p.get("digits", 0)) + (p.get("suffix") or ""), 14, True) for r in p["rows"] for v in r[1:] if v is not None) + 10
+    whole = lambda v: v[0] if isinstance(v, tuple) else v
+    said_ = lambda v, p: number(whole(v), lang, p.get("digits", 0)) + (p.get("suffix") or "")
+    part = lambda v: c["part"] % number(v[1], lang) if isinstance(v, tuple) and v[1] else ""
+    long = lambda v, p: width(said_(v, p), 14, True) + width(part(v), 13)
+    room = lambda p: max(long(v, p) for r in p["rows"] for v in r[1:] if v is not None) + 10
     cols = [(names, w - names)] if n == 1 else [(names + i * ((w - names + 28) / n), (w - names + 28) / n - 28) for i in range(n)]
     top = y
     for i, p in enumerate(c["panels"]):
@@ -127,7 +138,7 @@ def bars(c, lang, pal, narrow):
             y += 10
         else:
             y += 14
-        scale = ticks(max(v for r in p["rows"] for v in r[1:] if v is not None))
+        scale = ticks(max(whole(v) for r in p["rows"] for v in r[1:] if v is not None))
         bw = pw - room(p)
         k = bw / scale[-1]
         g = 20 if narrow else 0
@@ -143,10 +154,24 @@ def bars(c, lang, pal, narrow):
                 if v is None:
                     s.text(x0 + 6, y + th - 3.5, c["none"], 13, "soft")
                 else:
-                    s.bar(x0 + (0 if narrow else .5), y, max(v * k, 1.5), th, fill)
-                    t = number(v, lang, p.get("digits", 0)) + (p.get("suffix") or "")
-                    s.text(x0 + max(v * k, 1.5) + 8, y + th - 3, t, 14, bold=fill == "ours")
-                    labels.append((x0 + max(v * k, 1.5) + 4, x0 + max(v * k, 1.5) + 12 + width(t, 14, True), y - 1, y + th + 1))
+                    at, w1 = x0 + (0 if narrow else .5), max(whole(v) * k, 1.5)
+                    if isinstance(v, tuple) and v[1]:
+                        # the part both have alike first, a gap of 2, the rest; nothing under 2 wide, or it is not seen
+                        w2 = max(v[1] * k, 2)
+                        rest = 0 if v[0] == v[1] else max(w1 - w2 - 2, 2)
+                        w1 = w2 + 2 + rest if rest else w2
+                        if rest:
+                            s.block(at, y, w2, th, "both")
+                            s.bar(at + w2 + 2, y, rest, th, fill)
+                        else:
+                            s.bar(at, y, w2, th, "both")
+                    else:
+                        s.bar(at, y, w1, th, fill)
+                    t = said_(v, p)
+                    s.text(x0 + w1 + 8, y + th - 3, t, 14, bold=fill == "ours")
+                    if part(v):
+                        s.text(x0 + w1 + 8 + width(t, 14, fill == "ours") / RESERVE, y + th - 3, part(v), 13, "soft")
+                    labels.append((x0 + w1 + 4, x0 + w1 + 12 + long(v, p), y - 1, y + th + 1))
                 y += th + (pair if fill == "his" else 0)
             y += gap - (6 if narrow else 0)
         y -= gap - (6 if narrow else 0)
@@ -178,7 +203,8 @@ def describe(c, lang):
     for p in c["panels"]:
         rows = []
         for name, his, ours in p["rows"]:
-            v = [c["none"] if x is None else number(x, lang, p.get("digits", 0)) + (p.get("suffix") or "") for x in (his, ours)]
+            v = [c["none"] if x is None else number(x[0] if isinstance(x, tuple) else x, lang, p.get("digits", 0)) + (p.get("suffix") or "") +
+                 (c["part"] % number(x[1], lang) if isinstance(x, tuple) and x[1] else "") for x in (his, ours)]
             rows.append("%s — %s, %s — %s" % (c["legend"][0], v[0], c["legend"][1], v[1]) if not rows and p is c["panels"][0] else "%s, %s" % (v[0], v[1]))
             rows[-1] = "%s: %s" % (name, rows[-1])
         out.append(((p["title"] + ": ") if p.get("title") else "") + "; ".join(rows))
@@ -203,11 +229,12 @@ def cve(lang):
     return {
         "title": said(lang, "Known vulnerabilities (CVE) still open in ffmpeg, ImageMagick and every library they load",
                       "Известные уязвимости (CVE), ещё открытые в ffmpeg, ImageMagick и каждой библиотеке, которую они грузят"),
-        "legend": said(lang, ("the packages of Ubuntu and Debian", "the packages of this site"), ("пакеты Ubuntu и Debian", "пакеты этого сайта")),
-        "none": "",
+        "legend": said(lang, ("the packages of Ubuntu and Debian", "the packages of this site", "glibc of the system, the same for both"),
+                       ("пакеты Ubuntu и Debian", "пакеты этого сайта", "glibc системы, одна и та же для обоих")),
+        "none": "", "part": said(lang, ", %s of them in glibc", ", из них %s в glibc"),
         "note": said(lang, "Counted on %s by the data of Canonical and the security tracker of Debian; Ubuntu without a Pro subscription." % when,
                      "Подсчёт %s по данным Canonical и трекера безопасности Debian; Ubuntu — без подписки Pro." % when),
-        "panels": [{"rows": [(facts.LABEL[s], len(d[s]["distribution"]["open"]), len(d[s]["azsupport"]["open"])) for s in d]}]}
+        "panels": [{"rows": [(facts.LABEL[s],) + tuple((len(d[s][x]["open"]), len(d[s][x]["glibc"])) for x in ("distribution", "azsupport")) for s in d]}]}
 
 
 def libraries(lang):

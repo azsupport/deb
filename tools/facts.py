@@ -150,8 +150,9 @@ def median(v):
 
 
 def cve():
-    """{system: {side: {state: set of CVE}}}; the states of ours: own - inside our programs, system - in the libraries of the
-    system that they load."""
+    """{system: {side: {state: set of CVE}}}: open (glibc: those of them in glibc, the library of the system that both sides
+    load), not-evaluated; of the distribution also each state of its lines, and mark:<mark>, the marks of the open ones; of
+    ours own - inside our programs, system - in the libraries of the system that they load."""
     d = collections.OrderedDict()
     ours = table("cve/azsupport")
     for s in SYSTEMS.values():
@@ -159,12 +160,18 @@ def cve():
         for r in table("cve/" + s):
             his["not-evaluated" if r["state"] == "not-evaluated" else "open"].add(r["cve"])
             his[r["state"]].add(r["cve"])
+            if r["state"] != "not-evaluated":
+                his["mark:" + (r["mark"] if r["mark"] != "?" else "")].add(r["cve"])
+                if r["package"] == "glibc":
+                    his["glibc"].add(r["cve"])
         his["not-evaluated"] -= his["open"]
         mine = collections.defaultdict(set)
         for r in ours:
             if r["system"] == s and r["state"] in ("open", "pro", "vulnerable"):
                 mine["open"].add(r["cve"])
                 mine["system" if r["how"] == "the library of the system" else "own"].add(r["cve"])
+                if r["package"] == "glibc":
+                    mine["glibc"].add(r["cve"])
             elif r["system"] == s and r["state"] == "not-evaluated":
                 mine["not-evaluated"].add(r["cve"])
         mine["own"] -= mine["system"]
@@ -211,6 +218,55 @@ def manticore():
     return d
 
 
+def numbers():
+    """{key: (English, Russian)}: every number of the pages that comes from facts/."""
+    n = {}
+
+    def put(key, v, digits=0):
+        s = v if isinstance(v, str) else "{:,.{}f}".format(v, digits)
+        n[key] = (s, s if isinstance(v, str) else s.replace(",", "\u00a0").replace(".", ","))
+
+    # the CVE: facts/cve/
+    c = cve()
+    points = {r["what"]: r["value"] for r in table("cve/points")}
+    if points and any(c[s]["distribution"]["open"] for s in c):
+        put("cve_day", dmy(points["counted"]))
+        put("ubuntu_day", dmy(points["counted"]))
+        put("debian_day", dmy(points["counted"]))
+        for side, x in (("his", "distribution"), ("ours", "azsupport")):
+            v = [len(c[s][x]["open"]) for s in c]
+            put("cve_%s_min" % side, min(v))
+            put("cve_%s_max" % side, max(v))
+        for s in c:
+            his, k = c[s]["distribution"], ("ubuntu_" if s.startswith("ubuntu") else "debian_") + SHORT[s]
+            if s.startswith("ubuntu"):
+                put(k, len(his["pro"]))
+                put(k + "_vuln", len(his["vulnerable"]))
+                put(k + "_open", len(his["open"]))
+                put(k + "_triage", len(his["not-evaluated"]))
+            else:
+                put(k, len(his["open"]))
+            for m in ("critical", "high", "medium", "low", "negligible") if s.startswith("ubuntu") else ("unimportant", "ignored", "postponed", "no-dsa"):
+                put("%s_%s" % (k, m.replace("-", "")), len(his["mark:" + m]))
+            put(k + "_nomark", len(his["mark:"]))
+            years = lambda ids: sorted(ids, key=lambda x: [int(y) for y in re.findall(r"\d+", x)])
+            put(k + "_old", sum(int(x.split("-")[1]) <= int(points["counted"][:4]) - 3 for x in his["open"]))
+            put(k + "_oldest", years(his["open"])[0])
+            put("ours_" + SHORT[s], len(c[s]["azsupport"]["open"]))
+            put("glibc_" + SHORT[s], len(his["glibc"]))
+        g = table("cve/glibc")
+        open12 = [r for r in g if r["debian-12"]]
+        put("glibc_12_fixed13", sum(r["fixed_13"] not in ("", "not listed") for r in open12))
+        put("glibc_old", sum(int(r["cve"].split("-")[1]) <= 2019 for r in open12))
+        put("glibc_all", len(g))
+        put("glibc_called", sum(" calls it: " in r["ours"] for r in g))
+    return n
+
+
+def dmy(iso):
+    return "%s.%s.%s" % (iso[8:10], iso[5:7], iso[:4])
+
+
 def upstream(v):
     v = re.sub(r"^\d+:", "", v)
     return re.sub(r"[+~-].*$", "", v)
@@ -218,7 +274,10 @@ def upstream(v):
 
 def main():
     a = sys.argv[1:]
-    if len(a) == 3 and a[0] == "take" and a[1] == "--dir":
+    if a == ["numbers"]:
+        for k, v in sorted(numbers().items()):
+            print("%s\t%s\t%s" % (k, v[0], v[1]))
+    elif len(a) == 3 and a[0] == "take" and a[1] == "--dir":
         take(a[2])
     elif len(a) >= 2 and a[0] == "take" and all(x.isdigit() for x in a[1:]):
         for run in a[1:]:

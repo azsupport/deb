@@ -9,6 +9,7 @@ Not affiliated with Canonical, the Debian Project, FFmpeg, ImageMagick or Mantic
 
 ## Contents
 
+- [Known vulnerabilities](#known-vulnerabilities)
 - [Why](#why)
 - [What you get](#what-you-get)
 - [Manticore Search: why](#manticore-search-why)
@@ -19,29 +20,94 @@ Not affiliated with Canonical, the Debian Project, FFmpeg, ImageMagick or Mantic
 - [Layout](#layout)
 - [Credits and licenses](#credits-and-licenses)
 
+## Known vulnerabilities
+
+<!--chart:cve-->
+<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="charts/cve-en-dark-narrow.svg"><source media="(max-width: 640px)" srcset="charts/cve-en-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="charts/cve-en-dark.svg"><img alt="Known vulnerabilities (CVE) still open in ffmpeg, ImageMagick and every library they load. Ubuntu 22.04: the packages of Ubuntu and Debian — 520, 5 of them in glibc, the packages of this site — 54, 5 of them in glibc; Ubuntu 24.04: 527, 5 of them in glibc, 58, 5 of them in glibc; Debian 12: 746, 31 of them in glibc, 88, 31 of them in glibc; Debian 13: 421, 11 of them in glibc, 67, 11 of them in glibc." src="charts/cve-en-light.svg"></picture>
+<!--/chart-->
+
+`ffmpeg` and `imagemagick` of Ubuntu and Debian bring hundreds of libraries to a server, and in them <!--n:cve_his_min-->421<!--/n-->
+to <!--n:cve_his_max-->746<!--/n--> known vulnerabilities (CVE) that `apt upgrade` does not close. The packages of this site have <!--n:cve_ours_min-->54<!--/n-->
+to <!--n:cve_ours_max-->88<!--/n-->. The lists, each CVE with a link to its tracker: [Ubuntu 22.04](facts/cve/ubuntu-22.04.tsv),
+[Ubuntu 24.04](facts/cve/ubuntu-24.04.tsv), [Debian 12](facts/cve/debian-12.tsv), [Debian 13](facts/cve/debian-13.tsv),
+[ours](facts/cve/azsupport.tsv), open and closed, each with how and why.
+
+### glibc: one for every program
+
+glibc is the C library of the system itself; nearly every program of a server runs on it. The packages of the distribution load
+it and so do those of this site: the same file with the same open CVEs, the yellow part that both bars of the chart have alike.
+A fix comes with the `apt upgrade` of the system, for every program at once. Unlike the other libraries, it cannot go inside
+ffmpeg: while it runs, ffmpeg loads the driver of NVIDIA, and the driver needs the glibc of the system.
+
+<!--table:glibc-->
+| System | Open | The marks of the distribution | Of 2019 and older | Fixed in Debian 13 already |
+|---|---|---|---|---|
+| Ubuntu 22.04 | 5 | `medium` 4, `negligible` 1; 1 more not evaluated yet | 1 | 1 |
+| Ubuntu 24.04 | 5 | `medium` 4, `negligible` 1; 1 more not evaluated yet | 1 | 1 |
+| Debian 12 | 31 | no mark yet 11, `postponed` 9, `unimportant` 7, `no-dsa` 4 | 7 | 20 |
+| Debian 13 | 11 | `unimportant` 7, `no-dsa` 4 | 7 |  |
+<!--/table-->
+
+The marks of Debian: `unimportant`, by its judgement the built packages are not affected; `no-dsa`, too minor for an advisory of its
+own; `postponed`, to be fixed together with something more important ([its definitions](https://security-team.debian.org/security_tracker.html)). The <!--n:glibc_old-->7<!--/n-->
+of 2019 and older are open in unstable too; why the authors of glibc (of the oldest, Debian) do not call them vulnerabilities: [of each](facts/cve/glibc.md#what-the-authors-say-of-the-old-ones).
+Of the <!--n:glibc_12-->31<!--/n--> open in Debian 12, <!--n:glibc_12_fixed13-->20<!--/n--> are fixed in Debian 13 already. The regular support of Debian 12 ended on
+12.07.2026, its LTS team keeps it until 30.06.2028 ([the announcement of Debian](https://www.debian.org/News/2026/20260712)).
+
+All <!--n:glibc_all-->32<!--/n--> one by one: [the day, the mark, the version with the fix, whether our programs call the function](facts/cve/glibc.md).
+
+### What is open in the packages of this site
+
+The other libraries are inside the programs and are renewed with the package. Everything still open on our side, by library:
+
+<!--table:left-->
+| Library | Ubuntu 22.04 | Ubuntu 24.04 | Debian 12 | Debian 13 | Could it be built in? |
+|---|---|---|---|---|---|
+| glibc | 5 | 5 | 31 | 11 | no: the driver of NVIDIA, which ffmpeg loads while it runs, needs the glibc of the system; ImageMagick could have it inside, but then the fixes of the system would no longer reach it, as they do now with `apt upgrade` |
+| the C++ library (GCC) | 1 | 5 | 7 | 7 | yes: the C++ library, used by ImageMagick alone; inside the program from the next build on |
+| bzip2 |  |  | 1 | 1 | yes: inside the programs from the next build on |
+| zlib |  |  | 1 |  | yes: inside the programs from the next build on |
+| FFmpeg | 44 | 44 | 44 | 44 | inside the programs already; the fixes are ours or of the authors and come with the next build |
+| expat | 3 | 3 | 3 | 3 | inside the programs already; the fixes are ours or of the authors and come with the next build |
+| ImageMagick | 1 | 1 | 1 | 1 | the small picture in the EXIF data of a JPEG stays as it was when the picture is changed; `-strip` takes it out. The authors have no fix; Debian marks it `unimportant` |
+<!--/table-->
+
 ## Why
 
 On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them no security fixes, Ubuntu
-gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own data (its security notices, USN, and its CVE records, OSV and VEX), counted on <!--n:ubuntu_day-->21.12.2026<!--/n-->:
+gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own data (its security notices, USN, and its CVE records, OSV and VEX), counted on <!--n:ubuntu_day-->22.12.2026<!--/n-->:
 
 | What | Ubuntu 22.04 | Ubuntu 24.04 |
 |---|---|---|
 | ffmpeg | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 6.9.12-98, no ImageMagick 7 |
 | CVEs Ubuntu has fixed, open without Pro (ffmpeg, ImageMagick and the libraries they load) | <!--n:ubuntu_2204-->438<!--/n--> | <!--n:ubuntu_2404-->430<!--/n--> |
-| CVEs vulnerable by Ubuntu and fixed nowhere, not even in Pro | <!--n:ubuntu_2204_vuln-->92<!--/n--> | <!--n:ubuntu_2404_vuln-->104<!--/n--> |
-| **CVEs open without Pro in all** | **<!--n:ubuntu_2204_open-->526<!--/n-->** | **<!--n:ubuntu_2404_open-->532<!--/n-->** |
-| CVEs Ubuntu has not evaluated yet (needs-triage) | <!--n:ubuntu_2204_triage-->319<!--/n--> | <!--n:ubuntu_2404_triage-->314<!--/n--> |
+| CVEs vulnerable by Ubuntu and fixed nowhere, not even in Pro | <!--n:ubuntu_2204_vuln-->87<!--/n--> | <!--n:ubuntu_2404_vuln-->99<!--/n--> |
+| **CVEs open without Pro in all** | **<!--n:ubuntu_2204_open-->520<!--/n-->** | **<!--n:ubuntu_2404_open-->527<!--/n-->** |
+| - of the priority `medium` by Ubuntu | <!--n:ubuntu_2204_medium-->484<!--/n--> | <!--n:ubuntu_2404_medium-->504<!--/n--> |
+| - `low` | <!--n:ubuntu_2204_low-->25<!--/n--> | <!--n:ubuntu_2404_low-->14<!--/n--> |
+| - `negligible` | <!--n:ubuntu_2204_negligible-->10<!--/n--> | <!--n:ubuntu_2404_negligible-->8<!--/n--> |
+| - without a priority | <!--n:ubuntu_2204_nomark-->1<!--/n--> | <!--n:ubuntu_2404_nomark-->1<!--/n--> |
+| - with numbers of 2023 and older | <!--n:ubuntu_2204_old-->79<!--/n--> | <!--n:ubuntu_2404_old-->49<!--/n--> |
+| - the oldest | <!--n:ubuntu_2204_oldest-->CVE-2016-3715<!--/n--> | <!--n:ubuntu_2404_oldest-->CVE-2016-3715<!--/n--> |
+| CVEs Ubuntu has not evaluated yet (needs-triage) | <!--n:ubuntu_2204_triage-->349<!--/n--> | <!--n:ubuntu_2404_triage-->344<!--/n--> |
 | More CVEs, not counted by Ubuntu's tracker: Debian's data or the CVE record show this version affected (our cross-check) | <!--n:ubuntu_2204_extra-->1<!--/n--> (and possibly <!--n:ubuntu_2204_extra_possible-->47<!--/n--> more) | <!--n:ubuntu_2404_extra-->15<!--/n--> (and possibly <!--n:ubuntu_2404_extra_possible-->53<!--/n--> more) |
 
 On Debian, `ffmpeg` and `imagemagick` are in main, but the security tracker of Debian keeps many of their
-vulnerabilities open in a release: no fixed version for it at all. By the tracker, counted on <!--n:debian_day-->21.12.2026<!--/n-->:
+vulnerabilities open in a release: no fixed version for it at all. By the tracker, counted on <!--n:debian_day-->22.12.2026<!--/n-->:
 
 | What | Debian 12 | Debian 13 |
 |---|---|---|
 | ffmpeg | 5.1.9 | 7.1.5 |
 | ImageMagick | 6.9.11-60, no ImageMagick 7 | 7.1.1-43 |
-| CVEs open in the release, with no fix at all (ffmpeg, ImageMagick and the libraries they load) | <!--n:debian_12-->728<!--/n--> | <!--n:debian_13-->403<!--/n--> |
+| CVEs open in the release, with no fix at all (ffmpeg, ImageMagick and the libraries they load) | <!--n:debian_12-->746<!--/n--> | <!--n:debian_13-->421<!--/n--> |
+| - marked `unimportant`: by the judgement of Debian the built packages are not affected | <!--n:debian_12_unimportant-->119<!--/n--> | <!--n:debian_13_unimportant-->95<!--/n--> |
+| - `ignored`: will not be fixed in this release | <!--n:debian_12_ignored-->20<!--/n--> | <!--n:debian_13_ignored-->4<!--/n--> |
+| - `postponed`: to be fixed together with something more important | <!--n:debian_12_postponed-->112<!--/n--> | <!--n:debian_13_postponed-->67<!--/n--> |
+| - `no-dsa`: too minor for an advisory of their own | <!--n:debian_12_nodsa-->46<!--/n--> | <!--n:debian_13_nodsa-->146<!--/n--> |
+| - no mark yet | <!--n:debian_12_nomark-->449<!--/n--> | <!--n:debian_13_nomark-->109<!--/n--> |
+| - with numbers of 2023 and older | <!--n:debian_12_old-->88<!--/n--> | <!--n:debian_13_old-->61<!--/n--> |
+| - the oldest | <!--n:debian_12_oldest-->CVE-2005-0406<!--/n--> | <!--n:debian_13_oldest-->CVE-2005-0406<!--/n--> |
 | More CVEs, not counted by Debian's tracker: Ubuntu's data or the CVE record show this version affected (our cross-check) | <!--n:debian_12_extra-->2<!--/n--> (and possibly <!--n:debian_12_extra_possible-->33<!--/n--> more) | <!--n:debian_13_extra-->3<!--/n--> (and possibly <!--n:debian_13_extra_possible-->24<!--/n--> more) |
 
 The last row of each table is our cross-check, counted apart from the rows above and never added to them: CVEs of
