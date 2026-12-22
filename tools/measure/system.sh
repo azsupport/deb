@@ -8,9 +8,10 @@
 #   facts   install.tsv  what apt installs for each package on the clean system: how many packages, bytes to download, KB on
 #                        the disk (with the packages it recommends, and without them)
 #           packages.tsv every package installed for the two sides: version, source package, KB
-#           loads.tsv, elf.tsv (elf.py), lists.tsv (what the programs say they read, write and speak), policy-*.txt (the
-#           policy of ImageMagick), uploads.tsv (uploads.py)
-#           manticore-*.tsv (manticore.py): the packages of Manticore Software and ours
+#           versions.tsv the version of each program, the day of its changelog and the part of the archive it is in
+#           loads.tsv, elf.tsv, calls.tsv (elf.py), lists.tsv (what the programs say they read, write and speak),
+#           policy-*.txt (the policy of ImageMagick), uploads.tsv (uploads.py), playback.tsv (playback.py)
+#           manticore-*.tsv (manticore.py, manticore-service.sh): the packages of Manticore Software and ours
 #   speed   speed.tsv (speed.py)
 #   encode  the encoded files and their lists (encode.py)
 #   each    system.tsv: the system, its kernel, processor, memory, the versions of the programs
@@ -105,7 +106,23 @@ cat "$out/system.tsv"
 
 case "$part" in
 facts)
-    python3 -I "$here/elf.py" "$out/loads.tsv" "$out/elf.tsv" || die elf.py
+    python3 -I "$here/elf.py" "$out/loads.tsv" "$out/elf.tsv" "$out/calls.tsv" || die elf.py
+    # the version of each program: the day of its newest changelog entry, and where the archive has it (the suite alone: no
+    # update since the release; -updates, -security: with one)
+    {
+        printf 'side\tpackage\tversion\tday\tarchive\n'
+        for p in ffmpeg imagemagick azsupport-ffmpeg azsupport-imagemagick7; do
+            v="$(dpkg-query -W -f '${Version}' "$p")"
+            d="$(apt-get -q changelog "$p" 2> /dev/null | sed -n '/^ -- /{s/^ -- .*>  *//p;q;}')"
+            [ -z "$d" ] || d="$(date -u -d "$d" '+%Y-%m-%d')"
+            # ours have the day in the version: 9.1-2612201754~ubuntu24.04
+            [ -n "$d" ] || d="$(printf '%s' "$v" | sed -n 's/^.*-\([0-9][0-9]\)\([0-9][0-9]\)\([0-9][0-9]\)[0-9]\{4\}~.*$/20\1-\2-\3/p')"
+            a="$(apt-cache madison "$p" | awk -F '|' -v v="$v" '{ gsub(/ /, "", $2); if ($2 == v) { split($3, x, " "); print x[2] } }' | sort -u | tr '\n' ' ' | sed 's/ $//')"
+            s=distribution; case "$p" in azsupport-*) s=azsupport ;; esac
+            printf '%s\t%s\t%s\t%s\t%s\n' "$s" "$p" "$v" "$d" "$a"
+        done
+    } > "$out/versions.tsv"
+    cat "$out/versions.tsv"
     # what the programs say of themselves: a line for each format, protocol and codec
     {
         printf 'side\tprogram\tkind\tname\tdetail\n'
@@ -115,6 +132,7 @@ facts)
             for k in demuxers muxers; do "$ff" -hide_banner -$k 2> /dev/null | awk -v s="$side" -v k="$k" '$1 ~ /^[DE]+d?$/ && NF > 2 && $2 != "=" { n = $2; $1 = $2 = ""; sub(/^ +/, ""); print s "\tffmpeg\t" k "\t" n "\t" $0 }'; done
             for k in decoders encoders; do "$ff" -hide_banner -$k 2> /dev/null | awk -v s="$side" -v k="$k" '$1 ~ /^[VAS][.FSXBD]+$/ && $2 != "=" { n = $2; $1 = $2 = ""; sub(/^ +/, ""); print s "\tffmpeg\t" k "\t" n "\t" $0 }'; done
             "$ff" -hide_banner -filters 2> /dev/null | awk -v s="$side" '$3 ~ /->/ { n = $2; print s "\tffmpeg\tfilters\t" n "\t" $3 }'
+            "$ff" -hide_banner -bsfs 2> /dev/null | awk -v s="$side" 'NR > 1 && NF == 1 { print s "\tffmpeg\tbsfs\t" $1 "\t" }'
             "$ff" -hide_banner -protocols 2> /dev/null | awk -v s="$side" '/^Input:/ { d = "input"; next } /^Output:/ { d = "output"; next } d != "" && NF == 1 { print s "\tffmpeg\tprotocols-" d "\t" $1 "\t" }'
             "$m" -list format 2> /dev/null | awk -v s="$side" '{ for (i = 2; i <= 3; i++) if ($i ~ /^[r-][w-][+-]$/) { n = $1; sub(/\*$/, "", n); print s "\timagemagick\tformats\t" n "\t" $i; break } }'
         done
@@ -123,7 +141,9 @@ facts)
     /usr/local/bin/magick -list policy > "$out/policy-azsupport.txt" 2>&1
     cut -f 1-3 "$out/lists.tsv" | sort | uniq -c
     python3 "$here/uploads.py" "$out/uploads.tsv" || say "FAIL uploads.py"
+    python3 "$here/playback.py" "$out/playback.tsv" || say "FAIL playback.py"
     python3 -I "$here/manticore.py" "$out" || say "FAIL manticore.py"
+    sh "$here/manticore-service.sh" "$out/manticore-service.tsv" || say "FAIL manticore-service.sh"
     ;;
 speed)
     python3 "$here/speed.py" "$in" "$out/speed.tsv" || die speed.py

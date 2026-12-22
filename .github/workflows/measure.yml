@@ -18,23 +18,20 @@ on:
         description: 'What to measure: all, or some of facts, speed, encode (with score), separated by commas'
         required: false
         default: 'all'
-  push:
-    branches: [deb-page-261222]
-    paths: ['tools/measure/**', '.github/workflows/measure.yml']
 
 permissions:
   contents: read
 
 concurrency:
-  group: measure-${{ github.ref }}
-  cancel-in-progress: true
+  group: measure-${{ github.ref }}-${{ inputs.parts }}
+  cancel-in-progress: false
 
 env:
   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
 jobs:
   inputs:
-    if: github.event_name == 'push' || inputs.parts != 'facts'
+    if: inputs.parts != 'facts'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -74,7 +71,7 @@ jobs:
     env:
       PART: ${{ matrix.part }}
       IMAGE: ${{ matrix.image }}
-      ASKED: ${{ github.event_name == 'push' && 'all' || inputs.parts }}
+      ASKED: ${{ inputs.parts }}
     steps:
       - name: Asked for
         id: ask
@@ -95,6 +92,11 @@ jobs:
           docker pull -q "$IMAGE"
           docker run --rm -e "IMAGE=$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE")" -e RUN_URL \
             -v "$PWD:/w:ro" -v "$PWD/in:/in:ro" -v "$PWD/out:/out" "$IMAGE" sh /w/tools/measure/system.sh "$PART" /in /out
+      - name: The image of Manticore Software
+        if: steps.ask.outputs.yes && matrix.part == 'facts' && matrix.image == 'ubuntu:24.04'
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" out
+          sh tools/measure/image.sh out/image.tsv
       - name: The results, for the log
         if: always() && steps.ask.outputs.yes
         run: |
@@ -112,7 +114,7 @@ jobs:
 
   score:
     needs: system
-    if: ${{ always() && needs.inputs.result != 'failure' && (github.event_name == 'push' || inputs.parts == 'all' || contains(inputs.parts, 'encode')) }}
+    if: ${{ always() && needs.system.result != 'cancelled' && (inputs.parts == 'all' || contains(inputs.parts, 'encode')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:

@@ -132,9 +132,7 @@ def bars(c, lang, pal, narrow):
         k = bw / scale[-1]
         g = 20 if narrow else 0
         plot = len(p["rows"]) * (g + 2 * th + pair) + (len(p["rows"]) - 1) * (gap - (6 if narrow else 0))
-        if not narrow:
-            for t in scale:
-                s.line(x0 + t * k + .5, y - 4, x0 + t * k + .5, y + plot + 6, "base" if t == 0 else "grid")
+        behind, y0, labels = len(s.out), y - 4, []
         for name, his, ours in p["rows"]:
             if narrow:
                 s.text(0, y + 13, name, 14)
@@ -146,11 +144,22 @@ def bars(c, lang, pal, narrow):
                     s.text(x0 + 6, y + th - 3.5, c["none"], 13, "soft")
                 else:
                     s.bar(x0 + (0 if narrow else .5), y, max(v * k, 1.5), th, fill)
-                    s.text(x0 + max(v * k, 1.5) + 8, y + th - 3, number(v, lang, p.get("digits", 0)) + (p.get("suffix") or ""), 14, bold=fill == "ours")
+                    t = number(v, lang, p.get("digits", 0)) + (p.get("suffix") or "")
+                    s.text(x0 + max(v * k, 1.5) + 8, y + th - 3, t, 14, bold=fill == "ours")
+                    labels.append((x0 + max(v * k, 1.5) + 4, x0 + max(v * k, 1.5) + 12 + width(t, 14, True), y - 1, y + th + 1))
                 y += th + (pair if fill == "his" else 0)
             y += gap - (6 if narrow else 0)
         y -= gap - (6 if narrow else 0)
         if not narrow:
+            # the lines of the scale behind the bars, open where a number stands
+            front, s.out = s.out[behind:], s.out[:behind]
+            for t in scale:
+                x, at = x0 + t * k + .5, y0
+                for _, _, a, b in sorted((l for l in labels if l[0] < x < l[1]), key=lambda l: l[2]):
+                    s.line(x, at, x, a, "grid")
+                    at = b
+                s.line(x, at, x, y0 + plot + 10, "base" if t == 0 else "grid")
+            s.out += front
             for t in scale:
                 s.text(x0 + t * k, y + 21, number(t, lang, 1 if scale[1] % 1 else 0), 12, "soft", anchor="middle" if t else "start")
             y += 24
@@ -205,14 +214,14 @@ def libraries(lang):
     d = facts.files()
     if not any(d[s]["distribution"]["both"]["libraries"] for s in d):
         return None
-    when = measured("facts")
+    when, n = measured("facts"), facts.inside()
     row = lambda k: [(facts.LABEL[s], d[s]["distribution"]["both"][k], d[s]["azsupport"]["both"][k]) for s in d]
     return {
         "title": said(lang, "Libraries and modules that ffmpeg and ImageMagick load", "Библиотеки и модули, которые грузят ffmpeg и ImageMagick"),
         "legend": said(lang, ("the packages of Ubuntu and Debian", "the packages of this site"), ("пакеты Ubuntu и Debian", "пакеты этого сайта")),
         "none": "",
-        "note": said(lang, "ldd and readelf on clean systems with every update, %s. Those of this site load only libraries of the system itself." % when,
-                     "ldd и readelf на чистых системах со всеми обновлениями, %s. Пакеты этого сайта грузят только библиотеки самой системы." % when),
+        "note": said(lang, "ldd and readelf on clean systems with every update, %s. The packages of this site load only libraries of the system itself; %d more are built into the programs and are renewed with the packages." % (when, n),
+                     "ldd и readelf на чистых системах со всеми обновлениями, %s. Пакеты этого сайта грузят только библиотеки самой системы; ещё %d вшиты в программы и обновляются вместе с пакетами." % (when, n)),
         "panels": [{"title": said(lang, "loaded", "грузится"), "rows": row("libraries")},
                    {"title": said(lang, "of them without full RELRO (BIND_NOW)", "из них без полного RELRO (BIND_NOW)"), "rows": row("nonow")}]}
 

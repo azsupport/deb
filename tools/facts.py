@@ -16,6 +16,7 @@ import csv
 import io
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -107,7 +108,7 @@ def take(d):
         for r in e:
             own = (r["system"], r["side"], r["program"], r["file"]) in root
             r["kind"] = "library" if not own else "program" if "/bin/" in r["file"] else "module"
-        write("elf", ["system", "side", "program", "kind", "file", "package", "version", "bytes", "type", "relro", "bind_now", "ssp", "fortify", "cet", "execstack", "runpath"], e)
+        write("elf", ["system", "side", "program", "kind", "file", "package", "source", "version", "bytes", "type", "relro", "bind_now", "ssp", "fortify", "cet", "execstack", "runpath"], e)
         # the filters of the distribution are not counted anywhere; those of ours are the proof of what is not built
         lists = [r for r in every("lists.tsv") if r["kind"] != "filters" or r["side"] == "azsupport"]
         for r in lists:
@@ -115,6 +116,13 @@ def take(d):
             r["mode"] = r["detail"] if r["program"] == "imagemagick" else ""
         write("formats", ["system", "side", "program", "kind", "name", "mode"], lists)
         write("uploads", ["system", "side", "case", "command", "exit", "result", "detail"], every("uploads.tsv"))
+        write("versions", ["system", "side", "package", "version", "day", "archive"], every("versions.tsv"))
+        write("calls", ["system", "side", "file", "function"], every("calls.tsv"))
+        write("playback", ["system", "side", "source", "what", "profile", "pixels", "range", "plays"], every("playback.tsv"))
+        write("manticore-service", ["system", "side", "what", "value"], every("manticore-service.tsv"))
+        for x in f.values():
+            if os.path.exists(os.path.join(x, "image.tsv")):
+                shutil.copy(os.path.join(x, "image.tsv"), os.path.join(FACTS, "manticore-image.tsv"))
         write("manticore", ["system", "side", "package", "version", "download_bytes", "installed_kb"], every("manticore-packages.tsv"))
         write("manticore-elf", ["system", "side", "package", "file", "bytes", "type", "relro", "bind_now", "ssp", "fortify", "cet", "execstack", "runpath", "openssl"], every("manticore-elf.tsv"))
     if parts["speed"]:
@@ -174,6 +182,11 @@ def files():
                 libs = [x for x in q if x["kind"] != "program"]
                 d[s][side][p] = {"files": len(q), "libraries": len(libs), "nonow": sum(x["bind_now"] == "no" for x in libs)}
     return d
+
+
+def inside():
+    """How many libraries are built into our programs."""
+    return len({r["name"] for r in table("inside")} - {"ffmpeg", "imagemagick"})
 
 
 def install():
