@@ -11,9 +11,11 @@ Every number below is counted by scripts from open tables: [the sources, the com
 
 ## Contents
 
-- [Known vulnerabilities](#known-vulnerabilities)
-- [Libraries and files from strangers](#libraries-and-files-from-strangers)
-- [Speed and size](#speed-and-size)
+- [How many holes in ffmpeg and ImageMagick](#how-many-holes-in-ffmpeg-and-imagemagick)
+- [How many library files come along](#how-many-library-files-come-along)
+- [How much space it takes](#how-much-space-it-takes)
+- [Who is faster with photos and videos](#who-is-faster-with-photos-and-videos)
+- [What if the picture is not a picture](#what-if-the-picture-is-not-a-picture)
 - [What is worse here](#what-is-worse-here)
 - [Ubuntu and Debian in detail](#ubuntu-and-debian-in-detail)
 - [What you get](#what-you-get)
@@ -25,32 +27,44 @@ Every number below is counted by scripts from open tables: [the sources, the com
 - [Layout](#layout)
 - [Credits and licenses](#credits-and-licenses)
 
-## Known vulnerabilities
+## How many holes in ffmpeg and ImageMagick
 
-<!--chart:cve-->
-<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="charts/cve-en-dark-narrow.svg"><source media="(max-width: 640px)" srcset="charts/cve-en-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="charts/cve-en-dark.svg"><img alt="Open vulnerabilities (CVE) in ffmpeg, ImageMagick and their libraries, without glibc of the system. Ubuntu 22.04 (glibc: 5): the packages of Ubuntu and Debian — 515, the packages of this site — 49; Ubuntu 24.04 (glibc: 5): 522, 53; Debian 12 (glibc: 31): 715, 57; Debian 13 (glibc: 11): 410, 56." src="charts/cve-en-light.svg"></picture>
+Together with the libraries they load. We count the known security holes (CVE) that nobody has closed yet.
+
+**Ubuntu 24.04**
+
+<!--chart:holes-->
+<picture><source media="(max-width: 640px)" srcset="charts/holes-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 522 holes; from us — 53 holes." src="charts/holes-en.svg"></picture>
 <!--/chart-->
 
-`ffmpeg` and `imagemagick` of Ubuntu and Debian bring hundreds of libraries to a server, and `apt upgrade` does not close these
-vulnerabilities: there is no fix at all, or only for the subscribers of Ubuntu Pro. Each CVE with a link to its tracker:
-[Ubuntu 22.04](facts/cve/ubuntu-22.04.tsv), [Ubuntu 24.04](facts/cve/ubuntu-24.04.tsv), [Debian 12](facts/cve/debian-12.tsv),
-[Debian 13](facts/cve/debian-13.tsv); [ours](facts/cve/azsupport.tsv), open and closed, each with how and why.
+<!--table:holes-->
+| Other systems | from the system | from us |
+|---|--:|--:|
+| Ubuntu 22.04 | 515 | **49** |
+| Debian 12 | 715 | **57** |
+| Debian 13 | 410 | **56** |
+<!--/table-->
 
-### glibc: one for every program
+The holes of the system itself are not in this count: they are the same wherever you take the programs from. The ordinary update of the
+system closes them.
 
-glibc is the C library of the system itself; nearly every program of a server runs on it. The packages of the distribution load
-it and so do those of this site: the same file with the same open CVEs, so it stands apart in the chart. A fix comes with the
-`apt upgrade` of the system, for every program at once. Unlike the other libraries, it cannot go inside ffmpeg: while it runs,
-ffmpeg loads the driver of NVIDIA, and the driver needs the glibc of the system; ImageMagick could have it inside, but then the
-fixes of the system would no longer reach it.
+[How it was counted](facts/README.md#the-cves)
+
+### The holes of the system itself: the same for everyone
+
+The system has a main library: nearly every program of a server runs on it, those of Ubuntu or Debian and ours alike, so its holes are
+shared too. Unlike the others, it cannot go inside the programs: while it runs, ffmpeg loads the driver of an NVIDIA graphics card, and the
+driver needs the library of the system itself. In return, `apt upgrade` closes a hole of it for every program at once.
+
+Its name is glibc. How much is open in it, and how the distributions themselves mark that:
 
 <!--table:glibc-->
-| System | How the distribution marks the open CVEs of its glibc |
-|---|---|
-| Ubuntu 22.04 | `medium` 4, `negligible` 1; 1 more, not evaluated yet, not in the count |
-| Ubuntu 24.04 | `medium` 4, `negligible` 1; 1 more, not evaluated yet, not in the count |
-| Debian 12 | no mark yet 11, `postponed` 9, `unimportant` 7, `no-dsa` 4 |
-| Debian 13 | `unimportant` 7, `no-dsa` 4 |
+| System | Open | How the distribution marks them |
+|---|---|---|
+| Ubuntu 22.04 | 5 | `medium` 4, `negligible` 1; 1 more, not evaluated yet, not in the count |
+| Ubuntu 24.04 | 5 | `medium` 4, `negligible` 1; 1 more, not evaluated yet, not in the count |
+| Debian 12 | 31 | no mark yet 11, `postponed` 9, `unimportant` 7, `no-dsa` 4 |
+| Debian 13 | 11 | `unimportant` 7, `no-dsa` 4 |
 <!--/table-->
 
 The marks of Debian: `unimportant`, by its judgement the built packages are not affected; `no-dsa`, too minor for an advisory of its
@@ -59,12 +73,12 @@ are CVEs of <!--n:glibc_old-->2010–2019<!--/n-->, open in unstable too; why th
 Debian 13 has fixed <!--n:glibc_12_fixed13-->20<!--/n--> of those open in Debian 12 already. The regular support of Debian 12 ended on 12.07.2026, its LTS
 team keeps it until 30.06.2028 ([the announcement of Debian](https://www.debian.org/News/2026/20260712)).
 
-All of them one by one: [the day, the mark, the version with the fix, whether our programs call the function](facts/cve/glibc.md).
+[All of them, one by one](facts/cve/glibc.md): the day, the mark, where it is fixed, whether our programs call the function.
 
-### What else is open in the packages of this site
+### What else is open with us
 
-The other libraries are inside the programs and are renewed with the package. Everything still open on our side, by library; one
-number is the same on each of the four systems:
+The other libraries are inside the programs and are renewed with the package. By library, and whether it could be built in; one number is
+the same on each of the four systems:
 
 <!--table:left-->
 | Library | Open | Could it be built in? |
@@ -77,18 +91,99 @@ number is the same on each of the four systems:
 | ImageMagick | 1 | the small picture in the EXIF data of a JPEG stays as it was when the picture is changed; `-strip` takes it out. The authors have no fix; Debian marks it `unimportant` |
 <!--/table-->
 
-## Libraries and files from strangers
+## How many library files come along
+
+A library is code of others that a program loads and hands every file to that is sent in. The more of them, the more places for the next
+hole.
+
+**Ubuntu 24.04**
 
 <!--chart:libraries-->
+<picture><source media="(max-width: 640px)" srcset="charts/libraries-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 367 files; from us — 6 files." src="charts/libraries-en.svg"></picture>
 <!--/chart-->
 
-Each of these libraries may parse a file of a stranger, and each may have a fault. Without full RELRO the table of the addresses of
-functions stays writable, and through it a fault in memory becomes the running of foreign code
-([how that works](https://www.redhat.com/en/blog/hardening-elf-binaries-using-relocation-read-only-relro)). Every file with its
-package, its version and what `readelf` says of it: [elf.tsv](facts/elf.tsv).
+<!--table:libraries-->
+| Other systems | from the system | from us |
+|---|--:|--:|
+| Ubuntu 22.04 | 356 | **6** |
+| Debian 12 | 367 | **6** |
+| Debian 13 | 379 | **6** |
+<!--/table-->
 
-The name of a file that a visitor sends means nothing. This is what the packages of the distributions do with such files, configured
-as they are; the packages of this site refuse them all ([the commands and the answers](facts/uploads.tsv), [the files](tools/measure/uploads.py)):
+Our programs load the libraries of the system itself alone. The others are inside them ([which, and what versions](facts/inside.tsv)).
+
+[How it was counted](facts/README.md#the-measurements)
+
+## How much space it takes
+
+ffmpeg and ImageMagick with everything that apt installs along with them.
+
+**Ubuntu 24.04**
+
+<!--chart:space-->
+<picture><source media="(max-width: 640px)" srcset="charts/space-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 822 MB; from us — 91 MB." src="charts/space-en.svg"></picture>
+<!--/chart-->
+
+<!--table:space-->
+| Other systems | from the system | from us |
+|---|--:|--:|
+| Ubuntu 22.04 | 591 MB | **80 MB** |
+| Debian 12 | 726 MB | **81 MB** |
+| Debian 13 | 813 MB | **92 MB** |
+<!--/table-->
+
+[How it was counted](facts/README.md#the-measurements)
+
+## Who is faster with photos and videos
+
+The same work on one machine with Ubuntu 24.04, in turn.
+
+**A video of 12 seconds to AV1, 720p**
+
+<!--chart:video-->
+<picture><source media="(max-width: 640px)" srcset="charts/video-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 12.3 seconds; from us — 5.1 seconds." src="charts/video-en.svg"></picture>
+<!--/chart-->
+
+A video to H.264 takes the same, <!--n:x264_time-->6.9<!--/n--> seconds: the encoder is the same.
+
+**24 photos to thumbnails, JPEG**
+
+<!--chart:photo-->
+<picture><source media="(max-width: 640px)" srcset="charts/photo-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 0.35 seconds; from us — 0.84 seconds." src="charts/photo-en.svg"></picture>
+<!--/chart-->
+
+Here Ubuntu is faster: our JPEG takes longer to compress, and the file comes out smaller.
+
+<!--table:speed-->
+| Other work | From Ubuntu | From us | Ours is |
+|---|---|---|---|
+| ffmpeg starts | 28 ms | 0.9 ms | **32 times faster** |
+| photo to AVIF | 419 ms | 261 ms | **38% faster** |
+| photo HEIC to JPEG | cannot read it | 673 ms | **possible** |
+| frame of a video to JPEG | 280 ms | 267 ms | the same |
+| photo to WebP | 240 ms | 299 ms | 24% longer |
+| photo to JPEG | 180 ms | 320 ms | 78% longer |
+<!--/table-->
+
+<!--table:size-->
+| A file of the same quality | From Ubuntu | From us | Ours is |
+|---|---|---|---|
+| photo, JPEG | 57 KB | 49 KB | **14% smaller** |
+| photo, WebP | one size alone, whatever `-quality` | 51 KB | **obeys `-quality`** |
+| photo, AVIF | 45 KB | 54 KB | 20% bigger |
+| video, H.264 | 8.3 MB | 8.3 MB | the same |
+| video, AV1 | 5.9 MB | 6.9 MB | 17% bigger |
+<!--/table-->
+
+Our ImageMagick works in one thread, so the wait is longer, but a large photo takes less of the processor: <!--n:photo_cpu_ours-->319<!--/n--> ms against <!--n:photo_cpu_his-->456<!--/n-->. AVIF and
+AV1 are encoded by SVT-AV1 with us: it is faster, but at the default settings it compresses less.
+
+[How it was measured, the other systems, memory](facts/speed.md)
+
+## What if the picture is not a picture
+
+The name of a file that a visitor sends means nothing. Our programs refuse such files, all of them. The packages of the distributions,
+configured as they are, do not:
 
 <!--table:uploads-->
 | What the site is sent | Works with the packages of |
@@ -100,42 +195,7 @@ as they are; the packages of this site refuse them all ([the commands and the an
 | the name `msl:<file>` in place of a picture: a script of ImageMagick writes files | Ubuntu 22.04, Debian 13 |
 <!--/table-->
 
-## Speed and size
-
-The same work by the programs of Ubuntu 24.04 and by those of this site, in turn, on one machine with 4 threads. The photo has 9.4
-megapixels and becomes 1280 px wide; the video is 12 seconds of 1080p.
-
-<!--table:speed-->
-| The same work | Ubuntu 24.04 | Here | Here it is |
-|---|---|---|---|
-| ffmpeg starts | 28 ms | 0.9 ms | **32 times faster** |
-| video to AV1, 720p | 12.3 s | 5.1 s | **2.4 times faster** |
-| photo to AVIF | 419 ms | 261 ms | **38% faster** |
-| photo HEIC to JPEG | cannot read it | 673 ms | **possible** |
-| frame of a video to JPEG | 280 ms | 267 ms | the same |
-| video to H.264, 720p | 7.0 s | 6.9 s | the same |
-| photo to WebP | 240 ms | 299 ms | 24% longer |
-| photo to JPEG | 180 ms | 320 ms | 78% longer |
-| 24 thumbnails, JPEG | 348 ms | 838 ms | 2.4 times longer |
-<!--/table-->
-
-ImageMagick from here works in one thread, and its JPEG encoder is mozjpeg: the wait is longer, but the same photo takes less of the
-processor, <!--n:photo_cpu_ours-->319<!--/n--> ms against <!--n:photo_cpu_his-->456<!--/n-->, and that is what counts on a busy server.
-
-<!--table:size-->
-| A file of the same quality | Ubuntu 24.04 | Here | Here it is |
-|---|---|---|---|
-| photo, JPEG | 57 KB | 49 KB | **14% smaller** |
-| photo, WebP | one size alone, whatever `-quality` | 51 KB | **obeys `-quality`** |
-| photo, AVIF | 45 KB | 54 KB | 20% bigger |
-| video, H.264 | 8.3 MB | 8.3 MB | the same |
-| video, AV1 | 5.9 MB | 6.9 MB | 17% bigger |
-<!--/table-->
-
-AVIF and AV1 are encoded by SVT-AV1 here: it is faster, but at the default settings it compresses less. The quality was measured by
-programs, not by eye: SSIMULACRA2 on 24 photos, VMAF on three clips.
-
-[Ubuntu 22.04, Debian 12 and 13, memory, the processor, the spread, the commands, the runs](facts/speed.md).
+[How it was checked](facts/uploads.tsv)
 
 ## What is worse here
 
@@ -168,12 +228,12 @@ By Ubuntu's own data, its [security notices and CVE records](https://github.com/
 |---|---|---|
 | [ffmpeg](https://launchpad.net/ubuntu/+source/ffmpeg) | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
 | [ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick) | 6.9.11-60, the last free update of 19.07.2024; no ImageMagick 7 | 6.9.12-98, no free update since its package of 31.03.2024; no ImageMagick 7 |
-| CVEs of the chart: fixed, but only for the subscribers of Ubuntu Pro | 438 | 430 |
+| Open CVEs: fixed, but only for the subscribers of Ubuntu Pro | 438 | 430 |
 | - fixed nowhere, not even in Pro | 77 | 92 |
 | - the priority Ubuntu gives them | `medium` 480, `low` 25, `negligible` 9, none 1 | `medium` 500, `low` 14, `negligible` 7, none 1 |
 | - with numbers of 2023 and older; the oldest | 78; CVE-2016-3715 | 48; CVE-2016-3715 |
-| Beyond the chart: not evaluated by Ubuntu yet (needs-triage) | 349 | 344 |
-| Beyond the chart: not counted by Ubuntu's tracker, but the data of Debian or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 0 (and possibly 45 more) | 9 (and possibly 51 more) |
+| Beyond this count: not evaluated by Ubuntu yet (needs-triage) | 349 | 344 |
+| Beyond this count: not counted by Ubuntu's tracker, but the data of Debian or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 0 (and possibly 45 more) | 9 (and possibly 51 more) |
 <!--/table-->
 
 On Debian, `ffmpeg` and `imagemagick` are in main, but the [security tracker of Debian](https://security-tracker.debian.org/tracker/) keeps many
@@ -184,24 +244,21 @@ of their vulnerabilities open in a release: there is no fixed version for it at 
 |---|---|---|
 | [ffmpeg](https://tracker.debian.org/pkg/ffmpeg) | 5.1.9 of 13.05.2026 | 7.1.6 of 04.12.2026 |
 | [ImageMagick](https://tracker.debian.org/pkg/imagemagick) | 6.9.11-60; no ImageMagick 7 | 7.1.1-43 of 25.11.2026 |
-| CVEs of the chart by the marks of Debian: `unimportant` | 112 | 88 |
+| Open CVEs by the marks of Debian: `unimportant` | 112 | 88 |
 | - `ignored`: will not be fixed in this release | 20 | 4 |
 | - `postponed` | 103 | 67 |
 | - `no-dsa` | 42 | 142 |
 | - without a mark | 438 | 109 |
 | - with numbers of 2023 and older; the oldest | 81; CVE-2005-0406 | 54; CVE-2005-0406 |
-| Beyond the chart: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 2 (and possibly 32 more) | 3 (and possibly 24 more) |
+| Beyond this count: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 2 (and possibly 32 more) | 3 (and possibly 24 more) |
 <!--/table-->
 
-Our cross-check is a count of its own and no part of the chart: CVEs of the same source packages that the tracker of the distribution has no
+Our cross-check is a count of its own and no part of the numbers above: CVEs of the same source packages that the tracker of the distribution has no
 entry for in that release (or calls not affecting it), which the other distribution finds in the same upstream version, or whose record in
 the CVE List covers that version. "Possibly" are those the data cannot settle: no versions in the record, a bound in another line of
 versions, or sources that disagree.
 
 ## What you get
-
-<!--chart:install-->
-<!--/chart-->
 
 | What | In detail |
 |---|---|
@@ -221,6 +278,7 @@ search server that Manticore continued in 2017. Manticore Software gives Mantico
 Docker image; the Snap Store has neither.
 
 <!--chart:manticore-->
+<picture><source media="(max-width: 640px)" srcset="charts/manticore-en-narrow.svg"><img alt="Ubuntu 24.04: from its authors — 607 MB; from us — 383 MB." src="charts/manticore-en.svg"></picture>
 <!--/chart-->
 
 The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n--> MB to download, <!--n:manticore14_disk-->327–335<!--/n--> MB on the disk. On the four systems: [the versions and the sizes from apt](facts/manticore.tsv),

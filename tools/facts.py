@@ -181,6 +181,17 @@ def cve():
     return d
 
 
+def holes():
+    """{system: (the open CVE of the distribution, ours)}, without those of glibc: one file for both, the same on both sides."""
+    c = cve()
+    return {s: tuple(len(c[s][side]["open"] - c[s]["distribution"]["glibc"]) for side in ("distribution", "azsupport")) for s in c if c[s]["distribution"]["open"]}
+
+
+def decided(s):
+    """Whether every known CVE of what our packages have or bring (glibc apart) is counted as open or closed for a reason."""
+    return not any(r["state"] == "not-evaluated" or r["why"].startswith("not looked at") for r in table("cve/azsupport") if r["system"] == s and r["package"] != "glibc")
+
+
 def points():
     """What the CVE were counted from: counted (the day), ubuntu, debian, the builds of ours."""
     return {r["what"]: r["value"] for r in table("cve/points")}
@@ -392,6 +403,7 @@ def numbers():
             put("photo_cpu_" + side, s["photo-jpeg-1280"][x]["cpu"])
             put("photo_rss_" + side, s["photo-avif-1280"][x]["rss"])
             put("x264_rss_" + side, s["x264-720p"][x]["rss"])
+        put("x264_time", s["x264-720p"]["azsupport"]["wall"] / 1000, 1)
     if q:
         put("jpeg_smaller", 100 * (1 - q["jpg"]["all"]))
         put("avif_bigger", 100 * (q["avif"]["all"] - 1))
@@ -425,6 +437,14 @@ def claims():
         say(ours and all(r["bind_now"] == "yes" and r["ssp"] == "yes" and r["type"] == "DYN" and int(r["fortify"] or 0) for r in ours), "each of our programs is a PIE with full RELRO, the stack protector and _FORTIFY_SOURCE")
     if u:
         say(not any(r["side"] == "azsupport" and r["result"] == "done" for r in u), "our programs refuse every disguised file")
+    x = speed()["ubuntu-24.04"].get("x264-720p", {})
+    if x:
+        say(abs(x["azsupport"]["wall"] / x["distribution"]["wall"] - 1) < .05, "H.264 takes the same time on both sides")
+        t = speed()["ubuntu-24.04"]["thumbs24"]
+        say(t["distribution"]["wall"] < t["azsupport"]["wall"], "Ubuntu is faster with the 24 thumbnails")
+    q = quality()["ubuntu-24.04"]
+    if q:
+        say(q["jpg"]["all"] < 1 and q["avif"]["all"] > 1 and q["av1"]["all"] > 1, "our JPEG is smaller at the same quality, our AVIF and AV1 bigger")
     p = table("playback")
     if p:
         say(all(r["plays"] == ("yes" if r["side"] == "azsupport" else "no") for r in p), "of a source in 10 bits or 4:2:2 ours make a video that plays everywhere, the distributions one that does not")

@@ -40,12 +40,12 @@ def line(cells):
 
 
 def glibc(lang):
-    """How each distribution marks what is open in its glibc. The count itself stands under the name of the system in the chart."""
+    """What is open in glibc of each system, and how the distribution marks it."""
     rows = facts.table("cve/glibc")
     if not rows:
         return None
     # the lists of the systems have the columns of the table of glibc under their names
-    out = [line([said(lang, "System", "Система"), said(lang, "How the distribution marks the open CVEs of its glibc", "Как дистрибутив помечает открытые CVE своей glibc")]), "|---|---|"]
+    out = [line([said(lang, "System", "Система"), said(lang, "Open", "Открыто"), said(lang, "How the distribution marks them", "Как их помечает дистрибутив")]), "|---|---|---|"]
     for s in facts.SYSTEMS.values():
         here = [r for r in rows if r[s] and "not evaluated" not in r[s]]
         later = [r for r in rows if "not evaluated" in r[s]]
@@ -54,8 +54,33 @@ def glibc(lang):
         marks = ", ".join("%s\u00a0%d" % ("`%s`" % m if m else said(lang, "no mark yet", "без пометки"), n[m]) for m in sorted(n, key=lambda m: (-n[m], MARKS.index(m))))
         if later:
             marks += said(lang, "; %d more, not evaluated yet, not in the count", "; ещё %d не оценена, в счёт не входит" if len(later) == 1 else "; ещё %d не оценены, в счёт не входят") % len(later)
-        out.append(line([LABEL[s], marks]))
+        out.append(line([LABEL[s], len(here), marks]))
     return "\n".join(out)
+
+
+def others(values, lang, text=str):
+    """The systems that the picture above does not show: {system: (theirs, ours)}; the better side bold."""
+    import charts
+    out = [line([said(lang, "Other systems", "Другие системы"), said(lang, "from the system", "из системы"), said(lang, "from us", "от нас")]), "|---|--:|--:|"]
+    for s in facts.SYSTEMS.values():
+        if s != charts.ONE and s in values:
+            v = values[s]
+            out.append(line([LABEL[s]] + [("**%s**" if v[i] < v[1 - i] else "%s") % text(v[i]) for i in (0, 1)]))
+    return "\n".join(out)
+
+
+def holes(lang):
+    return others(facts.holes(), lang) if facts.points() else None
+
+
+def libraries(lang):
+    d = facts.files()
+    return others({s: tuple(d[s][side]["both"]["libraries"] for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang)
+
+
+def space(lang):
+    d = facts.install()
+    return others({s: tuple(d[s][side]["both"][2] / 1e6 for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang, lambda v: said(lang, "%d MB", "%d МБ") % round(v))
 
 
 def left(lang):
@@ -100,7 +125,7 @@ def distribution(lang, two, rows):
 
 
 def parts(s):
-    """The CVE of a bar of the chart (without glibc) by state and by mark; each number a function of the set."""
+    """The CVE of the count above (without glibc) by state and by mark; each number a function of the set."""
     his = facts.cve()[s]["distribution"]
     return his, lambda key: len(his[key] - his["glibc"])
 
@@ -143,13 +168,13 @@ def ubuntu(lang):
     return distribution(lang, ("ubuntu-22.04", "ubuntu-24.04"), [
         ("[ffmpeg](https://launchpad.net/ubuntu/+source/ffmpeg)", lambda s: package(lang, s, "ffmpeg")),
         ("[ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick)", lambda s: package(lang, s, "imagemagick")),
-        (said(lang, "CVEs of the chart: fixed, but only for the subscribers of Ubuntu Pro", "CVE с графика: исправлены, но только для подписчиков Ubuntu Pro"), lambda s: parts(s)[1]("pro")),
+        (said(lang, "Open CVEs: fixed, but only for the subscribers of Ubuntu Pro", "Открытые CVE: исправлены, но только для подписчиков Ubuntu Pro"), lambda s: parts(s)[1]("pro")),
         (said(lang, "- fixed nowhere, not even in Pro", "— не исправлены нигде, даже в Pro"), nofix),
         (said(lang, "- the priority Ubuntu gives them", "— какой приоритет им даёт Ubuntu"), marks),
         (years(lang), lambda s: oldest(parts(s)[0])),
-        (said(lang, "Beyond the chart: not evaluated by Ubuntu yet (needs-triage)", "Сверх графика: Ubuntu их ещё не оценила (needs-triage)"), lambda s: len(parts(s)[0]["not-evaluated"])),
-        (said(lang, "Beyond the chart: not counted by Ubuntu's tracker, but the data of Debian or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
-              "Сверх графика: трекер Ubuntu их не считает, а по данным Debian или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])
+        (said(lang, "Beyond this count: not evaluated by Ubuntu yet (needs-triage)", "Сверх этого счёта: Ubuntu их ещё не оценила (needs-triage)"), lambda s: len(parts(s)[0]["not-evaluated"])),
+        (said(lang, "Beyond this count: not counted by Ubuntu's tracker, but the data of Debian or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
+              "Сверх этого счёта: трекер Ubuntu их не считает, а по данным Debian или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])
 
 
 def debian(lang):
@@ -159,13 +184,13 @@ def debian(lang):
     return distribution(lang, ("debian-12", "debian-13"), [
         ("[ffmpeg](https://tracker.debian.org/pkg/ffmpeg)", lambda s: package(lang, s, "ffmpeg")),
         ("[ImageMagick](https://tracker.debian.org/pkg/imagemagick)", lambda s: package(lang, s, "imagemagick")),
-        (said(lang, "CVEs of the chart by the marks of Debian: `unimportant`", "CVE с графика по пометкам Debian: `unimportant`"), mark("unimportant")),
+        (said(lang, "Open CVEs by the marks of Debian: `unimportant`", "Открытые CVE по пометкам Debian: `unimportant`"), mark("unimportant")),
         (said(lang, "- `ignored`: will not be fixed in this release", "— `ignored`: исправлять в этом выпуске не будут"), mark("ignored")),
         ("- `postponed`" if lang == "en" else "— `postponed`", mark("postponed")), ("- `no-dsa`" if lang == "en" else "— `no-dsa`", mark("no-dsa")),
         (said(lang, "- without a mark", "— без пометки"), mark("")),
         (years(lang), lambda s: oldest(parts(s)[0])),
-        (said(lang, "Beyond the chart: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
-              "Сверх графика: трекер Debian их не считает, а по данным Ubuntu или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])
+        (said(lang, "Beyond this count: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
+              "Сверх этого счёта: трекер Debian их не считает, а по данным Ubuntu или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])
 
 
 def verdict(his, ours, lang, more, less, same):
@@ -183,13 +208,17 @@ def verdict(his, ours, lang, more, less, same):
 
 
 def speed(lang):
-    """The time of the same work on Ubuntu 24.04, and which side is better, in words. The four systems: facts/speed.md."""
+    """The time of the same work on Ubuntu 24.04, and which side is better, in words, without what the pictures and the text above
+    it say already. The four systems: facts/speed.md."""
     import charts
     d = facts.speed()[charts.ONE]
     if not d:
         return None
-    out = [line([said(lang, "The same work", "Та же работа"), said(lang, "Ubuntu 24.04", "Ubuntu 24.04").replace(" ", "\u00a0"), said(lang, "Here", "Здесь"), said(lang, "Here it is", "Здесь это")]), "|---|---|---|---|"]
+    shown = {"av1-720p", "thumbs24", "x264-720p"}
+    out = [line([said(lang, "Other work", "Другая работа"), said(lang, "From Ubuntu", "Из Ubuntu"), said(lang, "From us", "От нас"), said(lang, "Ours is", "У нас")]), "|---|---|---|---|"]
     for task, en, ru in charts.TASKS:
+        if task in shown:
+            continue
         a, b = d[task]["distribution"], d[task]["azsupport"]
         if "none" in a:
             out.append(line([said(lang, en, ru), said(lang, "cannot read it", "не открывает"), charts.ms(b["wall"], lang), said(lang, "**possible**", "**можно**")]))
@@ -206,7 +235,7 @@ def size(lang):
     q = facts.quality()[charts.ONE]
     if not q:
         return None
-    out = [line([said(lang, "A file of the same quality", "Файл того же качества"), "Ubuntu\u00a024.04", said(lang, "Here", "Здесь"), said(lang, "Here it is", "Здесь он")]), "|---|---|---|---|"]
+    out = [line([said(lang, "A file of the same quality", "Файл того же качества"), said(lang, "From Ubuntu", "Из Ubuntu"), said(lang, "From us", "От нас"), said(lang, "Ours is", "Наш")]), "|---|---|---|---|"]
     for k, en, ru in (("jpg", "photo, JPEG", "фото, JPEG"), ("webp", "photo, WebP", "фото, WebP"), ("avif", "photo, AVIF", "фото, AVIF"), ("h264", "video, H.264", "видео, H.264"), ("av1", "video, AV1", "видео, AV1")):
         r = q.get(k)
         if not r:
@@ -221,7 +250,7 @@ def size(lang):
     return "\n".join(out)
 
 
-TABLES = {"glibc": glibc, "left": left, "uploads": uploads, "speed": speed, "size": size, "ubuntu": ubuntu, "debian": debian}
+TABLES = {"holes": holes, "libraries": libraries, "space": space, "glibc": glibc, "left": left, "uploads": uploads, "speed": speed, "size": size, "ubuntu": ubuntu, "debian": debian}
 
 
 # --- facts/speed.md -------------------------------------------------------------------------------
