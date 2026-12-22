@@ -14,16 +14,18 @@ ubuntu-22.04	imagemagick	libheif	1.23.7	libheif-1.23.7.tar.gz	f7483e818503ea6224
 ubuntu-22.04	ffmpeg	fdk-aac	3.0.0	fdk-aac-3.0.0.tar.gz	70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82
 ubuntu-22.04	ffmpeg	ffmpeg	9.1	ffmpeg-9.1.tar.xz	1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 ubuntu-22.04	imagemagick	imagemagick	7.1.2-38	ImageMagick-7.1.2-38.tar.xz	f8d11cc29f1e5d78c4912e4cf74f442f65a8dae3b8b730fec9a26e567d8c683b
+ubuntu-22.04	manticore14	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 ubuntu-22.04	manticore14	icu	79.1	icu4c-79.1-sources.tgz	06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
+ubuntu-22.04	manticore14	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+ubuntu-22.04	manticore14	rust-std	1.99.1	rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz	75263af8fdec41ffdafc31809d4eacc6f99efb9fe59a33deb4b0ae52038e2ec7
 ubuntu-22.04	manticore14	xxhash	0.8.4	xxHash-0.8.4.tar.gz	5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32
 ubuntu-22.04	manticore14	zstd	1.6.0	zstd-1.6.0.tar.zst	2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a
-ubuntu-22.04	manticore14	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-ubuntu-22.04	manticore14	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+ubuntu-22.04	manticore32	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 ubuntu-22.04	manticore32	icu	79.1	icu4c-79.1-sources.tgz	06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
+ubuntu-22.04	manticore32	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+ubuntu-22.04	manticore32	rust-std	1.99.1	rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz	75263af8fdec41ffdafc31809d4eacc6f99efb9fe59a33deb4b0ae52038e2ec7
 ubuntu-22.04	manticore32	xxhash	0.8.4	xxHash-0.8.4.tar.gz	5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32
 ubuntu-22.04	manticore32	zstd	1.6.0	zstd-1.6.0.tar.zst	2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a
-ubuntu-22.04	manticore32	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-ubuntu-22.04	manticore32	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
 ubuntu-24.04	imagemagick	libpng1.6	1.6.59	libpng-1.6.59.tar.xz	d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389
 ubuntu-24.04	ffmpeg, imagemagick	mozjpeg	4.1.5	mozjpeg-4.1.5.tar.gz	9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1
 ubuntu-24.04	ffmpeg, imagemagick	libwebp	1.6.0	libwebp-1.6.0.tar.gz	e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
@@ -39,16 +41,18 @@ ubuntu-24.04	imagemagick	libheif	1.23.7	libheif-1.23.7.tar.gz	f7483e818503ea6224
 ubuntu-24.04	ffmpeg	fdk-aac	3.0.0	fdk-aac-3.0.0.tar.gz	70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82
 ubuntu-24.04	ffmpeg	ffmpeg	9.1	ffmpeg-9.1.tar.xz	1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 ubuntu-24.04	imagemagick	imagemagick	7.1.2-38	ImageMagick-7.1.2-38.tar.xz	f8d11cc29f1e5d78c4912e4cf74f442f65a8dae3b8b730fec9a26e567d8c683b
+ubuntu-24.04	manticore14	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 ubuntu-24.04	manticore14	icu	79.1	icu4c-79.1-sources.tgz	06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
+ubuntu-24.04	manticore14	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+ubuntu-24.04	manticore14	rust-std	1.99.1	rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz	75263af8fdec41ffdafc31809d4eacc6f99efb9fe59a33deb4b0ae52038e2ec7
 ubuntu-24.04	manticore14	xxhash	0.8.4	xxHash-0.8.4.tar.gz	5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32
 ubuntu-24.04	manticore14	zstd	1.6.0	zstd-1.6.0.tar.zst	2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a
-ubuntu-24.04	manticore14	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-ubuntu-24.04	manticore14	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+ubuntu-24.04	manticore32	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 ubuntu-24.04	manticore32	icu	79.1	icu4c-79.1-sources.tgz	06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
+ubuntu-24.04	manticore32	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+ubuntu-24.04	manticore32	rust-std	1.99.1	rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz	75263af8fdec41ffdafc31809d4eacc6f99efb9fe59a33deb4b0ae52038e2ec7
 ubuntu-24.04	manticore32	xxhash	0.8.4	xxHash-0.8.4.tar.gz	5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32
 ubuntu-24.04	manticore32	zstd	1.6.0	zstd-1.6.0.tar.zst	2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a
-ubuntu-24.04	manticore32	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-ubuntu-24.04	manticore32	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
 debian-12	imagemagick	libpng1.6	1.6.59	libpng-1.6.59.tar.xz	d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389
 debian-12	ffmpeg, imagemagick	mozjpeg	4.1.5	mozjpeg-4.1.5.tar.gz	9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1
 debian-12	ffmpeg, imagemagick	libwebp	1.6.0	libwebp-1.6.0.tar.gz	e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
@@ -64,16 +68,18 @@ debian-12	imagemagick	libheif	1.23.7	libheif-1.23.7.tar.gz	f7483e818503ea6224c88
 debian-12	ffmpeg	fdk-aac	3.0.0	fdk-aac-3.0.0.tar.gz	70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82
 debian-12	ffmpeg	ffmpeg	9.1	ffmpeg-9.1.tar.xz	1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 debian-12	imagemagick	imagemagick	7.1.2-38	ImageMagick-7.1.2-38.tar.xz	f8d11cc29f1e5d78c4912e4cf74f442f65a8dae3b8b730fec9a26e567d8c683b
+debian-12	manticore14	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 debian-12	manticore14	icu	79.1	icu4c-79.1-sources.tgz	06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
+debian-12	manticore14	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+debian-12	manticore14	rust-std	1.99.1	rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz	75263af8fdec41ffdafc31809d4eacc6f99efb9fe59a33deb4b0ae52038e2ec7
 debian-12	manticore14	xxhash	0.8.4	xxHash-0.8.4.tar.gz	5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32
 debian-12	manticore14	zstd	1.6.0	zstd-1.6.0.tar.zst	2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a
-debian-12	manticore14	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-debian-12	manticore14	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+debian-12	manticore32	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 debian-12	manticore32	icu	79.1	icu4c-79.1-sources.tgz	06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
+debian-12	manticore32	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+debian-12	manticore32	rust-std	1.99.1	rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz	75263af8fdec41ffdafc31809d4eacc6f99efb9fe59a33deb4b0ae52038e2ec7
 debian-12	manticore32	xxhash	0.8.4	xxHash-0.8.4.tar.gz	5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32
 debian-12	manticore32	zstd	1.6.0	zstd-1.6.0.tar.zst	2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a
-debian-12	manticore32	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-debian-12	manticore32	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
 debian-13	imagemagick	libpng1.6	1.6.59	libpng-1.6.59.tar.xz	d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389
 debian-13	ffmpeg, imagemagick	mozjpeg	4.1.5	mozjpeg-4.1.5.tar.gz	9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1
 debian-13	ffmpeg, imagemagick	libwebp	1.6.0	libwebp-1.6.0.tar.gz	e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
@@ -89,13 +95,15 @@ debian-13	imagemagick	libheif	1.23.7	libheif-1.23.7.tar.gz	f7483e818503ea6224c88
 debian-13	ffmpeg	fdk-aac	3.0.0	fdk-aac-3.0.0.tar.gz	70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82
 debian-13	ffmpeg	ffmpeg	9.1	ffmpeg-9.1.tar.xz	1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 debian-13	imagemagick	imagemagick	7.1.2-38	ImageMagick-7.1.2-38.tar.xz	f8d11cc29f1e5d78c4912e4cf74f442f65a8dae3b8b730fec9a26e567d8c683b
+debian-13	manticore14	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 debian-13	manticore14	icu	79.1	icu4c-79.1-sources.tgz	06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
+debian-13	manticore14	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+debian-13	manticore14	rust-std	1.99.1	rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz	75263af8fdec41ffdafc31809d4eacc6f99efb9fe59a33deb4b0ae52038e2ec7
 debian-13	manticore14	xxhash	0.8.4	xxHash-0.8.4.tar.gz	5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32
 debian-13	manticore14	zstd	1.6.0	zstd-1.6.0.tar.zst	2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a
-debian-13	manticore14	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-debian-13	manticore14	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+debian-13	manticore32	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 debian-13	manticore32	icu	79.1	icu4c-79.1-sources.tgz	06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
+debian-13	manticore32	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05
+debian-13	manticore32	rust-std	1.99.1	rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz	75263af8fdec41ffdafc31809d4eacc6f99efb9fe59a33deb4b0ae52038e2ec7
 debian-13	manticore32	xxhash	0.8.4	xxHash-0.8.4.tar.gz	5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32
 debian-13	manticore32	zstd	1.6.0	zstd-1.6.0.tar.zst	2ca30d45c7a61f255e17024373f7fe75b6403b2ade6b21220c1472964d8a466a
-debian-13	manticore32	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
-debian-13	manticore32	oniguruma	6.9.10	onig-6.9.10.tar.gz	2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05

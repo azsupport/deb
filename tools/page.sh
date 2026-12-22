@@ -44,7 +44,13 @@ sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(use
     -e 's#^<p( dir="auto")?>(<a [^>]*>[^<]*</a></p>)$#<p class="how">\2#' \
     -e 's#^<p( dir="auto")?>(<a [^>]*>)?<img align="left" ([^>]*)>(</a>)?</p>$#<div class="pair"><img \3>#' \
     -e 's#^<br clear="left">$#</div><!-- pair -->#' \
-    -e 's#<code>([^<]{1,16})</code>#<code class="short">\1</code>#g' "$w/body.html" > "$w/body2.html" || exit 1
+    -e 's#<code>([^<]{1,16})</code>#<code class="short">\1</code>#g' \
+    -e '/^<td/{/href=/!s#CVE-[0-9]{4}-[0-9]{4,}#<span class="short">&</span>#g;}' "$w/body.html" > "$w/body1.html" || exit 1
+# every cell with the name of its column: on a phone a table of three columns and more stands as a list, row by row
+awk '/^<thead>/ { n = 0 } /^<tr>/ { c = 0 }
+    /^<th[ >]/ { t = $0; gsub(/<[^>]*>/, "", t); gsub(/"/, "\\&quot;", t); h[++n] = t == "" || t ~ /[?:]$/ ? t : t ":" }
+    /^<td[ >]/ { if (h[++c] != "") $0 = "<td data-label=\"" h[c] "\"" substr($0, 4) }
+    { print }' "$w/body1.html" > "$w/body2.html" || exit 1
 [ "$(grep -c '^<div class="pair">' "$w/body2.html")" = "$(grep -c '^</div><!-- pair -->' "$w/body2.html")" ] ||
     { echo "::error title=apt::$md: a picture without its table and its <br clear=\"left\"> (or a new form of the markdown API)"; exit 1; }
 n="$(grep -c 'class="anchor"' "$w/body2.html")"
@@ -82,11 +88,14 @@ th{font-size:13px;font-weight:400;color:var(--soft);vertical-align:bottom;paddin
 table:has(th[align=right]){display:table;width:100%}
 p:has(+.pair),.markdown-heading+p:has(+.markdown-heading),
 p:has(>strong:only-child)+p,p:has(>strong:only-child)+p+p,p.how{color:var(--soft);font-size:14px}
-/* a table of four columns of text is wider than the page of text, in the middle; on a phone it is moved with a finger */
+/* a table of four columns of text is wider than the page of text, in the middle */
 table:has(tr>:nth-child(4)):not(:has([align=right])){--wide:min(62rem,100vw - 2rem);width:var(--wide);max-width:var(--wide);margin-left:calc((100% - var(--wide))/2)}
-table:has(tr>:nth-child(4)):not(:has([align=right])) td{min-width:9rem}
 @media (min-width:641px){[align=right]{white-space:nowrap}}
-@media (max-width:640px){.pair{display:block}.pair table{margin:20px 0}body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}}
+@media (max-width:640px){.pair{display:block}.pair table{margin:20px 0}body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table:has(tr>:nth-child(3)):not(:has([align=right])){--wide:100%;overflow:visible}table:has(tr>:nth-child(3)):not(:has([align=right])) :is(tbody,tr,td){display:block}
+table:has(tr>:nth-child(3)):not(:has([align=right])) thead{display:none}table:has(tr>:nth-child(3)):not(:has([align=right])) tr{border-bottom:1px solid var(--line);padding:10px 0}
+table:has(tr>:nth-child(3)):not(:has([align=right])) tr:last-child{border:0}table:has(tr>:nth-child(3)):not(:has([align=right])) td{border:0;padding:0}
+table:has(tr>:nth-child(3)):not(:has([align=right])) td:first-child{font-weight:500}table:has(tr>:nth-child(3)):not(:has([align=right])) td+td::before{content:attr(data-label)" ";color:var(--soft)}}
 footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:14px}
 </style>
 </head><body>

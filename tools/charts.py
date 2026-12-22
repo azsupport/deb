@@ -79,7 +79,7 @@ def holes(lang):
         return None
     words = [form(x, lang, ("hole is open", "holes are open"), ("дыра открыта", "дыры открыты", "дыр открыто")) for x in v]
     # the rest are closed: as long as every known CVE of what is in our packages has been decided, but for those counted
-    rest = facts.decided(ONE)
+    rest = v[1] < v[0] and facts.decided(ONE)
     if rest:
         words[1] = said(lang, "the rest are closed", "остальные закрыты")
     return {"v": v, "text": list(zip((number(x, lang) for x in v), words)), "who": UBUNTU, "comma": rest}
@@ -183,33 +183,44 @@ def words(text, weight, size, x, y, ink, end=False, track=0):
     return '<g fill="%s" transform="matrix(%.5f 0 0 %.5f %.2f %.2f)">%s</g>' % (ink, s, -s, x0, y, "".join(out)), (x0 + left * s, x0 + right * s, y - s * max(g[c][4] for c in text), y - s * min(g[c][3] for c in text))
 
 
-def block(name, c, lang):
-    # step[1] is the height of the block, step[4] that of the figures, step[5] the room on the left, step[6] on the right
-    step = [WIDTH / PHI ** i for i in range(9)]
-    w, h, figure, left, right, gap = WIDTH, step[1], step[4], step[5], step[6], step[6]
-    small, edge = step[6] * .74, step[8] / 1.6 / 2 * 2 ** .5
+def lines(c, lang, step, figure):
+    """The six lines of a block with figures of that height: [(place, SVG, the ink: left, right, top, bottom)]; the worse side is
+    place 0, its lines from above, the better one place 1, its lines from below: whose it is, the number, what it counts."""
+    left, right, gap, small = step[5], step[6], step[6], step[6] * .74
     cap = small * CAP
     who = (said(lang, *c["who"]), said(lang, "From us", "От нас"))
-    # the worse side first; the lines of the first from above, those of the second from below: whose it is, the number, what it counts
-    order = sorted((0, 1), key=lambda i: -c["v"][i])
-    base = ((left + cap, left + cap + gap + figure, left + cap + gap + figure + gap + cap), (h - left - cap - gap - figure - gap, h - left - cap - gap, h - left))
-    out, ink = [], []
-    for place, side in enumerate(order):
+    base = ((left + cap, left + cap + gap + figure, left + cap + gap + figure + gap + cap), (step[1] - left - cap - gap - figure - gap, step[1] - left - cap - gap, step[1] - left))
+    out = []
+    for place, side in enumerate(sorted((0, 1), key=lambda i: -c["v"][i])):
         ground = SIDES[("worse", "better")[place]]
         for text, y, weight, size, colour, track in ((who[side], base[place][0], "500", small, soft(ground), 0), (c["text"][side][0], base[place][1], "600", figure / CAP, INK, -.024),
                                                      (c["text"][side][1], base[place][2], "500", small, soft(ground), 0)):
-            svg, at = words(text, weight, size, w - right if place else left, y, colour, end=bool(place), track=track)
-            out.append(svg)
-            ink.append((place,) + at)
-    # the middle of the cut is at the golden point of the width; a step to the left where the number below needs the room
-    for middle in (step[1], step[1] - step[6], step[1] - step[5]):
+            out.append((place,) + words(text, weight, size, WIDTH - right if place else left, y, colour, end=bool(place), track=track))
+    return out
+
+
+def block(name, c, lang):
+    # step[1] is the height of the block, step[4] that of the figures, step[5] the room on the left, step[6] on the right
+    step = [WIDTH / PHI ** i for i in range(9)]
+    w, h, edge = WIDTH, step[1], step[8] / 1.6 / 2 * 2 ** .5
+
+    def fits(out, middle):
+        """Whether every line stands a step away from a cut whose middle is there."""
         cut = lambda y: middle + h / 2 - y
-        if all(x1 + step[7] <= cut(bottom) - edge if place == 0 else x0 - step[7] >= cut(top) + edge for place, x0, x1, top, bottom in ink):
+        return all(x1 + step[7] <= cut(bottom) - edge if place == 0 else x0 - step[7] >= cut(top) + edge for place, _, (x0, x1, top, bottom) in out)
+
+    # the middle of the cut is at the golden point of the width; a step to the left where the number below needs the room; figures
+    # a little smaller (quarters of a step) for a number of four figures
+    for figure in [step[4] / PHI ** (i / 4) for i in range(5)]:
+        out = lines(c, lang, step, figure)
+        middle = next((m for m in (step[1], step[1] - step[6], step[1] - step[5]) if fits(out, m)), None)
+        if middle:
             break
     else:
         sys.exit("charts.py: %s, %s: the words do not fit" % (name, lang))
+    cut = lambda y: middle + h / 2 - y
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%.2f" viewBox="0 0 %d %.2f" role="img">\n<title>%s</title>\n<path fill="%s" d="M0 0H%.2fL%.2f %.2fH0z"/>\n<path fill="%s" d="M%.2f 0H%dV%.2fH%.2fz"/>\n%s\n</svg>\n'
-            % (w, h, w, h, html.escape(sentence(c, lang), quote=False), SIDES["worse"], cut(0) - edge, cut(h) - edge, h, SIDES["better"], cut(0) + edge, w, h, cut(h) + edge, "\n".join(out)))
+            % (w, h, w, h, html.escape(sentence(c, lang), quote=False), SIDES["worse"], cut(0) - edge, cut(h) - edge, h, SIDES["better"], cut(0) + edge, w, h, cut(h) + edge, "\n".join(x[1] for x in out)))
 
 
 def picture(name, lang, alt):
