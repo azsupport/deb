@@ -58,14 +58,16 @@ def glibc(lang):
     return "\n".join(out)
 
 
-def others(values, lang, text=str):
-    """The systems that the picture above does not show: {system: (theirs, ours)}; the better side bold."""
+def others(values, lang, text=str, first=("from the system", "из системы"), noise=0):
+    """The systems that the picture beside it does not show: {system: (theirs, ours)}; the better side bold, both where they are
+    the same; None: that side cannot do it."""
     import charts
-    out = [line(["", said(lang, "from the system", "из системы"), said(lang, "from us", "от нас")]), "|---|--:|--:|"]
+    out = [line(["", said(lang, *first), said(lang, "from us", "от нас")]), "|---|--:|--:|"]
     for s in facts.SYSTEMS.values():
         if s != charts.ONE and s in values:
             v = values[s]
-            out.append(line([LABEL[s]] + [("**%s**" if v[i] < v[1 - i] else "%s") % text(v[i]) for i in (0, 1)]))
+            good = [v[i] is not None and (v[1 - i] is None or v[i] <= v[1 - i] * (1 + noise)) for i in (0, 1)]
+            out.append(line([LABEL[s]] + [("**%s**" if good[i] else "%s") % (said(lang, "cannot", "не умеет") if v[i] is None else text(v[i])) for i in (0, 1)]))
     return "\n".join(out)
 
 
@@ -81,6 +83,24 @@ def libraries(lang):
 def space(lang):
     d = facts.install()
     return others({s: tuple(d[s][side]["both"][2] / 1e6 for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang, lambda v: said(lang, "%d\u00a0MB", "%d\u00a0МБ") % round(v))
+
+
+def times(task, unit):
+    """The time of a task on the other systems, in the unit of its picture: s or ms."""
+    def f(lang):
+        import charts
+        d = facts.speed()
+        if not any(d.values()):
+            return None
+        text = (lambda v: charts.number(v / 1000, lang, 1) + said(lang, "\u00a0s", "\u00a0с")) if unit == "s" else (lambda v: charts.number(v, lang) + said(lang, "\u00a0ms", "\u00a0мс"))
+        return others({s: tuple(d[s][task][side].get("wall") for side in ("distribution", "azsupport")) for s in d if task in d[s]}, lang, text, noise=charts.NOISE)
+    return f
+
+
+def manticore(lang):
+    d = facts.manticore()
+    return others({s: tuple(d[s][k][1] / 1e6 for k in ("software", "32")) for s in d if "software" in d[s] and "32" in d[s]}, lang, lambda v: said(lang, "%d\u00a0MB", "%d\u00a0МБ") % round(v),
+                  first=("from its authors", "от авторов"))
 
 
 def left(lang):
@@ -250,7 +270,7 @@ def size(lang):
     return "\n".join(out)
 
 
-TABLES = {"holes": holes, "libraries": libraries, "space": space, "glibc": glibc, "left": left, "uploads": uploads, "speed": speed, "size": size, "ubuntu": ubuntu, "debian": debian}
+TABLES = {"holes": holes, "libraries": libraries, "space": space, "video": times("av1-720p", "s"), "photo": times("thumbs24", "ms"), "manticore": manticore, "glibc": glibc, "left": left, "uploads": uploads, "speed": speed, "size": size, "ubuntu": ubuntu, "debian": debian}
 
 
 # --- facts/speed.md -------------------------------------------------------------------------------

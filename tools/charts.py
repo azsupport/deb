@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 # Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
-"""charts.py - the pictures of the pages, drawn from the tables of facts/ (tools/facts.py): two cards side by side, the packages
-of the distribution and ours, one big number in each, whose it is and what it counts in words. The better side is the bright
-card and the other the dark one, whichever it is; behind the number of the holes there are as many dots as it says. The same
-on a light page and on a dark one: charts/<name>-<en|ru>.svg for a wide page, with -narrow for a phone, and their places in
-README.md and README.ru.md (from <!--chart:NAME--> to <!--/chart-->: the picture with one sentence that says it all to who
-does not see it).
+"""charts.py - the pictures of the pages, drawn from the tables of facts/ (tools/facts.py): one question, two numbers, whose each
+is and what it counts in words. One block cut at 45 degrees: the worse side stands in red above on the left, the better one in
+blue below on the right, whichever of the two it is; every size and distance is a step of the golden ratio from the width.
+charts/<name>-<en|ru>.svg, the same on a light page and on a dark one, and their places in README.md and README.ru.md (from
+<!--chart:NAME--> to <!--/chart-->: the picture with one sentence that says it all to who does not see it).
 
   python3 -I tools/charts.py                 all of them again
   python3 -I tools/charts.py --check         1 when a picture or a page is not as the tables are (nothing written)
   python3 -I tools/charts.py --out <directory> [--name <name>]     the same for another page
+  python3 -I tools/charts.py --css           the two colours as variables, for the tables of the site (tools/page.sh)
 
-One pair a question, of one system (ONE); the others are text, in the tables of tools/tables.py. A difference under NOISE is no
-picture but a sentence: there is nothing to see. Python alone.
+One picture a question, of one system (ONE); the others are text, in the tables of tools/tables.py. A difference under NOISE is
+no picture but a sentence: there is nothing to see. The words are outlines (tools/glyphs.json), so the type is the same with the
+font on the machine and without it. Python alone.
 """
 import argparse
 import html
-import math
+import json
 import os
-import random
 import re
 import sys
 
@@ -27,10 +27,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import facts  # noqa: E402
 
 ROOT = facts.ROOT
-FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 ONE = "ubuntu-24.04"
 # the longest of two medians may be this much over the shortest and still be the same: machines of GitHub
 NOISE = .05
+
+# the colours, here alone. Of a block - the two sides and what is written on them - they never change with the page; the figures of
+# the tables of the site are text of the page and have a reading on a light one and on a dark one (PAGES)
+SIDES = {"worse": "#d90429", "better": "#22375f"}
+INK = "#ffffff"
+PAGES = ("#ffffff", "#0d1117")
+FIGURES = {"worse": ("#d90429", "#ff5b73"), "better": ("#34569c", "#8fb0f0")}
 
 
 def said(lang, en, ru):
@@ -60,22 +66,23 @@ def size_of(v, lang):
 
 
 # --- what each picture compares -------------------------------------------------------------------
-# what a function gives: the two numbers (theirs, ours; less is better in all), of each side the number and its word as text and
-# the few words at the foot of its card, whose the first is, the sign, and how many dots stand behind the worse one
+# what a function gives: v - the two numbers (theirs, ours; less is better in all), text - of each side the number as it is
+# written and the words under it, who - whose the first one is
 
-HOLES = (("hole", "holes"), ("дыра", "дыры", "дыр"))
-FILES = (("file", "files"), ("файл", "файла", "файлов"))
 UBUNTU = ("From Ubuntu", "Из Ubuntu")
+MB = ("MB", "МБ")
 
 
 def holes(lang):
     v = facts.holes().get(ONE)
     if not v:
         return None
+    words = [form(x, lang, ("hole is open", "holes are open"), ("дыра открыта", "дыры открыты", "дыр открыто")) for x in v]
     # the rest are closed: as long as every known CVE of what is in our packages has been decided, but for those counted
-    rest = said(lang, "the rest are closed", "остальные закрыты") if facts.decided(ONE) else ""
-    return {"v": v, "text": [(number(x, lang), form(x, lang, *HOLES)) for x in v], "who": UBUNTU, "sign": "shield", "dots": True,
-            "foot": (form(v[0], lang, ("not closed", "not closed"), ("не закрыта", "не закрыты", "не закрыты")), rest)}
+    rest = facts.decided(ONE)
+    if rest:
+        words[1] = said(lang, "the rest are closed", "остальные закрыты")
+    return {"v": v, "text": list(zip((number(x, lang) for x in v), words)), "who": UBUNTU, "comma": rest}
 
 
 def libraries(lang):
@@ -83,9 +90,8 @@ def libraries(lang):
     if not d["distribution"]:
         return None
     v = tuple(d[s]["both"]["libraries"] for s in ("distribution", "azsupport"))
-    n = len({r["source"] for r in facts.table("elf") if r["system"] == ONE and r["side"] == "distribution" and r["source"]})
-    return {"v": v, "text": [(number(x, lang), form(x, lang, *FILES)) for x in v], "who": UBUNTU, "sign": "files",
-            "foot": (said(lang, "from %d projects" % n, "из %d %s" % (n, form(n, lang, ("", ""), ("проекта", "проектов", "проектов")))), said(lang, "%d more inside", "ещё %d внутри") % facts.inside())}
+    words = [form(x, lang, ("file", "files"), ("файл", "файла", "файлов")) for x in v]
+    return {"v": v, "text": list(zip((number(x, lang) for x in v), words)), "who": UBUNTU}
 
 
 def space(lang):
@@ -93,20 +99,21 @@ def space(lang):
     if not d["distribution"]:
         return None
     v, n = (tuple(d[s]["both"][i] for s in ("distribution", "azsupport")) for i in (2, 0))
-    return {"v": v, "text": [(number(x / 1e6, lang), said(lang, "MB", "МБ")) for x in v], "who": UBUNTU, "sign": "weight",
-            "foot": tuple("%d %s" % (x, form(x, lang, ("package", "packages"), ("пакет", "пакета", "пакетов"))) for x in n)}
+    return {"v": v, "text": [(number(x / 1e6, lang), "%s, %d %s" % (said(lang, *MB), y, form(y, lang, ("package", "packages"), ("пакет", "пакета", "пакетов")))) for x, y in zip(v, n)],
+            "who": UBUNTU}
 
 
-def seconds(task, en, ru):
+def time(task):
     def f(lang):
         d = facts.speed()[ONE].get(task)
         if not d or any("none" in x for x in d.values()):
             return None
-        v = (d["distribution"]["wall"] / 1000, d["azsupport"]["wall"] / 1000)
-        x = max(v) / min(v)
-        won = said(lang, "%s times faster", "в %s раза быстрее") % number(x, lang, 1) if x >= 2 else said(lang, "%.0f%% faster", "на %.0f%% быстрее") % (100 * (1 - 1 / x))
-        return {"v": v, "text": [(number(y, lang, 2 if min(v) < 1 else 1), said(lang, "seconds", "секунды")) for y in v], "who": UBUNTU, "sign": "watch",
-                "foot": tuple(won if y == min(v) else said(lang, en, ru) for y in v)}
+        v = (d["distribution"]["wall"], d["azsupport"]["wall"])
+        if min(v) >= 1000:
+            text = [(number(x / 1000, lang, 1), said(lang, "seconds", "секунды")) for x in v]
+        else:
+            text = [(number(x, lang), form(round(x), lang, ("millisecond", "milliseconds"), ("миллисекунда", "миллисекунды", "миллисекунд"))) for x in v]
+        return {"v": v, "text": text, "who": UBUNTU}
     return f
 
 
@@ -115,101 +122,121 @@ def manticore(lang):
     if "software" not in d or "32" not in d:
         return None
     v = (d["software"][1], d["32"][1])
-    return {"v": v, "text": [(number(x / 1e6, lang), said(lang, "MB", "МБ")) for x in v], "who": ("From its authors", "От авторов"), "sign": "weight",
-            "foot": (said(lang, "with Buddy and PHP", "с Buddy и PHP"), said(lang, "without them", "без них"))}
+    return {"v": v, "text": [(number(x / 1e6, lang), said(lang, *MB)) for x in v], "who": ("From its authors", "От авторов")}
 
 
-CHARTS = [("holes", holes), ("libraries", libraries), ("space", space), ("video", seconds("av1-720p", "the same video", "то же видео")),
-          ("photo", seconds("thumbs24", "the same 24 photos", "те же 24 фото")), ("manticore", manticore)]
+CHARTS = [("holes", holes), ("libraries", libraries), ("space", space), ("video", time("av1-720p")), ("photo", time("thumbs24")), ("manticore", manticore)]
 
 
 def sentence(c, lang):
     """What a picture says, in one sentence."""
     first = said(lang, *c["who"])
     a, b = c["text"]
-    return "%s: %s — %s %s; %s — %s %s." % ((facts.LABEL[ONE], first[0].lower() + first[1:]) + a + (said(lang, "from us", "от нас"),) + b)
+    return "%s: %s — %s %s; %s — %s%s %s." % (facts.LABEL[ONE], first[0].lower() + first[1:], a[0], a[1], said(lang, "from us", "от нас"), b[0], "," if c.get("comma") else "", b[1])
 
 
 # --- the picture ----------------------------------------------------------------------------------
 
-# the signs, 24 by 24: of the dark card in lines, of the bright one filled, its details in the colour of the ground
-SIGNS = {
-    "shield": ('<path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m12.6 5.5-2.7 5 3.7 2-2.4 5"/>',
-               '<path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/>', '<path d="m8.2 11.9 2.7 2.7 5-5.3" stroke-width="2.3"/>'),
-    "files": ('<path d="M8 6V3h8l4 4v11h-3"/><path d="M4 7h8l4 4v11H4z"/><path d="M7.5 14h5M7.5 17.5h5"/>',
-              '<path d="M5 2h9l5 5v15H5z"/>', '<path d="M8.5 12h7M8.5 16h7" stroke-width="1.8"/>'),
-    "weight": ('<path d="M7 9h10l3.5 12h-17z"/><circle cx="12" cy="5.8" r="2.8"/>', '<path d="M7.4 8.6h9.2L20 21.5H4z"/><path d="M12 1.8a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zm0 2.3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z" fill-rule="evenodd"/>', ""),
-    "watch": ('<circle cx="12" cy="13.6" r="8.2"/><path d="M9.4 2.2h5.2M12 2.2v3.2M12 13.6V9.2"/>', '<circle cx="12" cy="13.4" r="8.8"/><path d="M9 1.4h6v2.4h-1.6V5h-2.8V3.8H9z"/>', '<path d="M12 13.4V8.6M12 13.4l3 2" stroke-width="2"/>'),
-}
-DARK = {"who": "#f7dcde", "big": "#ff5963", "foot": "#f0b9bd", "sign": "#ff6b73", "word": "#ff5963"}
-# the foot stands on the deepest green: 4.5:1 and more there
-LIGHT = {"who": "#06461b", "big": "#04401a", "foot": "#053f19", "sign": "#06521f", "word": "#06461b"}
+PHI = (1 + 5 ** .5) / 2
+# the width: that of the page of a phone
+WIDTH = 358
+with open(os.path.join(ROOT, "tools", "glyphs.json"), encoding="utf-8") as _f:
+    GLYPHS = json.load(_f)
+EM, CAP = GLYPHS["em"], GLYPHS["cap"] / GLYPHS["em"]
 
 
-def scatter(n, w, h, rnd):
-    """n points over a card, spread evenly and not in rows."""
-    cols = int(math.sqrt(n * 1.42 * w / h)) + 1
-    step = w / cols
-    pts = [((c + .5 + rnd.uniform(-.28, .28)) * step, (r + .5 + rnd.uniform(-.28, .28)) * step) for r in range(int(h / step) + 1) for c in range(cols)]
-    pts = [p for p in pts if p[1] < h - 2]
-    rnd.shuffle(pts)
-    if len(pts) < n:
-        sys.exit("charts.py: %d dots do not fit a card" % n)
-    return pts[:n]
+def rgb(c):
+    return [int(c[i:i + 2], 16) for i in (1, 3, 5)]
 
 
-def card(x, w, h, better, side, c, lang):
-    """One card at x: its ground, the sign, whose it is, the number, its word, the foot."""
-    n, word = c["text"][side]
-    mid, ink, out = w / 2, LIGHT if better else DARK, []
-    out.append('<g transform="translate(%g 0)" clip-path="url(#card)">' % x)
-    if better:
-        out.append('<rect width="%g" height="%g" fill="url(#light)"/><rect width="%g" height="%g" fill="url(#shine)"/>' % (w, h, w, h))
+def contrast(a, b):
+    """The contrast of two colours as WCAG counts it; 4.5 is what small text needs."""
+    x = []
+    for c in (a, b):
+        v = [y / 255 / 12.92 if y <= 10 else ((y / 255 + .055) / 1.055) ** 2.4 for y in rgb(c)]
+        x.append(.2126 * v[0] + .7152 * v[1] + .0722 * v[2])
+    return (max(x) + .05) / (min(x) + .05)
+
+
+def soft(ground):
+    """The colour of the small words: 86 parts of the ink on the ground, or as many as the eye needs; one whole colour."""
+    for part in range(86, 101):
+        c = "#%02x%02x%02x" % tuple(round((part * a + (100 - part) * b) / 100) for a, b in zip(rgb(INK), rgb(ground)))
+        if contrast(c, ground) >= 4.5:
+            return c
+    sys.exit("charts.py: %s on %s cannot be read" % (INK, ground))
+
+
+def words(text, weight, size, x, y, ink, end=False, track=0):
+    """A text as outlines: its ink begins exactly at x, or ends there. The SVG, and the ink: left, right, top, bottom."""
+    g, k = GLYPHS[weight]["glyphs"], GLYPHS[weight]["kern"]
+    at, out, s = 0, [], size / EM
+    for i, c in enumerate(text):
+        if c not in g:
+            sys.exit("charts.py: no outline of %r (%s): tools/glyphs.py" % (c, weight))
+        at += k.get(text[i - 1] + c, 0) + track * EM if i else 0
+        if g[c][5]:
+            out.append('<path%s d="%s"/>' % (' transform="translate(%d)"' % round(at) if round(at) else "", g[c][5]))
+        at += g[c][0]
+    left, right = g[text[0]][1], at - g[text[-1]][0] + g[text[-1]][2]
+    x0 = x - (right if end else left) * s
+    return '<g fill="%s" transform="matrix(%.5f 0 0 %.5f %.2f %.2f)">%s</g>' % (ink, s, -s, x0, y, "".join(out)), (x0 + left * s, x0 + right * s, y - s * max(g[c][4] for c in text), y - s * min(g[c][3] for c in text))
+
+
+def block(name, c, lang):
+    # step[1] is the height of the block, step[4] that of the figures, step[5] the room on the left, step[6] on the right
+    step = [WIDTH / PHI ** i for i in range(9)]
+    w, h, figure, left, right, gap = WIDTH, step[1], step[4], step[5], step[6], step[6]
+    small, edge = step[6] * .74, step[8] / 1.6 / 2 * 2 ** .5
+    cap = small * CAP
+    who = (said(lang, *c["who"]), said(lang, "From us", "От нас"))
+    # the worse side first; the lines of the first from above, those of the second from below: whose it is, the number, what it counts
+    order = sorted((0, 1), key=lambda i: -c["v"][i])
+    base = ((left + cap, left + cap + gap + figure, left + cap + gap + figure + gap + cap), (h - left - cap - gap - figure - gap, h - left - cap - gap, h - left))
+    out, ink = [], []
+    for place, side in enumerate(order):
+        ground = SIDES[("worse", "better")[place]]
+        for text, y, weight, size, colour, track in ((who[side], base[place][0], "500", small, soft(ground), 0), (c["text"][side][0], base[place][1], "600", figure / CAP, INK, -.024),
+                                                     (c["text"][side][1], base[place][2], "500", small, soft(ground), 0)):
+            svg, at = words(text, weight, size, w - right if place else left, y, colour, end=bool(place), track=track)
+            out.append(svg)
+            ink.append((place,) + at)
+    # the middle of the cut is at the golden point of the width; a step to the left where the number below needs the room
+    for middle in (step[1], step[1] - step[6], step[1] - step[5]):
+        cut = lambda y: middle + h / 2 - y
+        if all(x1 + step[7] <= cut(bottom) - edge if place == 0 else x0 - step[7] >= cut(top) + edge for place, x0, x1, top, bottom in ink):
+            break
     else:
-        out.append('<rect width="%g" height="%g" fill="url(#dark)"/>' % (w, h))
-        if c.get("dots"):
-            rnd = random.Random(7)
-            dots = scatter(c["v"][side], w, h, rnd)
-            assert len(dots) == c["v"][side]
-            out.append('<g fill="#ff4d57" fill-opacity=".62">%s</g><rect width="%g" height="%g" fill="url(#veil)"/>' % (
-                "".join('<circle cx="%.1f" cy="%.1f" r="%.1f"/>' % (a, b, rnd.uniform(1.0, 2.1)) for a, b in dots), w, h))
-        out.append('<rect x=".75" y=".75" width="%g" height="%g" rx="13.3" fill="none" stroke="#6b1f28" stroke-width="1.5"/>' % (w - 1.5, h - 1.5))
-    lines, full, detail = SIGNS[c["sign"]]
-    out.append('<g transform="translate(%g 14) scale(1.15)" stroke-linecap="round" stroke-linejoin="round" %s</g>' % (mid - 13.8, (
-        'fill="%s">%s<g fill="none" stroke="#8ff7ae">%s</g>' % (ink["sign"], full, detail)) if better else 'fill="none" stroke="%s" stroke-width="1.9">%s' % (ink["sign"], lines)))
-    who = said(lang, *c["who"]) if side == 0 else said(lang, "From us", "От нас")
-    for y, s, size, weight, fill in ((63, who, 15.5, 600, "who"), (127, n, 66, 800, "big"), (152, word, 16, 600, "word"), (190, c["foot"][side], 14, 500, "foot")):
-        if s:
-            out.append('<text x="%g" y="%g" font-size="%g" font-weight="%d" fill="%s">%s</text>' % (mid, y, size, weight, ink[fill], html.escape(s, quote=False)))
-    return "".join(out) + "</g>"
-
-
-def cards(c, lang, narrow):
-    # as wide as the page, or as the page of a phone
-    w, h, gap = (358, 214, 10) if narrow else (840, 214, 16)
-    cw = (w - gap) / 2
-    v = c["v"]
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" text-anchor="middle" font-family="%s">\n<title>%s</title>\n<defs>'
-            '<clipPath id="card"><rect width="%g" height="%g" rx="14"/></clipPath>'
-            '<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f14"/><stop offset="1" stop-color="#0d0709"/></linearGradient>'
-            '<radialGradient id="veil" cx=".5" cy=".52" r=".62"><stop offset="0" stop-color="#14080a" stop-opacity=".94"/><stop offset=".62" stop-color="#14080a" stop-opacity=".7"/><stop offset="1" stop-color="#14080a" stop-opacity="0"/></radialGradient>'
-            '<linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff7ae"/><stop offset=".55" stop-color="#4be37c"/><stop offset="1" stop-color="#27c75c"/></linearGradient>'
-            '<radialGradient id="shine" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>\n%s\n%s\n</svg>\n'
-            % (w, h, w, h, html.escape(FONT, quote=True), html.escape(sentence(c, lang)), cw, h, card(0, cw, h, v[0] < v[1], 0, c, lang), card(cw + gap, cw, h, v[1] < v[0], 1, c, lang)))
+        sys.exit("charts.py: %s, %s: the words do not fit" % (name, lang))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%.2f" viewBox="0 0 %d %.2f" role="img">\n<title>%s</title>\n<path fill="%s" d="M0 0H%.2fL%.2f %.2fH0z"/>\n<path fill="%s" d="M%.2f 0H%dV%.2fH%.2fz"/>\n%s\n</svg>\n'
+            % (w, h, w, h, html.escape(sentence(c, lang), quote=False), SIDES["worse"], cut(0) - edge, cut(h) - edge, h, SIDES["better"], cut(0) + edge, w, h, cut(h) + edge, "\n".join(out)))
 
 
 def picture(name, lang, alt):
-    """The place of a picture in a page: the one for the width of who looks at it."""
-    f = "charts/%s-%s" % (name, lang)
-    return '<picture><source media="(max-width: 640px)" srcset="%s-narrow.svg"><img alt="%s" src="%s.svg"></picture>' % (f, html.escape(alt, quote=True), f)
+    """The place of a picture in a page: on a wide one its table stands beside it."""
+    return '<img align="left" alt="%s" src="charts/%s-%s.svg">' % (html.escape(alt, quote=True), name, lang)
+
+
+def css():
+    """The two colours for the figures of the tables of the site."""
+    for name, pair in FIGURES.items():
+        for c, page in zip(pair, PAGES):
+            if contrast(c, page) < 4.5:
+                sys.exit("charts.py: %s on %s cannot be read" % (c, page))
+    one = lambda i: ":root{%s}" % ";".join("--%s:%s" % (n, FIGURES[n][i]) for n in FIGURES)
+    return "%s\n@media (prefers-color-scheme:dark){%s}" % (one(0), one(1))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--css", action="store_true")
     ap.add_argument("--out", default=os.path.join(ROOT, "charts"))
     ap.add_argument("--name", action="append")
     a = ap.parse_args()
+    if a.css:
+        print(css())
+        return
     files, places = {}, {}
     home = os.path.abspath(a.out) == os.path.join(ROOT, "charts")
     for name, make in CHARTS:
@@ -225,8 +252,7 @@ def main():
                 print("%s: the two are the same within the noise: a sentence, no picture" % name)
                 continue
             places[(name, lang)] = picture(name, lang, sentence(c, lang))
-            for narrow in (False, True):
-                files[os.path.join(a.out, "%s-%s%s.svg" % (name, lang, "-narrow" if narrow else ""))] = cards(c, lang, narrow)
+            files[os.path.join(a.out, "%s-%s.svg" % (name, lang))] = block(name, c, lang)
     gone = [os.path.join(a.out, x) for x in sorted(os.listdir(a.out)) if x.endswith(".svg") and os.path.join(a.out, x) not in files] if home and not a.name and os.path.isdir(a.out) else []
     if home:
         for page, lang in (("README.md", "en"), ("README.ru.md", "ru")):

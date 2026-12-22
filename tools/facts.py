@@ -466,9 +466,10 @@ def claims():
         say(not any(r["package"].startswith("azsupport") for r in e if r["side"] == "azsupport" and r["kind"] != "program"), "our programs load the libraries of the system alone")
     if u:
         say(not any(r["side"] == "azsupport" and r["result"] == "done" for r in u), "our programs refuse every disguised file")
-    x = speed()["ubuntu-24.04"].get("x264-720p", {})
+    x = [d for d in speed().values() if d]
     if x:
-        say(abs(x["azsupport"]["wall"] / x["distribution"]["wall"] - 1) < .05, "H.264 takes the same time on both sides")
+        say(all(abs(d["x264-720p"]["azsupport"]["wall"] / d["x264-720p"]["distribution"]["wall"] - 1) < .05 for d in x), "H.264 takes the same time on both sides, on every system")
+        say(all(d["thumbs24"]["distribution"]["wall"] < d["thumbs24"]["azsupport"]["wall"] for d in x), "24 thumbnails: ours are slower on every system")
         w = {k: {i: v["azsupport"][i] / v["distribution"][i] for i in ("wall", "cpu", "rss") if v["distribution"].get(i)} for k, v in speed()["ubuntu-24.04"].items() if "none" not in v["distribution"]}
         say(w["thumbs24"]["wall"] > 1 and w["thumbs24"]["cpu"] > .95, "24 thumbnails: Ubuntu is faster, and ours take no less of the processor")
         say(w["photo-jpeg-1280"]["wall"] > 1 and w["photo-jpeg-1280"]["cpu"] < 1, "a large photo to JPEG: a longer wait with ours, less work for the processor")

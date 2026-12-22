@@ -16,10 +16,10 @@
 
 ## Сколько дыр в ffmpeg и ImageMagick
 
-Известных всем и ещё не закрытых, вместе с библиотеками программ. Ubuntu 24.04
+Известных всем и ещё не закрытых, вместе с&nbsp;библиотеками программ. Ubuntu&nbsp;24.04
 
 <!--chart:holes-->
-<picture><source media="(max-width: 640px)" srcset="charts/holes-ru-narrow.svg"><img alt="Ubuntu 24.04: из Ubuntu — 522 дыры; от нас — 53 дыры." src="charts/holes-ru.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: из Ubuntu — 522 дыры открыты; от нас — 53, остальные закрыты." src="charts/holes-ru.svg">
 <!--/chart-->
 
 <!--table:holes-->
@@ -30,7 +30,9 @@
 | Debian 13 | 410 | **56** |
 <!--/table-->
 
-Дыры самой системы не считаем: они одни и те же, откуда программы ни ставь.
+<br clear="left">
+
+Дыры самой системы не&nbsp;считаем: они одни и&nbsp;те&nbsp;же, откуда программы ни&nbsp;ставь.
 
 [Как считали](facts/README.ru.md#cve)
 
@@ -77,10 +79,10 @@ CVE <!--n:glibc_old-->2010–2019<!--/n--> годов, они открыты и 
 
 ## Сколько файлов библиотек тянется следом
 
-Библиотека — чужой код, которому программа отдаёт каждый присланный файл. Ubuntu 24.04
+Библиотека — чужой код, которому программа отдаёт каждый присланный файл. Ubuntu&nbsp;24.04
 
 <!--chart:libraries-->
-<picture><source media="(max-width: 640px)" srcset="charts/libraries-ru-narrow.svg"><img alt="Ubuntu 24.04: из Ubuntu — 367 файлов; от нас — 6 файлов." src="charts/libraries-ru.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: из Ubuntu — 367 файлов; от нас — 6 файлов." src="charts/libraries-ru.svg">
 <!--/chart-->
 
 <!--table:libraries-->
@@ -91,16 +93,18 @@ CVE <!--n:glibc_old-->2010–2019<!--/n--> годов, они открыты и 
 | Debian 13 | 379 | **6** |
 <!--/table-->
 
-Наши программы загружают только библиотеки самой системы, остальные — внутри них ([какие и каких версий](facts/inside.tsv)).
+<br clear="left">
+
+Наши программы загружают только библиотеки самой системы, остальные — внутри них ([какие и&nbsp;каких версий](facts/inside.tsv)).
 
 [Как считали](facts/README.ru.md#замеры)
 
 ## Сколько места займёт
 
-ffmpeg и ImageMagick со всем, что apt ставит следом. Ubuntu 24.04
+ffmpeg и&nbsp;ImageMagick со&nbsp;всем, что apt ставит следом. Ubuntu&nbsp;24.04
 
 <!--chart:space-->
-<picture><source media="(max-width: 640px)" srcset="charts/space-ru-narrow.svg"><img alt="Ubuntu 24.04: из Ubuntu — 822 МБ; от нас — 91 МБ." src="charts/space-ru.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: из Ubuntu — 822 МБ, 321 пакет; от нас — 91 МБ, 5 пакетов." src="charts/space-ru.svg">
 <!--/chart-->
 
 <!--table:space-->
@@ -111,27 +115,49 @@ ffmpeg и ImageMagick со всем, что apt ставит следом. Ubunt
 | Debian 13 | 813 МБ | **92 МБ** |
 <!--/table-->
 
+<br clear="left">
+
 [Как считали](facts/README.ru.md#замеры)
 
 ## Кто быстрее обработает фото и видео
 
-Одна и та же работа на одной машине, по очереди. Ubuntu 24.04
+Одна и&nbsp;та&nbsp;же работа на&nbsp;одной машине, по&nbsp;очереди. Ubuntu&nbsp;24.04
 
 ### Видео: 12 секунд в AV1, 720p
 
 <!--chart:video-->
-<picture><source media="(max-width: 640px)" srcset="charts/video-ru-narrow.svg"><img alt="Ubuntu 24.04: из Ubuntu — 12,3 секунды; от нас — 5,1 секунды." src="charts/video-ru.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: из Ubuntu — 12,3 секунды; от нас — 5,1 секунды." src="charts/video-ru.svg">
 <!--/chart-->
+
+<!--table:video-->
+|  | из системы | от нас |
+|---|--:|--:|
+| Ubuntu 22.04 | не умеет | **7,8 с** |
+| Debian 12 | 12,1 с | **4,9 с** |
+| Debian 13 | 13,7 с | **8,4 с** |
+<!--/table-->
+
+<br clear="left">
 
 В H.264 — одинаково, <!--n:x264_time-->6,9<!--/n--> секунды: кодер тот же.
 
 ### Фото: 24 превью в JPEG
 
 <!--chart:photo-->
-<picture><source media="(max-width: 640px)" srcset="charts/photo-ru-narrow.svg"><img alt="Ubuntu 24.04: из Ubuntu — 0,35 секунды; от нас — 0,84 секунды." src="charts/photo-ru.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: из Ubuntu — 348 миллисекунд; от нас — 838 миллисекунд." src="charts/photo-ru.svg">
 <!--/chart-->
 
-Тут быстрее Ubuntu: наш JPEG сжимается дольше, зато файл меньше.
+<!--table:photo-->
+|  | из системы | от нас |
+|---|--:|--:|
+| Ubuntu 22.04 | **500 мс** | 1 365 мс |
+| Debian 12 | **420 мс** | 902 мс |
+| Debian 13 | **669 мс** | 1 380 мс |
+<!--/table-->
+
+<br clear="left">
+
+Здесь мы медленнее: наш JPEG сжимается дольше, зато файл меньше.
 
 ### Другая работа и размер файлов
 
@@ -259,13 +285,23 @@ CVE List эту версию включает. «Возможно» — те, ч
 поисковый сервер, продолжением которого Manticore стал в 2017 году. Manticore Software даёт Manticore в своём
 репозитории apt и образом Docker; в Snap Store нет ни того, ни другого.
 
-Сколько места займёт линия 32 с колоночными библиотеками. Ubuntu 24.04
+Сколько места займёт линия&nbsp;32 с&nbsp;колоночными библиотеками. Ubuntu&nbsp;24.04
 
 <!--chart:manticore-->
-<picture><source media="(max-width: 640px)" srcset="charts/manticore-ru-narrow.svg"><img alt="Ubuntu 24.04: от авторов — 607 МБ; от нас — 383 МБ." src="charts/manticore-ru.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: от авторов — 607 МБ; от нас — 383 МБ." src="charts/manticore-ru.svg">
 <!--/chart-->
 
-Линия 14 с колоночными библиотеками: скачать <!--n:manticore14_down-->50–51<!--/n--> МБ, на диске <!--n:manticore14_disk-->327–335<!--/n--> МБ. На четырёх системах — [версии и размеры из apt](facts/manticore.tsv),
+<!--table:manticore-->
+|  | от авторов | от нас |
+|---|--:|--:|
+| Ubuntu 22.04 | 607 МБ | **380 МБ** |
+| Debian 12 | 607 МБ | **380 МБ** |
+| Debian 13 | 607 МБ | **391 МБ** |
+<!--/table-->
+
+<br clear="left">
+
+В пакетах авторов есть ещё Buddy и PHP для него, у нас их нет. Линия 14 с колоночными библиотеками: скачать <!--n:manticore14_down-->50–51<!--/n--> МБ, на диске <!--n:manticore14_disk-->327–335<!--/n--> МБ. На четырёх системах — [версии и размеры из apt](facts/manticore.tsv),
 [`readelf` каждой программы и библиотеки](facts/manticore-elf.tsv), [служба: права, логи, ядро](facts/manticore-service.tsv):
 
 | Что | Sphinx в Debian и Ubuntu | Manticore Software (repo.manticoresearch.com) | Здесь |

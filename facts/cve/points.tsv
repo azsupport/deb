@@ -6,6 +6,14 @@ azsupport ubuntu-22.04	azsupport-ubuntu22-amd64v3, built 2026-12-20 17:49 UTC fr
 azsupport ubuntu-24.04	azsupport-ubuntu24-amd64v3, built 2026-12-20 17:54 UTC from 085c7258be444b1bdd66b79ffa68d9ce9697d4ab
 azsupport debian-12	azsupport-debian12-amd64v3, built 2026-12-20 17:48 UTC from 085c7258be444b1bdd66b79ffa68d9ce9697d4ab
 azsupport debian-13	azsupport-debian13-amd64v3, built 2026-12-20 17:50 UTC from 085c7258be444b1bdd66b79ffa68d9ce9697d4ab
+azsupport-manticore32 ubuntu-22.04	Manticore Search 32.2.25, built 2026-12-19 08:10 UTC from d451bc62bed7605ba8e9e76df3dc961d0af5ff6e
+azsupport-manticore14 ubuntu-22.04	Manticore Search 14.7.6, built 2026-12-16 23:03 UTC from d22aad79013d3bcf13de2dcd5b72a5a412cd0ced
+azsupport-manticore32 ubuntu-24.04	Manticore Search 32.2.25, built 2026-12-19 08:04 UTC from d451bc62bed7605ba8e9e76df3dc961d0af5ff6e
+azsupport-manticore14 ubuntu-24.04	Manticore Search 14.7.6, built 2026-12-16 23:00 UTC from d22aad79013d3bcf13de2dcd5b72a5a412cd0ced
+azsupport-manticore32 debian-12	Manticore Search 32.2.25, built 2026-12-19 08:05 UTC from d451bc62bed7605ba8e9e76df3dc961d0af5ff6e
+azsupport-manticore14 debian-12	Manticore Search 14.7.6, built 2026-12-16 23:04 UTC from d22aad79013d3bcf13de2dcd5b72a5a412cd0ced
+azsupport-manticore32 debian-13	Manticore Search 32.2.25, built 2026-12-19 08:11 UTC from d451bc62bed7605ba8e9e76df3dc961d0af5ff6e
+azsupport-manticore14 debian-13	Manticore Search 14.7.6, built 2026-12-16 23:01 UTC from d22aad79013d3bcf13de2dcd5b72a5a412cd0ced
 component ffmpeg	9.1, 847 CVE known
 component imagemagick	7.1.2-38, 952 CVE known
 component libpng1.6	1.6.59, 30 CVE known

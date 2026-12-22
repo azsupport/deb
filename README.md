@@ -16,10 +16,10 @@ Every number below is counted by scripts from open tables: [the sources, the com
 
 ## How many holes in ffmpeg and ImageMagick
 
-Known to everybody and not closed yet, the libraries of the programs included. Ubuntu 24.04
+Known to everybody and not closed yet, the libraries of the programs included. Ubuntu&nbsp;24.04
 
 <!--chart:holes-->
-<picture><source media="(max-width: 640px)" srcset="charts/holes-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 522 holes; from us — 53 holes." src="charts/holes-en.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 522 holes are open; from us — 53, the rest are closed." src="charts/holes-en.svg">
 <!--/chart-->
 
 <!--table:holes-->
@@ -29,6 +29,8 @@ Known to everybody and not closed yet, the libraries of the programs included. U
 | Debian 12 | 715 | **57** |
 | Debian 13 | 410 | **56** |
 <!--/table-->
+
+<br clear="left">
 
 The holes of the system itself are not counted: they are the same wherever the programs come from.
 
@@ -77,10 +79,10 @@ one number is the same on all four systems:
 
 ## How many library files come along
 
-A library is other people's code, and every file sent in passes through it. Ubuntu 24.04
+A library is other people's code, and every file sent in passes through it. Ubuntu&nbsp;24.04
 
 <!--chart:libraries-->
-<picture><source media="(max-width: 640px)" srcset="charts/libraries-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 367 files; from us — 6 files." src="charts/libraries-en.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 367 files; from us — 6 files." src="charts/libraries-en.svg">
 <!--/chart-->
 
 <!--table:libraries-->
@@ -91,16 +93,18 @@ A library is other people's code, and every file sent in passes through it. Ubun
 | Debian 13 | 379 | **6** |
 <!--/table-->
 
+<br clear="left">
+
 Our programs load the libraries of the system itself alone, the others are inside them ([which, and what versions](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
 
 ## How much space it takes
 
-ffmpeg and ImageMagick with everything apt installs along with them. Ubuntu 24.04
+ffmpeg and ImageMagick with everything apt installs along with them. Ubuntu&nbsp;24.04
 
 <!--chart:space-->
-<picture><source media="(max-width: 640px)" srcset="charts/space-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 822 MB; from us — 91 MB." src="charts/space-en.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 822 MB, 321 packages; from us — 91 MB, 5 packages." src="charts/space-en.svg">
 <!--/chart-->
 
 <!--table:space-->
@@ -111,27 +115,49 @@ ffmpeg and ImageMagick with everything apt installs along with them. Ubuntu 24.0
 | Debian 13 | 813 MB | **92 MB** |
 <!--/table-->
 
+<br clear="left">
+
 [How it was counted](facts/README.md#the-measurements)
 
 ## Who is faster with photos and videos
 
-The same work on one machine, in turn. Ubuntu 24.04
+The same work on one machine, in turn. Ubuntu&nbsp;24.04
 
 ### Video: 12 seconds to AV1, 720p
 
 <!--chart:video-->
-<picture><source media="(max-width: 640px)" srcset="charts/video-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 12.3 seconds; from us — 5.1 seconds." src="charts/video-en.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 12.3 seconds; from us — 5.1 seconds." src="charts/video-en.svg">
 <!--/chart-->
+
+<!--table:video-->
+|  | from the system | from us |
+|---|--:|--:|
+| Ubuntu 22.04 | cannot | **7.8 s** |
+| Debian 12 | 12.1 s | **4.9 s** |
+| Debian 13 | 13.7 s | **8.4 s** |
+<!--/table-->
+
+<br clear="left">
 
 To H.264 it takes the same, <!--n:x264_time-->6.9<!--/n--> seconds: the encoder is the same.
 
 ### Photos: 24 thumbnails in JPEG
 
 <!--chart:photo-->
-<picture><source media="(max-width: 640px)" srcset="charts/photo-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 0.35 seconds; from us — 0.84 seconds." src="charts/photo-en.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 348 milliseconds; from us — 838 milliseconds." src="charts/photo-en.svg">
 <!--/chart-->
 
-Here Ubuntu is faster: our JPEG takes longer to compress, and its file is smaller.
+<!--table:photo-->
+|  | from the system | from us |
+|---|--:|--:|
+| Ubuntu 22.04 | **500 ms** | 1,365 ms |
+| Debian 12 | **420 ms** | 902 ms |
+| Debian 13 | **669 ms** | 1,380 ms |
+<!--/table-->
+
+<br clear="left">
+
+Here we are slower: our JPEG takes longer to compress, and its file is smaller.
 
 ### Other work, and the size of the files
 
@@ -259,13 +285,23 @@ Debian and Ubuntu ship no Manticore Search: only Sphinx 2.2.11 of 19.07.2016 (De
 search server that Manticore continued in 2017. Manticore Software gives Manticore in its own apt repository and as a
 Docker image; the Snap Store has neither.
 
-How much space the line 32 takes with its columnar libraries. Ubuntu 24.04
+How much space the line&nbsp;32 takes with its columnar libraries. Ubuntu&nbsp;24.04
 
 <!--chart:manticore-->
-<picture><source media="(max-width: 640px)" srcset="charts/manticore-en-narrow.svg"><img alt="Ubuntu 24.04: from its authors — 607 MB; from us — 383 MB." src="charts/manticore-en.svg"></picture>
+<img align="left" alt="Ubuntu 24.04: from its authors — 607 MB; from us — 383 MB." src="charts/manticore-en.svg">
 <!--/chart-->
 
-The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n--> MB to download, <!--n:manticore14_disk-->327–335<!--/n--> MB on the disk. On the four systems: [the versions and the sizes from apt](facts/manticore.tsv),
+<!--table:manticore-->
+|  | from its authors | from us |
+|---|--:|--:|
+| Ubuntu 22.04 | 607 MB | **380 MB** |
+| Debian 12 | 607 MB | **380 MB** |
+| Debian 13 | 607 MB | **391 MB** |
+<!--/table-->
+
+<br clear="left">
+
+The packages of its authors also hold Buddy and the PHP it runs on, ours do not. The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n--> MB to download, <!--n:manticore14_disk-->327–335<!--/n--> MB on the disk. On the four systems: [the versions and the sizes from apt](facts/manticore.tsv),
 [`readelf` of every program and library](facts/manticore-elf.tsv), [the service: rights, logs, kernel](facts/manticore-service.tsv):
 
 | What | Sphinx of Debian and Ubuntu | Manticore Software (repo.manticoresearch.com) | Here |

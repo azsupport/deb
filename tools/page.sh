@@ -20,6 +20,8 @@ else
     keyl="The key: <code>${KEY:-}</code> (${KEY_UID:-}). Built ${BUILT:-}:"
     miss="The README is not drawn: <a href=\"https://github.com/azsupport/deb/blob/main/README.md\">README.md</a>."
 fi
+# the two colours of the pictures, for the figures of the tables
+colours="$(python3 -I "$(dirname "$0")/charts.py" --css)" || exit 1
 mkdir -p "$(dirname "$html")" || exit 1
 if [ -n "${BODY:-}" ]; then
     cp "$BODY" "$w/body.html" || exit 1
@@ -52,8 +54,9 @@ n="$(grep -c 'class="anchor"' "$w/body2.html")"
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <style>
-:root{--ink:#1a1d21;--soft:#69717c;--paper:#fff;--line:#e6e9ed;--shade:#f5f6f8;--good:#0f7a4a}
-@media (prefers-color-scheme:dark){:root{--ink:#eef2f7;--soft:#969fad;--paper:#0d1117;--line:#262c36;--shade:#161b22;--good:#62d397}}
+:root{--ink:#1a1d21;--soft:#69717c;--paper:#fff;--line:#e6e9ed;--shade:#f5f6f8}
+@media (prefers-color-scheme:dark){:root{--ink:#eef2f7;--soft:#969fad;--paper:#0d1117;--line:#262c36;--shade:#161b22}}
+$colours
 *{box-sizing:border-box}
 body{font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);max-width:48rem;margin:2.5rem auto;padding:0 1rem;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-weight:600;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
@@ -69,7 +72,7 @@ table{display:block;width:max-content;max-width:100%;overflow:auto;border-collap
 th,td{padding:10px 24px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th:last-child,td:last-child{padding-right:0}tbody tr:last-child td{border-bottom:0}
 th{font-size:13px;font-weight:400;color:var(--soft);vertical-align:bottom;padding-bottom:7px}
-[align=right]{text-align:right}td[align=right]{font-weight:500;font-variant-numeric:tabular-nums}td[align=right] strong{font-weight:500;color:var(--good)}[align=right] code{white-space:nowrap}
+[align=right]{text-align:right}td[align=right]{font-weight:500;font-variant-numeric:tabular-nums}picture+table td[align=right]{color:var(--worse)}td[align=right] strong,picture+table td[align=right] strong{font-weight:500;color:var(--better)}[align=right] code{white-space:nowrap}
 /* under a question: the line above its picture, the table as wide as the picture, the line below; the two lines after the first */
 table:has(th[align=right]){display:table;width:100%}
 p:has(+picture),picture+p,picture+table+p,.markdown-heading+p:has(+.markdown-heading),

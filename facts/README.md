@@ -3,7 +3,7 @@
 **English** · [Русский](README.ru.md)
 
 Every number of [README.md](../README.md) comes from the tables of this directory; scripts of this repository make the tables, the
-charts and the numbers of the page. Nothing here is typed by hand but the words that say what a CVE is and why it does not apply.
+pictures and the numbers of the page. Nothing here is typed by hand but the words that say what a CVE is and why it does not apply.
 
 ## Repeat it
 
@@ -13,7 +13,7 @@ charts and the numbers of the page. Nothing here is typed by hand but the words 
 | Those of Ubuntu | `python3 -I tools/check-cve.py ubuntu-24.04` holds each line against the record of [Canonical](https://github.com/canonical/ubuntu-security-notices) it is from |
 | What is installed, loaded, read and refused; the services; the versions | the workflow [measure.yml](../.github/workflows/measure.yml) (`parts=facts`) in clean containers of the four systems, on machines of GitHub; the scripts are in [tools/measure](../tools/measure/), then `python3 -I tools/facts.py take <run>` |
 | Speed, memory and the size at the same quality | the same workflow, `parts=speed` and `parts=encode`: [the results and the commands](speed.md) |
-| The charts and the numbers of the page | `python3 -I tools/charts.py`, `python3 -I tools/tables.py`; with `--check` they say whether the page is as the tables are |
+| The pictures and the numbers of the page | `python3 -I tools/charts.py`, `python3 -I tools/tables.py`; with `--check` they say whether the page is as the tables are |
 
 When and on what: [systems.tsv](systems.tsv) (the image, the processor, the versions and the run of each part of each system),
 [cve/points.tsv](cve/points.tsv) (the day and the exact state of the data the CVEs were counted from, and the builds of our packages).
@@ -32,6 +32,10 @@ the distribution as they are; what is inside the programs by the tracker of Debi
 A CVE is closed there only by a reason that stands in the table with its proof: the version has the fix, a patch of ours, or the code is not
 in this build. One that nobody has looked at yet counts as open.
 
+The first picture of the page and the table under it count without glibc, the library of the system that both sides load: the same file with the
+same open CVEs, [one by one](cve/glibc.md). "The rest are closed" stands there only as long as every known CVE of what our packages hold or bring has
+its line and its reason in [cve/azsupport.tsv](cve/azsupport.tsv).
+
 | Table | What it has |
 |---|---|
 | [cve/ubuntu-22.04.tsv](cve/ubuntu-22.04.tsv), [ubuntu-24.04](cve/ubuntu-24.04.tsv), [debian-12](cve/debian-12.tsv), [debian-13](cve/debian-13.tsv) | the CVEs of the distribution: the program, the source package, its version, the state, the version of Pro with the fix, the mark (the priority of Ubuntu; `unimportant`, `ignored`, `postponed`, `no-dsa` of Debian), the page of the CVE, the notice |
@@ -41,6 +45,10 @@ in this build. One that nobody has looked at yet counts as open.
 | [cve/extra.tsv](cve/extra.tsv) | the cross-check: what the tracker of a distribution does not count, and the data of others find in the same version. In no count |
 
 ## The measurements
+
+The library files of the page are the lines of [elf.tsv](elf.tsv): every library and every module that `ffmpeg` and ImageMagick load, once. The
+space is that of [install.tsv](install.tsv): the `Installed-Size` of everything that `apt-get install` of the two brings to a clean system, with the
+packages it recommends, as apt does it by default.
 
 | Table | What it has |
 |---|---|
@@ -56,10 +64,10 @@ in this build. One that nobody has looked at yet counts as open.
 | [inside.tsv](inside.tsv) | the libraries inside our programs: version, file of the release, SHA-256 |
 | [manticore.tsv](manticore.tsv), [manticore-elf.tsv](manticore-elf.tsv), [manticore-service.tsv](manticore-service.tsv), [manticore-image.tsv](manticore-image.tsv) | the packages of Manticore Search: sizes, `readelf`, the service as it is installed, the Docker image |
 
-## The charts elsewhere
+## The pictures on another page
 
-`python3 -I tools/charts.py --palette azsupport --out <directory>` draws the same charts from the same tables in the colours of azsupport.com, wide
-and for a phone, light and dark, in English and Russian; `python3 -I tools/facts.py numbers` gives every number of the page as
-`key<TAB>English<TAB>Russian`. A page anywhere can take both and stays right when the tables change.
+`python3 -I tools/charts.py --out <directory>` draws the same pictures from the same tables: for a wide page and for a phone (`-narrow`), in
+English and Russian, one file for a light page and for a dark one; `python3 -I tools/facts.py numbers` gives every number of the page as a line
+`key<TAB>English<TAB>Russian`. Another page takes both and stays true when the tables change.
 
 © [aZsupport.com](https://azsupport.com)
