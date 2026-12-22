@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """elf.py <loads.tsv> <elf.tsv> <calls.tsv>: the libraries that ffmpeg and ImageMagick load, those of the distribution and
 ours, and what readelf says of each file.
 

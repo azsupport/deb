@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """encode.py <inputs> <directory>: the files whose size at the same quality is compared: every photo of the Kodak suite as
 JPEG, WebP and AVIF by ImageMagick, and the three clips as H.264 and AV1 by ffmpeg, over the qualities a site uses, by the
 programs of the distribution and by ours. score.py measures their quality afterwards, all of them on one machine with one

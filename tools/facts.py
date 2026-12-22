@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """facts.py - the tables of facts/ and the numbers of the pages (README.md, README.ru.md, charts/) counted from them.
 
   python3 -I tools/facts.py take <run of measure.yml> [...]   the results of a run into facts/, from the logs of its jobs
@@ -218,6 +218,13 @@ def files():
 def inside():
     """How many libraries are built into our ffmpeg and ImageMagick."""
     return len({r["name"] for r in table("inside") if not r["program"].startswith("manticore")} - {"ffmpeg", "imagemagick"})
+
+
+def brand(form):
+    """A line of our copyright, by its form in tools/azbsd-brand.mk, the one place of our names (DEB: that of the .deb)."""
+    with open(os.path.join(ROOT, "tools/azbsd-brand.mk"), encoding="utf-8") as f:
+        v = dict(re.findall(r"^([A-Z][A-Z0-9_]*)=[ \t]*(.*)$", f.read(), re.M))
+    return re.sub(r"\{([A-Z]+)\}", lambda m: v["CR_LICENSE" if m[1] == "LICENSE" else "DEB_" + m[1]], v[form])
 
 
 def from_system():

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 # manticore-service.sh <manticore-service.tsv> - what the packages of Manticore Search set up on a server: the rotation of the
 # logs, the config and its rights, the directories, the user, the setting of the kernel; the package of Manticore Software
 # first, removed again, then azsupport-manticore32. As root in the container of system.sh, after manticore.py (which adds the

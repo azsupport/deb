@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """glyphs.py <directory with InterDisplay-Medium.otf and InterDisplay-SemiBold.otf> - tools/glyphs.json, the outlines of the
 letters that tools/charts.py writes the words of the pictures with: a picture shows the same type to everybody, with the font on
 the machine or without it, and needs no font of anybody.

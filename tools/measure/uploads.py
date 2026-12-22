@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """uploads.py <uploads.tsv>: what the programs of the distribution and ours do with files that are not what their name says,
 as a site gets them from strangers. Every file is harmless and all of it stays on this machine: the "secret" is a file made
 here, the "internal server" a web server of this script on 127.0.0.1. The programs run as they are installed, with the

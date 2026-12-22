@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """score.py <inputs> <directory of the encoded files of every system> <directory>: the quality of every file of encode.py
 against its original, on one machine, with one decoder for each format.
 

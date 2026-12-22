@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """charts.py - the pictures of the pages, drawn from the tables of facts/ (tools/facts.py): one question, two numbers, whose each
 is and what it counts in words. One block cut at 45 degrees: the worse side stands in red above on the left, the better one in
 blue below on the right, whichever of the two it is; every size and distance is a step of the golden ratio from the width.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """tables.py - the tables and the numbers of the pages that come from facts/ (tools/facts.py): in README.md and README.ru.md
 the text from <!--table:NAME--> to <!--/table-->, and every number between <!--n:KEY--> and <!--/n--> whose key
 tools/facts.py knows (its command numbers); a number of another key stays as it is. And facts/speed.md and speed.ru.md, the
@@ -379,7 +379,7 @@ def speed_page(lang):
     for task in dict.fromkeys(k for s in S for k in sp[s]):
         o.append(next(sp[s][task]["azsupport"]["command"] for s in S if "command" in sp[s][task].get("azsupport", {})))
     o += ["```", "", t("The other side is the same with `/usr/bin`. Every round: [speed.tsv](speed.tsv); every file and its quality: [images.tsv](images.tsv), [videos.tsv](videos.tsv); the pictures and the videos: [inputs.tsv](inputs.tsv).",
-                      "Другая сторона — то же с `/usr/bin`. Каждый запуск — [speed.tsv](speed.tsv); каждый файл и его качество — [images.tsv](images.tsv), [videos.tsv](videos.tsv); картинки и ролики — [inputs.tsv](inputs.tsv)."), "", "© [aZsupport.com](https://azsupport.com)"]
+                      "Другая сторона — то же с `/usr/bin`. Каждый запуск — [speed.tsv](speed.tsv); каждый файл и его качество — [images.tsv](images.tsv), [videos.tsv](videos.tsv); картинки и ролики — [inputs.tsv](inputs.tsv)."), "", facts.brand("CR_FOOT")]
     return "\n".join(o) + "\n"
 
 

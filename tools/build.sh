@@ -35,6 +35,7 @@
 # the site made: the check of apt.yml at the address), new=<suite>/<level>/<package>=<version>...
 # (the versions built into the site: that check compares what apt takes with them).
 # Exit status: 0 done, 1 failed (nothing to publish then).
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 
 set -u
 site="${1:?usage: sh tools/build.sh <site directory>}"

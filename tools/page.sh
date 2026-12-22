@@ -1,8 +1,8 @@
 #!/bin/sh
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 # tools/page.sh <README> <output> <en|ru> - a page of https://deb.azsupport.dev from README.md or README.ru.md: drawn by the
 # markdown API of GitHub in its mode markdown, as it draws a README (the mode gfm of the comments makes every line break of the
-# text a <br>: 04.12.2026; GH_TOKEN of the run), with the copyright of aZsupport.com, the key and the builds of the site. The
+# text a <br>: 04.12.2026; GH_TOKEN of the run), with our copyright, the key and the builds of the site. The
 # charts of the page are charts/ of this repository, which tools/build.sh copies to /charts/ of the site; the page is light or
 # dark as its reader has it, and so are they. A README that cannot be drawn leaves a short page with a link to it.
 #
@@ -11,12 +11,15 @@
 set -u
 md="${1:?usage: sh tools/page.sh <README> <output> <en|ru>}" html="${2:?}" lang="${3:?}"
 w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/page.XXXXXX")" || exit 1
+# our name in the footer: tools/azbsd-brand.mk, a copy of the file of azsupport/ports, the one place of our names (DEB: that
+# of the .deb and of this repository)
+copyright="$(sh "$(dirname "$0")/azbsd-brand.sh" DEB CR_FOOT_HTML)" || exit 1
 if [ "$lang" = ru ]; then
-    foot="© <a href=\"https://azsupport.com\">aZsupport.com</a> — аренда, настройка и администрирование выделенных веб-серверов на FreeBSD и Linux с 2004 года."
+    foot="$copyright — аренда, настройка и администрирование выделенных веб-серверов на FreeBSD и Linux с 2004 года."
     keyl="Ключ: <code>${KEY:-}</code> (${KEY_UID:-}). Собрано ${BUILT:-}:"
     miss="README не отрисован: <a href=\"https://github.com/azsupport/deb/blob/main/README.ru.md\">README.ru.md</a>."
 else
-    foot="© <a href=\"https://azsupport.com\">aZsupport.com</a>: lease, setup and administration of FreeBSD and Linux dedicated web servers since 2004."
+    foot="$copyright: lease, setup and administration of FreeBSD and Linux dedicated web servers since 2004."
     keyl="The key: <code>${KEY:-}</code> (${KEY_UID:-}). Built ${BUILT:-}:"
     miss="The README is not drawn: <a href=\"https://github.com/azsupport/deb/blob/main/README.md\">README.md</a>."
 fi

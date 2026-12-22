@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """playback.py <playback.tsv>: what "ffmpeg -i <upload> -c:v libx264 out.mp4" makes of videos that phones, cameras and
 screen recorders give, by the ffmpeg of the distribution and by ours: the profile of H.264, the format of the pixels and
 their range. Phones, browsers and Safari play H.264 in 8 bits 4:2:0 up to the profile High.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """inputs.py <directory>: the pictures and the videos of the measurements, the same for every system.
 
   kodak/01.png ... 24.png  the 24 photos of the Kodak Lossless True Color Image Suite (768x512, 512x768), from a copy on

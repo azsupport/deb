@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 # system.sh <facts|speed|encode> <inputs> <results> - the measurements on one system: Ubuntu 24.04 or 22.04, Debian 13 or 12,
 # as root in a clean container of it, with every update of its archive (docker run --rm -v ... ubuntu:24.04 sh
 # tools/measure/system.sh facts /in /out). Our packages come from https://deb.azsupport.dev by the lines of the README, those

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """check-cve.py - the lists of the open CVE of the distributions (facts/cve/) held against their public sources, by anyone:
 
   python3 -I tools/check-cve.py debian-12 [--json FILE]    (or debian-13)

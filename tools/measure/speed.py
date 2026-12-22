@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """speed.py <inputs> <speed.tsv>: the same work by the programs of the distribution and by ours, on one machine, one after
 the other: the time, the processor time, the memory, the size of the result.
 

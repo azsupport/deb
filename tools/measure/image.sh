@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 # image.sh <image.tsv> - the image of Manticore Software on Docker Hub, manticoresearch/manticore:latest: its day, its size,
 # the system and the package inside, and what readelf says of its searchd. On a machine with docker and binutils.
 set -u

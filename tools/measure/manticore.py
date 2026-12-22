@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) aZsupport.com, https://azsupport.com (BSD-2-Clause)
+# Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """manticore.py <results>: the packages of Manticore Search that a server of this system can take: sphinxsearch of the
 distribution, manticore of Manticore Software (repo.manticoresearch.com) and ours; nothing of them is installed or run.
 
