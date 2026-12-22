@@ -122,7 +122,7 @@ The same photos in JPEG at one quality: with no original beside them the loss is
 <!--table:photo-->
 <!--/table-->
 
-A photo is compressed once and downloaded every time the page is opened.
+A photo is compressed once and downloaded by every visitor.
 
 <br clear="left">
 
@@ -156,7 +156,7 @@ The same command on one machine, in turn. Ubuntu&nbsp;24.04
 <!--/table-->
 
 WebP, AVIF and H.264: the time and the file at the same quality, as above. Ubuntu 24.04 opens HEIC with the package `libheif-plugin-libde265` alone, which does
-not come with ImageMagick: measured with it. Every WebP is compressed at quality 75 there, whatever `-quality` says.
+not come with ImageMagick: measured with it. Whatever `-quality` says, every WebP is compressed at quality 75 there.
 
 Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->?<!--/n--> less work for the processor. AVIF is encoded by SVT-AV1
 with us: sooner, but the file is larger.

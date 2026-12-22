@@ -164,7 +164,7 @@ def elsewhere(lang):
     rest = [s for s in FOUR if s != charts.ONE and {"distribution", "azsupport"} <= set(q[s].get("av1", {}))]
     if not rest or charts.ONE not in q:
         return None
-    pair = lambda s: "%s → %s" % tuple(charts.number(q[s]["av1"][side][1] / 1000, lang, 1) for side in ("distribution", "azsupport")) + said(lang, "\u00a0s", "\u00a0с")
+    pair = lambda s: "%s\u00a0→\u00a0%s" % tuple(charts.number(q[s]["av1"][side][1] / 1000, lang, 1) for side in ("distribution", "azsupport")) + said(lang, "\u00a0s", "\u00a0с")
     aom = [s for s in rest if q[s]["av1"]["encoder"] == "aom"]
     out = said(lang, "On the other systems, theirs → ours: ", "На других системах, из\u00a0системы → от\u00a0нас: ") + ", ".join("%s\u00a0— %s" % (LABEL[s], pair(s)) for s in rest) + "."
     if aom:
@@ -331,11 +331,10 @@ def debian(lang):
         ("[ffmpeg](https://tracker.debian.org/pkg/ffmpeg)", lambda s: package(lang, s, "ffmpeg")),
         ("[ImageMagick](https://tracker.debian.org/pkg/imagemagick)", lambda s: package(lang, s, "imagemagick")),
         (said(lang, "Open CVEs, by the marks of Debian: none yet", "Открытые CVE, по пометкам Debian: пометки ещё нет"), mark("")),
-        (said(lang, "\u2014 `no-dsa`: too minor for an advisory of its own", "— `no-dsa`: слишком мелкая для своего бюллетеня"), mark("no-dsa")),
-        (said(lang, "\u2014 `postponed`: to be fixed together with something more important", "— `postponed`: исправят вместе с чем-то более важным"), mark("postponed")),
+        ("\u2014 `no-dsa`", mark("no-dsa")), ("\u2014 `postponed`", mark("postponed")),
         (said(lang, "\u2014 `ignored`: will not be fixed in this release", "— `ignored`: исправлять в этом выпуске не будут"), mark("ignored")),
         (years(lang), lambda s: oldest(parts(s)[0])),
-        (said(lang, "Beyond this count: `unimportant`, by the judgement of Debian the built packages are not affected", "Сверх этого счёта: `unimportant`, по оценке Debian, на собранные пакеты не влияет"), mark("unimportant")),
+        (said(lang, "Beyond this count: `unimportant`, those that by the judgement of Debian do not affect the built packages", "Сверх этого счёта: `unimportant`, те, что по оценке Debian не влияют на собранные пакеты"), mark("unimportant")),
         (said(lang, "Beyond this count: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
               "Сверх этого счёта: трекер Debian их не считает, а по данным Ubuntu или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])
 
