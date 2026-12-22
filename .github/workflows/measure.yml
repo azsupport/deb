@@ -1,0 +1,154 @@
+name: measure
+
+# The measurements of the page of deb.azsupport.dev (facts/, charts/): the packages of Ubuntu 24.04 and 22.04 and of Debian
+# 13 and 12 against ours, on machines of GitHub, each system in a clean container of it (tools/measure/). Nothing is
+# published: every job prints its results into its log, packed (tar.xz, base64) between two lines, and keeps them as an
+# artifact; tools/facts.py takes them from there into facts/.
+#
+#   inputs  the pictures and the videos, the same for every system (inputs.py)
+#   facts   what apt installs, the libraries and what readelf says of them, formats, uploads, the packages of Manticore
+#   speed   the same work by the two sides, in turn, on one machine
+#   encode  the files whose size at the same quality is compared
+#   score   their quality, all of them on one machine with one decoder
+
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'What to measure: all, or some of facts, speed, encode (with score), separated by commas'
+        required: false
+        default: 'all'
+  push:
+    branches: [deb-page-261222]
+    paths: ['tools/measure/**', '.github/workflows/measure.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: measure-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  inputs:
+    if: github.event_name == 'push' || inputs.parts != 'facts'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: The pictures and the videos
+        run: |
+          mkdir -p in
+          docker run --rm -v "$PWD:/w:ro" -v "$PWD/in:/in" ubuntu:24.04 sh -c '
+            export DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1
+            apt-get update -q > /dev/null && apt-get install -y -q --no-install-recommends python3 ca-certificates ffmpeg imagemagick libheif-examples libheif-plugin-x265 > /dev/null &&
+            python3 -I /w/tools/measure/inputs.py /in'
+          sudo chown -R "$(id -u):$(id -g)" in
+          ls -l in in/kodak | head -n 40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inputs
+          path: in
+          compression-level: 0
+          retention-days: 14
+      - name: The results, for the log
+        run: |
+          echo "-----BEGIN RESULTS inputs-----"
+          tar -C in -cJf - inputs.tsv | base64 -w 180
+          echo "-----END RESULTS-----"
+
+  system:
+    needs: inputs
+    if: ${{ always() && needs.inputs.result != 'failure' && needs.inputs.result != 'cancelled' }}
+    name: ${{ matrix.part }} (${{ matrix.image }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['ubuntu:24.04', 'ubuntu:22.04', 'debian:13', 'debian:12']
+        part: [facts, speed, encode]
+    env:
+      PART: ${{ matrix.part }}
+      IMAGE: ${{ matrix.image }}
+      ASKED: ${{ github.event_name == 'push' && 'all' || inputs.parts }}
+    steps:
+      - name: Asked for
+        id: ask
+        run: |
+          case ",$ASKED," in *",all,"*|*",$PART,"*) echo "yes=1" >> "$GITHUB_OUTPUT" ;; *) echo "$PART: not asked for ($ASKED)" ;; esac
+          echo "name=$PART-$(echo "$IMAGE" | tr -d ':.' | sed 's/ubuntu\([0-9][0-9]\)04/ubuntu\1/')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        if: steps.ask.outputs.yes
+      - uses: actions/download-artifact@v5
+        if: steps.ask.outputs.yes && matrix.part != 'facts'
+        with:
+          name: inputs
+          path: in
+      - name: Measure
+        if: steps.ask.outputs.yes
+        run: |
+          mkdir -p in out
+          docker pull -q "$IMAGE"
+          docker run --rm -e "IMAGE=$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE")" -e RUN_URL \
+            -v "$PWD:/w:ro" -v "$PWD/in:/in:ro" -v "$PWD/out:/out" "$IMAGE" sh /w/tools/measure/system.sh "$PART" /in /out
+      - name: The results, for the log
+        if: always() && steps.ask.outputs.yes
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" out
+          echo "-----BEGIN RESULTS ${{ steps.ask.outputs.name }}-----"
+          tar -C out --exclude=./files -cJf - . | base64 -w 180
+          echo "-----END RESULTS-----"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.ask.outputs.yes
+        with:
+          name: ${{ steps.ask.outputs.name }}
+          path: out
+          compression-level: 0
+          retention-days: 14
+
+  score:
+    needs: system
+    if: ${{ always() && needs.inputs.result != 'failure' && (github.event_name == 'push' || inputs.parts == 'all' || contains(inputs.parts, 'encode')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      # the program of Netflix for the quality of videos, static, with its models inside
+      VMAF_URL: https://github.com/Netflix/vmaf/releases/download/v3.0.0/vmaf
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: inputs
+          path: in
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: encode-*
+          path: enc
+      - name: Score
+        run: |
+          mkdir -p out bin
+          for d in enc/encode-*; do [ -d "$d" ] && mv "$d" "enc/${d##*/encode-}"; done
+          curl -fsSL --retry 5 -o bin/vmaf "$VMAF_URL" && chmod 755 bin/vmaf && sha256sum bin/vmaf
+          docker run --rm -e VMAF=/w/bin/vmaf -v "$PWD:/w:ro" -v "$PWD/in:/in:ro" -v "$PWD/enc:/enc:ro" -v "$PWD/out:/out" debian:13 sh -c '
+            export DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1
+            apt-get update -q > /dev/null && apt-get install -y -q --no-install-recommends python3 ffmpeg imagemagick libjxl-devtools libjpeg-turbo-progs webp libavif-bin > /dev/null &&
+            command -v ssimulacra2 djpeg dwebp avifdec && /w/bin/vmaf --version;
+            { printf "key\tvalue\n"; for p in libjxl-devtools libjpeg-turbo-progs webp libavif-bin ffmpeg imagemagick; do printf "package %s\t%s\n" "$p" "$(dpkg-query -W -f "\${Version}" "$p")"; done; printf "vmaf\t%s\n" "$(/w/bin/vmaf --version 2>&1 | head -n 1)"; } > /out/system.tsv
+            python3 -I /w/tools/measure/score.py /in /enc /out'
+      - name: The results, for the log
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" out
+          echo "-----BEGIN RESULTS score-----"
+          tar -C out -cJf - . | base64 -w 180
+          echo "-----END RESULTS-----"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: score
+          path: out
+          retention-days: 14
