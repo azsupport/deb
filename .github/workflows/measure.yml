@@ -10,12 +10,14 @@ name: measure
 #   speed   the same work by the two sides, in turn, on one machine
 #   encode  the files whose size at the same quality is compared
 #   score   their quality, all of them on one machine with one decoder
+#   page    apart from the rest (parts: page): the pages of the site as tools/page.sh makes them from this branch, printed the
+#           same way: a look at a change before it is in main
 
 on:
   workflow_dispatch:
     inputs:
       parts:
-        description: 'What to measure: all, or some of facts, speed, encode (with score), separated by commas'
+        description: 'What to measure: all, or some of facts, speed, encode (with score), separated by commas; or page'
         required: false
         default: 'all'
 
@@ -30,8 +32,23 @@ env:
   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
 jobs:
+  page:
+    if: inputs.parts == 'page'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: The pages of the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sh tools/page.sh README.md site/index.html en && sh tools/page.sh README.ru.md site/ru/index.html ru
+          echo "-----BEGIN RESULTS page-----"
+          tar -C site -cJf - . | base64 -w 180
+          echo "-----END RESULTS-----"
+
   inputs:
-    if: inputs.parts != 'facts'
+    if: inputs.parts != 'facts' && inputs.parts != 'page'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -59,7 +76,7 @@ jobs:
 
   system:
     needs: inputs
-    if: ${{ always() && needs.inputs.result != 'failure' && needs.inputs.result != 'cancelled' }}
+    if: ${{ always() && inputs.parts != 'page' && needs.inputs.result != 'failure' && needs.inputs.result != 'cancelled' }}
     name: ${{ matrix.part }} (${{ matrix.image }})
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -114,7 +131,7 @@ jobs:
 
   score:
     needs: system
-    if: ${{ always() && needs.system.result != 'cancelled' && (inputs.parts == 'all' || contains(inputs.parts, 'encode')) }}
+    if: ${{ always() && inputs.parts != 'page' && needs.system.result != 'cancelled' && (inputs.parts == 'all' || contains(inputs.parts, 'encode')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:

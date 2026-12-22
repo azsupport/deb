@@ -22,6 +22,9 @@ IMAGES = {"jpg": (40, 50, 60, 65, 70, 75, 80, 85, 90, 95), "webp": (40, 50, 60, 
 CLIPS = ("pedestrian_area", "tractor", "crowd_run")
 X264 = (18, 21, 24, 27, 30, 33)
 AV1 = (20, 27, 34, 41, 48, 55)
+# the presets of SVT-AV1: 8 is that of the comparison; a preset of a newer SVT-AV1 is a faster one, so ours also takes the two
+# slower ones: what it gives in the time the distribution takes
+PRESETS = {"distribution": ("8",), "azsupport": ("8", "7", "6")}
 
 
 def main():
@@ -69,7 +72,7 @@ def main():
     out.write("side\tclip\tcodec\tsettings\tbytes\tsha256\twall_ms\tcpu_ms\n")
     for side, ff in speed.FF.items():
         enc = speed.encoders(ff)
-        for codec, crfs, opt in (("h264", X264, ["-c:v", "libx264", "-preset", "medium"]), ("av1", AV1, ["-c:v", "libsvtav1", "-preset", "8"])):
+        for codec, crfs, opt in [("h264", X264, ["-c:v", "libx264", "-preset", "medium"])] + [("av1", AV1, ["-c:v", "libsvtav1", "-preset", p]) for p in PRESETS[side]]:
             if opt[1] not in enc:
                 print("%s: ffmpeg has no %s" % (side, opt[1]), flush=True)
                 continue
@@ -81,7 +84,7 @@ def main():
                         sys.exit("%s: %s crf %d of %s fails" % (side, codec, crf, clip))
                     n, h = keep(o, "mp4")
                     out.write("%s\t%s\t%s\t%s\t%d\t%s\t%.1f\t%.1f\n" % (side, clip, codec, " ".join(opt[2:] + ["-crf", str(crf)]), n, h, t[0], t[1]))
-            print("%s %s: done" % (side, codec), flush=True)
+            print("%s %s: done" % (side, " ".join([codec] + opt[2:])), flush=True)
     out.close()
     shutil.rmtree(w)
 
