@@ -101,6 +101,8 @@ Photos: the 24 of the Kodak suite, each encoded at ten or eleven qualities; the 
 | AV1, ours at `-preset 7`, the distribution at 8 | no encoder → 6.5 MB | 5.9 MB → 6.5 MB (+11%; the time ×0.57) | 5.9 MB → 6.5 MB (+11%; the time ×0.61) | 6.4 MB → 6.5 MB (+2%; the time ×0.83) |
 | AV1, ours at `-preset 6`, the distribution at 8 | no encoder → 6.0 MB | 5.9 MB → 6.0 MB (+2%; the time ×0.65) | 5.9 MB → 6.0 MB (+2%; the time ×0.69) | 6.4 MB → 6.0 MB (-5%; the time ×0.99) |
 
+Encoded and compared by [51123444837](https://github.com/azsupport/deb/actions/runs/51123444837) of 22.12.2026, the two sides in turn on one machine for each system; the times are those of all the files of a row together.
+
 The encoders of the distribution: Ubuntu 22.04 — libx264-163 0.163.3060, libaom3 3.3.0, libwebp7 1.2.2, libjpeg-turbo8 2.1.2; Ubuntu 24.04 — libx264-164 0.164.3108, libsvtav1enc1d1 1.7.0, libaom3 3.8.2, libwebp7 1.3.2, libjpeg-turbo8 2.1.5; Debian 12 — libx264-164 0.164.3095, libsvtav1enc1 1.4.1, libaom3 3.6.0, libwebp7 1.2.4, libjpeg62-turbo 2.1.5; Debian 13 — libx264-164 0.164.3108, libsvtav1enc2 2.3.0, libaom3 3.12.1, libwebp7 1.5.0, libjpeg62-turbo 2.1.5.
 
 Ours: x264, SVT-AV1 (video and AVIF), libwebp and mozjpeg of [inside.tsv](inside.tsv), the same on every system.

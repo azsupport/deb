@@ -65,10 +65,11 @@ team keeps it until 30.06.2028 ([the announcement of Debian](https://www.debian.
 
 ### What else is open with us
 
-The other libraries are inside the programs and are renewed with the package. How much is open in each, and whether it could be built in;
-one number is the same on all four systems:
+The other libraries are inside the programs and are renewed with the package.
 
 <!--table:left-->
+How much is open in each, and whether it could be built in; one number is the same on all four systems:
+
 | Library | Open | Could it be built in? |
 |---|---|---|
 | the C++ library (GCC) | Ubuntu 22.04 — 1, 24.04 — 5, Debian — 7 | yes: the C++ library, used by ImageMagick alone; inside the program from the next build on |

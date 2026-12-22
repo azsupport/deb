@@ -106,9 +106,12 @@ def left(lang):
     """What is open in our packages besides glibc, a line per library, and whether it could be built in."""
     rows = [r for r in facts.table("cve/left") if r["library"] != "glibc"]
     if not rows:
-        return None
+        return said(lang, "Nothing is open in them now: every known CVE of theirs is closed, [with the reason of each](facts/cve/azsupport.tsv).",
+                    "Сейчас в них ничего не открыто: каждая их известная CVE закрыта, [с причиной у каждой](facts/cve/azsupport.tsv).") if facts.points() else None
     can = {"no": said(lang, "no: ", "нет: "), "yes": said(lang, "yes: ", "да: "), "inside": ""}
-    out = [line([said(lang, "Library", "Библиотека"), said(lang, "Open", "Открыто"), said(lang, "Could it be built in?", "Можно ли вшить?")]), "|---|---|---|"]
+    out = [said(lang, "How much is open in each, and whether it could be built in; one number is the same on all four systems:",
+                "Сколько открыто в каждой и можно ли её вшить; одно число — на всех четырёх системах одинаково:"), "",
+           line([said(lang, "Library", "Библиотека"), said(lang, "Open", "Открыто"), said(lang, "Could it be built in?", "Можно ли вшить?")]), "|---|---|---|"]
     for r in rows:
         n = [r[s] for s in facts.SYSTEMS.values()]
         # one number where it is the same on the four systems, or on the two of a distribution
@@ -354,6 +357,9 @@ def speed_page(lang):
                 d = 100 * (r["azsupport"] / his - 1)
                 cells.append(pair(his, r["azsupport"], lambda v: charts.size_of(v, lang)) + (" (%+.0f%%%s)" % (d, wall(0)) if abs(d) >= .5 or wall(0) else ""))
         o.append(line([name] + [c.replace(".", ",") if lang == "ru" and "×" in c else c for c in cells]))
+    made = collections.OrderedDict((sysv[(s, "encode", "run")], sysv.get((s, "encode", "measured"), "")[:10]) for s in S if (s, "encode", "run") in sysv)
+    o += ["", t("Encoded and compared by ", "Закодировано и сравнено: ") + ", ".join("[%s](%s)" % (r.rsplit("/", 1)[1], r) + (t(" of ", " от ") + facts.dmy(d) if d else "") for r, d in made.items()) + t(
+        ", the two sides in turn on one machine for each system; the times are those of all the files of a row together.", ", две стороны по очереди на одной машине для каждой системы; время — всех файлов строки вместе.")] if made else []
     o += ["", t("The encoders of the distribution: ", "Кодеры дистрибутива: ") + "; ".join(
         "%s — %s" % (LABEL[s], ", ".join("%s %s" % (r["key"].split()[1], facts.upstream(r["value"])) for r in facts.table("systems") if r["system"] == s and r["part"] == "encode" and re.match(r"package lib(x264|svtav1enc|aom|webp7|jpeg)", r["key"]))) for s in S) + ".", "",
         t("Ours: x264, SVT-AV1 (video and AVIF), libwebp and mozjpeg of [inside.tsv](inside.tsv), the same on every system.", "Наши: x264, SVT-AV1 (видео и AVIF), libwebp и mozjpeg из [inside.tsv](inside.tsv), одинаковые на всех системах."), "",

@@ -81,7 +81,7 @@ def holes(lang):
     # the rest are closed: as long as every known CVE of what is in our packages has been decided, but for those counted
     rest = v[1] < v[0] and facts.decided(ONE)
     if rest:
-        words[1] = said(lang, "the rest are closed", "остальные закрыты")
+        words[1] = said(lang, "the rest are closed", "остальные закрыты") if v[1] else said(lang, "all are closed", "все закрыты")
     return {"v": v, "text": list(zip((number(x, lang) for x in v), words)), "who": UBUNTU, "comma": rest}
 
 
