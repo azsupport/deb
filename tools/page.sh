@@ -38,7 +38,7 @@ fi
 # puts the id on an empty <a class="anchor"> after it, which only the CSS of GitHub shows, and a
 # link of the contents to an element not drawn goes nowhere (04.12.2026, on an iPhone); a paragraph that is a link alone
 # (how it was counted) is a small one. A picture and what follows it up to <br clear="left"> - its table, a line or two - are
-# a pair: side by side on a wide page, as GitHub shows them too, one under the other on a phone. A short word of code (-strip) is not broken at its hyphen
+# a pair: side by side on a wide page, as GitHub shows them too, one under the other on a phone. A short word of code (-strip) is never broken
 sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(user-content-)?([^"]*)" class="anchor"[^>]*>(<span[^>]*></span>)?</a>#<div class="markdown-heading"><\1 id="\5"\2>\3</\1>#' \
     -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
     -e 's#(src|srcset|href)="charts/#\1="/charts/#g' \
@@ -49,13 +49,45 @@ sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(use
     -e 's#^<br clear="left">$#</div><!-- pair -->#' \
     -e 's#<code>([^<]{1,16})</code>#<code class="short">\1</code>#g' \
     -e '/^<td/{/href=/!s#CVE-[0-9]{4}-[0-9]{4,}#<span class="short">&</span>#g;}' "$w/body.html" > "$w/body1.html" || exit 1
-# every cell with the name of its column: on a phone a table of three columns and more stands as a list, row by row
-awk '/^<thead>/ { n = 0 } /^<tr>/ { c = 0 }
-    /^<th[ >]/ { t = $0; gsub(/<[^>]*>/, "", t); gsub(/"/, "\\&quot;", t); h[++n] = t == "" || t ~ /[?:]$/ ? t : t ":" }
-    /^<td[ >]/ { if (h[++c] != "") $0 = "<td data-label=\"" h[c] "\"" substr($0, 4) }
-    { print }' "$w/body1.html" > "$w/body2.html" || exit 1
-[ "$(grep -c '^<div class="pair">' "$w/body2.html")" = "$(grep -c '^</div><!-- pair -->' "$w/body2.html")" ] ||
-    { echo "::error title=apt::$md: a picture without its table and its <br clear=\"left\"> (or a new form of the markdown API)"; exit 1; }
+# every cell with the name of its column: on a phone a table of three columns and more stands as a list, row by row. And code
+# (inline, and the commands): a line of it ends at a space or after a slash, never inside a word - its pieces are kept whole,
+# with a place to break between them; what is longer than a line of a phone (the key) may break anywhere
+cat > "$w/page.awk" <<'EOF'
+# how many letters of it a reader sees
+function seen(x) { gsub(/&[a-z0-9#]+;/, "x", x); gsub(/[\200-\277]/, "", x); return length(x) }
+function pieces(s, sep,    r, x) {
+    while (s != "") {
+        if (match(s, /^ +/)) { r = r substr(s, 1, RLENGTH); s = substr(s, RLENGTH + 1); continue }
+        match(s, "^([a-z]+:/)?/*[^ " sep "]*[" sep "]*")
+        x = substr(s, 1, RLENGTH); s = substr(s, RLENGTH + 1)
+        r = r (seen(x) > 38 ? x : "<span class=\"short\">" x "</span>") (s ~ /^[^ ]/ ? "<wbr>" : "")
+    }
+    return r
+}
+function code(s, sep,    r, a, n) {
+    while (match(s, /<code>[^<]*<\/code>/)) {
+        a = RSTART; n = RLENGTH
+        r = r substr(s, 1, a - 1) "<code>" pieces(substr(s, a + 6, n - 13), sep) "</code>"
+        s = substr(s, a + n)
+    }
+    return r s
+}
+/<pre/ { pre = 1 }
+/^<footer>/ { sep = "/=" }
+/^<thead>/ { n = 0 }
+/^<tr>/ { c = 0 }
+/^<th[ >]/ { t = $0; gsub(/<[^>]*>/, "", t); gsub(/"/, "\\&quot;", t); h[++n] = t == "" || t ~ /[?:]$/ ? t : t ":" }
+/^<td[ >]/ { if (h[++c] != "") $0 = "<td data-label=\"" h[c] "\"" substr($0, 4) }
+pre { match($0, /^(.*<pre[^>]*>)?(<code[^>]*>)?/); a = substr($0, 1, RLENGTH); t = substr($0, RLENGTH + 1); print a (t ~ /</ ? t : pieces(t, "/")) }
+/<\/pre>/ { pre = 0; next }
+!pre { print code($0, sep ? sep : "/") }
+EOF
+awk -f "$w/page.awk" "$w/body1.html" > "$w/body2.html" || exit 1
+# a picture without its table and its <br clear="left"> (or a new form of the API): no pairs then, the table under its picture
+if [ "$(grep -c '^<div class="pair">' "$w/body2.html")" != "$(grep -c '^</div><!-- pair -->' "$w/body2.html")" ]; then
+    echo "::warning title=apt::$md: the pictures and the ends of their pairs do not match: the page is made without pairs"
+    sed -e 's#^<div class="pair">\(.*\)$#<p>\1</p>#' -e 's#^</div><!-- pair -->$##' "$w/body2.html" > "$w/body1.html" && mv "$w/body1.html" "$w/body2.html" || exit 1
+fi
 n="$(grep -c 'class="anchor"' "$w/body2.html")"
 [ "$n" = 0 ] || echo "::warning title=apt::$md: $n headings keep their id on <a class=\"anchor\"> (a new form of the markdown API?): the links of the contents go there"
 {
@@ -107,5 +139,5 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:v
 </head><body>
 EOF
     cat "$w/body2.html"
-    printf '<footer>\n<p>%s</p>\n<p>%s%s</p>\n</footer>\n</body></html>\n' "$foot" "$keyl" "${VERS:-}"
+    printf '<footer>\n<p>%s</p>\n<p>%s%s</p>\n</footer>\n</body></html>\n' "$foot" "$keyl" "${VERS:-}" | awk -f "$w/page.awk"
 } > "$html"
