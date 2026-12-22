@@ -34,8 +34,8 @@ fi
 # of the headings without the prefix GitHub gives them in its pages, on the heading itself: the API
 # puts the id on an empty <a class="anchor"> after it, which only the CSS of GitHub shows, and a
 # link of the contents to an element not drawn goes nowhere (04.12.2026, on an iPhone); a paragraph that is a link alone
-# (how it was counted) is a small one. A picture and the table after it, up to <br clear="left">, are a pair: side by side on
-# a wide page, as GitHub shows them too, one under the other on a phone
+# (how it was counted) is a small one. A picture and what follows it up to <br clear="left"> - its table, a line or two - are
+# a pair: side by side on a wide page, as GitHub shows them too, one under the other on a phone. A short word of code (-strip) is not broken at its hyphen
 sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(user-content-)?([^"]*)" class="anchor"[^>]*>(<span[^>]*></span>)?</a>#<div class="markdown-heading"><\1 id="\5"\2>\3</\1>#' \
     -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
     -e 's#(src|srcset|href)="charts/#\1="/charts/#g' \
@@ -43,7 +43,8 @@ sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(use
     -e 's#(id|name)="user-content-#\1="#g' \
     -e 's#^<p( dir="auto")?>(<a [^>]*>[^<]*</a></p>)$#<p class="how">\2#' \
     -e 's#^<p( dir="auto")?>(<a [^>]*>)?<img align="left" ([^>]*)>(</a>)?</p>$#<div class="pair"><img \3>#' \
-    -e 's#^<br clear="left">$#</div><!-- pair -->#' "$w/body.html" > "$w/body2.html" || exit 1
+    -e 's#^<br clear="left">$#</div><!-- pair -->#' \
+    -e 's#<code>([^<]{1,16})</code>#<code class="short">\1</code>#g' "$w/body.html" > "$w/body2.html" || exit 1
 [ "$(grep -c '^<div class="pair">' "$w/body2.html")" = "$(grep -c '^</div><!-- pair -->' "$w/body2.html")" ] ||
     { echo "::error title=apt::$md: a picture without its table and its <br clear=\"left\"> (or a new form of the markdown API)"; exit 1; }
 n="$(grep -c 'class="anchor"' "$w/body2.html")"
@@ -65,26 +66,27 @@ h1{font-size:28px;margin:0 0 1rem}h2{font-size:24px;margin:3.5rem 0 .6rem}h3{fon
 p,ul,pre{margin:0 0 1rem}ul{padding-left:1.2rem}li{margin:.35rem 0}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
 strong{font-weight:600}
-code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--shade);padding:.2em .4em;border-radius:6px}
+code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--shade);padding:.2em .4em;border-radius:6px}.short{white-space:nowrap}
 pre{background:var(--shade);padding:16px;overflow:auto;border-radius:12px;line-height:1.5}pre code{background:none;padding:0;font-size:85%}
 img{display:block;max-width:100%;height:auto}
-/* a picture and its table: the width of the page is cut at its golden point */
-.pair{display:grid;grid-template-columns:61.8% 1fr;column-gap:28px;margin:0 0 20px}.pair img{width:100%}.pair table{height:100%;margin:0}.pair td{vertical-align:middle}.pair th,.pair td{padding-right:12px}
+/* a picture, and beside it its table, what there is to say and how it was counted: the width of the page is cut at its golden point */
+.pair{display:grid;grid-template-columns:61.8% 1fr;grid-template-rows:auto auto 1fr;column-gap:28px;margin:0 0 20px}.pair>*{grid-column:2}.pair img{grid-column:1;grid-row:1/4;width:100%}
+.pair table{margin:-7px 0 14px}.pair p{margin:0 0 12px;color:var(--soft);font-size:14px}.pair .how{grid-row:3;align-self:end;margin:0}.pair th,.pair td{padding-right:12px}
 /* tables: hair lines alone, the figures of a column under each other */
 table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse;margin:0 0 1.2rem;font-size:15px;line-height:1.5}
 th,td{padding:10px 24px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th:last-child,td:last-child{padding-right:0}tbody tr:last-child td{border-bottom:0}
 th{font-size:13px;font-weight:400;color:var(--soft);vertical-align:bottom;padding-bottom:7px}
-[align=right]{text-align:right}td[align=right]{font-weight:500;font-variant-numeric:tabular-nums}img+table td[align=right]{color:var(--worse)}td[align=right] strong,img+table td[align=right] strong{font-weight:500;color:var(--better)}[align=right] code{white-space:nowrap}
+[align=right]{text-align:right}td[align=right]{font-weight:500;font-variant-numeric:tabular-nums}img+table td[align=right]{color:var(--worse)}td[align=right] strong,img+table td[align=right] strong{font-weight:500;color:var(--better)}
 /* under a question: the line above its picture, the table as wide as the picture, the line below; the two lines after the first */
 table:has(th[align=right]){display:table;width:100%}
-p:has(+.pair),.pair+p,.markdown-heading+p:has(+.markdown-heading),
+p:has(+.pair),.markdown-heading+p:has(+.markdown-heading),
 p:has(>strong:only-child)+p,p:has(>strong:only-child)+p+p,p.how{color:var(--soft);font-size:14px}
 /* a table of four columns of text is wider than the page of text, in the middle; on a phone it is moved with a finger */
 table:has(tr>:nth-child(4)):not(:has([align=right])){--wide:min(62rem,100vw - 2rem);width:var(--wide);max-width:var(--wide);margin-left:calc((100% - var(--wide))/2)}
 table:has(tr>:nth-child(4)):not(:has([align=right])) td{min-width:9rem}
 @media (min-width:641px){[align=right]{white-space:nowrap}}
-@media (max-width:640px){.pair{display:block}.pair table{height:auto;margin-top:20px}body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}}
+@media (max-width:640px){.pair{display:block}.pair table{margin:20px 0}body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}}
 footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:14px}
 </style>
 </head><body>

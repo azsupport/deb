@@ -111,8 +111,12 @@ def left(lang):
     out = [line([said(lang, "Library", "Библиотека"), said(lang, "Open", "Открыто"), said(lang, "Could it be built in?", "Можно ли вшить?")]), "|---|---|---|"]
     for r in rows:
         n = [r[s] for s in facts.SYSTEMS.values()]
-        # one number where it is the same on the four systems
-        text = n[0] if len(set(n)) == 1 else ", ".join("%s\u00a0—\u00a0%s" % (LABEL[s], x) for s, x in zip(facts.SYSTEMS.values(), n) if x != "0")
+        # one number where it is the same on the four systems, or on the two of a distribution
+        text = n[0]
+        if len(set(n)) > 1:
+            d = [(LABEL[s].split("\u00a0"), x) for s, x in zip(facts.SYSTEMS.values(), n)]
+            text = ", ".join(("%s\u00a0—\u00a0%s" % (a[0][0], a[1]) if a[1] == b[1] else ", ".join(
+                "%s\u00a0—\u00a0%s" % ("\u00a0".join(y[0]) if y is a or a[1] == "0" else y[0][1], y[1]) for y in (a, b) if y[1] != "0")) for a, b in (d[:2], d[2:]) if (a[1], b[1]) != ("0", "0"))
         out.append(line([LIBRARY[lang].get(r["library"], r["library"]), text, can[r["built_in"]] + r["why_" + lang]]))
     return "\n".join(out)
 

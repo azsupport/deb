@@ -418,6 +418,9 @@ def numbers():
         put("jpeg_smaller", 100 * (1 - q["jpg"]["all"]))
         put("avif_bigger", 100 * (q["avif"]["all"] - 1))
         put("av1_bigger", 100 * (q["av1"]["all"] - 1))
+        if "av1-6" in q and q["av1"]["wall"]["distribution"]:
+            # ours with a slower preset against theirs with the default of the table, both of one run
+            put("av1_6_less", "%.0f%%" % (100 * (1 - q["av1-6"]["wall"]["azsupport"] / q["av1"]["wall"]["distribution"])))
     return n
 
 
@@ -479,6 +482,8 @@ def claims():
     q = quality()["ubuntu-24.04"]
     if q:
         say(q["jpg"]["all"] < 1 and q["avif"]["all"] > 1 and q["av1"]["all"] > 1, "our JPEG is smaller at the same quality, our AVIF and AV1 bigger")
+        x = q.get("av1-6")
+        say(x and x["azsupport"] / q["av1"]["distribution"] < 1.05 and x["wall"]["azsupport"] < q["av1"]["wall"]["distribution"], "AV1 of ours with -preset 6: the size of theirs with 8, in less time")
     p = table("playback")
     if p:
         say(all(r["plays"] == ("yes" if r["side"] == "azsupport" else "no") for r in p), "of a source in 10 bits or 4:2:2 ours make a video that plays everywhere, the distributions one that does not")

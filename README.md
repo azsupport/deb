@@ -9,10 +9,12 @@ Not affiliated with Canonical, the Debian Project, FFmpeg, ImageMagick or Mantic
 
 Every number below is counted by scripts from open tables: [the sources, the commands of the measurements and how to repeat it all](facts/README.md).
 
-[Holes](#how-many-holes-in-ffmpeg-and-imagemagick) · [Libraries](#how-many-library-files-come-along) · [Space](#how-much-space-it-takes) ·
-[Speed](#who-is-faster-with-photos-and-videos) · [Files of strangers](#what-if-the-picture-is-not-a-picture) · [What is worse](#what-is-worse-here) ·
-[Ubuntu and Debian](#ubuntu-and-debian-in-detail) · [What is inside](#what-you-get) · [Manticore Search](#manticore-search-why) ·
-[Packages](#the-packages) · [Install](#install) · [The key](#the-key) · [Layout](#layout) · [Licenses](#credits-and-licenses)
+[Holes](#how-many-holes-in-ffmpeg-and-imagemagick)&nbsp;· [Libraries](#how-many-library-files-come-along)&nbsp;·
+[Space](#how-much-space-it-takes)&nbsp;· [Speed](#who-is-faster-with-photos-and-videos)&nbsp;·
+[Files&nbsp;of&nbsp;strangers](#what-if-the-picture-is-not-a-picture)&nbsp;· [What&nbsp;is&nbsp;worse](#what-is-worse-here)&nbsp;·
+[Ubuntu&nbsp;and&nbsp;Debian](#ubuntu-and-debian-in-detail)&nbsp;· [What&nbsp;is&nbsp;inside](#what-you-get)&nbsp;·
+[Manticore&nbsp;Search](#manticore-search-why)&nbsp;· [Packages](#the-packages)&nbsp;· [Install](#install)&nbsp;· [The&nbsp;key](#the-key)&nbsp;·
+[Layout](#layout)&nbsp;· [Licenses](#credits-and-licenses)
 
 ## How many holes in ffmpeg and ImageMagick
 
@@ -30,11 +32,11 @@ Known to everybody and not closed yet, the libraries of the programs included. U
 | Debian 13 | 410 | **56** |
 <!--/table-->
 
-<br clear="left">
-
 The holes of the system itself are not counted: they are the same wherever the programs come from.
 
 [How it was counted](facts/README.md#the-cves)
+
+<br clear="left">
 
 ### The holes of the system itself: the same for everyone
 
@@ -69,8 +71,8 @@ one number is the same on all four systems:
 <!--table:left-->
 | Library | Open | Could it be built in? |
 |---|---|---|
-| the C++ library (GCC) | Ubuntu 22.04 — 1, Ubuntu 24.04 — 5, Debian 12 — 7, Debian 13 — 7 | yes: the C++ library, used by ImageMagick alone; inside the program from the next build on |
-| bzip2 | Debian 12 — 1, Debian 13 — 1 | yes: inside the programs from the next build on |
+| the C++ library (GCC) | Ubuntu 22.04 — 1, 24.04 — 5, Debian — 7 | yes: the C++ library, used by ImageMagick alone; inside the program from the next build on |
+| bzip2 | Debian — 1 | yes: inside the programs from the next build on |
 | zlib | Debian 12 — 1 | yes: inside the programs from the next build on |
 | FFmpeg | 44 | inside the programs already; the fixes are ours or of the authors and come with the next build |
 | expat | 3 | inside the programs already; the fixes are ours or of the authors and come with the next build |
@@ -93,11 +95,11 @@ A library is other people's code, and every file sent in passes through it. Ubun
 | Debian 13 | 379 | **6** |
 <!--/table-->
 
-<br clear="left">
-
-Our programs load the libraries of the system itself alone, the others are inside them ([which, and&nbsp;what&nbsp;versions](facts/inside.tsv)).
+Our programs load the libraries of the system itself alone, the others are inside them ([the&nbsp;list](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
+
+<br clear="left">
 
 ## How much space it takes
 
@@ -115,9 +117,9 @@ ffmpeg and ImageMagick with everything apt installs along with them. Ubuntu&nbsp
 | Debian 13 | 813 | **92** |
 <!--/table-->
 
-<br clear="left">
-
 [How it was counted](facts/README.md#the-measurements)
+
+<br clear="left">
 
 ## Who is faster with photos and videos
 
@@ -137,9 +139,9 @@ The same work on one machine, in turn. Ubuntu&nbsp;24.04
 | Debian 13 | 13.7 | **8.4** |
 <!--/table-->
 
-<br clear="left">
-
 To H.264 it takes the same, <!--n:x264_time-->6.9<!--/n--> seconds: the encoder is the same.
+
+<br clear="left">
 
 ### Photos: 24 thumbnails in JPEG
 
@@ -155,9 +157,9 @@ To H.264 it takes the same, <!--n:x264_time-->6.9<!--/n--> seconds: the encoder 
 | Debian 13 | **669** | 1380 |
 <!--/table-->
 
-<br clear="left">
-
 Here we are slower: our JPEG takes longer to compress, and its file is smaller.
+
+<br clear="left">
 
 ### Other work, and the size of the files
 
@@ -183,7 +185,8 @@ Here we are slower: our JPEG takes longer to compress, and its file is smaller.
 <!--/table-->
 
 Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->30%<!--/n--> less work for the processor. AVIF and AV1 are encoded
-by SVT-AV1 with us: it is faster, but at the default settings it compresses less.
+by SVT-AV1 with us: it is faster, but at the default settings it compresses less. With `-preset 6` the AV1 file is as small as theirs and
+takes <!--n:av1_6_less-->35%<!--/n--> less time.
 
 [How it was measured, the other systems, memory](facts/speed.md)
 
@@ -299,9 +302,11 @@ How much space the line&nbsp;32 takes with its columnar libraries. Ubuntu&nbsp;2
 | Debian 13 | 607 | **391** |
 <!--/table-->
 
+The packages of its authors also hold Buddy and the PHP it runs on, ours do not.
+
 <br clear="left">
 
-The packages of its authors also hold Buddy and the PHP it runs on, ours do not. The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n--> MB to download, <!--n:manticore14_disk-->327–335<!--/n--> MB on the disk. On the four systems: [the versions and the sizes from apt](facts/manticore.tsv),
+The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n--> MB to download, <!--n:manticore14_disk-->327–335<!--/n--> MB on the disk. On the four systems: [the versions and the sizes from apt](facts/manticore.tsv),
 [`readelf` of every program and library](facts/manticore-elf.tsv), [the service: rights, logs, kernel](facts/manticore-service.tsv):
 
 | What | Sphinx of Debian and Ubuntu | Manticore Software (repo.manticoresearch.com) | Here |

@@ -97,7 +97,9 @@ Photos: the 24 of the Kodak suite, each encoded at ten or eleven qualities; the 
 | WebP | 51 KB | one size alone, whatever `-quality` → 51 KB | 51 KB | 51 KB |
 | AVIF | 44 KB → 54 KB (+23%) | 45 KB → 54 KB (+20%) | 46 KB → 54 KB (+17%) | 45 KB → 54 KB (+20%) |
 | H.264, `-preset medium` | 8.3 MB | 8.3 MB | 8.3 MB | 8.3 MB |
-| AV1, `-preset 8` | no encoder → 6.9 MB | 5.9 MB → 6.9 MB (+17%; the time ×0.56) | 5.9 MB → 6.9 MB (+17%; the time ×0.52) | 6.4 MB → 6.9 MB (+9%; the time ×0.69) |
+| AV1, `-preset 8` | no encoder → 6.9 MB | 5.9 MB → 6.9 MB (+17%; the time ×0.50) | 5.9 MB → 6.9 MB (+17%; the time ×0.52) | 6.4 MB → 6.9 MB (+9%; the time ×0.69) |
+| AV1, ours at `-preset 7`, the distribution at 8 | no encoder → 6.5 MB | 5.9 MB → 6.5 MB (+11%; the time ×0.57) | 5.9 MB → 6.5 MB (+11%; the time ×0.61) | 6.4 MB → 6.5 MB (+2%; the time ×0.83) |
+| AV1, ours at `-preset 6`, the distribution at 8 | no encoder → 6.0 MB | 5.9 MB → 6.0 MB (+2%; the time ×0.65) | 5.9 MB → 6.0 MB (+2%; the time ×0.69) | 6.4 MB → 6.0 MB (-5%; the time ×0.99) |
 
 The encoders of the distribution: Ubuntu 22.04 — libx264-163 0.163.3060, libaom3 3.3.0, libwebp7 1.2.2, libjpeg-turbo8 2.1.2; Ubuntu 24.04 — libx264-164 0.164.3108, libsvtav1enc1d1 1.7.0, libaom3 3.8.2, libwebp7 1.3.2, libjpeg-turbo8 2.1.5; Debian 12 — libx264-164 0.164.3095, libsvtav1enc1 1.4.1, libaom3 3.6.0, libwebp7 1.2.4, libjpeg62-turbo 2.1.5; Debian 13 — libx264-164 0.164.3108, libsvtav1enc2 2.3.0, libaom3 3.12.1, libwebp7 1.5.0, libjpeg62-turbo 2.1.5.
 
