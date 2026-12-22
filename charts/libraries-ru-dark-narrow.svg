@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 725" width="400" height="725" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 743" width="400" height="743" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
 <title>Библиотеки и модули, которые грузят ffmpeg и ImageMagick</title>
 <desc>грузится: Ubuntu 22.04: пакеты Ubuntu и Debian — 356, пакеты этого сайта — 6; Ubuntu 24.04: 367, 6; Debian 12: 367, 6; Debian 13: 379, 6. из них без полного RELRO (BIND_NOW): Ubuntu 22.04: 232, 5; Ubuntu 24.04: 215, 3; Debian 12: 222, 5; Debian 13: 220, 3.</desc>
 <text x="0.0" y="17.0" font-size="16" fill="#f0f6fc" font-weight="600">Библиотеки и модули, которые грузят</text>
@@ -51,5 +51,6 @@
 <text x="11.6" y="652.0" font-size="14" fill="#f0f6fc" font-weight="600">3</text>
 <text x="0.0" y="683.0" font-size="12" fill="#9198a1">ldd и readelf на чистых системах со всеми обновлениями,</text>
 <text x="0.0" y="701.0" font-size="12" fill="#9198a1">22.12.2026. Пакеты этого сайта грузят только библиотеки</text>
-<text x="0.0" y="719.0" font-size="12" fill="#9198a1">самой системы.</text>
+<text x="0.0" y="719.0" font-size="12" fill="#9198a1">самой системы; ещё 13 вшиты в программы и обновляются</text>
+<text x="0.0" y="737.0" font-size="12" fill="#9198a1">вместе с пакетами.</text>
 </svg>

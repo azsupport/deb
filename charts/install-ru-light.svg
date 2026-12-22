@@ -10,7 +10,8 @@
 <path d="M106.7 72.0L106.7 278.0" stroke="#afb8c1"/>
 <path d="M185.7 72.0L185.7 278.0" stroke="#e4e8ec"/>
 <path d="M264.7 72.0L264.7 278.0" stroke="#e4e8ec"/>
-<path d="M343.7 72.0L343.7 278.0" stroke="#e4e8ec"/>
+<path d="M343.7 72.0L343.7 183.0" stroke="#e4e8ec"/>
+<path d="M343.7 201.0L343.7 278.0" stroke="#e4e8ec"/>
 <path d="M422.7 72.0L422.7 278.0" stroke="#e4e8ec"/>
 <text x="0.0" y="98.0" font-size="14" fill="#1f2328">Ubuntu 22.04</text>
 <path d="M106.7 76.0h187.94a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-187.94z" fill="#8c959f"/>
@@ -41,7 +42,8 @@
 <path d="M487.6 72.0L487.6 278.0" stroke="#afb8c1"/>
 <path d="M566.6 72.0L566.6 278.0" stroke="#e4e8ec"/>
 <path d="M645.6 72.0L645.6 278.0" stroke="#e4e8ec"/>
-<path d="M724.6 72.0L724.6 278.0" stroke="#e4e8ec"/>
+<path d="M724.6 72.0L724.6 183.0" stroke="#e4e8ec"/>
+<path d="M724.6 201.0L724.6 278.0" stroke="#e4e8ec"/>
 <path d="M803.6 72.0L803.6 278.0" stroke="#e4e8ec"/>
 <path d="M487.6 76.0h182.60a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-182.60z" fill="#8c959f"/>
 <text x="681.7" y="89.0" font-size="14" fill="#1f2328">591</text>

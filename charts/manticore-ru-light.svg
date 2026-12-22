@@ -38,7 +38,11 @@
 <text x="487.1" y="66.0" font-size="13" fill="#1f2328" font-weight="600">на диске, МБ</text>
 <path d="M487.6 72.0L487.6 278.0" stroke="#afb8c1"/>
 <path d="M566.6 72.0L566.6 278.0" stroke="#e4e8ec"/>
-<path d="M645.6 72.0L645.6 278.0" stroke="#e4e8ec"/>
+<path d="M645.6 72.0L645.6 93.0" stroke="#e4e8ec"/>
+<path d="M645.6 111.0L645.6 147.0" stroke="#e4e8ec"/>
+<path d="M645.6 165.0L645.6 201.0" stroke="#e4e8ec"/>
+<path d="M645.6 219.0L645.6 255.0" stroke="#e4e8ec"/>
+<path d="M645.6 273.0L645.6 278.0" stroke="#e4e8ec"/>
 <path d="M724.6 72.0L724.6 278.0" stroke="#e4e8ec"/>
 <path d="M803.6 72.0L803.6 278.0" stroke="#e4e8ec"/>
 <path d="M487.6 76.0h235.64a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-235.64z" fill="#8c959f"/>

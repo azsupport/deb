@@ -74,6 +74,8 @@ def unpack(run, to):
 
 def write(name, cols, new, old_part=None):
     """facts/<name>.tsv: the new lines in the place of those of the same systems (old_part: of the same part too)."""
+    if not new:
+        return
     p = os.path.join(FACTS, name + ".tsv")
     ids = {(r["system"], r.get("part")) if old_part else r["system"] for r in new}
     keep = [r for r in table(name) if ((r["system"], r.get("part")) if old_part else r["system"]) not in ids]
@@ -94,7 +96,8 @@ def take(d):
         elif n in ("inputs", "score"):
             parts[n][n] = os.path.join(d, n)
     os.makedirs(FACTS, exist_ok=True)
-    read = lambda s, d_, n: [dict(r, system=s) for r in rows(os.path.join(d_, n))]
+    # a table that a run of before did not make has no lines
+    read = lambda s, d_, n: [dict(r, system=s) for r in rows(os.path.join(d_, n))] if os.path.exists(os.path.join(d_, n)) else []
     sysrows = [dict(r, part=p) for p in parts for s, x in parts[p].items() if os.path.exists(os.path.join(x, "system.tsv")) for r in read(s, x, "system.tsv")]
     if sysrows:
         write("systems", ["system", "part", "key", "value"], sysrows, old_part=True)

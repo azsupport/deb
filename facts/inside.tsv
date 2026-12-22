@@ -1,0 +1,61 @@
+system	program	name	version	file	sha256
+ubuntu-22.04	imagemagick	libpng1.6	1.6.59	libpng-1.6.59.tar.xz	d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389
+ubuntu-22.04	ffmpeg, imagemagick	mozjpeg	4.1.5	mozjpeg-4.1.5.tar.gz	9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1
+ubuntu-22.04	ffmpeg, imagemagick	libwebp	1.6.0	libwebp-1.6.0.tar.gz	e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
+ubuntu-22.04	imagemagick	freetype	2.15.0	freetype-2.15.0.tar.xz	93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5
+ubuntu-22.04	imagemagick	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
+ubuntu-22.04	imagemagick	fontconfig	2.18.4	fontconfig-2.18.4.tar.xz	95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3
+ubuntu-22.04	imagemagick	lcms2	2.20	lcms2-2.20.tar.gz	18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9
+ubuntu-22.04	ffmpeg	x264	0.165.3223	x264-0.165.3223.tar.gz	b50a394f63fa9d59bb3cb2344444d91ab5d2571a83ee2a17a550f6346a6b3612
+ubuntu-22.04	ffmpeg, imagemagick	dav1d	1.5.5	dav1d-1.5.5.tar.bz2	afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9
+ubuntu-22.04	imagemagick	libde265	1.1.3	libde265-1.1.3.tar.gz	554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905
+ubuntu-22.04	ffmpeg, imagemagick	svt-av1	4.3.1	SVT-AV1-4.3.1.tar.gz	ad94f481cb74821af183f37f4533fc52324b76ffbd98ec7723e282bab0cf9fc4
+ubuntu-22.04	imagemagick	libheif	1.23.7	libheif-1.23.7.tar.gz	f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475
+ubuntu-22.04	ffmpeg	fdk-aac	3.0.0	fdk-aac-3.0.0.tar.gz	70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82
+ubuntu-22.04	ffmpeg	ffmpeg	9.1	ffmpeg-9.1.tar.xz	1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+ubuntu-22.04	imagemagick	imagemagick	7.1.2-38	ImageMagick-7.1.2-38.tar.xz	f8d11cc29f1e5d78c4912e4cf74f442f65a8dae3b8b730fec9a26e567d8c683b
+ubuntu-24.04	imagemagick	libpng1.6	1.6.59	libpng-1.6.59.tar.xz	d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389
+ubuntu-24.04	ffmpeg, imagemagick	mozjpeg	4.1.5	mozjpeg-4.1.5.tar.gz	9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1
+ubuntu-24.04	ffmpeg, imagemagick	libwebp	1.6.0	libwebp-1.6.0.tar.gz	e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
+ubuntu-24.04	imagemagick	freetype	2.15.0	freetype-2.15.0.tar.xz	93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5
+ubuntu-24.04	imagemagick	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
+ubuntu-24.04	imagemagick	fontconfig	2.18.4	fontconfig-2.18.4.tar.xz	95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3
+ubuntu-24.04	imagemagick	lcms2	2.20	lcms2-2.20.tar.gz	18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9
+ubuntu-24.04	ffmpeg	x264	0.165.3223	x264-0.165.3223.tar.gz	b50a394f63fa9d59bb3cb2344444d91ab5d2571a83ee2a17a550f6346a6b3612
+ubuntu-24.04	ffmpeg, imagemagick	dav1d	1.5.5	dav1d-1.5.5.tar.bz2	afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9
+ubuntu-24.04	imagemagick	libde265	1.1.3	libde265-1.1.3.tar.gz	554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905
+ubuntu-24.04	ffmpeg, imagemagick	svt-av1	4.3.1	SVT-AV1-4.3.1.tar.gz	ad94f481cb74821af183f37f4533fc52324b76ffbd98ec7723e282bab0cf9fc4
+ubuntu-24.04	imagemagick	libheif	1.23.7	libheif-1.23.7.tar.gz	f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475
+ubuntu-24.04	ffmpeg	fdk-aac	3.0.0	fdk-aac-3.0.0.tar.gz	70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82
+ubuntu-24.04	ffmpeg	ffmpeg	9.1	ffmpeg-9.1.tar.xz	1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+ubuntu-24.04	imagemagick	imagemagick	7.1.2-38	ImageMagick-7.1.2-38.tar.xz	f8d11cc29f1e5d78c4912e4cf74f442f65a8dae3b8b730fec9a26e567d8c683b
+debian-12	imagemagick	libpng1.6	1.6.59	libpng-1.6.59.tar.xz	d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389
+debian-12	ffmpeg, imagemagick	mozjpeg	4.1.5	mozjpeg-4.1.5.tar.gz	9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1
+debian-12	ffmpeg, imagemagick	libwebp	1.6.0	libwebp-1.6.0.tar.gz	e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
+debian-12	imagemagick	freetype	2.15.0	freetype-2.15.0.tar.xz	93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5
+debian-12	imagemagick	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
+debian-12	imagemagick	fontconfig	2.18.4	fontconfig-2.18.4.tar.xz	95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3
+debian-12	imagemagick	lcms2	2.20	lcms2-2.20.tar.gz	18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9
+debian-12	ffmpeg	x264	0.165.3223	x264-0.165.3223.tar.gz	b50a394f63fa9d59bb3cb2344444d91ab5d2571a83ee2a17a550f6346a6b3612
+debian-12	ffmpeg, imagemagick	dav1d	1.5.5	dav1d-1.5.5.tar.bz2	afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9
+debian-12	imagemagick	libde265	1.1.3	libde265-1.1.3.tar.gz	554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905
+debian-12	ffmpeg, imagemagick	svt-av1	4.3.1	SVT-AV1-4.3.1.tar.gz	ad94f481cb74821af183f37f4533fc52324b76ffbd98ec7723e282bab0cf9fc4
+debian-12	imagemagick	libheif	1.23.7	libheif-1.23.7.tar.gz	f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475
+debian-12	ffmpeg	fdk-aac	3.0.0	fdk-aac-3.0.0.tar.gz	70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82
+debian-12	ffmpeg	ffmpeg	9.1	ffmpeg-9.1.tar.xz	1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+debian-12	imagemagick	imagemagick	7.1.2-38	ImageMagick-7.1.2-38.tar.xz	f8d11cc29f1e5d78c4912e4cf74f442f65a8dae3b8b730fec9a26e567d8c683b
+debian-13	imagemagick	libpng1.6	1.6.59	libpng-1.6.59.tar.xz	d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389
+debian-13	ffmpeg, imagemagick	mozjpeg	4.1.5	mozjpeg-4.1.5.tar.gz	9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1
+debian-13	ffmpeg, imagemagick	libwebp	1.6.0	libwebp-1.6.0.tar.gz	e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
+debian-13	imagemagick	freetype	2.15.0	freetype-2.15.0.tar.xz	93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5
+debian-13	imagemagick	expat	2.11.0	expat-2.11.0.tar.xz	61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
+debian-13	imagemagick	fontconfig	2.18.4	fontconfig-2.18.4.tar.xz	95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3
+debian-13	imagemagick	lcms2	2.20	lcms2-2.20.tar.gz	18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9
+debian-13	ffmpeg	x264	0.165.3223	x264-0.165.3223.tar.gz	b50a394f63fa9d59bb3cb2344444d91ab5d2571a83ee2a17a550f6346a6b3612
+debian-13	ffmpeg, imagemagick	dav1d	1.5.5	dav1d-1.5.5.tar.bz2	afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9
+debian-13	imagemagick	libde265	1.1.3	libde265-1.1.3.tar.gz	554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905
+debian-13	ffmpeg, imagemagick	svt-av1	4.3.1	SVT-AV1-4.3.1.tar.gz	ad94f481cb74821af183f37f4533fc52324b76ffbd98ec7723e282bab0cf9fc4
+debian-13	imagemagick	libheif	1.23.7	libheif-1.23.7.tar.gz	f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475
+debian-13	ffmpeg	fdk-aac	3.0.0	fdk-aac-3.0.0.tar.gz	70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82
+debian-13	ffmpeg	ffmpeg	9.1	ffmpeg-9.1.tar.xz	1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+debian-13	imagemagick	imagemagick	7.1.2-38	ImageMagick-7.1.2-38.tar.xz	f8d11cc29f1e5d78c4912e4cf74f442f65a8dae3b8b730fec9a26e567d8c683b

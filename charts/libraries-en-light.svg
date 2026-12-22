@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 322" width="840" height="322" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
 <title>Libraries and modules that ffmpeg and ImageMagick load</title>
 <desc>loaded: Ubuntu 22.04: the packages of Ubuntu and Debian — 356, the packages of this site — 6; Ubuntu 24.04: 367, 6; Debian 12: 367, 6; Debian 13: 379, 6. of them without full RELRO (BIND_NOW): Ubuntu 22.04: 232, 5; Ubuntu 24.04: 215, 3; Debian 12: 222, 5; Debian 13: 220, 3.</desc>
 <text x="0.0" y="17.0" font-size="16" fill="#1f2328" font-weight="600">Libraries and modules that ffmpeg and ImageMagick load</text>
@@ -11,7 +11,11 @@
 <path d="M185.7 72.0L185.7 278.0" stroke="#e4e8ec"/>
 <path d="M264.7 72.0L264.7 278.0" stroke="#e4e8ec"/>
 <path d="M343.7 72.0L343.7 278.0" stroke="#e4e8ec"/>
-<path d="M422.7 72.0L422.7 278.0" stroke="#e4e8ec"/>
+<path d="M422.7 72.0L422.7 75.0" stroke="#e4e8ec"/>
+<path d="M422.7 93.0L422.7 129.0" stroke="#e4e8ec"/>
+<path d="M422.7 147.0L422.7 183.0" stroke="#e4e8ec"/>
+<path d="M422.7 201.0L422.7 237.0" stroke="#e4e8ec"/>
+<path d="M422.7 255.0L422.7 278.0" stroke="#e4e8ec"/>
 <text x="0.0" y="98.0" font-size="14" fill="#1f2328">Ubuntu 22.04</text>
 <path d="M106.7 76.0h277.20a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-277.20z" fill="#8c959f"/>
 <text x="395.4" y="89.0" font-size="14" fill="#1f2328">356</text>
@@ -62,5 +66,6 @@
 <text x="592.4" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">100</text>
 <text x="697.8" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">200</text>
 <text x="803.1" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">300</text>
-<text x="0.0" y="316.0" font-size="12" fill="#59636e">ldd and readelf on clean systems with every update, 22.12.2026. Those of this site load only libraries of the system itself.</text>
+<text x="0.0" y="316.0" font-size="12" fill="#59636e">ldd and readelf on clean systems with every update, 22.12.2026. The packages of this site load only libraries of the system itself; 13 more</text>
+<text x="0.0" y="334.0" font-size="12" fill="#59636e">are built into the programs and are renewed with the packages.</text>
 </svg>

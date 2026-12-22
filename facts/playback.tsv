@@ -1,0 +1,41 @@
+system	side	source	what	profile	pixels	range	plays
+ubuntu-22.04	distribution	hdr-10-bit	HEVC in 10 bits, as phones film HDR	High 10	yuv420p10le		no
+ubuntu-22.04	azsupport	hdr-10-bit	HEVC in 10 bits, as phones film HDR	High	yuv420p		yes
+ubuntu-22.04	distribution	10-bit	H.264 in 10 bits	High 10	yuv420p10le		no
+ubuntu-22.04	azsupport	10-bit	H.264 in 10 bits	High	yuv420p		yes
+ubuntu-22.04	distribution	422	H.264 4:2:2, as cameras write	High 4:2:2	yuv422p		no
+ubuntu-22.04	azsupport	422	H.264 4:2:2, as cameras write	High	yuv420p		yes
+ubuntu-22.04	distribution	444	H.264 4:4:4, as screen recorders write	High 4:4:4 Predictive	yuv444p		no
+ubuntu-22.04	azsupport	444	H.264 4:4:4, as screen recorders write	High	yuv420p		yes
+ubuntu-22.04	distribution	full-range	H.264 in the full range, as some phones write	High	yuvj420p	pc	no
+ubuntu-22.04	azsupport	full-range	H.264 in the full range, as some phones write	High	yuv420p		yes
+ubuntu-24.04	distribution	hdr-10-bit	HEVC in 10 bits, as phones film HDR	High 10	yuv420p10le		no
+ubuntu-24.04	azsupport	hdr-10-bit	HEVC in 10 bits, as phones film HDR	High	yuv420p		yes
+ubuntu-24.04	distribution	10-bit	H.264 in 10 bits	High 10	yuv420p10le		no
+ubuntu-24.04	azsupport	10-bit	H.264 in 10 bits	High	yuv420p		yes
+ubuntu-24.04	distribution	422	H.264 4:2:2, as cameras write	High 4:2:2	yuv422p		no
+ubuntu-24.04	azsupport	422	H.264 4:2:2, as cameras write	High	yuv420p		yes
+ubuntu-24.04	distribution	444	H.264 4:4:4, as screen recorders write	High 4:4:4 Predictive	yuv444p		no
+ubuntu-24.04	azsupport	444	H.264 4:4:4, as screen recorders write	High	yuv420p		yes
+ubuntu-24.04	distribution	full-range	H.264 in the full range, as some phones write	High	yuvj420p	pc	no
+ubuntu-24.04	azsupport	full-range	H.264 in the full range, as some phones write	High	yuv420p		yes
+debian-12	distribution	hdr-10-bit	HEVC in 10 bits, as phones film HDR	High 10	yuv420p10le		no
+debian-12	azsupport	hdr-10-bit	HEVC in 10 bits, as phones film HDR	High	yuv420p		yes
+debian-12	distribution	10-bit	H.264 in 10 bits	High 10	yuv420p10le		no
+debian-12	azsupport	10-bit	H.264 in 10 bits	High	yuv420p		yes
+debian-12	distribution	422	H.264 4:2:2, as cameras write	High 4:2:2	yuv422p		no
+debian-12	azsupport	422	H.264 4:2:2, as cameras write	High	yuv420p		yes
+debian-12	distribution	444	H.264 4:4:4, as screen recorders write	High 4:4:4 Predictive	yuv444p		no
+debian-12	azsupport	444	H.264 4:4:4, as screen recorders write	High	yuv420p		yes
+debian-12	distribution	full-range	H.264 in the full range, as some phones write	High	yuvj420p	pc	no
+debian-12	azsupport	full-range	H.264 in the full range, as some phones write	High	yuv420p		yes
+debian-13	distribution	hdr-10-bit	HEVC in 10 bits, as phones film HDR	High 10	yuv420p10le		no
+debian-13	azsupport	hdr-10-bit	HEVC in 10 bits, as phones film HDR	High	yuv420p		yes
+debian-13	distribution	10-bit	H.264 in 10 bits	High 10	yuv420p10le		no
+debian-13	azsupport	10-bit	H.264 in 10 bits	High	yuv420p		yes
+debian-13	distribution	422	H.264 4:2:2, as cameras write	High 4:2:2	yuv422p		no
+debian-13	azsupport	422	H.264 4:2:2, as cameras write	High	yuv420p		yes
+debian-13	distribution	444	H.264 4:4:4, as screen recorders write	High 4:4:4 Predictive	yuv444p		no
+debian-13	azsupport	444	H.264 4:4:4, as screen recorders write	High	yuv420p		yes
+debian-13	distribution	full-range	H.264 in the full range, as some phones write	High	yuvj420p	pc	no
+debian-13	azsupport	full-range	H.264 in the full range, as some phones write	High	yuv420p		yes

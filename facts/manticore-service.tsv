@@ -1,0 +1,73 @@
+system	side	what	value
+ubuntu-22.04	system	vm.max_map_count now	262144
+ubuntu-22.04	manticore-software	package	manticore 32.1.3-26112010-9d4cd4df2
+ubuntu-22.04	manticore-software	logs	/var/log/manticore/*.log {; weekly; rotate 10; copytruncate; delaycompress; compress; notifempty; missingok; }
+ubuntu-22.04	manticore-software	sysctl file	/etc/sysctl.d/70-manticore.conf: vm.max_map_count=262144
+ubuntu-22.04	manticore-software	rights of the config	/etc/manticoresearch manticore:manticore 755; /etc/manticoresearch/manticore.conf manticore:manticore 644
+ubuntu-22.04	manticore-software	rights of the data and the logs	/var/lib/manticore manticore:manticore 755; /var/log/manticore manticore:manticore 755
+ubuntu-22.04	manticore-software	listen	listen = 127.0.0.1:9312; listen = 127.0.0.1:9306:mysql; listen = 127.0.0.1:9308:http
+ubuntu-22.04	manticore-software	user	manticore:x:102:102::/home/manticore:/bin/false
+ubuntu-22.04	manticore-software	searchd	Manticore 32.1.3 9d4cd4df2@26112010 (columnar 14.5.8 12f86b4@26111616) (secondary 14.5.8 12f86b4@26111616) (knn 14.5.8 12f86b4@26111616) (embeddings 1.1.1 12f86b4@26111616)
+ubuntu-22.04	azsupport	package	azsupport-manticore32 32.2.25-2612190810~ubuntu22.04
+ubuntu-22.04	azsupport	logs	/var/log/manticore/*.log {; daily; rotate 14; missingok; notifempty; compress; delaycompress; sharedscripts; postrotate; for p in /run/manticore/*.pid;  do; [ -s "$p" ] && kill -USR1 "$(cat "$p")" 2>/dev/null || true; done; endscript; }
+ubuntu-22.04	azsupport	timer of the logs	[Unit]; Description=Daily rotation of the logs of Manticore Search at 00:00; [Timer]; OnCalendar=*-*-* 00:00:00; AccuracySec=1s; Persistent=true; [Install]; WantedBy=timers.target
+ubuntu-22.04	azsupport	sysctl file	/etc/sysctl.d/70-azsupport-manticore.conf: vm.max_map_count = 262144
+ubuntu-22.04	azsupport	rights of the config	/usr/local/etc/manticore.conf root:manticore 640; /usr/local/etc/manticore.d root:manticore 750
+ubuntu-22.04	azsupport	rights of the data and the logs	/var/lib/manticore manticore:manticore 750; /var/log/manticore manticore:manticore 750
+ubuntu-22.04	azsupport	listen	listen = 127.0.0.1:9312; listen = 127.0.0.1:9306:mysql; listen = 127.0.0.1:9308:http
+ubuntu-22.04	azsupport	user	manticore:x:312:312:Manticore Search:/var/lib/manticore:/usr/sbin/nologin
+ubuntu-22.04	azsupport	searchd	Manticore 32.2.25 6a068859a3@261218 (columnar 14.5.10 2cb6761d@261211) (secondary 14.5.10 2cb6761d@261211) (knn 14.5.10 2cb6761d@261211) (embeddings 1.1.1 2cb6761d@261211)
+ubuntu-24.04	system	vm.max_map_count now	262144
+ubuntu-24.04	system	vm.max_map_count of the files of the system	vm.max_map_count=1048576 
+ubuntu-24.04	manticore-software	package	manticore 32.1.3-26112010-9d4cd4df2
+ubuntu-24.04	manticore-software	logs	/var/log/manticore/*.log {; weekly; rotate 10; copytruncate; delaycompress; compress; notifempty; missingok; }
+ubuntu-24.04	manticore-software	sysctl file	/etc/sysctl.d/70-manticore.conf: vm.max_map_count=262144
+ubuntu-24.04	manticore-software	rights of the config	/etc/manticoresearch manticore:manticore 755; /etc/manticoresearch/manticore.conf manticore:manticore 644
+ubuntu-24.04	manticore-software	rights of the data and the logs	/var/lib/manticore manticore:manticore 755; /var/log/manticore manticore:manticore 755
+ubuntu-24.04	manticore-software	listen	listen = 127.0.0.1:9312; listen = 127.0.0.1:9306:mysql; listen = 127.0.0.1:9308:http
+ubuntu-24.04	manticore-software	user	manticore:x:101:102::/nonexistent:/bin/false
+ubuntu-24.04	manticore-software	searchd	Manticore 32.1.3 9d4cd4df2@26112010 (columnar 14.5.8 12f86b4@26111616) (secondary 14.5.8 12f86b4@26111616) (knn 14.5.8 12f86b4@26111616) (embeddings 1.1.1 12f86b4@26111616)
+ubuntu-24.04	azsupport	package	azsupport-manticore32 32.2.25-2612190804~ubuntu24.04
+ubuntu-24.04	azsupport	logs	/var/log/manticore/*.log {; daily; rotate 14; missingok; notifempty; compress; delaycompress; sharedscripts; postrotate; for p in /run/manticore/*.pid;  do; [ -s "$p" ] && kill -USR1 "$(cat "$p")" 2>/dev/null || true; done; endscript; }
+ubuntu-24.04	azsupport	timer of the logs	[Unit]; Description=Daily rotation of the logs of Manticore Search at 00:00; [Timer]; OnCalendar=*-*-* 00:00:00; AccuracySec=1s; Persistent=true; [Install]; WantedBy=timers.target
+ubuntu-24.04	azsupport	rights of the config	/usr/local/etc/manticore.conf root:manticore 640; /usr/local/etc/manticore.d root:manticore 750
+ubuntu-24.04	azsupport	rights of the data and the logs	/var/lib/manticore manticore:manticore 750; /var/log/manticore manticore:manticore 750
+ubuntu-24.04	azsupport	listen	listen = 127.0.0.1:9312; listen = 127.0.0.1:9306:mysql; listen = 127.0.0.1:9308:http
+ubuntu-24.04	azsupport	user	manticore:x:312:312:Manticore Search:/var/lib/manticore:/usr/sbin/nologin
+ubuntu-24.04	azsupport	searchd	Manticore 32.2.25 6a068859a3@261218 (columnar 14.5.10 2cb6761d@261211) (secondary 14.5.10 2cb6761d@261211) (knn 14.5.10 2cb6761d@261211) (embeddings 1.1.1 2cb6761d@261211)
+debian-12	system	vm.max_map_count now	262144
+debian-12	manticore-software	package	manticore 32.1.3-26112010-9d4cd4df2
+debian-12	manticore-software	logs	/var/log/manticore/*.log {; weekly; rotate 10; copytruncate; delaycompress; compress; notifempty; missingok; }
+debian-12	manticore-software	sysctl file	/etc/sysctl.d/70-manticore.conf: vm.max_map_count=262144
+debian-12	manticore-software	rights of the config	/etc/manticoresearch manticore:manticore 755; /etc/manticoresearch/manticore.conf manticore:manticore 644
+debian-12	manticore-software	rights of the data and the logs	/var/lib/manticore manticore:manticore 755; /var/log/manticore manticore:manticore 755
+debian-12	manticore-software	listen	listen = 127.0.0.1:9312; listen = 127.0.0.1:9306:mysql; listen = 127.0.0.1:9308:http
+debian-12	manticore-software	user	manticore:x:101:102::/nonexistent:/bin/false
+debian-12	manticore-software	searchd	Manticore 32.1.3 9d4cd4df2@26112010 (columnar 14.5.8 12f86b4@26111616) (secondary 14.5.8 12f86b4@26111616) (knn 14.5.8 12f86b4@26111616) (embeddings 1.1.1 12f86b4@26111616)
+debian-12	azsupport	package	azsupport-manticore32 32.2.25-2612190805~debian12
+debian-12	azsupport	logs	/var/log/manticore/*.log {; daily; rotate 14; missingok; notifempty; compress; delaycompress; sharedscripts; postrotate; for p in /run/manticore/*.pid;  do; [ -s "$p" ] && kill -USR1 "$(cat "$p")" 2>/dev/null || true; done; endscript; }
+debian-12	azsupport	timer of the logs	[Unit]; Description=Daily rotation of the logs of Manticore Search at 00:00; [Timer]; OnCalendar=*-*-* 00:00:00; AccuracySec=1s; Persistent=true; [Install]; WantedBy=timers.target
+debian-12	azsupport	sysctl file	/etc/sysctl.d/70-azsupport-manticore.conf: vm.max_map_count = 262144
+debian-12	azsupport	rights of the config	/usr/local/etc/manticore.conf root:manticore 640; /usr/local/etc/manticore.d root:manticore 750
+debian-12	azsupport	rights of the data and the logs	/var/lib/manticore manticore:manticore 750; /var/log/manticore manticore:manticore 750
+debian-12	azsupport	listen	listen = 127.0.0.1:9312; listen = 127.0.0.1:9306:mysql; listen = 127.0.0.1:9308:http
+debian-12	azsupport	user	manticore:x:312:312:Manticore Search:/var/lib/manticore:/usr/sbin/nologin
+debian-12	azsupport	searchd	Manticore 32.2.25 6a068859a3@261218 (columnar 14.5.10 2cb6761d@261211) (secondary 14.5.10 2cb6761d@261211) (knn 14.5.10 2cb6761d@261211) (embeddings 1.1.1 2cb6761d@261211)
+debian-13	system	vm.max_map_count now	262144
+debian-13	system	vm.max_map_count of the files of the system	vm.max_map_count = 1048576 
+debian-13	manticore-software	package	manticore 32.1.3-26112010-9d4cd4df2
+debian-13	manticore-software	logs	/var/log/manticore/*.log {; weekly; rotate 10; copytruncate; delaycompress; compress; notifempty; missingok; }
+debian-13	manticore-software	sysctl file	/etc/sysctl.d/70-manticore.conf: vm.max_map_count=262144
+debian-13	manticore-software	rights of the config	/etc/manticoresearch manticore:manticore 755; /etc/manticoresearch/manticore.conf manticore:manticore 644
+debian-13	manticore-software	rights of the data and the logs	/var/lib/manticore manticore:manticore 755; /var/log/manticore manticore:manticore 755
+debian-13	manticore-software	listen	listen = 127.0.0.1:9312; listen = 127.0.0.1:9306:mysql; listen = 127.0.0.1:9308:http
+debian-13	manticore-software	user	manticore:x:100:101::/nonexistent:/bin/false
+debian-13	manticore-software	searchd	Manticore 32.1.3 9d4cd4df2@26112010 (columnar 14.5.8 12f86b4@26111616) (secondary 14.5.8 12f86b4@26111616) (knn 14.5.8 12f86b4@26111616) (embeddings 1.1.1 12f86b4@26111616)
+debian-13	azsupport	package	azsupport-manticore32 32.2.25-2612190811~debian13
+debian-13	azsupport	logs	/var/log/manticore/*.log {; daily; rotate 14; missingok; notifempty; compress; delaycompress; sharedscripts; postrotate; for p in /run/manticore/*.pid;  do; [ -s "$p" ] && kill -USR1 "$(cat "$p")" 2>/dev/null || true; done; endscript; }
+debian-13	azsupport	timer of the logs	[Unit]; Description=Daily rotation of the logs of Manticore Search at 00:00; [Timer]; OnCalendar=*-*-* 00:00:00; AccuracySec=1s; Persistent=true; [Install]; WantedBy=timers.target
+debian-13	azsupport	rights of the config	/usr/local/etc/manticore.conf root:manticore 640; /usr/local/etc/manticore.d root:manticore 750
+debian-13	azsupport	rights of the data and the logs	/var/lib/manticore manticore:manticore 750; /var/log/manticore manticore:manticore 750
+debian-13	azsupport	listen	listen = 127.0.0.1:9312; listen = 127.0.0.1:9306:mysql; listen = 127.0.0.1:9308:http
+debian-13	azsupport	user	manticore:x:312:312:Manticore Search:/var/lib/manticore:/usr/sbin/nologin
+debian-13	azsupport	searchd	Manticore 32.2.25 6a068859a3@261218 (columnar 14.5.10 2cb6761d@261211) (secondary 14.5.10 2cb6761d@261211) (knn 14.5.10 2cb6761d@261211) (embeddings 1.1.1 2cb6761d@261211)
