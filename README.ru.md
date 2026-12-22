@@ -95,7 +95,7 @@ CVE <!--n:glibc_old-->2010–2019<!--/n--> годов, они открыты и 
 
 <br clear="left">
 
-Наши программы загружают только библиотеки самой системы, остальные — внутри них ([какие и&nbsp;каких версий](facts/inside.tsv)).
+Наши программы загружают только библиотеки самой системы, остальные — внутри них ([какие и&nbsp;каких&nbsp;версий](facts/inside.tsv)).
 
 [Как считали](facts/README.ru.md#замеры)
 
@@ -110,9 +110,9 @@ ffmpeg и&nbsp;ImageMagick со&nbsp;всем, что apt ставит след�
 <!--table:space-->
 |  | из системы | от нас |
 |---|--:|--:|
-| Ubuntu 22.04 | 591 МБ | **80 МБ** |
-| Debian 12 | 726 МБ | **81 МБ** |
-| Debian 13 | 813 МБ | **92 МБ** |
+| Ubuntu 22.04 | 591 | **80** |
+| Debian 12 | 726 | **81** |
+| Debian 13 | 813 | **92** |
 <!--/table-->
 
 <br clear="left">
@@ -132,9 +132,9 @@ ffmpeg и&nbsp;ImageMagick со&nbsp;всем, что apt ставит след�
 <!--table:video-->
 |  | из системы | от нас |
 |---|--:|--:|
-| Ubuntu 22.04 | не умеет | **7,8 с** |
-| Debian 12 | 12,1 с | **4,9 с** |
-| Debian 13 | 13,7 с | **8,4 с** |
+| Ubuntu 22.04 | не умеет | **7,8** |
+| Debian 12 | 12,1 | **4,9** |
+| Debian 13 | 13,7 | **8,4** |
 <!--/table-->
 
 <br clear="left">
@@ -150,9 +150,9 @@ ffmpeg и&nbsp;ImageMagick со&nbsp;всем, что apt ставит след�
 <!--table:photo-->
 |  | из системы | от нас |
 |---|--:|--:|
-| Ubuntu 22.04 | **500 мс** | 1 365 мс |
-| Debian 12 | **420 мс** | 902 мс |
-| Debian 13 | **669 мс** | 1 380 мс |
+| Ubuntu 22.04 | **500** | 1365 |
+| Debian 12 | **420** | 902 |
+| Debian 13 | **669** | 1380 |
 <!--/table-->
 
 <br clear="left">
@@ -294,9 +294,9 @@ CVE List эту версию включает. «Возможно» — те, ч
 <!--table:manticore-->
 |  | от авторов | от нас |
 |---|--:|--:|
-| Ubuntu 22.04 | 607 МБ | **380 МБ** |
-| Debian 12 | 607 МБ | **380 МБ** |
-| Debian 13 | 607 МБ | **391 МБ** |
+| Ubuntu 22.04 | 607 | **380** |
+| Debian 12 | 607 | **380** |
+| Debian 13 | 607 | **391** |
 <!--/table-->
 
 <br clear="left">
@@ -443,4 +443,6 @@ azsupport.gpg, azsupport.asc
 - Словари лемматизаторов (`azsupport-manticore-lemmatizer`): de, en и ru — словари AOT Алексея Сокирко и других
   ([sokirko74/aot](https://github.com/sokirko74/aot)), LGPL-2.1; uk — LGPL-2.1-or-later; лицензии — в пакете
   (`/usr/local/share/licenses/manticore-lemmatizer/`).
+- Буквы картинок — контуры Inter Display проекта [Inter](https://github.com/rsms/inter), SIL Open Font License 1.1
+  ([лицензия](tools/glyphs-OFL.txt)).
 - Файлы этого репозитория, написанные для него: BSD-2-Clause, см. [LICENSE](LICENSE).

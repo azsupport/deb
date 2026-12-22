@@ -58,11 +58,11 @@ def glibc(lang):
     return "\n".join(out)
 
 
-def others(values, lang, text=str, first=("from the system", "из системы"), noise=0):
-    """The systems that the picture beside it does not show: {system: (theirs, ours)}; the better side bold, both where they are
-    the same; None: that side cannot do it."""
+def others(values, lang, text=str, first=("theirs", "из системы"), noise=0):
+    """The systems that the picture beside it does not show: {system: (theirs, ours)}, in the unit of the picture; the better side
+    bold, both where they are the same; None: that side cannot do it."""
     import charts
-    out = [line(["", said(lang, *first), said(lang, "from us", "от нас")]), "|---|--:|--:|"]
+    out = [line(["", said(lang, *first), said(lang, "ours", "от нас")]), "|---|--:|--:|"]
     for s in facts.SYSTEMS.values():
         if s != charts.ONE and s in values:
             v = values[s]
@@ -82,7 +82,7 @@ def libraries(lang):
 
 def space(lang):
     d = facts.install()
-    return others({s: tuple(d[s][side]["both"][2] / 1e6 for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang, lambda v: said(lang, "%d\u00a0MB", "%d\u00a0МБ") % round(v))
+    return others({s: tuple(d[s][side]["both"][2] / 1e6 for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang, lambda v: "%d" % round(v))
 
 
 def times(task, unit):
@@ -92,15 +92,14 @@ def times(task, unit):
         d = facts.speed()
         if not any(d.values()):
             return None
-        text = (lambda v: charts.number(v / 1000, lang, 1) + said(lang, "\u00a0s", "\u00a0с")) if unit == "s" else (lambda v: charts.number(v, lang) + said(lang, "\u00a0ms", "\u00a0мс"))
+        text = (lambda v: charts.number(v / 1000, lang, 1)) if unit == "s" else (lambda v: "%d" % round(v))
         return others({s: tuple(d[s][task][side].get("wall") for side in ("distribution", "azsupport")) for s in d if task in d[s]}, lang, text, noise=charts.NOISE)
     return f
 
 
 def manticore(lang):
     d = facts.manticore()
-    return others({s: tuple(d[s][k][1] / 1e6 for k in ("software", "32")) for s in d if "software" in d[s] and "32" in d[s]}, lang, lambda v: said(lang, "%d\u00a0MB", "%d\u00a0МБ") % round(v),
-                  first=("from its authors", "от авторов"))
+    return others({s: tuple(d[s][k][1] / 1e6 for k in ("software", "32")) for s in d if "software" in d[s] and "32" in d[s]}, lang, lambda v: "%d" % round(v), first=("theirs", "от авторов"))
 
 
 def left(lang):

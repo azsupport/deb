@@ -23,7 +23,7 @@ Known to everybody and not closed yet, the libraries of the programs included. U
 <!--/chart-->
 
 <!--table:holes-->
-|  | from the system | from us |
+|  | theirs | ours |
 |---|--:|--:|
 | Ubuntu 22.04 | 515 | **49** |
 | Debian 12 | 715 | **57** |
@@ -86,7 +86,7 @@ A library is other people's code, and every file sent in passes through it. Ubun
 <!--/chart-->
 
 <!--table:libraries-->
-|  | from the system | from us |
+|  | theirs | ours |
 |---|--:|--:|
 | Ubuntu 22.04 | 356 | **6** |
 | Debian 12 | 367 | **6** |
@@ -95,7 +95,7 @@ A library is other people's code, and every file sent in passes through it. Ubun
 
 <br clear="left">
 
-Our programs load the libraries of the system itself alone, the others are inside them ([which, and what versions](facts/inside.tsv)).
+Our programs load the libraries of the system itself alone, the others are inside them ([which, and&nbsp;what&nbsp;versions](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
 
@@ -108,11 +108,11 @@ ffmpeg and ImageMagick with everything apt installs along with them. Ubuntu&nbsp
 <!--/chart-->
 
 <!--table:space-->
-|  | from the system | from us |
+|  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 22.04 | 591 MB | **80 MB** |
-| Debian 12 | 726 MB | **81 MB** |
-| Debian 13 | 813 MB | **92 MB** |
+| Ubuntu 22.04 | 591 | **80** |
+| Debian 12 | 726 | **81** |
+| Debian 13 | 813 | **92** |
 <!--/table-->
 
 <br clear="left">
@@ -130,11 +130,11 @@ The same work on one machine, in turn. Ubuntu&nbsp;24.04
 <!--/chart-->
 
 <!--table:video-->
-|  | from the system | from us |
+|  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 22.04 | cannot | **7.8 s** |
-| Debian 12 | 12.1 s | **4.9 s** |
-| Debian 13 | 13.7 s | **8.4 s** |
+| Ubuntu 22.04 | cannot | **7.8** |
+| Debian 12 | 12.1 | **4.9** |
+| Debian 13 | 13.7 | **8.4** |
 <!--/table-->
 
 <br clear="left">
@@ -148,11 +148,11 @@ To H.264 it takes the same, <!--n:x264_time-->6.9<!--/n--> seconds: the encoder 
 <!--/chart-->
 
 <!--table:photo-->
-|  | from the system | from us |
+|  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 22.04 | **500 ms** | 1,365 ms |
-| Debian 12 | **420 ms** | 902 ms |
-| Debian 13 | **669 ms** | 1,380 ms |
+| Ubuntu 22.04 | **500** | 1365 |
+| Debian 12 | **420** | 902 |
+| Debian 13 | **669** | 1380 |
 <!--/table-->
 
 <br clear="left">
@@ -292,11 +292,11 @@ How much space the line&nbsp;32 takes with its columnar libraries. Ubuntu&nbsp;2
 <!--/chart-->
 
 <!--table:manticore-->
-|  | from its authors | from us |
+|  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 22.04 | 607 MB | **380 MB** |
-| Debian 12 | 607 MB | **380 MB** |
-| Debian 13 | 607 MB | **391 MB** |
+| Ubuntu 22.04 | 607 | **380** |
+| Debian 12 | 607 | **380** |
+| Debian 13 | 607 | **391** |
 <!--/table-->
 
 <br clear="left">
@@ -447,4 +447,6 @@ that ports has not published yet, and the site has not either, is left out with 
 - The dictionaries of the lemmatizers (`azsupport-manticore-lemmatizer`): de, en and ru — the AOT dictionaries of
   Alexey Sokirko and others ([sokirko74/aot](https://github.com/sokirko74/aot)), LGPL-2.1; uk — LGPL-2.1-or-later; in
   the package (`/usr/local/share/licenses/manticore-lemmatizer/`).
+- The letters of the pictures: outlines of Inter Display of the [Inter](https://github.com/rsms/inter) project, SIL Open Font License 1.1
+  ([the licence](tools/glyphs-OFL.txt)).
 - The files of this repository written for it: BSD-2-Clause, see [LICENSE](LICENSE).
