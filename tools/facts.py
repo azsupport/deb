@@ -321,6 +321,28 @@ def numbers():
         old = [r["cve"].split("-")[1] for r in g if r["debian-12"] == "unimportant"]
         if old:
             put("glibc_old", "%s\u2013%s" % (min(old), max(old)))
+    # what the programs read and write: facts/formats.tsv
+    f = collections.defaultdict(set)
+    for r in table("formats"):
+        f[(r["side"], r["system"], r["program"], r["kind"])].add(r["name"])
+    if f:
+        for key, program, kind in (("demuxers", "ffmpeg", "demuxers"), ("decoders", "ffmpeg", "decoders"), ("encoders", "ffmpeg", "encoders"), ("protocols", "ffmpeg", "protocols-input"),
+                                   ("coders", "imagemagick", None)):
+            kinds = {k[3] for k in f if k[2] == program} if kind is None else {kind}
+            v = {side: [len(set().union(*(f[(side, s, program, k)] for k in kinds))) for s in SYSTEMS.values()] for side in ("distribution", "azsupport")}
+            put(key + "_his", "%d\u2013%d" % (min(v["distribution"]), max(v["distribution"])))
+            put(key + "_ours", max(v["azsupport"]))
+    # speed and size: Ubuntu 24.04, the system of the charts
+    s, q = speed()["ubuntu-24.04"], quality()["ubuntu-24.04"]
+    if s:
+        for side, x in (("his", "distribution"), ("ours", "azsupport")):
+            put("photo_cpu_" + side, s["photo-jpeg-1280"][x]["cpu"])
+            put("photo_rss_" + side, s["photo-avif-1280"][x]["rss"])
+            put("x264_rss_" + side, s["x264-720p"][x]["rss"])
+    if q:
+        put("jpeg_smaller", 100 * (1 - q["jpg"]["all"]))
+        put("avif_bigger", 100 * (q["avif"]["all"] - 1))
+        put("av1_bigger", 100 * (q["av1"]["all"] - 1))
     return n
 
 

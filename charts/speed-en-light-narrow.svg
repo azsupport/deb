@@ -1,59 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 781" width="400" height="781" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
-<title>The same work on Ubuntu 24.04: how long it takes</title>
-<desc>time: ffmpeg starts: the packages of Ubuntu — 28 ms, the packages of this site — 0.9 ms; video to AV1, 720p: 12.3 s, 5.1 s; photo to AVIF: 419 ms, 261 ms; photo HEIC to JPEG: cannot read it, 673 ms; frame of a video to JPEG: 280 ms, 267 ms; video to H.264, 720p: 7.0 s, 6.9 s; photo to WebP: 240 ms, 299 ms; photo to JPEG: 180 ms, 320 ms; 24 thumbnails, JPEG: 348 ms, 838 ms. time of the processor, all threads: ffmpeg starts: 27 ms, 0.8 ms; video to AV1, 720p: 42.8 s, 17.1 s; photo to AVIF: 1.0 s, 277 ms; photo HEIC to JPEG: cannot read it, 677 ms; frame of a video to JPEG: 850 ms, 799 ms; video to H.264, 720p: 26.2 s, 26.1 s; photo to WebP: 517 ms, 298 ms; photo to JPEG: 456 ms, 319 ms; 24 thumbnails, JPEG: 821 ms, 834 ms.</desc>
-<text x="0.0" y="17.0" font-size="16" fill="#1f2328" font-weight="600">The same work on Ubuntu 24.04: how long it</text>
-<text x="0.0" y="38.0" font-size="16" fill="#1f2328" font-weight="600">takes</text>
-<rect x="0.0" y="51.0" width="12" height="12" rx="3" fill="#8c959f"/>
-<text x="18.0" y="62.0" font-size="13" fill="#59636e">the packages of Ubuntu</text>
-<rect x="195.6" y="51.0" width="12" height="12" rx="3" fill="#0969da"/>
-<text x="213.6" y="62.0" font-size="13" fill="#59636e">the packages of this site</text>
-<text x="0.0" y="87.0" font-size="13" fill="#1f2328" font-weight="600">time</text>
-<text x="0.0" y="110.0" font-size="14" fill="#1f2328">ffmpeg starts</text>
-<path d="M0.0 117.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
-<text x="335.5" y="130.0" font-size="14" fill="#1f2328">28 ms</text>
-<path d="M0.0 135.0h6.23a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-6.23z" fill="#0969da"/>
-<text x="18.2" y="148.0" font-size="14" fill="#1f2328" font-weight="600">0.9 ms</text>
-<text x="0.0" y="178.0" font-size="14" fill="#1f2328">video to AV1, 720p</text>
-<path d="M0.0 185.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
-<text x="335.5" y="198.0" font-size="14" fill="#1f2328">12.3 s</text>
-<path d="M0.0 203.0h132.50a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-132.50z" fill="#0969da"/>
-<text x="144.5" y="216.0" font-size="14" fill="#1f2328" font-weight="600">5.1 s</text>
-<text x="0.0" y="246.0" font-size="14" fill="#1f2328">photo to AVIF</text>
-<path d="M0.0 253.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
-<text x="335.5" y="266.0" font-size="14" fill="#1f2328">419 ms</text>
-<path d="M0.0 271.0h200.45a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-200.45z" fill="#0969da"/>
-<text x="212.5" y="284.0" font-size="14" fill="#1f2328" font-weight="600">261 ms</text>
-<text x="0.0" y="314.0" font-size="14" fill="#1f2328">photo HEIC to JPEG</text>
-<text x="6.0" y="333.5" font-size="13" fill="#59636e">cannot read it</text>
-<path d="M0.0 339.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#0969da"/>
-<text x="335.5" y="352.0" font-size="14" fill="#1f2328" font-weight="600">673 ms</text>
-<text x="0.0" y="382.0" font-size="14" fill="#1f2328">frame of a video to JPEG</text>
-<path d="M0.0 389.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
-<text x="335.5" y="402.0" font-size="14" fill="#1f2328">280 ms</text>
-<path d="M0.0 407.0h308.98a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-308.98z" fill="#0969da"/>
-<text x="321.0" y="420.0" font-size="14" fill="#1f2328" font-weight="600">267 ms</text>
-<text x="0.0" y="450.0" font-size="14" fill="#1f2328">video to H.264, 720p</text>
-<path d="M0.0 457.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
-<text x="335.5" y="470.0" font-size="14" fill="#1f2328">7.0 s</text>
-<path d="M0.0 475.0h320.91a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-320.91z" fill="#0969da"/>
-<text x="332.9" y="488.0" font-size="14" fill="#1f2328" font-weight="600">6.9 s</text>
-<text x="0.0" y="518.0" font-size="14" fill="#1f2328">photo to WebP</text>
-<path d="M0.0 525.0h259.73a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-259.73z" fill="#8c959f"/>
-<text x="271.7" y="538.0" font-size="14" fill="#1f2328">240 ms</text>
-<path d="M0.0 543.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#0969da"/>
-<text x="335.5" y="556.0" font-size="14" fill="#1f2328" font-weight="600">299 ms</text>
-<text x="0.0" y="586.0" font-size="14" fill="#1f2328">photo to JPEG</text>
-<path d="M0.0 593.0h180.23a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-180.23z" fill="#8c959f"/>
-<text x="192.2" y="606.0" font-size="14" fill="#1f2328">180 ms</text>
-<path d="M0.0 611.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#0969da"/>
-<text x="335.5" y="624.0" font-size="14" fill="#1f2328" font-weight="600">320 ms</text>
-<text x="0.0" y="654.0" font-size="14" fill="#1f2328">24 thumbnails, JPEG</text>
-<path d="M0.0 661.0h131.89a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-131.89z" fill="#8c959f"/>
-<text x="143.9" y="674.0" font-size="14" fill="#1f2328">348 ms</text>
-<path d="M0.0 679.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#0969da"/>
-<text x="335.5" y="692.0" font-size="14" fill="#1f2328" font-weight="600">838 ms</text>
-<text x="0.0" y="721.0" font-size="12" fill="#59636e">Medians of 5 to 30 rounds in turn on one machine of GitHub</text>
-<text x="0.0" y="739.0" font-size="12" fill="#59636e">(Intel(R) Xeon(R) 6975P-C, 4 threads), 22.12.2026; a scale of its</text>
-<text x="0.0" y="757.0" font-size="12" fill="#59636e">own for each pair. The photo has 9.4 megapixels and becomes</text>
-<text x="0.0" y="775.0" font-size="12" fill="#59636e">1280 px wide; the video is 12 seconds of 1080p.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 740" width="400" height="740" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
+<title>How long the same work takes, Ubuntu 24.04</title>
+<desc>ffmpeg starts: the packages of Ubuntu — 28 ms, the packages of this site — 0.9 ms; video to AV1, 720p: 12.3 s, 5.1 s; photo to AVIF: 419 ms, 261 ms; photo HEIC to JPEG: cannot read it, 673 ms; frame of a video to JPEG: 280 ms, 267 ms; video to H.264, 720p: 7.0 s, 6.9 s; photo to WebP: 240 ms, 299 ms; photo to JPEG: 180 ms, 320 ms; 24 thumbnails, JPEG: 348 ms, 838 ms.</desc>
+<text x="0.0" y="17.0" font-size="16" fill="#1f2328" font-weight="600">How long the same work takes, Ubuntu 24.04</text>
+<rect x="0.0" y="30.0" width="12" height="12" rx="3" fill="#8c959f"/>
+<text x="18.0" y="41.0" font-size="13" fill="#59636e">the packages of Ubuntu</text>
+<rect x="195.6" y="30.0" width="12" height="12" rx="3" fill="#0969da"/>
+<text x="213.6" y="41.0" font-size="13" fill="#59636e">the packages of this site</text>
+<text x="0.0" y="69.0" font-size="14" fill="#1f2328">ffmpeg starts</text>
+<path d="M0.0 76.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
+<text x="335.5" y="89.0" font-size="14" fill="#1f2328">28 ms</text>
+<path d="M0.0 94.0h6.23a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-6.23z" fill="#0969da"/>
+<text x="18.2" y="107.0" font-size="14" fill="#1f2328" font-weight="600">0.9 ms</text>
+<text x="0.0" y="137.0" font-size="14" fill="#1f2328">video to AV1, 720p</text>
+<path d="M0.0 144.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
+<text x="335.5" y="157.0" font-size="14" fill="#1f2328">12.3 s</text>
+<path d="M0.0 162.0h132.50a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-132.50z" fill="#0969da"/>
+<text x="144.5" y="175.0" font-size="14" fill="#1f2328" font-weight="600">5.1 s</text>
+<text x="0.0" y="205.0" font-size="14" fill="#1f2328">photo to AVIF</text>
+<path d="M0.0 212.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
+<text x="335.5" y="225.0" font-size="14" fill="#1f2328">419 ms</text>
+<path d="M0.0 230.0h200.45a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-200.45z" fill="#0969da"/>
+<text x="212.5" y="243.0" font-size="14" fill="#1f2328" font-weight="600">261 ms</text>
+<text x="0.0" y="273.0" font-size="14" fill="#1f2328">photo HEIC to JPEG</text>
+<text x="6.0" y="292.5" font-size="13" fill="#59636e">cannot read it</text>
+<path d="M0.0 298.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#0969da"/>
+<text x="335.5" y="311.0" font-size="14" fill="#1f2328" font-weight="600">673 ms</text>
+<text x="0.0" y="341.0" font-size="14" fill="#1f2328">frame of a video to JPEG</text>
+<path d="M0.0 348.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
+<text x="335.5" y="361.0" font-size="14" fill="#1f2328">280 ms</text>
+<path d="M0.0 366.0h308.98a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-308.98z" fill="#0969da"/>
+<text x="321.0" y="379.0" font-size="14" fill="#1f2328" font-weight="600">267 ms</text>
+<text x="0.0" y="409.0" font-size="14" fill="#1f2328">video to H.264, 720p</text>
+<path d="M0.0 416.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#8c959f"/>
+<text x="335.5" y="429.0" font-size="14" fill="#1f2328">7.0 s</text>
+<path d="M0.0 434.0h320.91a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-320.91z" fill="#0969da"/>
+<text x="332.9" y="447.0" font-size="14" fill="#1f2328" font-weight="600">6.9 s</text>
+<text x="0.0" y="477.0" font-size="14" fill="#1f2328">photo to WebP</text>
+<path d="M0.0 484.0h259.73a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-259.73z" fill="#8c959f"/>
+<text x="271.7" y="497.0" font-size="14" fill="#1f2328">240 ms</text>
+<path d="M0.0 502.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#0969da"/>
+<text x="335.5" y="515.0" font-size="14" fill="#1f2328" font-weight="600">299 ms</text>
+<text x="0.0" y="545.0" font-size="14" fill="#1f2328">photo to JPEG</text>
+<path d="M0.0 552.0h180.23a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-180.23z" fill="#8c959f"/>
+<text x="192.2" y="565.0" font-size="14" fill="#1f2328">180 ms</text>
+<path d="M0.0 570.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#0969da"/>
+<text x="335.5" y="583.0" font-size="14" fill="#1f2328" font-weight="600">320 ms</text>
+<text x="0.0" y="613.0" font-size="14" fill="#1f2328">24 thumbnails, JPEG</text>
+<path d="M0.0 620.0h131.89a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-131.89z" fill="#8c959f"/>
+<text x="143.9" y="633.0" font-size="14" fill="#1f2328">348 ms</text>
+<path d="M0.0 638.0h323.52a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-323.52z" fill="#0969da"/>
+<text x="335.5" y="651.0" font-size="14" fill="#1f2328" font-weight="600">838 ms</text>
+<text x="0.0" y="680.0" font-size="12" fill="#59636e">Medians of 5 to 30 rounds in turn on one machine of GitHub (Intel</text>
+<text x="0.0" y="698.0" font-size="12" fill="#59636e">Xeon 6975P-C, 4 threads), 22.12.2026; a scale of its own for each</text>
+<text x="0.0" y="716.0" font-size="12" fill="#59636e">pair. The photo has 9.4 megapixels and becomes 1280 px wide;</text>
+<text x="0.0" y="734.0" font-size="12" fill="#59636e">the video is 12 seconds of 1080p.</text>
 </svg>

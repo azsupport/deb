@@ -9,12 +9,13 @@ to <!--/chart-->: the pictures with a text of their numbers for who does not see
   python3 -I tools/charts.py --palette azsupport --out <directory> [--name <chart>]
                                              the same charts in the colours of azsupport.com, for the page of it
 
-Bars begin at zero. The packages of the distribution are gray, ours in one colour, the same in every chart. A number stands
-once: what is the same on both sides (the CVE of glibc) is no part of the bars, it stands under the name of the system. Python
-alone.
+Bars begin at zero, and the area of a circle is its number. The packages of the distribution are gray, ours in one colour, the
+same in every chart. A number stands once: what is the same on both sides (the CVE of glibc) is no part of the circles, it
+stands under the name of the system. Python alone.
 """
 import argparse
 import html
+import math
 import os
 import re
 import sys
@@ -87,7 +88,12 @@ class Svg:
         self.out.append('<path d="M%.1f %.1fh%.2fa%.2f %.2f 0 0 1 %.2f %.2fv%.2fa%.2f %.2f 0 0 1 -%.2f %.2fh-%.2fz" fill="%s"/>' % (
             x, y, max(w - r, 0), r, r, r, r, h - 2 * r, r, r, r, r, max(w - r, 0), self.pal[fill]))
 
-    def swatch(self, x, y, fill):
+    def circle(self, x, y, r, fill):
+        self.out.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="%s"/>' % (x, y, r, self.pal[fill]))
+
+    def swatch(self, x, y, fill, round_=False):
+        if round_:
+            return self.circle(x + 6, y + 6, 6, fill)
         self.out.append('<rect x="%.1f" y="%.1f" width="12" height="12" rx="3" fill="%s"/>' % (x, y, self.pal[fill]))
 
     def done(self):
@@ -95,13 +101,8 @@ class Svg:
                 % (self.w, self.h, self.w, self.h, html.escape(FONT, quote=True), html.escape(self.title), html.escape(self.desc), "\n".join(self.out)))
 
 
-def bars(c, lang, pal, narrow):
-    """A chart of pairs of bars: c = {title, legend: (his, ours), note, panels: [{title, unit, digits, rows: [(name, his,
-    ours)]}]}, one or two panels on one line of names; on a phone one under the other, the names over their bars.
-    sub = a line under the title; a name (name, small) has a small line under it. A panel with
-    each = True has a scale for each pair, its longer bar as wide as the panel, and no axis; label = the text of a value. narrow =
-    the panels of a phone, when not all of them. A side with nothing to show is a text in the place of its bar."""
-    panels = [c["panels"][i] for i in c["narrow"]] if narrow and "narrow" in c else c["panels"]
+def head(c, lang, pal, narrow):
+    """The title, the line under it and the legend: the picture so far and where it goes on."""
     w = 400 if narrow else 840
     s = Svg(w, pal, c["title"], describe(c, lang))
     y = 0
@@ -117,9 +118,65 @@ def bars(c, lang, pal, narrow):
         need = 18 + width(name, 13)
         if x and x + need > w:
             x, y = 0, y + 20
-        s.swatch(x, y, fill)
+        s.swatch(x, y, fill, c.get("form") == "circles")
         s.text(x + 18, y + 11, name, 13, "soft")
         x += need + 22
+    return s, y
+
+
+def circles(c, lang, pal, narrow):
+    """A chart of pairs of circles, the area of each its number, by one scale for all of them: theirs with the number inside,
+    ours beside it with its number, under the pair the name and its small line. All pairs in one row, their centres on one line,
+    the same space between them; on a phone two by two. A circle under 3 px would not be seen: it is drawn with 3, and the note
+    says so. c: as that of bars(), with one panel."""
+    s, y = head(c, lang, pal, narrow)
+    rows, top = c["panels"][0]["rows"], 60
+    k = top / math.sqrt(max(v for r in rows for v in r[1:]))
+    r_of = lambda v: max(k * math.sqrt(v), 1.5) if v else 0
+    small = any(v and k * math.sqrt(v) < 1.5 for r in rows for v in r[1:])
+    gap, by, size = 10, 6, 17
+    wide = lambda r: 2 * r_of(r[1]) + gap + 2 * r_of(r[2]) + by + width(number(r[2], lang), size, True)
+    cols = 2 if narrow else len(rows)
+    y += 30
+    for at in range(0, len(rows), cols):
+        line = rows[at:at + cols]
+        if narrow:
+            # the second column begins after the widest pair of the first
+            space = 24
+            x0 = [0, max(wide(r) for r in rows[::2]) + space]
+        else:
+            space = (s.w - sum(wide(r) for r in line)) / (len(line) - 1)
+            x0 = [sum(wide(r) + space for r in line[:i]) for i in range(len(line))]
+        mid = y + top
+        for x, ((name, under), his, ours) in zip(x0, line):
+            r, q = r_of(his), r_of(ours)
+            s.circle(x + r, mid, r, "his")
+            s.text(x + r, mid + 8, number(his, lang), 23, bold=True, anchor="middle")
+            if ours:
+                s.circle(x + 2 * r + gap + q, mid, q, "ours")
+            s.text(x + 2 * r + gap + 2 * q + by, mid + 6, number(ours, lang), size, bold=True)
+            c0 = x + wide((name, his, ours)) / 2
+            s.text(c0, mid + top + 24, name, 14, anchor="middle")
+            s.text(c0, mid + top + 41, under, 12, "soft", anchor="middle")
+        y = mid + top + 52
+        if narrow and at + cols < len(rows):
+            y += 14
+    for x in wrap(c["note"] + (" " + said(lang, "A circle smaller than 3 px is drawn with 3 px.", "Круг меньше 3 px нарисован в 3 px.") if small else ""), 12, s.w):
+        y += 18
+        s.text(0, y + 2, x, 12, "soft")
+    s.h = int(y + 8)
+    return s.done()
+
+
+def bars(c, lang, pal, narrow):
+    """A chart of pairs of bars: c = {title, legend: (his, ours), note, panels: [{title, unit, digits, rows: [(name, his,
+    ours)]}]}, one or two panels on one line of names; on a phone one under the other, the names over their bars.
+    sub = a line under the title; a name (name, small) has a small line under it. A panel with
+    each = True has a scale for each pair, its longer bar as wide as the panel, and no axis; label = the text of a value. narrow =
+    the panels of a phone, when not all of them. A side with nothing to show is a text in the place of its bar."""
+    panels = [c["panels"][i] for i in c["narrow"]] if narrow and "narrow" in c else c["panels"]
+    s, y = head(c, lang, pal, narrow)
+    w = s.w
     y += 12
     th, pair, gap = 16, 2, 20
     name_of = lambda r: r[0] if isinstance(r[0], tuple) else (r[0], "")
@@ -239,7 +296,9 @@ def cve(lang):
     return {
         "title": said(lang, "Open vulnerabilities (CVE) in ffmpeg, ImageMagick and their libraries, without glibc of the system",
                       "Открытые уязвимости (CVE) в ffmpeg, ImageMagick и их библиотеках, без glibc системы"),
-        "sub": said(lang, "glibc of the system is one for both; its CVE stand apart, under the name of the system.", "glibc системы одна для обоих, её CVE — отдельно, под названием системы."),
+        "form": "circles",
+        "sub": said(lang, "The area of a circle is the number of open CVE. glibc of the system is one for both; its CVE stand apart, under the name of the system.",
+                    "Площадь круга — число открытых CVE. glibc системы одна для обоих, её CVE — отдельно, под названием системы."),
         "legend": said(lang, ("the packages of Ubuntu and Debian", "the packages of this site"), ("пакеты Ubuntu и Debian", "пакеты этого сайта")),
         "none": "",
         "note": said(lang, "Counted on %s by the data of Canonical and the security tracker of Debian; Ubuntu without a Pro subscription." % when,
@@ -314,7 +373,7 @@ def speeds(lang):
     d = facts.speed()[ONE]
     if not d:
         return None
-    cpu = {r["value"] for r in facts.table("systems") if r["system"] == ONE and r["part"] == "speed" and r["key"] == "processor"}
+    cpu = {r["value"].replace("(R)", "") for r in facts.table("systems") if r["system"] == ONE and r["part"] == "speed" and r["key"] == "processor"}
 
     def rows(key):
         out = []
@@ -325,25 +384,23 @@ def speeds(lang):
         return out
 
     return {
-        "title": said(lang, "The same work on Ubuntu 24.04: how long it takes", "Та же работа на Ubuntu 24.04: сколько она занимает"),
+        "title": said(lang, "How long the same work takes, Ubuntu 24.04", "Сколько времени занимает та же работа, Ubuntu 24.04"),
         "legend": said(lang, ("the packages of Ubuntu", "the packages of this site"), ("пакеты Ubuntu", "пакеты этого сайта")),
-        "none": "", "narrow": [0],
+        "none": "",
         "note": said(lang, "Medians of 5 to 30 rounds in turn on one machine of GitHub (%s, 4 threads), %s; a scale of its own for each pair. The photo has 9.4 megapixels and "
                      "becomes 1280 px wide; the video is 12 seconds of 1080p." % (", ".join(sorted(cpu)), measured("speed")),
                      "Медианы 5–30 запусков по очереди на одной машине GitHub (%s, 4 потока), %s; у каждой пары своя шкала. Фото — 9,4 мегапикселя, на выходе 1280 px в ширину; "
                      "видео — 12 секунд 1080p." % (", ".join(sorted(cpu)), measured("speed"))),
-        "panels": [{"title": said(lang, "time", "время"), "each": True, "label": ms, "rows": rows("wall")},
-                   {"title": said(lang, "time of the processor, all threads", "время процессора, все потоки"), "each": True, "label": ms, "rows": rows("cpu")}]}
+        "panels": [{"each": True, "label": ms, "rows": rows("wall")}]}
 
 
 def sizes(lang):
     q = facts.quality()[ONE]
     if not q:
         return None
-    one = said(lang, "ignores -quality: one size alone", "не слушает -quality: размер всегда один")
-    rows = [(said(lang, en, ru), q[k]["distribution"] or (one if k == "webp" else said(lang, "has no encoder", "нет кодера")), q[k]["azsupport"])
-            for k, en, ru in (("jpg", "photo, JPEG", "фото, JPEG"), ("webp", "photo, WebP", "фото, WebP"), ("avif", "photo, AVIF", "фото, AVIF"),
-                              ("h264", "video, H.264", "видео, H.264"), ("av1", "video, AV1", "видео, AV1")) if k in q]
+    # WebP and H.264 are the same on both sides: a sentence of the page says so, a pair of equal bars does not
+    rows = [(said(lang, en, ru), q[k]["distribution"], q[k]["azsupport"])
+            for k, en, ru in (("jpg", "photo, JPEG", "фото, JPEG"), ("avif", "photo, AVIF", "фото, AVIF"), ("av1", "video, AV1", "видео, AV1")) if k in q]
     return {
         "title": said(lang, "The size of a file at the same quality, Ubuntu 24.04", "Размер файла при том же качестве, Ubuntu 24.04"),
         "legend": said(lang, ("the packages of Ubuntu", "the packages of this site"), ("пакеты Ubuntu", "пакеты этого сайта")),
@@ -393,7 +450,7 @@ def main():
             alts[(name, lang)] = c["title"] + ". " + describe(c, lang)
             for theme, pal in PALETTES[a.palette].items():
                 for narrow in (False, True):
-                    files[os.path.join(a.out, "%s-%s-%s%s.svg" % (name, lang, theme, "-narrow" if narrow else ""))] = bars(c, lang, pal, narrow)
+                    files[os.path.join(a.out, "%s-%s-%s%s.svg" % (name, lang, theme, "-narrow" if narrow else ""))] = (circles if c.get("form") == "circles" else bars)(c, lang, pal, narrow)
     if os.path.abspath(a.out) == os.path.join(ROOT, "charts"):
         for page, lang in (("README.md", "en"), ("README.ru.md", "ru")):
             p = os.path.join(ROOT, page)
