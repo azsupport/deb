@@ -181,6 +181,11 @@ def cve():
     return d
 
 
+def points():
+    """What the CVE were counted from: counted (the day), ubuntu, debian, the builds of ours."""
+    return {r["what"]: r["value"] for r in table("cve/points")}
+
+
 def files():
     """{system: {side: {program or "both": {"libraries", "files", "nonow"}}}}: what ffmpeg and ImageMagick load."""
     d = collections.OrderedDict((s, {"distribution": {}, "azsupport": {}}) for s in SYSTEMS.values())
@@ -196,8 +201,28 @@ def files():
 
 
 def inside():
-    """How many libraries are built into our programs."""
-    return len({r["name"] for r in table("inside")} - {"ffmpeg", "imagemagick"})
+    """How many libraries are built into our ffmpeg and ImageMagick."""
+    return len({r["name"] for r in table("inside") if not r["program"].startswith("manticore")} - {"ffmpeg", "imagemagick"})
+
+
+def versions():
+    """{(system, side, package): (upstream version, day of the package, whether it came after the release)}; ImageMagick with
+    its own number of the patch, 6.9.11-60."""
+    d = {}
+    for r in table("versions"):
+        v = upstream(r["version"])
+        if "imagemagick" in r["package"]:
+            v = re.sub(r"^(\d+\.\d+\.\d+)\.(\d+)$", r"\1-\2", v)
+        d[(r["system"], r["side"], r["package"])] = (v, dmy(r["day"]) if r["day"] else "", bool(re.search(r"-(updates|security)", r["archive"])))
+    return d
+
+
+def extra():
+    """{system: {"affected", "possible": how many}}: the cross-check, each CVE once."""
+    d = {s: {"affected": set(), "possible": set()} for s in SYSTEMS.values()}
+    for r in table("cve/extra"):
+        d[r["system"]][r["class"]].add(r["cve"])
+    return {s: {"affected": len(x["affected"]), "possible": len(x["possible"] - x["affected"])} for s, x in d.items()}
 
 
 def install():
@@ -297,11 +322,10 @@ def numbers():
 
     # the CVE: facts/cve/
     c = cve()
-    points = {r["what"]: r["value"] for r in table("cve/points")}
-    if points and any(c[s]["distribution"]["open"] for s in c):
-        put("cve_day", dmy(points["counted"]))
-        put("ubuntu_day", dmy(points["counted"]))
-        put("debian_day", dmy(points["counted"]))
+    if points() and any(c[s]["distribution"]["open"] for s in c):
+        put("cve_day", dmy(points()["counted"]))
+        put("ubuntu_day", dmy(points()["counted"]))
+        put("debian_day", dmy(points()["counted"]))
         years = lambda ids: sorted(ids, key=lambda x: [int(y) for y in re.findall(r"\d+", x)])
         for s in c:
             his, k = c[s]["distribution"], ("ubuntu_" if s.startswith("ubuntu") else "debian_") + SHORT[s]
@@ -314,13 +338,42 @@ def numbers():
             for m in ("critical", "high", "medium", "low", "negligible") if s.startswith("ubuntu") else ("unimportant", "ignored", "postponed", "no-dsa"):
                 put("%s_%s" % (k, m.replace("-", "")), n_of(his["mark:" + m]))
             put(k + "_nomark", n_of(his["mark:"]))
-            put(k + "_old", sum(int(x.split("-")[1]) <= int(points["counted"][:4]) - 3 for x in his["open"] - his["glibc"]))
+            put(k + "_old", sum(int(x.split("-")[1]) <= int(points()["counted"][:4]) - 3 for x in his["open"] - his["glibc"]))
             put(k + "_oldest", years(his["open"] - his["glibc"])[0])
         g = [r for r in table("cve/glibc") if r["debian-12"]]
         put("glibc_12_fixed13", sum(r["fixed_13"] not in ("", "not listed") for r in g))
         old = [r["cve"].split("-")[1] for r in g if r["debian-12"] == "unimportant"]
         if old:
             put("glibc_old", "%s\u2013%s" % (min(old), max(old)))
+    # the versions of ours
+    v = {k[2]: x[0] for k, x in versions().items() if k[1] == "azsupport"}
+    if v:
+        put("v_ffmpeg", v["azsupport-ffmpeg"])
+        put("v_imagemagick", v["azsupport-imagemagick7"].split("-")[0])
+    m = manticore()
+    for line in ("32", "14"):
+        w = {re.search(r"manticore\d+(-columnar)?$", r["package"]).group(1) or "": upstream(r["version"]) for r in table("manticore") if r["side"] == "azsupport" and ("manticore" + line) in r["package"]}
+        if w:
+            put("v_manticore" + line, w[""])
+            put("v_columnar" + line, w["-columnar"])
+            for key, i in (("down", 0), ("disk", 1)):
+                x = [round(m[s][line][i] / 1e6) for s in m if line in m[s]]
+                put("manticore%s_%s" % (line, key), "%d\u2013%d" % (min(x), max(x)) if min(x) != max(x) else str(x[0]))
+    e = [dict(r, name=os.path.basename(r["file"])) for r in table("manticore-elf")]
+    if e:
+        kind = lambda r: "searchd" if r["name"] == "searchd" else "prog" if "/bin/" in r["file"] else "lib"
+        for k in ("searchd", "prog", "lib"):
+            x = [int(r["fortify"] or 0) for r in e if r["side"] == "azsupport" and kind(r) == k]
+            put("fortify_" + k, "%d\u2013%d" % (min(x), max(x)) if min(x) != max(x) else str(x[0]))
+        for k, name in (("searchd", "searchd"), ("php", "manticore-executor")):
+            x = {r["openssl"].split()[1] for r in e if r["side"] == "manticore-software" and r["name"] == name and r["openssl"]}
+            if x:
+                put("theirs_openssl_" + k, " / ".join(sorted(x)))
+        x = {upstream(r["version"]) for r in table("manticore") if r["side"] == "manticore-software"}
+        put("theirs_manticore", " / ".join(sorted(x)))
+    for r in table("inside"):
+        if r["program"] == "manticore32":
+            put("v_" + r["name"], r["version"])
     # what the programs read and write: facts/formats.tsv
     f = collections.defaultdict(set)
     for r in table("formats"):
@@ -344,6 +397,41 @@ def numbers():
         put("avif_bigger", 100 * (q["avif"]["all"] - 1))
         put("av1_bigger", 100 * (q["av1"]["all"] - 1))
     return n
+
+
+def claims():
+    """What the text of the pages says in words, not in a number: the sentences that the tables no longer bear out."""
+    bad = []
+
+    def say(ok, text):
+        if not ok:
+            bad.append(text)
+
+    m, e, u = table("manticore-elf"), table("elf"), table("uploads")
+    if m:
+        ours, soft, sphinx = ([r for r in m if r["side"] == x] for x in ("azsupport", "manticore-software", "distribution"))
+        base = lambda r: os.path.basename(r["file"])
+        for col, what in (("bind_now", "full RELRO"), ("ssp", "the stack protector")):
+            say(all(r[col] == "yes" for r in ours), "every program and library of our Manticore has %s" % what)
+        say(all(int(r["fortify"] or 0) > 0 for r in ours), "every program and library of our Manticore calls _FORTIFY_SOURCE functions")
+        say(all(r["bind_now"] == "no" for r in soft if base(r) != "manticore-executor" and "embed" not in base(r)), "no program and no library of Manticore Software but the embeddings has full RELRO")
+        say(all((r["ssp"] == "yes") == (r["system"].startswith("ubuntu") and "/bin/" in r["file"] or "embed" in base(r)) for r in soft if base(r) != "manticore-executor"),
+            "of Manticore Software the programs for Ubuntu and the embeddings alone have the stack protector")
+        say(all((r["bind_now"] == "yes") == r["system"].startswith("ubuntu") and r["ssp"] == "yes" for r in sphinx), "Sphinx: full RELRO on Ubuntu, not on Debian; the stack protector everywhere")
+        say(not any(r["cet"] for r in soft) and not any(r["cet"] for r in ours if r["system"].startswith("debian")) and all(r["cet"] for r in ours if r["system"] == "ubuntu-24.04" and "embed" not in base(r)),
+            "CET: none of Manticore Software, ours on Ubuntu")
+    if e:
+        ours = [r for r in e if r["side"] == "azsupport" and r["kind"] == "program"]
+        say(ours and all(r["bind_now"] == "yes" and r["ssp"] == "yes" and r["type"] == "DYN" and int(r["fortify"] or 0) for r in ours), "each of our programs is a PIE with full RELRO, the stack protector and _FORTIFY_SOURCE")
+    if u:
+        say(not any(r["side"] == "azsupport" and r["result"] == "done" for r in u), "our programs refuse every disguised file")
+    p = table("playback")
+    if p:
+        say(all(r["plays"] == ("yes" if r["side"] == "azsupport" else "no") for r in p), "of a source in 10 bits or 4:2:2 ours make a video that plays everywhere, the distributions one that does not")
+    f = {(r["system"], r["kind"], r["name"]) for r in table("formats") if r["side"] == "azsupport" and r["program"] == "ffmpeg"}
+    say(not any(k == "encoders" and x in ("libx265", "libvpx", "libvpx-vp9", "libopus", "opus", "libmp3lame") for _, k, x in f), "our ffmpeg has no encoder of VP9, Opus and MP3, and HEVC by the graphics card alone")
+    say(not any(k in ("demuxers", "muxers") and x in ("hls", "dash", "srt", "webvtt") for _, k, x in f), "our ffmpeg has no HLS, DASH and subtitles")
+    return bad
 
 
 def dmy(iso):

@@ -2,15 +2,20 @@
 
 **English** · [Русский](README.ru.md)
 
-**FFmpeg 9.1, ImageMagick 7 and Manticore Search 32 and 14 for Ubuntu 24.04 and 22.04 and Debian 13 and 12: current,
+**FFmpeg <!--n:v_ffmpeg-->9.1<!--/n-->, ImageMagick 7 and Manticore Search 32 and 14 for Ubuntu 24.04 and 22.04 and Debian 13 and 12: current,
 hardened, limited to what a site needs, updated with `apt upgrade`.**
 
 Not affiliated with Canonical, the Debian Project, FFmpeg, ImageMagick or Manticore Software. Provided as is, without warranty, by [aZsupport.com](https://azsupport.com).
 
+Every number below is counted by scripts from open tables: [the sources, the commands of the measurements and how to repeat it all](facts/README.md).
+
 ## Contents
 
 - [Known vulnerabilities](#known-vulnerabilities)
-- [Why](#why)
+- [Libraries and files from strangers](#libraries-and-files-from-strangers)
+- [Speed and size](#speed-and-size)
+- [What is worse here](#what-is-worse-here)
+- [Ubuntu and Debian in detail](#ubuntu-and-debian-in-detail)
 - [What you get](#what-you-get)
 - [Manticore Search: why](#manticore-search-why)
 - [Manticore Search: what you get](#manticore-search-what-you-get)
@@ -72,79 +77,162 @@ number is the same on each of the four systems:
 | ImageMagick | 1 | the small picture in the EXIF data of a JPEG stays as it was when the picture is changed; `-strip` takes it out. The authors have no fix; Debian marks it `unimportant` |
 <!--/table-->
 
-## Why
+## Libraries and files from strangers
 
-On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them no security fixes, Ubuntu
-gives those to the subscribers of Ubuntu Pro only. By Ubuntu's own data (its security notices, USN, and its CVE records, OSV and VEX), counted on <!--n:ubuntu_day-->22.12.2026<!--/n-->:
+<!--chart:libraries-->
+<!--/chart-->
 
-| What | Ubuntu 22.04 | Ubuntu 24.04 |
+Each of these libraries may parse a file of a stranger, and each may have a fault. Without full RELRO the table of the addresses of
+functions stays writable, and through it a fault in memory becomes the running of foreign code
+([how that works](https://www.redhat.com/en/blog/hardening-elf-binaries-using-relocation-read-only-relro)). Every file with its
+package, its version and what `readelf` says of it: [elf.tsv](facts/elf.tsv).
+
+The name of a file that a visitor sends means nothing. This is what the packages of the distributions do with such files, configured
+as they are; the packages of this site refuse them all ([the commands and the answers](facts/uploads.tsv), [the files](tools/measure/uploads.py)):
+
+<!--table:uploads-->
+| What the site is sent | Works with the packages of |
+|---|---|
+| an SVG named `photo.png`: the text of a file of the server is drawn into the picture | Ubuntu 22.04, Ubuntu 24.04 |
+| PostScript named `photo.jpg`: Ghostscript runs it | Ubuntu 24.04, Debian 13 |
+| a list named `video.mp4`: another video of the server comes out | Ubuntu 22.04, Ubuntu 24.04, Debian 12, Debian 13 |
+| the name `text:<file>` in place of a picture: the file is drawn | Ubuntu 22.04, Ubuntu 24.04, Debian 13 |
+| the name `msl:<file>` in place of a picture: a script of ImageMagick writes files | Ubuntu 22.04, Debian 13 |
+<!--/table-->
+
+## Speed and size
+
+The same work by the programs of Ubuntu 24.04 and by those of this site, in turn, on one machine with 4 threads. The photo has 9.4
+megapixels and becomes 1280 px wide; the video is 12 seconds of 1080p.
+
+<!--table:speed-->
+| The same work | Ubuntu 24.04 | Here | Here it is |
+|---|---|---|---|
+| ffmpeg starts | 28 ms | 0.9 ms | **32 times faster** |
+| video to AV1, 720p | 12.3 s | 5.1 s | **2.4 times faster** |
+| photo to AVIF | 419 ms | 261 ms | **38% faster** |
+| photo HEIC to JPEG | cannot read it | 673 ms | **possible** |
+| frame of a video to JPEG | 280 ms | 267 ms | the same |
+| video to H.264, 720p | 7.0 s | 6.9 s | the same |
+| photo to WebP | 240 ms | 299 ms | 24% longer |
+| photo to JPEG | 180 ms | 320 ms | 78% longer |
+| 24 thumbnails, JPEG | 348 ms | 838 ms | 2.4 times longer |
+<!--/table-->
+
+ImageMagick from here works in one thread, and its JPEG encoder is mozjpeg: the wait is longer, but the same photo takes less of the
+processor, <!--n:photo_cpu_ours-->319<!--/n--> ms against <!--n:photo_cpu_his-->456<!--/n-->, and that is what counts on a busy server.
+
+<!--table:size-->
+| A file of the same quality | Ubuntu 24.04 | Here | Here it is |
+|---|---|---|---|
+| photo, JPEG | 57 KB | 49 KB | **14% smaller** |
+| photo, WebP | one size alone, whatever `-quality` | 51 KB | **obeys `-quality`** |
+| photo, AVIF | 45 KB | 54 KB | 20% bigger |
+| video, H.264 | 8.3 MB | 8.3 MB | the same |
+| video, AV1 | 5.9 MB | 6.9 MB | 17% bigger |
+<!--/table-->
+
+AVIF and AV1 are encoded by SVT-AV1 here: it is faster, but at the default settings it compresses less. The quality was measured by
+programs, not by eye: SSIMULACRA2 on 24 photos, VMAF on three clips.
+
+[Ubuntu 22.04, Debian 12 and 13, memory, the processor, the spread, the commands, the runs](facts/speed.md).
+
+## What is worse here
+
+- **Support.** One administrator builds and tests the packages, without a contract or a warranty. Behind the packages of a distribution
+  stands its security team, behind Ubuntu Pro a company.
+- **Fixes for the libraries inside come from here alone.** The `apt upgrade` of the system does not reach them: without a new build there
+  is no fix ([what is inside, by version](facts/inside.tsv)).
+- **Fewer formats.** ffmpeg reads <!--n:demuxers_ours-->9<!--/n--> formats against <!--n:demuxers_his-->340–366<!--/n-->, has <!--n:decoders_ours-->27<!--/n--> decoders against <!--n:decoders_his-->507–537<!--/n--> and <!--n:encoders_ours-->11<!--/n--> encoders against <!--n:encoders_his-->209–225<!--/n-->:
+  no HLS, DASH and subtitles, no encoder of VP9, Opus and MP3, and HEVC is encoded by the graphics card alone. ImageMagick opens
+  the <!--n:coders_ours-->32<!--/n--> formats a site needs against <!--n:coders_his-->247–271<!--/n-->: no SVG, PDF, TIFF and PSD ([the full lists](facts/formats.tsv)).
+- **JPEG and WebP take longer**, and thumbnails of small photos do not even take less of the processor: the price of mozjpeg and of one thread.
+- **ImageMagick needs more memory**: <!--n:photo_rss_ours-->160<!--/n--> MB against <!--n:photo_rss_his-->109<!--/n--> for the same photo on Ubuntu 24.04. ffmpeg needs less: <!--n:x264_rss_ours-->304<!--/n--> against <!--n:x264_rss_his-->361<!--/n--> MB for a video of 720p.
+- **Programs alone, no libraries.** The PHP extension imagick, libvips and others need the libraries of the distribution, with all their
+  vulnerabilities.
+- **FFmpeg with a nonfree part.** It is built with the AAC encoder `libfdk_aac` (`--enable-nonfree`): FFmpeg calls such a build
+  unredistributable; it is here on the owner's responsibility, as is his package for FreeBSD in
+  [azsupport/ports](https://github.com/azsupport/ports#a-server-of-the-repository-az).
+- **amd64 alone**, a processor of x86-64-v2 at least.
+- **One more source of apt** and one more [key](#the-key) that the server trusts.
+
+## Ubuntu and Debian in detail
+
+On Ubuntu, `ffmpeg` and `imagemagick` are in universe: a free `apt upgrade` brings them hardly any security fixes, Ubuntu gives those to
+[the subscribers of Ubuntu Pro](https://ubuntu.com/security/esm) (for personal use there is [a plan for up to 5 machines](https://www.ubuntu.com/pricing/pro)).
+By Ubuntu's own data, its [security notices and CVE records](https://github.com/canonical/ubuntu-security-notices); the versions and the days
+[from apt](facts/versions.tsv):
+
+<!--table:ubuntu-->
+| What | Ubuntu 22.04 | Ubuntu 24.04 |
 |---|---|---|
-| ffmpeg | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
-| ImageMagick | 6.9.11-60, no ImageMagick 7 | 6.9.12-98, no ImageMagick 7 |
-| CVEs of the chart: fixed, but only for the subscribers of Ubuntu Pro | <!--n:ubuntu_2204_pro-->438<!--/n--> | <!--n:ubuntu_2404_pro-->430<!--/n--> |
-| - fixed nowhere, not even in Pro | <!--n:ubuntu_2204_nofix-->77<!--/n--> | <!--n:ubuntu_2404_nofix-->92<!--/n--> |
-| - the priority Ubuntu gives them: `medium`, `low`, `negligible`, none | <!--n:ubuntu_2204_medium-->480<!--/n-->, <!--n:ubuntu_2204_low-->25<!--/n-->, <!--n:ubuntu_2204_negligible-->9<!--/n-->, <!--n:ubuntu_2204_nomark-->1<!--/n--> | <!--n:ubuntu_2404_medium-->500<!--/n-->, <!--n:ubuntu_2404_low-->14<!--/n-->, <!--n:ubuntu_2404_negligible-->7<!--/n-->, <!--n:ubuntu_2404_nomark-->1<!--/n--> |
-| - with numbers of 2023 and older; the oldest | <!--n:ubuntu_2204_old-->78<!--/n-->; <!--n:ubuntu_2204_oldest-->CVE-2016-3715<!--/n--> | <!--n:ubuntu_2404_old-->48<!--/n-->; <!--n:ubuntu_2404_oldest-->CVE-2016-3715<!--/n--> |
-| Beyond the chart: not evaluated by Ubuntu yet (needs-triage) | <!--n:ubuntu_2204_later-->349<!--/n--> | <!--n:ubuntu_2404_later-->344<!--/n--> |
-| Beyond the chart: not counted by Ubuntu's tracker, but Debian's data or the CVE record show this version affected (our cross-check) | <!--n:ubuntu_2204_extra-->1<!--/n--> (and possibly <!--n:ubuntu_2204_extra_possible-->47<!--/n--> more) | <!--n:ubuntu_2404_extra-->15<!--/n--> (and possibly <!--n:ubuntu_2404_extra_possible-->53<!--/n--> more) |
+| [ffmpeg](https://launchpad.net/ubuntu/+source/ffmpeg) | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
+| [ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick) | 6.9.11-60, the last free update of 19.07.2024; no ImageMagick 7 | 6.9.12-98, no free update since its package of 31.03.2024; no ImageMagick 7 |
+| CVEs of the chart: fixed, but only for the subscribers of Ubuntu Pro | 438 | 430 |
+| - fixed nowhere, not even in Pro | 77 | 92 |
+| - the priority Ubuntu gives them | `medium` 480, `low` 25, `negligible` 9, none 1 | `medium` 500, `low` 14, `negligible` 7, none 1 |
+| - with numbers of 2023 and older; the oldest | 78; CVE-2016-3715 | 48; CVE-2016-3715 |
+| Beyond the chart: not evaluated by Ubuntu yet (needs-triage) | 349 | 344 |
+| Beyond the chart: not counted by Ubuntu's tracker, but the data of Debian or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 0 (and possibly 45 more) | 9 (and possibly 51 more) |
+<!--/table-->
 
-On Debian, `ffmpeg` and `imagemagick` are in main, but the security tracker of Debian keeps many of their
-vulnerabilities open in a release: no fixed version for it at all. By the tracker, counted on <!--n:debian_day-->22.12.2026<!--/n-->:
+On Debian, `ffmpeg` and `imagemagick` are in main, but the [security tracker of Debian](https://security-tracker.debian.org/tracker/) keeps many
+of their vulnerabilities open in a release: there is no fixed version for it at all.
 
-| What | Debian 12 | Debian 13 |
+<!--table:debian-->
+| What | Debian 12 | Debian 13 |
 |---|---|---|
-| ffmpeg | 5.1.9 | 7.1.5 |
-| ImageMagick | 6.9.11-60, no ImageMagick 7 | 7.1.1-43 |
-| CVEs of the chart by the marks of Debian: `unimportant` | <!--n:debian_12_unimportant-->112<!--/n--> | <!--n:debian_13_unimportant-->88<!--/n--> |
-| - `ignored`, will not be fixed in this release | <!--n:debian_12_ignored-->20<!--/n--> | <!--n:debian_13_ignored-->4<!--/n--> |
-| - `postponed` | <!--n:debian_12_postponed-->103<!--/n--> | <!--n:debian_13_postponed-->67<!--/n--> |
-| - `no-dsa` | <!--n:debian_12_nodsa-->42<!--/n--> | <!--n:debian_13_nodsa-->142<!--/n--> |
-| - without a mark | <!--n:debian_12_nomark-->438<!--/n--> | <!--n:debian_13_nomark-->109<!--/n--> |
-| - with numbers of 2023 and older; the oldest | <!--n:debian_12_old-->81<!--/n-->; <!--n:debian_12_oldest-->CVE-2005-0406<!--/n--> | <!--n:debian_13_old-->54<!--/n-->; <!--n:debian_13_oldest-->CVE-2005-0406<!--/n--> |
-| Beyond the chart: not counted by Debian's tracker, but Ubuntu's data or the CVE record show this version affected (our cross-check) | <!--n:debian_12_extra-->2<!--/n--> (and possibly <!--n:debian_12_extra_possible-->33<!--/n--> more) | <!--n:debian_13_extra-->3<!--/n--> (and possibly <!--n:debian_13_extra_possible-->24<!--/n--> more) |
+| [ffmpeg](https://tracker.debian.org/pkg/ffmpeg) | 5.1.9 of 13.05.2026 | 7.1.6 of 04.12.2026 |
+| [ImageMagick](https://tracker.debian.org/pkg/imagemagick) | 6.9.11-60; no ImageMagick 7 | 7.1.1-43 of 25.11.2026 |
+| CVEs of the chart by the marks of Debian: `unimportant` | 112 | 88 |
+| - `ignored`: will not be fixed in this release | 20 | 4 |
+| - `postponed` | 103 | 67 |
+| - `no-dsa` | 42 | 142 |
+| - without a mark | 438 | 109 |
+| - with numbers of 2023 and older; the oldest | 81; CVE-2005-0406 | 54; CVE-2005-0406 |
+| Beyond the chart: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 2 (and possibly 32 more) | 3 (and possibly 24 more) |
+<!--/table-->
 
-The last row of each table is our cross-check, counted apart from the rows above and never added to them: CVEs of
-the same source packages that the tracker of the distribution has no entry for in that release (or calls not
-affecting it), which the other distribution (Debian for Ubuntu, Ubuntu for Debian) finds in the same upstream
-version, or whose record in the CVE List covers that version. "Possibly" are those the data cannot settle: no
-versions in the record, a bound in another line of versions, or sources that disagree.
-
-A server that turns uploaded files into video and pictures also needs fewer formats, not more: the ffmpeg of Ubuntu
-reads 341 (22.04) and 367 (24.04) formats and speaks 35 and 40 network protocols; its ImageMagick opens SVG, MSL
-scripts and the text files of the server (`text:`), and on 24.04 PostScript through Ghostscript.
+Our cross-check is a count of its own and no part of the chart: CVEs of the same source packages that the tracker of the distribution has no
+entry for in that release (or calls not affecting it), which the other distribution finds in the same upstream version, or whose record in
+the CVE List covers that version. "Possibly" are those the data cannot settle: no versions in the record, a bound in another line of
+versions, or sources that disagree.
 
 ## What you get
 
+<!--chart:install-->
+<!--/chart-->
+
 | What | In detail |
 |---|---|
-| **Current** | FFmpeg 9.1 and ImageMagick 7.1.2, and their libraries current too (libheif, libde265, dav1d, SVT-AV1, x264, FreeType, libpng, libwebp, ...), all inside the programs: of the system ffmpeg takes only libc, libm and zlib |
-| **Hardened** | PIE, full RELRO (BIND_NOW), `_FORTIFY_SOURCE=2`, the stack protector and the stack clash protection in every program; the ffmpeg of Ubuntu 24.04 loads 215 libraries, 80 of them without BIND_NOW, its ImageMagick 232 libraries and modules, 164 without |
+| **Current** | FFmpeg <!--n:v_ffmpeg-->9.1<!--/n--> and ImageMagick <!--n:v_imagemagick-->7.1.2<!--/n-->, and their libraries current too (libheif, libde265, dav1d, SVT-AV1, x264, FreeType, libpng, libwebp, ...), all inside the programs ([versions and sums](facts/inside.tsv)) |
+| **Hardened** | PIE, full RELRO (BIND_NOW), `_FORTIFY_SOURCE`, the stack protector and the stack clash protection in every program ([readelf](facts/elf.tsv)) |
 | **Only what a site needs** | ffmpeg: a short list of formats and decoders, the protocols `file` and `pipe` only; ImageMagick: JPEG, PNG, WebP, GIF, BMP, HEIC and AVIF, and a policy that refuses the rest (SVG, PDF, PostScript, MSL, TIFF, `text:`, URLs, `@` files) |
-| **Lighter JPEG** | ImageMagick and an own JPEG encoder of ffmpeg on mozjpeg: at the same quality a file is 6.5% smaller than with libjpeg-turbo (the median of 24 photos); the accurate DCT at any quality; a thumbnail straight from the frame of a video, compressed once and in its colours |
-| **Plays everywhere** | H.264 always 8-bit 4:2:0 in the limited range, which phones and Safari play, also from a 10-bit or 4:2:2 source |
+| **Lighter JPEG** | ImageMagick and an own JPEG encoder of ffmpeg on mozjpeg; the accurate DCT at any quality; a thumbnail straight from the frame of a video, compressed once and in its colours |
+| **Plays everywhere** | H.264 always 8-bit 4:2:0 in the limited range, which phones and Safari play, also from a 10-bit or 4:2:2 source; without `-pix_fmt` the ffmpeg of the distributions leaves such a source as it is, and it does not play there ([the check](facts/playback.tsv)) |
 | **NVIDIA** | NVENC (H.264, HEVC, AV1), NVDEC and the CUDA filters with a driver 530.41 or newer; without a GPU ffmpeg works as usual |
 | **Tested** | the tests of the FreeBSD packages of [azsupport/ports](https://github.com/azsupport/ports), about 200 checks of ffmpeg and 80 of ImageMagick, on all eight builds (four releases, two processor levels) |
 | **Updated by apt** | the repository is made anew right after each build and comes with `apt upgrade`; the version before the newest stays in the pool for a way back |
-
-FFmpeg is built with the AAC encoder `libfdk_aac` (`--enable-nonfree`): FFmpeg calls such a build unredistributable;
-it is here on the owner's responsibility until the nonfree part goes, as its package for FreeBSD in
-[azsupport/ports](https://github.com/azsupport/ports#a-server-of-the-repository-az).
 
 ## Manticore Search: why
 
 Debian and Ubuntu ship no Manticore Search: only Sphinx 2.2.11 of 19.07.2016 (Debian main, Ubuntu universe), the
 search server that Manticore continued in 2017. Manticore Software gives Manticore in its own apt repository and as a
-Docker image; the Snap Store has neither. Checked on 07.12.2026 on Ubuntu 24.04 and 22.04 and Debian 13 and 12: apt
-for the versions and sizes, `readelf` on every program and library of the packages:
+Docker image; the Snap Store has neither.
+
+<!--chart:manticore-->
+<!--/chart-->
+
+The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n--> MB to download, <!--n:manticore14_disk-->327–335<!--/n--> MB on the disk. On the four systems: [the versions and the sizes from apt](facts/manticore.tsv),
+[`readelf` of every program and library](facts/manticore-elf.tsv), [the service: rights, logs, kernel](facts/manticore-service.tsv):
 
 | What | Sphinx of Debian and Ubuntu | Manticore Software (repo.manticoresearch.com) | Here |
 |---|---|---|---|
-| Version | 2.2.11 of 19.07.2016 | 32.1.3 of 20.11.2026 (32.2.4 of 03.12.2026 only as a dev build); Ubuntu 24.04 and Debian 13 get the builds for 22.04 and 12 | 32.2.25, and 14.7.6, the last release of the line 14; built on each release |
-| To download, installed | 1.9–2.2 MB, 8–19 MB | 149 MB, 607 MB: one package `manticore` with Buddy, the columnar libraries, backup, load and Galera | 32 with its columnar libraries: 56–57 MB, 376–388 MB; 14: 50–51 MB, 324–332 MB |
-| OpenSSL | not used | OpenSSL 3.6.1 compiled into searchd and 3.5.9 into `manticore-executor` (the PHP of Buddy): the updates of the OpenSSL of the system do not reach them | the system's, for searchd and Galera: its updates reach them |
+| Version | 2.2.11 of 19.07.2016 | <!--n:theirs_manticore-->32.1.3<!--/n--> of 20.11.2026; Ubuntu 24.04 and Debian 13 get the builds for 22.04 and 12 | <!--n:v_manticore32-->32.2.25<!--/n-->, and <!--n:v_manticore14-->14.7.6<!--/n-->, the last release of the line 14; built on each release |
+| OpenSSL | not used | OpenSSL <!--n:theirs_openssl_searchd-->3.6.1<!--/n--> compiled into searchd and <!--n:theirs_openssl_php-->3.5.9<!--/n--> into `manticore-executor` (the PHP of Buddy): the updates of the OpenSSL of the system do not reach them | the system's, for searchd and Galera: its updates reach them |
 | Full RELRO (BIND_NOW) | Ubuntu: yes; Debian: no | none of the 6 programs (searchd, indexer...), nor the columnar, secondary, KNN and Galera libraries | every program and library |
 | Stack protector | every program | Ubuntu: the 6 programs; Debian: none of them; of the libraries only the embeddings one | every program and library |
-| `_FORTIFY_SOURCE` (`__*_chk` functions called) | 12–13 in searchd | 2 in searchd on Ubuntu, 0 on Debian, 0 in the other programs; of the libraries only the embeddings one (7) | 15–17 in searchd, 13–15 in the other programs, 3–10 in each library |
+| `_FORTIFY_SOURCE` (`__*_chk` functions called) | 12–13 in searchd | 2 in searchd on Ubuntu, 0 on Debian, 0 in the other programs; of the libraries only the embeddings one (7) | <!--n:fortify_searchd-->15–17<!--/n--> in searchd, <!--n:fortify_prog-->13–15<!--/n--> in the other programs, <!--n:fortify_lib-->3–10<!--/n--> in each library |
 | CET marks (IBT, SHSTK) | Ubuntu: yes; Debian: no | none | Ubuntu 24.04: the programs and the C++ libraries; 22.04: the C++ libraries; Debian: none |
 | Logs | weekly, 4 kept | weekly, 10 kept, `copytruncate`: what searchd writes between the copy and the truncation is lost | every day at 00:00, 14 kept, searchd reopens them (USR1) |
 | Config | a sample only (`sphinx-min.conf.dist`) | `/etc/manticoresearch/manticore.conf` of the user `manticore`, readable by all (644) | `/usr/local/etc/manticore.conf` of root, read by the group `manticore` (640) |
@@ -152,17 +240,17 @@ for the versions and sizes, `readelf` on every program and library of the packag
 | The user `manticore` | — | the ids the system gives (in the clean containers of the check: the uid 100–101, the gid 101–102) | the uid and gid 312 on every server, as in the FreeBSD packages; 312 taken: the ids of the system and a warning |
 | The kernel: `vm.max_map_count` (the memory maps of a process; 65530 in Linux by default) | — | 262144 for the whole machine on every system: the conffile `/etc/sysctl.d/70-manticore.conf`, read at the next boot (the package does not set it at once); on Ubuntu 24.04 and Debian 13, which have 1048576, it lowers it to 262144 | 262144 only where the system has less, now or after a reboot: `/etc/sysctl.d/70-azsupport-manticore.conf` when the sysctl files of the system give less at a boot, a value now less set at once (in a container: a warning to set it on the host); 262144 or more, such as the 1048576 of Ubuntu 24.04 and Debian 13, is left as it is; a purge removes the file when unchanged |
 
-The Docker image `manticoresearch/manticore:latest` of 20.11.2026 holds the same package 32.1.3, with the same
+The [Docker image](facts/manticore-image.tsv) `manticoresearch/manticore:latest` of 20.11.2026 holds the same package 32.1.3, with the same
 `readelf` results: 726 MB, Ubuntu 24.04 inside.
 
 ## Manticore Search: what you get
 
 | What | In detail |
 |---|---|
-| **Current, two lines** | Manticore Search 32.2.25, the current line, and 14.7.6, the last release of the line 14, one of the two; their columnar libraries 14.5.10 and 9.0.0; the versions, patches and options of their FreeBSD packages in [azsupport/ports](https://github.com/azsupport/ports) |
-| **Hardened** | PIE, full RELRO (BIND_NOW), the stack protector and `_FORTIFY_SOURCE` in every program and library, the stack clash protection, CET marks on Ubuntu; OpenSSL, zlib and the C++ runtime of the system; ICU 79.1, RE2, zstd 1.6.0, expat 2.11.0, xxHash 0.8.4 and Oniguruma 6.9.10 inside, the symbols of ICU, zstd and expat not exported (they do not stand in for those of the system) |
+| **Current, two lines** | Manticore Search <!--n:v_manticore32-->32.2.25<!--/n-->, the current line, and <!--n:v_manticore14-->14.7.6<!--/n-->, the last release of the line 14, one of the two; their columnar libraries <!--n:v_columnar32-->14.5.10<!--/n--> and <!--n:v_columnar14-->9.0.0<!--/n-->; the versions, patches and options of their FreeBSD packages in [azsupport/ports](https://github.com/azsupport/ports) |
+| **Hardened** | PIE, full RELRO (BIND_NOW), the stack protector and `_FORTIFY_SOURCE` in every program and library, the stack clash protection, CET marks on Ubuntu; OpenSSL, zlib and the C++ runtime of the system; ICU <!--n:v_icu-->79.1<!--/n-->, RE2, zstd <!--n:v_zstd-->1.6.0<!--/n-->, expat <!--n:v_expat-->2.11.0<!--/n-->, xxHash <!--n:v_xxhash-->0.8.4<!--/n--> and Oniguruma <!--n:v_oniguruma-->6.9.10<!--/n--> inside, the symbols of ICU, zstd and expat not exported (they do not stand in for those of the system) |
 | **Replication** | Galera (`CREATE CLUSTER`), its module in the package |
-| **Columnar, by the processor** | the columnar storage, the secondary indexes and the KNN library, each built for the level of the package (v3, v2), for AVX2 and, in 32, for AVX-512 (F and VPOPCNTDQ): searchd takes the one the processor runs; which one it took is checked on every build, and that the builds for AVX2 and for the level hold no instruction of AVX-512: those of 32.2.22 for Ubuntu 24.04, Debian 12 v2 and Debian 13 v3 had some (so had builds of 32.2.19), which stopped searchd and indexer with SIGILL on a processor without AVX-512 (fixed in 32.2.25) |
+| **Columnar, by the processor** | the columnar storage, the secondary indexes and the KNN library, each built for the level of the package (v3, v2), for AVX2 and, in 32, for AVX-512 (F and VPOPCNTDQ): searchd takes the one the processor runs; which one it took is checked on every build, and that the builds for AVX2 and for the level hold no instruction of AVX-512 |
 | **Vectors** | KNN (HNSW) and auto embeddings: local models of Hugging Face, downloaded on first use (Sentence Transformers; in 32 also GGUF), or the APIs of OpenAI, Voyage and Jina |
 | **Config** | `/usr/local/etc/manticore.conf` is a script that prints `searchd` and `/usr/local/etc/manticore.d/*.conf`, which holds the sections `common` and `indexer` in any mode (`indexer.conf` with `mem_limit` 1024M, made on install where the config has no `indexer`; a section once) and the tables in plain mode: root:manticore, the config 640, the directory 750, only root writes them; plain tables, RT mode noted in it; on 127.0.0.1 only (9312, 9306 MySQL, 9308 HTTP) |
 | **The user** | `manticore` with the uid and gid 312, as in the FreeBSD packages, the same on every server; when 312 is another's, the ids of the system and a warning naming who has it; a user `manticore` already there (such as that of the packages of Manticore Software) is kept with its ids |

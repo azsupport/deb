@@ -8,6 +8,9 @@ measurements of speed and size of every system.
   python3 -I tools/tables.py            all of them again
   python3 -I tools/tables.py --check    1 when a page is not as the tables are (nothing written)
 
+What the text says without a number (facts.py, claims()) is held against the tables each time; a sentence they no longer bear
+out is printed: it is mended by hand, in both languages.
+
 Python alone.
 """
 import collections
@@ -91,7 +94,134 @@ def uploads(lang):
     return "\n".join(out)
 
 
-TABLES = {"glibc": glibc, "left": left, "uploads": uploads}
+def distribution(lang, two, rows):
+    """The table of a distribution: rows [(text, function of a system)]."""
+    return "\n".join([line([said(lang, "What", "Что")] + [LABEL[s] for s in two]), "|---|---|---|"] + [line([text] + [f(s) for s in two]) for text, f in rows])
+
+
+def parts(s):
+    """The CVE of a bar of the chart (without glibc) by state and by mark; each number a function of the set."""
+    his = facts.cve()[s]["distribution"]
+    return his, lambda key: len(his[key] - his["glibc"])
+
+
+def oldest(his):
+    ids = his["open"] - his["glibc"]
+    year = int(facts.points()["counted"][:4]) - 3
+    first = min(ids, key=lambda x: [int(y) for y in re.findall(r"\d+", x)])
+    return "%d; %s" % (sum(int(x.split("-")[1]) <= year for x in ids), first)
+
+
+def package(lang, s, name):
+    v, day, later = facts.versions()[(s, "distribution", name)]
+    if s.startswith("ubuntu"):
+        text = said(lang, "the last free update of %s", "последнее бесплатное обновление — %s") if later else said(lang, "no free update since its package of %s", "с пакета от %s бесплатных обновлений нет")
+        v += ", " + text % day if day else ""
+    elif day:
+        v += said(lang, " of %s", " от %s") % day
+    return v + (said(lang, "; no ImageMagick 7", "; ImageMagick 7 нет") if name == "imagemagick" and v.startswith("6.") else "")
+
+
+def crosscheck(lang):
+    def f(s):
+        x = facts.extra()[s]
+        return said(lang, "%d (and possibly %d more)", "%d (и возможно ещё %d)") % (x["affected"], x["possible"])
+    return f
+
+
+def years(lang):
+    y = int(facts.points()["counted"][:4]) - 3
+    return said(lang, "- with numbers of %d and older; the oldest" % y, "— с номерами %d года и старше; самая старая" % y)
+
+
+def ubuntu(lang):
+    if not facts.table("versions") or not facts.points():
+        return None
+    marks = lambda s: ", ".join("`%s` %d" % (m, parts(s)[1]("mark:" + m)) for m in ("critical", "high", "medium", "low", "negligible") if parts(s)[1]("mark:" + m)).replace("` ", "`\u00a0") + (
+        said(lang, ", none %d", ", без приоритета %d") % parts(s)[1]("mark:") if parts(s)[1]("mark:") else "")
+    nofix = lambda s: len(parts(s)[0]["vulnerable"] - parts(s)[0]["pro"] - parts(s)[0]["glibc"])
+    return distribution(lang, ("ubuntu-22.04", "ubuntu-24.04"), [
+        ("[ffmpeg](https://launchpad.net/ubuntu/+source/ffmpeg)", lambda s: package(lang, s, "ffmpeg")),
+        ("[ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick)", lambda s: package(lang, s, "imagemagick")),
+        (said(lang, "CVEs of the chart: fixed, but only for the subscribers of Ubuntu Pro", "CVE с графика: исправлены, но только для подписчиков Ubuntu Pro"), lambda s: parts(s)[1]("pro")),
+        (said(lang, "- fixed nowhere, not even in Pro", "— не исправлены нигде, даже в Pro"), nofix),
+        (said(lang, "- the priority Ubuntu gives them", "— какой приоритет им даёт Ubuntu"), marks),
+        (years(lang), lambda s: oldest(parts(s)[0])),
+        (said(lang, "Beyond the chart: not evaluated by Ubuntu yet (needs-triage)", "Сверх графика: Ubuntu их ещё не оценила (needs-triage)"), lambda s: len(parts(s)[0]["not-evaluated"])),
+        (said(lang, "Beyond the chart: not counted by Ubuntu's tracker, but the data of Debian or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
+              "Сверх графика: трекер Ubuntu их не считает, а по данным Debian или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])
+
+
+def debian(lang):
+    if not facts.table("versions") or not facts.points():
+        return None
+    mark = lambda m: lambda s: parts(s)[1]("mark:" + m)
+    return distribution(lang, ("debian-12", "debian-13"), [
+        ("[ffmpeg](https://tracker.debian.org/pkg/ffmpeg)", lambda s: package(lang, s, "ffmpeg")),
+        ("[ImageMagick](https://tracker.debian.org/pkg/imagemagick)", lambda s: package(lang, s, "imagemagick")),
+        (said(lang, "CVEs of the chart by the marks of Debian: `unimportant`", "CVE с графика по пометкам Debian: `unimportant`"), mark("unimportant")),
+        (said(lang, "- `ignored`: will not be fixed in this release", "— `ignored`: исправлять в этом выпуске не будут"), mark("ignored")),
+        ("- `postponed`" if lang == "en" else "— `postponed`", mark("postponed")), ("- `no-dsa`" if lang == "en" else "— `no-dsa`", mark("no-dsa")),
+        (said(lang, "- without a mark", "— без пометки"), mark("")),
+        (years(lang), lambda s: oldest(parts(s)[0])),
+        (said(lang, "Beyond the chart: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
+              "Сверх графика: трекер Debian их не считает, а по данным Ubuntu или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])
+
+
+def verdict(his, ours, lang, more, less, same):
+    """Ours against theirs in words: "2.4 times faster", "14% smaller", "78% longer"; under 5% it is the same."""
+    if abs(ours / his - 1) < .05:
+        return same
+    if ours < his:
+        if his / ours >= 2:
+            x = his / ours
+            return less[1] % ("%.0f" % x if x >= 10 else ("%.1f" % x).replace(".", "," if lang == "ru" else "."))
+        return less[0] % (100 * (1 - ours / his))
+    if ours / his >= 2:
+        return more[1] % ("%.1f" % (ours / his)).replace(".", "," if lang == "ru" else ".")
+    return more[0] % (100 * (ours / his - 1))
+
+
+def speed(lang):
+    """The time of the same work on Ubuntu 24.04, and which side is better, in words. The four systems: facts/speed.md."""
+    import charts
+    d = facts.speed()[charts.ONE]
+    if not d:
+        return None
+    out = [line([said(lang, "The same work", "Та же работа"), said(lang, "Ubuntu 24.04", "Ubuntu 24.04").replace(" ", "\u00a0"), said(lang, "Here", "Здесь"), said(lang, "Here it is", "Здесь это")]), "|---|---|---|---|"]
+    for task, en, ru in charts.TASKS:
+        a, b = d[task]["distribution"], d[task]["azsupport"]
+        if "none" in a:
+            out.append(line([said(lang, en, ru), said(lang, "cannot read it", "не открывает"), charts.ms(b["wall"], lang), said(lang, "**possible**", "**можно**")]))
+            continue
+        v = verdict(a["wall"], b["wall"], lang, (said(lang, "%.0f%% longer", "на %.0f%% дольше"), said(lang, "%s times longer", "в %s раза дольше")),
+                    (said(lang, "**%.0f%% faster**", "**на %.0f%% быстрее**"), said(lang, "**%s times faster**", "**в %s раза быстрее**")), said(lang, "the same", "так же"))
+        out.append(line([said(lang, en, ru), charts.ms(a["wall"], lang), charts.ms(b["wall"], lang), v]))
+    return "\n".join(out)
+
+
+def size(lang):
+    """The size of a file at the same quality on Ubuntu 24.04, and which side is better, in words."""
+    import charts
+    q = facts.quality()[charts.ONE]
+    if not q:
+        return None
+    out = [line([said(lang, "A file of the same quality", "Файл того же качества"), "Ubuntu\u00a024.04", said(lang, "Here", "Здесь"), said(lang, "Here it is", "Здесь он")]), "|---|---|---|---|"]
+    for k, en, ru in (("jpg", "photo, JPEG", "фото, JPEG"), ("webp", "photo, WebP", "фото, WebP"), ("avif", "photo, AVIF", "фото, AVIF"), ("h264", "video, H.264", "видео, H.264"), ("av1", "video, AV1", "видео, AV1")):
+        r = q.get(k)
+        if not r:
+            continue
+        if r["distribution"] is None:
+            out.append(line([said(lang, en, ru), said(lang, "one size alone, whatever `-quality`", "один размер при любом `-quality`") if k == "webp" else said(lang, "no encoder", "нет кодера"),
+                             charts.size_of(r["azsupport"], lang), said(lang, "**obeys `-quality`**", "**слушает `-quality`**") if k == "webp" else said(lang, "**possible**", "**можно**")]))
+            continue
+        v = verdict(r["distribution"], r["azsupport"], lang, (said(lang, "%.0f%% bigger", "на %.0f%% больше"), said(lang, "%s times bigger", "в %s раза больше")),
+                    (said(lang, "**%.0f%% smaller**", "**на %.0f%% меньше**"), said(lang, "**%s times smaller**", "**в %s раза меньше**")), said(lang, "the same", "такой же"))
+        out.append(line([said(lang, en, ru), charts.size_of(r["distribution"], lang), charts.size_of(r["azsupport"], lang), v]))
+    return "\n".join(out)
+
+
+TABLES = {"glibc": glibc, "left": left, "uploads": uploads, "speed": speed, "size": size, "ubuntu": ubuntu, "debian": debian}
 
 
 # --- facts/speed.md -------------------------------------------------------------------------------
@@ -204,7 +334,7 @@ def main():
 
         new = NUMBER.sub(number, TABLE.sub(table, text))
         # a line that begins with a mark is a block of HTML of its own for GitHub, not a line of the paragraph
-        bad = [i for i, x in enumerate(new.split("\n"), 1) if x.startswith("<!--n:")]
+        bad = [i for i, x in enumerate(new.split("\n"), 1) if x.lstrip().startswith("<!--n:")]
         if bad:
             sys.exit("tables.py: %s: the lines %s begin with a mark: move it into the line" % (page, ", ".join(map(str, bad))))
         if new != text:
@@ -219,6 +349,8 @@ def main():
             if not check:
                 with open(p, "w", encoding="utf-8") as f:
                     f.write(new)
+    for x in facts.claims():
+        print("the text of the pages says, and facts/ do not any more: %s" % x)
     if check:
         for p in old:
             print("not as facts/ are: %s" % p)
