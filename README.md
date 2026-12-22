@@ -18,7 +18,7 @@ Every number below is counted by scripts from open tables: [the sources, the com
 
 ## How many holes in ffmpeg and ImageMagick
 
-Known to everybody and not closed yet, the libraries of the programs included. Ubuntu&nbsp;24.04
+Known to everybody and not closed yet, the libraries of the programs included. Ubuntu&nbsp;24.04 [without&nbsp;a&nbsp;Pro&nbsp;subscription](#ubuntu-and-debian-in-detail)
 
 <!--chart:holes-->
 <img align="left" alt="Ubuntu 24.04: from Ubuntu — 522 holes are open; from us — 53, the rest are closed." src="charts/holes-en.svg">
@@ -65,9 +65,9 @@ team keeps it until 30.06.2028 ([the announcement of Debian](https://www.debian.
 
 ### What else is open with us
 
-The other libraries are inside the programs and are renewed with the package.
-
 <!--table:left-->
+The other libraries are inside the programs and are renewed with the package; the C++ library (GCC), bzip2 and zlib still come from the system.
+
 How much is open in each, and whether it could be built in; one number is the same on all four systems:
 
 | Library | Open | Could it be built in? |

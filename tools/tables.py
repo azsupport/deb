@@ -103,14 +103,28 @@ def manticore(lang):
 
 
 def left(lang):
-    """What is open in our packages besides glibc, a line per library, and whether it could be built in."""
+    """Where the libraries besides glibc come from, what is open in them in our packages, a line per library, and whether it could be
+    built in; nothing open or one library alone: a sentence, no table."""
+    if not facts.points():
+        return None
+    # what our programs still load of the system, by the source packages of the files (gcc-14 is gcc)
+    rest = sorted({re.sub(r"-\d+$", "", r["source"]) for r in facts.table("elf") if r["side"] == "azsupport" and r["kind"] != "program"} - {"glibc"}, key=lambda x: (x != "gcc", x))
+    names = [LIBRARY[lang].get(x, x) for x in rest]
+    names = said(lang, " and ", " и ").join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
+    first = said(lang, "The other libraries are inside the programs and are renewed with the package", "Остальные библиотеки — внутри программ и обновляются вместе с пакетом")
+    if rest:
+        first += said(lang, "; %s still come%s from the system" % (names, "" if len(rest) > 1 else "s"), "; из системы пока %s %s" % ("берутся" if len(rest) > 1 else "берётся", names))
+    first += ". "
     rows = [r for r in facts.table("cve/left") if r["library"] != "glibc"]
     if not rows:
-        return said(lang, "Nothing is open in them now: every known CVE of theirs is closed, [with the reason of each](facts/cve/azsupport.tsv).",
-                    "Сейчас в них ничего не открыто: каждая их известная CVE закрыта, [с причиной у каждой](facts/cve/azsupport.tsv).") if facts.points() else None
+        return first + said(lang, "Nothing is open in them now: every known CVE of theirs is closed, [with the reason of each](facts/cve/azsupport.tsv).",
+                            "Сейчас в них ничего не открыто: каждая их известная CVE закрыта, [с причиной у каждой](facts/cve/azsupport.tsv).")
+    if len(rows) == 1 and len({rows[0][s] for s in facts.SYSTEMS.values()}) == 1:
+        r, n = rows[0], rows[0]["ubuntu-24.04"]
+        return first + "%s (%s): %s." % (said(lang, "One is open", "Открыта одна") if n == "1" else said(lang, "%s are open", "Открыто %s") % n, LIBRARY[lang].get(r["library"], r["library"]), r["why_" + lang].rstrip("."))
     can = {"no": said(lang, "no: ", "нет: "), "yes": said(lang, "yes: ", "да: "), "inside": ""}
-    out = [said(lang, "How much is open in each, and whether it could be built in; one number is the same on all four systems:",
-                "Сколько открыто в каждой и можно ли её вшить; одно число — на всех четырёх системах одинаково:"), "",
+    out = [first.strip(), "", said(lang, "How much is open in each, and whether it could be built in; one number is the same on all four systems:",
+                                   "Сколько открыто в каждой и можно ли её вшить; одно число — на всех четырёх системах одинаково:"), "",
            line([said(lang, "Library", "Библиотека"), said(lang, "Open", "Открыто"), said(lang, "Could it be built in?", "Можно ли вшить?")]), "|---|---|---|"]
     for r in rows:
         n = [r[s] for s in facts.SYSTEMS.values()]
