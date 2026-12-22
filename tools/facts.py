@@ -156,8 +156,9 @@ def median(v):
 
 def cve():
     """{system: {side: {state: set of CVE}}}: open (glibc: those of them in glibc, the library of the system that both sides
-    load), not-evaluated; of the distribution also each state of its lines, and mark:<mark>, the marks of the open ones; of
-    ours own - inside our programs, system - in the libraries of the system that they load."""
+    load), not-evaluated; of the distribution also each state of its lines, mark:<mark>, the marks of the open ones, and counted,
+    the open ones without glibc and without those it calls unimportant; of ours own - inside our programs, system - in the
+    libraries of the system that they load."""
     d = collections.OrderedDict()
     ours = table("cve/azsupport")
     for s in SYSTEMS.values():
@@ -169,6 +170,9 @@ def cve():
                 his["mark:" + (r["mark"] if r["mark"] != "?" else "")].add(r["cve"])
                 if r["package"] == "glibc":
                     his["glibc"].add(r["cve"])
+                elif r["mark"] != "unimportant":
+                    # by the word of Debian those do not affect the packages it has built
+                    his["counted"].add(r["cve"])
         his["not-evaluated"] -= his["open"]
         mine = collections.defaultdict(set)
         for r in ours:
@@ -186,9 +190,10 @@ def cve():
 
 
 def holes():
-    """{system: (the open CVE of the distribution, ours)}, without those of glibc: one file for both, the same on both sides."""
+    """{system: (the open CVE of the distribution, ours)}, without those of glibc: one file for both, the same on both sides. Of the
+    distribution without those it says do not affect what it built (unimportant); of ours those too."""
     c = cve()
-    return {s: tuple(len(c[s][side]["open"] - c[s]["distribution"]["glibc"]) for side in ("distribution", "azsupport")) for s in c if c[s]["distribution"]["open"]}
+    return {s: (len(c[s]["distribution"]["counted"]), len(c[s]["azsupport"]["open"] - c[s]["distribution"]["glibc"])) for s in c if c[s]["distribution"]["open"]}
 
 
 def decided(s):
@@ -201,23 +206,19 @@ def points():
     return {r["what"]: r["value"] for r in table("cve/points")}
 
 
-def files():
-    """{system: {side: {program or "both": {"libraries", "files", "nonow"}}}}: what ffmpeg and ImageMagick load."""
-    d = collections.OrderedDict((s, {"distribution": {}, "azsupport": {}}) for s in SYSTEMS.values())
-    e = table("elf")
-    for s in d:
-        for side in d[s]:
-            r = [x for x in e if x["system"] == s and x["side"] == side]
-            for p in ("ffmpeg", "imagemagick", "both"):
-                q = {x["file"]: x for x in r if p in ("both", x["program"])}.values()
-                libs = [x for x in q if x["kind"] != "program"]
-                d[s][side][p] = {"files": len(q), "libraries": len(libs), "nonow": sum(x["bind_now"] == "no" for x in libs)}
-    return d
-
-
-def inside():
-    """How many libraries are built into our ffmpeg and ImageMagick."""
-    return len({r["name"] for r in table("inside") if not r["program"].startswith("manticore")} - {"ffmpeg", "imagemagick"})
+def libraries():
+    """{system: (theirs, ours)}: the projects of others whose code ffmpeg and ImageMagick load or have inside, by the source
+    packages, each once: not the libraries and the modules of the two programs themselves; what is built in counts too."""
+    name = lambda s: re.sub(r"^gcc-\d+$", "gcc", s)
+    d = {s: {"distribution": set(), "azsupport": set()} for s in SYSTEMS.values()}
+    for r in table("elf"):
+        if r["kind"] != "program":
+            d[r["system"]][r["side"]].add(name(r["source"]))
+    for r in table("inside"):
+        if not r["program"].startswith("manticore"):
+            d[r["system"]]["azsupport"].add(name(r["name"]))
+    own = {"ffmpeg", "imagemagick"}
+    return collections.OrderedDict((s, (len(x["distribution"] - own), len(x["azsupport"] - own))) for s, x in d.items() if x["distribution"])
 
 
 def brand(form):
@@ -259,11 +260,12 @@ def extra():
     return {s: {"affected": len(x["affected"]), "possible": len(x["possible"] - x["affected"])} for s, x in d.items()}
 
 
-def install():
-    """{system: {side: {what: (packages, bytes to download, bytes on the disk)}}}, as apt does it by default."""
+def install(recommended="yes"):
+    """{system: {side: {what: (packages, bytes to download, bytes on the disk)}}}, as apt does it by default; "no": without the
+    packages it recommends."""
     d = collections.OrderedDict((s, {"distribution": {}, "azsupport": {}}) for s in SYSTEMS.values())
     for r in table("install"):
-        if r["recommended"] == "yes":
+        if r["recommended"] == recommended:
             d[r["system"]][r["side"]][r["what"]] = (int(r["packages"]), int(r["download_bytes"]), int(r["installed_kb"]) * 1024)
     return d
 
@@ -293,46 +295,48 @@ SSIM, VMAF = 70, 90
 
 
 def at(points, q):
-    """The size at the quality q: between the two files next to it, the logarithm of the size in proportion; None when no file
-    is better or none worse. points: [(quality, bytes)]."""
+    """The size and the time at the quality q: between the two files next to it, the logarithm of the size and the time in
+    proportion; None when no file is better or none worse. points: [(quality, bytes, ms)]."""
     p = sorted(points)
-    for (q0, b0), (q1, b1) in zip(p, p[1:]):
+    for (q0, b0, t0), (q1, b1, t1) in zip(p, p[1:]):
         if q0 <= q <= q1 and q1 > q0:
-            return math.exp(math.log(b0) + (math.log(b1) - math.log(b0)) * (q - q0) / (q1 - q0))
+            k = (q - q0) / (q1 - q0)
+            return math.exp(math.log(b0) + (math.log(b1) - math.log(b0)) * k), t0 + (t1 - t0) * k
     return None
 
 
 def quality():
-    """{system: {what: {"distribution", "azsupport": bytes at the same quality, "ratio": ours to theirs (the median, the least,
-    the most), "wall": {side: ms to make the files}}}}: jpg, webp, avif - the mean photo at SSIM; h264, av1 and av1-<preset> -
-    the three clips together at VMAF. A side that has one file for every quality (or no encoder) is None."""
-    pics, clips = collections.defaultdict(list), collections.defaultdict(list)
+    """{system: {what: {side: (bytes, ms)}}}: the size and the time of one job, the same files at the same quality (encode.py):
+    jpg, avif - the mean photo at SSIM; h264, av1 - the three clips together at VMAF; av1-6 - ours with -preset 6 against the
+    same of the distribution; webp - the mean photo at -quality 75, where the two write the same file. A side that cannot is not
+    there; "encoder": that of AV1 of the distribution."""
+    pics, clips, fixed = (collections.defaultdict(list) for _ in range(3))
     for x in table("images"):
-        pics[(x["system"], x["format"], x["side"], x["photo"])].append((float(x["ssimulacra2"]), int(x["bytes"])))
-    time = collections.Counter()
+        v = (float(x["ssimulacra2"]), int(x["bytes"]), float(x["wall_ms"]))
+        if x["format"] != "webp":
+            pics[(x["system"], x["format"], x["side"], x["photo"])].append(v)
+        elif x["quality"] == "75":
+            fixed[(x["system"], "webp", x["side"])].append(v[1:])
+    encoder = {}
     for x in table("videos"):
-        m = re.search(r"-preset (\d+)", x["settings"])
-        for what in [x["codec"]] if x["codec"] != "av1" else ["av1-" + m.group(1)] + (["av1"] if m.group(1) == "8" else []):
-            clips[(x["system"], what, x["side"], x["clip"])].append((float(x["vmaf"]), int(x["bytes"])))
-            time[(x["system"], what, x["side"])] += float(x["wall_ms"])
+        m = re.search(r"-preset (\d+)", x["settings"]) if x["codec"] == "av1" else None
+        clips[(x["system"], x["codec"] + ("-" + m.group(1) if m and m.group(1) != "8" else ""), x["side"], x["clip"])].append((float(x["vmaf"]), int(x["bytes"]), float(x["wall_ms"])))
+        if x["codec"] == "av1" and x["side"] == "distribution":
+            encoder[x["system"]] = re.search(r"-c:v lib([a-z0-9]+)", x["settings"]).group(1)
     out = collections.OrderedDict((s, collections.OrderedDict()) for s in SYSTEMS.values())
-    for src, q, kind in ((pics, SSIM, "mean"), (clips, VMAF, "sum")):
-        names = sorted({k[3] for k in src})
-        for s in out:
-            for what in dict.fromkeys(k[1] for k in src):
-                size = {}
-                for side in ("distribution", "azsupport"):
-                    v = [at(src[(s, what, side, n)], q) if len(set(src[(s, what, side, n)])) > 1 else None for n in names]
-                    size[side] = v if all(v) else None
-                if not any(size.values()):
-                    continue
-                r = {side: (sum(v) / (len(v) if kind == "mean" else 1) if v else None) for side, v in size.items()}
-                r["wall"] = {side: time[(s, what, side)] for side in size}
-                if all(size.values()):
-                    ratio = sorted(a / b for a, b in zip(size["azsupport"], size["distribution"]))
-                    r["ratio"] = (median(ratio), ratio[0], ratio[-1])
-                    r["all"] = r["azsupport"] / r["distribution"]
-                out[s][what] = r
+    for src, q, mean in ((pics, SSIM, True), (clips, VMAF, False)):
+        for s, what, side in dict.fromkeys(k[:3] for k in src):
+            v = [at(src[k], q) for k in src if k[:3] == (s, what, side)]
+            if all(v):
+                out[s].setdefault(what, {})[side] = tuple(sum(x[i] for x in v) / (len(v) if mean else 1) for i in (0, 1))
+    for (s, what, side), v in fixed.items():
+        out[s].setdefault(what, {})[side] = tuple(sum(x[i] for x in v) / len(v) for i in (0, 1))
+    for s in out:
+        for what in [x for x in out[s] if x.startswith("av1-")]:
+            if "distribution" in out[s]["av1"]:
+                out[s][what]["distribution"] = out[s]["av1"]["distribution"]
+        if s in encoder:
+            out[s]["av1"]["encoder"] = encoder[s]
     return out
 
 
@@ -354,6 +358,9 @@ def numbers():
         s = v if isinstance(v, str) else "{:,.{}f}".format(v, digits)
         n[key] = (s, s if isinstance(v, str) else s.replace(",", "\u00a0").replace(".", ","))
 
+    def percent(key, v, form="%.0f"):
+        n[key] = (form % v + "%", form % v + "\u00a0%")
+
     # the CVE: facts/cve/
     c = cve()
     if points() and any(c[s]["distribution"]["open"] for s in c):
@@ -372,8 +379,13 @@ def numbers():
             for m in ("critical", "high", "medium", "low", "negligible") if s.startswith("ubuntu") else ("unimportant", "ignored", "postponed", "no-dsa"):
                 put("%s_%s" % (k, m.replace("-", "")), n_of(his["mark:" + m]))
             put(k + "_nomark", n_of(his["mark:"]))
-            put(k + "_old", sum(int(x.split("-")[1]) <= int(points()["counted"][:4]) - 3 for x in his["open"] - his["glibc"]))
-            put(k + "_oldest", years(his["open"] - his["glibc"])[0])
+            put(k + "_old", sum(int(x.split("-")[1]) <= int(points()["counted"][:4]) - 3 for x in his["counted"]))
+            put(k + "_oldest", years(his["counted"])[0])
+        # ours, and ours with every CVE counted as open of which we say that it does not concern the build
+        h = holes()["ubuntu-24.04"]
+        put("theirs_2404", h[0])
+        put("ours_2404", h[1])
+        put("ours_unjudged", h[1] + sum(r["how"] in ("not in this build", "not affected") for r in table("cve/azsupport") if r["system"] == "ubuntu-24.04"))
         g = [r for r in table("cve/glibc") if r["debian-12"]]
         put("glibc_12_fixed13", sum(r["fixed_13"] not in ("", "not listed") for r in g))
         old = [r["cve"].split("-")[1] for r in g if r["debian-12"] == "unimportant"]
@@ -450,15 +462,12 @@ def numbers():
         for side, x in (("his", "distribution"), ("ours", "azsupport")):
             put("photo_rss_" + side, s["photo-avif-1280"][x]["rss"])
             put("x264_rss_" + side, s["x264-720p"][x]["rss"])
-        put("x264_time", s["x264-720p"]["azsupport"]["wall"] / 1000, 1)
-        put("photo_cpu_less", "%.0f%%" % (100 * (1 - s["photo-jpeg-1280"]["azsupport"]["cpu"] / s["photo-jpeg-1280"]["distribution"]["cpu"])))
-    if q:
-        put("jpeg_smaller", 100 * (1 - q["jpg"]["all"]))
-        put("avif_bigger", 100 * (q["avif"]["all"] - 1))
-        put("av1_bigger", 100 * (q["av1"]["all"] - 1))
-        if "av1-6" in q and q["av1"]["wall"]["distribution"]:
-            # ours with a slower preset against theirs with the default of the table, both of one run
-            put("av1_6_less", "%.0f%%" % (100 * (1 - q["av1-6"]["wall"]["azsupport"] / q["av1"]["wall"]["distribution"])))
+        percent("photo_cpu_less", 100 * (1 - s["photo-jpeg-1280"]["azsupport"]["cpu"] / s["photo-jpeg-1280"]["distribution"]["cpu"]))
+    # of one job at one quality: how much smaller or larger the file of ours is, how much sooner or later it is ready, in %
+    for what, x in q.items():
+        if {"distribution", "azsupport"} <= set(x):
+            for key, i in (("size", 0), ("time", 1)):
+                percent("%s_%s" % (what.replace("-", "_"), key), 100 * (x["azsupport"][i] / x["distribution"][i] - 1), "%+.0f")
     return n
 
 
@@ -511,21 +520,27 @@ def claims():
     say(all(len({v for _, v in x}) == 1 and len(x) == len(SYSTEMS) for x in i.values()), "the libraries inside our programs are of the same versions on the four systems: the page names one")
     if u:
         say(not any(r["side"] == "azsupport" and r["result"] == "done" for r in u), "our programs refuse every disguised file")
-    x = [d for d in speed().values() if d]
+    x = speed()["ubuntu-24.04"]
     if x:
-        say(all(abs(d["x264-720p"]["azsupport"]["wall"] / d["x264-720p"]["distribution"]["wall"] - 1) < .05 for d in x), "H.264 takes the same time on both sides, on every system")
-        say(all(d["thumbs24"]["distribution"]["wall"] < d["thumbs24"]["azsupport"]["wall"] for d in x), "24 thumbnails: ours are slower on every system")
-        w = {k: {i: v["azsupport"][i] / v["distribution"][i] for i in ("wall", "cpu", "rss") if v["distribution"].get(i)} for k, v in speed()["ubuntu-24.04"].items() if "none" not in v["distribution"]}
-        say(w["thumbs24"]["wall"] > 1 and w["thumbs24"]["cpu"] > .95, "24 thumbnails: Ubuntu is faster, and ours take no less of the processor")
+        w = {k: {i: v["azsupport"][i] / v["distribution"][i] for i in ("wall", "cpu", "rss") if v["distribution"].get(i)} for k, v in x.items() if "none" not in v["distribution"]}
+        say(w["thumbs24"]["wall"] > 1 and w["thumbs24"]["cpu"] > .95, "24 thumbnails: Ubuntu is sooner, and ours take no less of the processor")
         say(w["photo-jpeg-1280"]["wall"] > 1 and w["photo-jpeg-1280"]["cpu"] < 1, "a large photo to JPEG: a longer wait with ours, less work for the processor")
         say(w["photo-webp-1280"]["wall"] > 1, "WebP takes longer with ours")
-        say(w["photo-avif-1280"]["wall"] < 1 and w["av1-720p"]["wall"] < 1, "AVIF and AV1 are faster with ours")
         say(w["photo-avif-1280"]["rss"] > 1 and w["x264-720p"]["rss"] < 1, "our ImageMagick needs more memory, our ffmpeg less")
-    q = quality()["ubuntu-24.04"]
-    if q:
-        say(q["jpg"]["all"] < 1 and q["avif"]["all"] > 1 and q["av1"]["all"] > 1, "our JPEG is smaller at the same quality, our AVIF and AV1 bigger")
-        x = q.get("av1-6")
-        say(x and x["azsupport"] / q["av1"]["distribution"] < 1.05 and x["wall"]["azsupport"] < q["av1"]["wall"]["distribution"], "AV1 of ours with -preset 6: the size of theirs with 8, in less time")
+        say("none" in x["heic-jpeg-1280"]["distribution"] and "wall" in x.get("heic-jpeg-1280-plugin", {}).get("distribution", {}), "Ubuntu 24.04 opens HEIC with the package libheif-plugin-libde265 alone, which apt does not install with ImageMagick")
+    q = quality()
+    if all(q.values()):
+        size, time = ({s: {k: v["azsupport"][i] / v["distribution"][i] for k, v in x.items() if {"distribution", "azsupport"} <= set(v)} for s, x in q.items()} for i in (0, 1))
+        say(all(size[s]["jpg"] < .995 and time[s]["jpg"] > 1.05 for s in q), "a photo in JPEG: at one quality the file of ours is smaller and takes longer, on every system")
+        say(all(max(x) < min(x) * 1.01 for x in ([q[s]["jpg"][side][0] for s in q] for side in ("distribution", "azsupport"))), "the files in JPEG are of the same size on the four systems")
+        say(all(time[s].get("av1", 2) < .95 and size[s].get("av1", 0) > 1.005 for s in q), "a video in AV1: at one quality ours is ready sooner and the file is larger, on every system")
+        say(size["ubuntu-24.04"]["avif"] > 1.005 and time["ubuntu-24.04"]["avif"] < .95, "AVIF of ours at one quality: sooner, a larger file")
+        say(all(abs(size[s]["webp"] - 1) < .005 for s in q), "WebP at -quality 75 is the same file from both sides")
+        files = collections.defaultdict(set)
+        for r in table("images"):
+            if r["format"] == "webp":
+                files[(r["system"], r["side"], r["photo"])].add(r["bytes"])
+        say(all((len(v) == 1) == (k[:2] == ("ubuntu-24.04", "distribution")) for k, v in files.items()), "ImageMagick of Ubuntu 24.04, and it alone, writes every WebP at one quality")
     p = table("playback")
     if p:
         say(all(r["plays"] == ("yes" if r["side"] == "azsupport" else "no") for r in p), "of a source in 10 bits or 4:2:2 ours make a video that plays everywhere, the distributions one that does not")

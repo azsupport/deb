@@ -86,12 +86,8 @@ def holes(lang):
 
 
 def libraries(lang):
-    d = facts.files()[ONE]
-    if not d["distribution"]:
-        return None
-    v = tuple(d[s]["both"]["libraries"] for s in ("distribution", "azsupport"))
-    words = [form(x, lang, ("file", "files"), ("файл", "файла", "файлов")) for x in v]
-    return {"v": v, "text": list(zip((number(x, lang) for x in v), words)), "who": UBUNTU}
+    v = facts.libraries().get(ONE)
+    return v and {"v": v, "text": [(number(x, lang), form(x, lang, ("library", "libraries"), ("библиотека", "библиотеки", "библиотек"))) for x in v], "who": UBUNTU}
 
 
 def space(lang):
@@ -103,18 +99,24 @@ def space(lang):
             "who": UBUNTU}
 
 
-def time(task):
+def weighs(what, i, unit):
+    """What the two gain of a job at the same quality: i - 0 the size of the file, 1 the time; unit: the number and its word. What it
+    costs stands in the table under the picture (tools/tables.py)."""
     def f(lang):
-        d = facts.speed()[ONE].get(task)
-        if not d or any("none" in x for x in d.values()):
+        d = facts.quality()[ONE].get(what, {})
+        if not {"distribution", "azsupport"} <= set(d):
             return None
-        v = (d["distribution"]["wall"], d["azsupport"]["wall"])
-        if min(v) >= 1000:
-            text = [(number(x / 1000, lang, 1), said(lang, "seconds", "секунды")) for x in v]
-        else:
-            text = [(number(x, lang), form(round(x), lang, ("millisecond", "milliseconds"), ("миллисекунда", "миллисекунды", "миллисекунд"))) for x in v]
-        return {"v": v, "text": text, "who": UBUNTU}
+        v = (d["distribution"][i], d["azsupport"][i])
+        return {"v": v, "text": [unit(x, lang) for x in v], "who": UBUNTU}
     return f
+
+
+def kilobytes(v, lang):
+    return number(v / 1e3, lang), form(round(v / 1e3), lang, ("kilobyte", "kilobytes"), ("килобайт", "килобайта", "килобайт"))
+
+
+def seconds(v, lang):
+    return number(v / 1e3, lang, 1), said(lang, "seconds", "секунды")
 
 
 def manticore(lang):
@@ -125,7 +127,7 @@ def manticore(lang):
     return {"v": v, "text": [(number(x / 1e6, lang), said(lang, *MB)) for x in v], "who": ("From its authors", "От авторов")}
 
 
-CHARTS = [("holes", holes), ("libraries", libraries), ("space", space), ("video", time("av1-720p")), ("photo", time("thumbs24")), ("manticore", manticore)]
+CHARTS = [("holes", holes), ("libraries", libraries), ("space", space), ("photo", weighs("jpg", 0, kilobytes)), ("video", weighs("av1", 1, seconds)), ("manticore", manticore)]
 
 
 def sentence(c, lang):
@@ -288,14 +290,6 @@ def main():
     for p in gone:
         os.remove(p)
     print("charts.py: %d files, %d of them new or changed%s" % (len(files), len(old), ", %d old ones gone" % len(gone) if gone else ""))
-
-
-# the tasks of tools/measure/speed.py in words, for the tables
-TASKS = [("start-ffmpeg", "ffmpeg starts", "запуск ffmpeg"), ("av1-720p", "video to AV1, 720p", "видео в AV1, 720p"),
-         ("photo-avif-1280", "photo to AVIF", "фото в AVIF"), ("heic-jpeg-1280", "photo HEIC to JPEG", "фото HEIC в JPEG"),
-         ("frame-jpeg-640", "frame of a video to JPEG", "кадр видео в JPEG"), ("x264-720p", "video to H.264, 720p", "видео в H.264, 720p"),
-         ("photo-webp-1280", "photo to WebP", "фото в WebP"), ("photo-jpeg-1280", "photo to JPEG", "фото в JPEG"),
-         ("thumbs24", "24 thumbnails, JPEG", "24 превью, JPEG")]
 
 
 if __name__ == "__main__":

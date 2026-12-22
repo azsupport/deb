@@ -9,8 +9,8 @@ Not affiliated with Canonical, the Debian Project, FFmpeg, ImageMagick or Mantic
 
 Every number below is counted by scripts from open tables: [the sources, the commands of the measurements and how to repeat it all](facts/README.md).
 
-[Holes](#how-many-holes-in-ffmpeg-and-imagemagick)&nbsp;· [Libraries](#how-many-library-files-come-along)&nbsp;·
-[Space](#how-much-space-it-takes)&nbsp;· [Speed](#who-is-faster-with-photos-and-videos)&nbsp;·
+[Holes](#how-many-holes-in-ffmpeg-and-imagemagick)&nbsp;· [Libraries](#how-many-libraries-of-others-are-inside)&nbsp;·
+[Space](#how-much-space-it-takes)&nbsp;· [Photo](#a-photo-weighs-less)&nbsp;· [Video](#a-video-is-ready-sooner)&nbsp;· [Other&nbsp;work](#other-work)&nbsp;·
 [Files&nbsp;of&nbsp;strangers](#what-if-the-picture-is-not-a-picture)&nbsp;· [What&nbsp;is&nbsp;worse](#what-is-worse-here)&nbsp;·
 [Ubuntu&nbsp;and&nbsp;Debian](#ubuntu-and-debian-in-detail)&nbsp;· [What&nbsp;is&nbsp;inside](#what-you-get)&nbsp;·
 [Manticore&nbsp;Search](#manticore-search-why)&nbsp;· [Packages](#the-packages)&nbsp;· [Install](#install)&nbsp;· [The&nbsp;key](#the-key)&nbsp;·
@@ -32,7 +32,7 @@ Known to everybody and not closed yet, the libraries of the programs included. U
 | Debian 13 | 410 | **56** |
 <!--/table-->
 
-The holes of the system itself are not counted: they are the same wherever the programs come from.
+The counts of Ubuntu and Debian are their own. The holes of the system itself are not counted: they are the same wherever the programs come from.
 
 [How it was counted](facts/README.md#the-cves)
 
@@ -80,23 +80,17 @@ How much is open in each, and whether it could be built in; one number is the sa
 | ImageMagick | 1 | the small picture in the EXIF data of a JPEG stays as it was when the picture is changed; `-strip` takes it out. The authors have no fix; Debian marks it `unimportant` |
 <!--/table-->
 
-## How many library files come along
+## How many libraries of others are inside
 
-A library is other people's code, and every file sent in passes through it. Ubuntu&nbsp;24.04
+A hole in a library is a hole in the program. Those built in count too. Ubuntu&nbsp;24.04
 
 <!--chart:libraries-->
-<img align="left" alt="Ubuntu 24.04: from Ubuntu — 367 files; from us — 6 files." src="charts/libraries-en.svg">
 <!--/chart-->
 
 <!--table:libraries-->
-|  | theirs | ours |
-|---|--:|--:|
-| Ubuntu 22.04 | 356 | **6** |
-| Debian 12 | 367 | **6** |
-| Debian 13 | 379 | **6** |
 <!--/table-->
 
-From the system: <!--n:system_libs-->glibc, the C++ library (GCC), bzip2 and zlib<!--/n-->; the other libraries are inside the programs ([the&nbsp;list](facts/inside.tsv)).
+From the system: <!--n:system_libs-->?<!--/n-->; the others are inside the programs ([the&nbsp;list](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
 
@@ -104,90 +98,68 @@ From the system: <!--n:system_libs-->glibc, the C++ library (GCC), bzip2 and zli
 
 ## How much space it takes
 
-ffmpeg and ImageMagick with everything apt installs along with them. Ubuntu&nbsp;24.04
+ffmpeg and ImageMagick with everything apt installs along with them by default. Ubuntu&nbsp;24.04
 
 <!--chart:space-->
-<img align="left" alt="Ubuntu 24.04: from Ubuntu — 822 MB, 321 packages; from us — 91 MB, 5 packages." src="charts/space-en.svg">
 <!--/chart-->
 
 <!--table:space-->
-|  | theirs | ours |
-|---|--:|--:|
-| Ubuntu 22.04 | 591 | **80** |
-| Debian 12 | 726 | **81** |
-| Debian 13 | 813 | **92** |
 <!--/table-->
 
 [How it was counted](facts/README.md#the-measurements)
 
 <br clear="left">
 
-## Who is faster with photos and videos
+## A photo weighs less
 
-The same work on one machine, in turn. Ubuntu&nbsp;24.04
-
-### Video: 12 seconds to AV1, 720p
-
-<!--chart:video-->
-<img align="left" alt="Ubuntu 24.04: from Ubuntu — 12.3 seconds; from us — 5.1 seconds." src="charts/video-en.svg">
-<!--/chart-->
-
-<!--table:video-->
-|  | theirs | ours |
-|---|--:|--:|
-| Ubuntu 22.04 | cannot | **7.8** |
-| Debian 12 | 12.1 | **4.9** |
-| Debian 13 | 13.7 | **8.4** |
-<!--/table-->
-
-To H.264 it takes the same, <!--n:x264_time-->6.9<!--/n--> seconds: the encoder is the same.
-
-<br clear="left">
-
-### Photos: 24 thumbnails in JPEG
+The same photos in JPEG at one quality: with no original beside them the loss is not noticed ([how&nbsp;it&nbsp;was&nbsp;measured](facts/speed.md#time-and-size-at-the-same-quality)). Ubuntu&nbsp;24.04
 
 <!--chart:photo-->
-<img align="left" alt="Ubuntu 24.04: from Ubuntu — 348 milliseconds; from us — 838 milliseconds." src="charts/photo-en.svg">
 <!--/chart-->
 
+**What it costs: more time to compress**
+
 <!--table:photo-->
-|  | theirs | ours |
-|---|--:|--:|
-| Ubuntu 22.04 | **500** | 1365 |
-| Debian 12 | **420** | 902 |
-| Debian 13 | **669** | 1380 |
 <!--/table-->
 
-Here we are slower: our JPEG takes longer to compress, and its file is smaller.
+A photo is compressed once and downloaded every time the page is opened.
 
 <br clear="left">
 
-### Other work, and the size of the files
+On the other systems the files are of the same size.
 
-<!--table:speed-->
-|  | from Ubuntu | from us | ours is |
-|---|--:|--:|--:|
-| ffmpeg starts | 28 ms | 0.9 ms | **32 times faster** |
-| photo to AVIF | 419 ms | 261 ms | **38% faster** |
-| photo HEIC to JPEG | cannot read it | 673 ms | **possible** |
-| frame of a video to JPEG | 280 ms | 267 ms | the same |
-| photo to WebP | 240 ms | 299 ms | 24% longer |
-| photo to JPEG | 180 ms | 320 ms | 78% longer |
+## A video is ready sooner
+
+The same ten seconds of 1080p in AV1 at one quality: 90 of 100 by VMAF, the measure of Netflix ([how&nbsp;it&nbsp;was&nbsp;measured](facts/speed.md#time-and-size-at-the-same-quality)). Ubuntu&nbsp;24.04
+
+<!--chart:video-->
+<!--/chart-->
+
+**What it costs: a larger file**
+
+<!--table:video-->
 <!--/table-->
 
-<!--table:size-->
-| a file of the same quality | from Ubuntu | from us | ours is |
-|---|--:|--:|--:|
-| photo, JPEG | 57 KB | 49 KB | **14% smaller** |
-| photo, WebP | one size at any `-quality` | 51 KB | **obeys `-quality`** |
-| photo, AVIF | 45 KB | 54 KB | 20% bigger |
-| video, H.264 | 8.3 MB | 8.3 MB | the same |
-| video, AV1 | 5.9 MB | 6.9 MB | 17% bigger |
+<!--table:preset-->
 <!--/table-->
 
-Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->30%<!--/n--> less work for the processor. AVIF and AV1 are encoded
-by SVT-AV1 with us: it is faster, but at the default settings it compresses less. With `-preset 6` the AV1 file is as small as theirs and
-takes <!--n:av1_6_less-->35%<!--/n--> less time.
+<br clear="left">
+
+<!--table:elsewhere-->
+<!--/table-->
+
+## Other work
+
+The same command on one machine, in turn. Ubuntu&nbsp;24.04
+
+<!--table:work-->
+<!--/table-->
+
+WebP, AVIF and H.264: the time and the file at the same quality, as above. Ubuntu 24.04 opens HEIC with the package `libheif-plugin-libde265` alone, which does
+not come with ImageMagick: measured with it. Every WebP is compressed at quality 75 there, whatever `-quality` says.
+
+Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->?<!--/n--> less work for the processor. AVIF is encoded by SVT-AV1
+with us: sooner, but the file is larger.
 
 [How it was measured, the other systems, memory](facts/speed.md)
 
@@ -302,8 +274,6 @@ How much space the line&nbsp;32 takes with its columnar libraries. Ubuntu&nbsp;2
 | Debian 12 | 607 | **380** |
 | Debian 13 | 607 | **391** |
 <!--/table-->
-
-The packages of its authors also hold Buddy and the PHP it runs on, ours do not.
 
 <br clear="left">
 

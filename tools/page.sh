@@ -79,22 +79,25 @@ code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:va
 pre{background:var(--shade);padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;line-height:1.5}pre code{background:none;padding:0;font-size:85%}
 img{display:block;max-width:100%;height:auto}
 /* a picture, and beside it its table, what there is to say and how it was counted: the width of the page is cut at its golden point */
-.pair{display:grid;grid-template-columns:61.8% 1fr;grid-template-rows:auto auto 1fr;column-gap:28px;margin:0 0 20px}.pair>*{grid-column:2}.pair img{grid-column:1;grid-row:1/4;width:100%}
-.pair table{margin:-7px 0 14px}.pair p{margin:0 0 12px;color:var(--soft);font-size:14px}.pair .how{grid-row:3;align-self:end;margin:0}.pair th,.pair td{padding-right:12px}
+.pair{display:grid;grid-template-columns:61.8% 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:28px;margin:0 0 20px}.pair>*{grid-column:2}.pair img{grid-column:1;grid-row:1/6;width:100%}
+.pair table{margin:-7px 0 14px}.pair p,.pair+p:not(:has(+table)){margin:0 0 12px;color:var(--soft);font-size:14px}.pair .how{grid-row:5;align-self:end;margin:0}.pair th,.pair td{padding-right:12px}
+/* what the gain of the picture costs: a table with a heading of its own */
+.pair p:has(>strong:only-child){margin:-4px 0 8px;color:var(--ink);font-size:16px;line-height:1.3}.pair p+table{margin-top:0}
 /* tables: hair lines alone, the figures of a column under each other */
 table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse;margin:0 0 1.2rem;font-size:15px;line-height:1.5}
 th,td{padding:10px 24px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th:last-child,td:last-child{padding-right:0}tbody tr:last-child td{border-bottom:0}
 th{font-size:13px;font-weight:400;color:var(--soft);vertical-align:bottom;padding-bottom:7px}
-[align=right]{text-align:right}td[align=right]{font-weight:500;font-variant-numeric:tabular-nums}img+table td[align=right]{color:var(--worse)}td[align=right] strong,img+table td[align=right] strong{font-weight:500;color:var(--better)}
+/* the figures of the two sides: the better one blue, the worse one red, the same in the ink of the text */
+[align=right]{text-align:right}td[align=right]{font-weight:500;font-variant-numeric:tabular-nums}td[align=right] strong{font-weight:500;color:var(--better)}td[align=right] em{font-style:normal;color:var(--worse)}
 /* under a question: the line above its picture, the table as wide as the picture, the line below; the two lines after the first */
 table:has(th[align=right]){display:table;width:100%}
-p:has(+.pair),.markdown-heading:has(>h2)+p:has(+.markdown-heading>h3),
-p:has(>strong:only-child)+p,p:has(>strong:only-child)+p+p,p.how{color:var(--soft);font-size:14px}
+p:has(+.pair),.markdown-heading:has(>h2)+p:has(+table [align=right]),
+body>p:has(>strong:only-child)+p,body>p:has(>strong:only-child)+p+p,p.how{color:var(--soft);font-size:14px}
 /* a table of four columns of text is wider than the page of text, in the middle */
 table:has(tr>:nth-child(4)):not(:has([align=right])){--wide:min(62rem,100vw - 2rem);width:var(--wide);max-width:var(--wide);margin-left:calc((100% - var(--wide))/2)}
 @media (min-width:641px){[align=right]{white-space:nowrap}}
-@media (max-width:640px){.pair{display:block}.pair table{margin:20px 0}body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}
+@media (max-width:640px){.pair{display:block}.pair table{margin:20px 0}.pair p:has(>strong:only-child){margin:24px 0 4px}.pair p+table{margin:0 0 16px}body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}
 table:has(tr>:nth-child(3)):not(:has([align=right])){--wide:100%;overflow:visible}table:has(tr>:nth-child(3)):not(:has([align=right])) :is(tbody,tr,td){display:block}
 table:has(tr>:nth-child(3)):not(:has([align=right])) thead{display:none}table:has(tr>:nth-child(3)):not(:has([align=right])) tr{border-bottom:1px solid var(--line);padding:10px 0}
 table:has(tr>:nth-child(3)):not(:has([align=right])) tr:last-child{border:0}table:has(tr>:nth-child(3)):not(:has([align=right])) td{border:0;padding:0}

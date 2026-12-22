@@ -19,6 +19,8 @@ put system "vm.max_map_count of the files of the system" "$(grep -r -h -s vm.max
 if apt-get install -y -q manticore > /tmp/ms.log 2>&1; then
     s=manticore-software
     put $s package "$(dpkg-query -W -f '${Package} ${Version}' manticore)"
+    # what of the package ours do not have: Buddy, the tool of backups with it and the PHP that runs both
+    put $s "Buddy and its PHP, bytes" "$(dpkg -L manticore | grep -E '/manticore-(buddy|executor|backup|load)' | while read -r f; do [ -f "$f" ] && [ ! -L "$f" ] && stat -c %s "$f"; done | awk '{ s += $1 } END { if (s) printf "%d", s }')"
     put $s logs "$(flat /etc/logrotate.d/manticore)"
     put $s "sysctl file" "$(for f in /etc/sysctl.d/*manticore*; do [ -f "$f" ] && echo "$f: $(flat "$f")"; done)"
     put $s "rights of the config" "$(rights /etc/manticoresearch /etc/manticoresearch/manticore.conf)"

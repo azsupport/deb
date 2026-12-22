@@ -52,6 +52,8 @@ def debian(system, path):
     ours = {(r["package"], r["cve"]) for r in facts.table("cve/" + system)}
     print("%s: %d source packages; open in the tracker %d CVE, in facts/cve/%s.tsv (%s) %d" % (
         system, len(sources), len({c for _, c in now}), system, facts.points()["counted"], len({c for _, c in ours})))
+    count = {c for p, c in now if p != "glibc" and tracker[p][c]["releases"][RELEASE[system]].get("urgency") != "unimportant"}
+    print("  the count of the page, without glibc and without those marked unimportant: in the tracker %d, on the page %d" % (len(count), facts.holes()[system][0]))
     for what, x in (("in the tracker alone", now - ours), ("in the list alone", ours - now)):
         for p, c in sorted(x):
             print("  %s: %s %s" % (what, p, c))
@@ -81,6 +83,7 @@ def ubuntu(system, sample):
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         bad = [x for x in ex.map(one, rows) if x]
     print("%s: %d lines of %d looked at, %d as their records say" % (system, len(rows), len(facts.table("cve/" + system)), len(rows) - len(bad)))
+    print("  the count of the page, each CVE once, without glibc and without those Ubuntu has not evaluated: %d" % facts.holes()[system][0])
     for x in bad:
         print("  " + x)
     return not bad

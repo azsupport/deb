@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """tables.py - the tables and the numbers of the pages that come from facts/ (tools/facts.py): in README.md and README.ru.md
-the text from <!--table:NAME--> to <!--/table-->, and every number between <!--n:KEY--> and <!--/n--> whose key
-tools/facts.py knows (its command numbers); a number of another key stays as it is. And facts/speed.md and speed.ru.md, the
-measurements of speed and size of every system.
+the text from <!--table:NAME--> to <!--/table-->, and there and in facts/README.md every number between <!--n:KEY--> and
+<!--/n--> whose key tools/facts.py knows (its command numbers); a number of another key stays as it is. And facts/speed.md and
+speed.ru.md, the measurements of every system.
 
   python3 -I tools/tables.py            all of them again
   python3 -I tools/tables.py --check    1 when a page is not as the tables are (nothing written)
@@ -58,17 +58,21 @@ def glibc(lang):
     return "\n".join(out)
 
 
-def others(values, lang, text=str, first=("theirs", "из системы"), noise=0):
-    """The systems that the picture beside it does not show: {system: (theirs, ours)}, in the unit of the picture; the better side
-    bold, both where they are the same; None: that side cannot do it."""
+def marks(values, texts, noise=0):
+    """The two sides of a line, less is better: the better one bold, the worse one slanted, both plain where they are the same (on the
+    site blue, red and the ink of the text: tools/page.sh). None: that side cannot do it."""
+    a, b = values
+    if a is not None and b is not None and max(a, b) <= min(a, b) * (1 + noise):
+        return list(texts)
+    first = b is None or (a is not None and a < b)
+    return ["%s%s%s" % ((x, y, x) if y else ("", "", "")) for x, y in zip(("**", "*") if first else ("*", "**"), texts)]
+
+
+def others(values, lang, text=str, first=("theirs", "из системы")):
+    """The systems that the picture beside it does not show: {system: (theirs, ours)}, in the unit of the picture."""
     import charts
-    out = [line(["", said(lang, *first), said(lang, "ours", "от нас")]), "|---|--:|--:|"]
-    for s in facts.SYSTEMS.values():
-        if s != charts.ONE and s in values:
-            v = values[s]
-            good = [v[i] is not None and (v[1 - i] is None or v[i] <= v[1 - i] * (1 + noise)) for i in (0, 1)]
-            out.append(line([LABEL[s]] + [("**%s**" if good[i] else "%s") % (said(lang, "cannot", "не умеет") if v[i] is None else text(v[i])) for i in (0, 1)]))
-    return "\n".join(out)
+    return "\n".join([line(["", said(lang, *first), said(lang, "ours", "от нас")]), "|---|--:|--:|"] + [
+        line([LABEL[s]] + marks(v, [text(x) for x in v])) for s, v in ((s, values[s]) for s in facts.SYSTEMS.values() if s != charts.ONE and s in values)])
 
 
 def holes(lang):
@@ -76,35 +80,132 @@ def holes(lang):
 
 
 def libraries(lang):
-    d = facts.files()
-    return others({s: tuple(d[s][side]["both"]["libraries"] for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang)
+    return others(facts.libraries(), lang) if facts.libraries() else None
+
+
+def megabytes(v):
+    return "%d" % round(v / 1e6)
 
 
 def space(lang):
-    d = facts.install()
-    return others({s: tuple(d[s][side]["both"][2] / 1e6 for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang, lambda v: "%d" % round(v))
-
-
-def times(task, unit):
-    """The time of a task on the other systems, in the unit of its picture: s or ms."""
-    def f(lang):
-        import charts
-        d = facts.speed()
-        if not any(d.values()):
-            return None
-        text = (lambda v: charts.number(v / 1000, lang, 1)) if unit == "s" else (lambda v: "%d" % round(v))
-        return others({s: tuple(d[s][task][side].get("wall") for side in ("distribution", "azsupport")) for s in d if task in d[s]}, lang, text, noise=charts.NOISE)
-    return f
+    """And what is there without the packages that apt only recommends."""
+    import charts
+    d, least = facts.install(), facts.install("no")
+    if not d[charts.ONE]["distribution"]:
+        return None
+    n, _, size = least[charts.ONE]["distribution"]["both"]
+    same = all(least[s]["azsupport"]["both"] == d[s]["azsupport"]["both"] for s in d)
+    return others({s: tuple(d[s][side]["both"][2] for side in ("distribution", "azsupport")) for s in d}, lang, megabytes) + "\n\n" + said(
+        lang, "Without the packages that apt only recommends: %s MB, %d packages%s.", "Без пакетов, которые apt только рекомендует, — %s МБ, %d %s%s.") % (
+        (megabytes(size), n) + (() if lang == "en" else (charts.form(n, lang, (), ("пакет", "пакета", "пакетов")),)) + ((said(lang, "; ours do not change", "; наших это не меняет"),) if same else ("",)))
 
 
 def manticore(lang):
     d = facts.manticore()
-    return others({s: tuple(d[s][k][1] / 1e6 for k in ("software", "32")) for s in d if "software" in d[s] and "32" in d[s]}, lang, lambda v: "%d" % round(v), first=("theirs", "от авторов"))
+    buddy = {r["value"] for r in facts.table("manticore-service") if r["what"].startswith("Buddy and its PHP")}
+    size = said(lang, ", %s MB of it", ", %s МБ") % megabytes(max(map(int, buddy))) if buddy else ""
+    return others({s: tuple(d[s][k][1] for k in ("software", "32")) for s in d if "software" in d[s] and "32" in d[s]}, lang, megabytes, first=("theirs", "от авторов")) + "\n\n" + said(
+        lang, "The packages of its authors also hold Buddy and the PHP it runs on%s: ours do not.", "В пакетах авторов есть ещё Buddy и PHP для него%s: у нас их нет.") % size
+
+
+# the systems of the tables that have all four: that of the pictures first
+FOUR = ("ubuntu-24.04", "ubuntu-22.04", "debian-12", "debian-13")
+
+
+def price(what, i):
+    """What the gain of a picture costs, on every system: of the same job, at the same quality (facts.quality()); i - 0: the size, 1:
+    the time."""
+    def f(lang):
+        import charts
+        q = facts.quality()
+        if not all(what in q[s] for s in FOUR):
+            return None
+        text, noise = ((charts.size_of, .005), (charts.ms, charts.NOISE))[i]
+        out = [line(["", said(lang, "theirs", "из системы"), said(lang, "ours", "от нас")]), "|---|--:|--:|"]
+        for s in FOUR:
+            v = [q[s][what].get(side, (None, None))[i] for side in ("distribution", "azsupport")]
+            out.append(line([LABEL[s]] + marks(v, [said(lang, "cannot", "не умеет") if x is None else text(x, lang) for x in v], noise)))
+        return "\n".join(out)
+    return f
+
+
+def slower(s):
+    """Ours with -preset 6 against the encoder of the distribution: how much bigger the file, how much longer the time."""
+    x = facts.quality()[s]["av1-6"]
+    return tuple(x["azsupport"][i] / x["distribution"][i] - 1 for i in (0, 1))
+
+
+def weighed(size, time, lang):
+    """The two differences in words: "a file 5% smaller, in the same time"."""
+    import charts
+    s, w, same = 100 * abs(size), 100 * abs(time), (abs(size) < .005, abs(time) < charts.NOISE)
+    if lang == "en":
+        return "%s, %s" % ("the same file" if same[0] else "a file %.0f%% %s" % (s, "larger" if size > 0 else "smaller"), "in the same time" if same[1] else "%.0f%% %s" % (w, "later" if time > 0 else "sooner"))
+    return "%s, %s" % ("файл такой\u00a0же" if same[0] else "файл на\u00a0%.0f\u00a0%% %s" % (s, "больше" if size > 0 else "меньше"), "время то\u00a0же" if same[1] else "%s на\u00a0%.0f\u00a0%%" % ("дольше" if time > 0 else "быстрее", w))
+
+
+def preset(lang):
+    """The sentence under the video: ours at the preset that makes the file of the distribution."""
+    import charts
+    q = facts.quality()[charts.ONE]
+    if not {"distribution", "azsupport"} <= set(q.get("av1-6", {})):
+        return None
+    size, time = slower(charts.ONE)
+    if size < .03 and time < -charts.NOISE:
+        a = said(lang, "is no larger than Ubuntu's", "не больше, чем у\u00a0Ubuntu") if size < .005 else said(lang, "is only %.0f%% larger than Ubuntu's", "лишь на\u00a0%.0f\u00a0%% больше, чем у\u00a0Ubuntu") % (100 * size)
+        return said(lang, "With `-preset 6` the file %s, and still ready %.0f%% sooner.", "С\u00a0`-preset 6` файл %s, и\u00a0всё равно готов на\u00a0%.0f\u00a0%% быстрее.") % (a, 100 * -time)
+    return said(lang, "With `-preset 6`: %s.", "С\u00a0`-preset 6`: %s.") % weighed(size, time, lang)
+
+
+def elsewhere(lang):
+    """The gain of the video on the other systems, and the slower preset there."""
+    import charts
+    q = facts.quality()
+    rest = [s for s in FOUR if s != charts.ONE and {"distribution", "azsupport"} <= set(q[s].get("av1", {}))]
+    if not rest or charts.ONE not in q:
+        return None
+    pair = lambda s: "%s → %s" % tuple(charts.number(q[s]["av1"][side][1] / 1000, lang, 1) for side in ("distribution", "azsupport")) + said(lang, "\u00a0s", "\u00a0с")
+    aom = [s for s in rest if q[s]["av1"]["encoder"] == "aom"]
+    out = said(lang, "On the other systems, theirs → ours: ", "На других системах, из\u00a0системы → от\u00a0нас: ") + ", ".join("%s\u00a0— %s" % (LABEL[s], pair(s)) for s in rest) + "."
+    if aom:
+        out += said(lang, " %s has no SVT-AV1: its libaom there, at the fastest of its good mode.", " В\u00a0%s нет SVT-AV1: там её libaom, на самой быстрой ступени обычного режима.") % " and ".join(LABEL[s] for s in aom)
+    svt = [s for s in rest if s not in aom]
+    if svt:
+        out += said(lang, " With `-preset 6`: ", " С\u00a0`-preset 6`: ") + "; ".join("%s\u00a0— %s" % (LABEL[s], weighed(*slower(s), lang)) for s in svt) + "."
+    return out
+
+
+# the tasks of tools/measure/speed.py in words
+TASKS = {"start-ffmpeg": ("ffmpeg starts", "запуск ffmpeg"), "start-magick": ("ImageMagick starts", "запуск ImageMagick"), "photo-jpeg-360": ("large photo to JPEG, 360 px", "большое фото в JPEG, 360 px"),
+         "photo-jpeg-1280": ("large photo to JPEG", "большое фото в JPEG"), "photo-webp-1280": ("large photo to WebP", "большое фото в WebP"), "photo-avif-1280": ("large photo to AVIF", "большое фото в AVIF"),
+         "heic-jpeg-1280": ("photo HEIC to JPEG", "фото HEIC в JPEG"), "heic-jpeg-1280-plugin": ("the same with `libheif-plugin-libde265`", "то же с `libheif-plugin-libde265`"),
+         "thumbs24": ("24 thumbnails in JPEG", "24 превью в JPEG"), "frame-jpeg-640": ("frame of a video to JPEG", "кадр видео в JPEG"), "x264-720p": ("video to H.264, 720p", "видео в H.264, 720p"),
+         "x264-1080p": ("video to H.264, 1080p", "видео в H.264, 1080p"), "av1-720p": ("video to AV1, 720p", "видео в AV1, 720p")}
+
+
+def work(lang):
+    """What the two pictures do not show, on their system: the time of the same command, and of WebP, AVIF and H.264 the time and the
+    file at the same quality."""
+    import charts
+    d, q = facts.speed()[charts.ONE], facts.quality()[charts.ONE]
+    if not d or "h264" not in q:
+        return None
+    out = [line(["", said(lang, "from Ubuntu", "из Ubuntu"), said(lang, "from us", "от нас")]), "|---|--:|--:|"]
+    for task in ("start-ffmpeg", "photo-jpeg-1280", "thumbs24", "heic-jpeg-1280", "frame-jpeg-640"):
+        x = d[task + "-plugin"] if task + "-plugin" in d else d[task]
+        v = [x[side].get("wall") for side in ("distribution", "azsupport")]
+        out.append(line([said(lang, *TASKS[task])] + marks(v, [said(lang, "cannot open it", "не открывает") if y is None else charts.ms(y, lang) for y in v], charts.NOISE)))
+    for what, en, ru in (("webp", "photo to WebP", "фото в WebP"), ("avif", "photo to AVIF", "фото в AVIF"), ("h264", "video to H.264", "видео в H.264")):
+        a, b = q[what]["distribution"], q[what]["azsupport"]
+        t, z = marks((a[1], b[1]), [charts.ms(x[1], lang) for x in (a, b)], charts.NOISE), marks((a[0], b[0]), [charts.size_of(x[0], lang) for x in (a, b)], .005)
+        out.append(line([said(lang, en, ru)] + ["%s, %s" % x for x in zip(t, z)]))
+    return "\n".join(out)
 
 
 def left(lang):
-    """Where the libraries besides glibc come from, what is open in them in our packages, a line per library, and whether it could be
-    built in; nothing open or one library alone: a sentence, no table."""
+    """Where the libraries besides glibc come from, how many CVE are known of what is inside and what became of them, what is open, a
+    line per library, and whether it could be built in; nothing open or one library alone: a sentence, no table."""
+    import charts
     if not facts.points():
         return None
     rest = [x for x in facts.from_system() if x != "glibc"]
@@ -112,16 +213,23 @@ def left(lang):
     first = said(lang, "The other libraries are inside the programs and are renewed with the package", "Остальные библиотеки — внутри программ и обновляются вместе с пакетом")
     if rest:
         first += said(lang, "; %s still come%s from the system" % (names, "" if len(rest) > 1 else "s"), "; из системы пока %s %s" % ("берутся" if len(rest) > 1 else "берётся", names))
-    first += ". "
+    first += "."
+    # what the sources know of each, and what of it is not simply fixed in our version
+    known = sum(int(re.search(r"(\d+) CVE known", v).group(1)) for k, v in facts.points().items() if k.startswith("component "))
+    own = [r for r in facts.table("cve/azsupport") if r["system"] == charts.ONE and r["how"] != "the library of the system"]
+    patched, other = (sum(r["how"] in x for r in own) for x in (("patch",), ("not in this build", "not affected")))
+    n = lambda v: charts.number(v, lang)
+    first += said(lang, " %s CVEs are known of them and of the programs themselves: %s are fixed in our versions, %s closed by our patches, %s do not concern this build ([the reason of each](facts/cve/azsupport.tsv)).",
+                  " О них и о самих программах известно %s CVE: исправлены в наших версиях — %s, закрыты нашими заплатками — %s, не касаются этой сборки — %s ([причина у каждой](facts/cve/azsupport.tsv)).") % (
+        n(known), n(known - patched - other - sum(r["state"] == "open" for r in own)), n(patched), n(other))
     rows = [r for r in facts.table("cve/left") if r["library"] != "glibc"]
     if not rows:
-        return first + said(lang, "Nothing is open now, in them or in the programs themselves: every known CVE is closed, [with the reason of each](facts/cve/azsupport.tsv).",
-                            "Сейчас ни в них, ни в самих программах ничего не открыто: каждая известная CVE закрыта, [с причиной у каждой](facts/cve/azsupport.tsv).")
+        return first + said(lang, " Nothing is open.", " Открытых нет.")
     if len(rows) == 1 and len({rows[0][s] for s in facts.SYSTEMS.values()}) == 1:
-        r, n = rows[0], rows[0]["ubuntu-24.04"]
-        return first + "%s (%s): %s." % (said(lang, "One is open", "Открыта одна") if n == "1" else said(lang, "%s are open", "Открыто %s") % n, LIBRARY[lang].get(r["library"], r["library"]), r["why_" + lang].rstrip("."))
+        r, v = rows[0], rows[0][charts.ONE]
+        return first + " %s (%s): %s." % (said(lang, "One is open", "Открыта одна") if v == "1" else said(lang, "%s are open", "Открыто %s") % v, LIBRARY[lang].get(r["library"], r["library"]), r["why_" + lang].rstrip("."))
     can = {"no": said(lang, "no: ", "нет: "), "yes": said(lang, "yes: ", "да: "), "inside": ""}
-    out = [first.strip(), "", said(lang, "How much is open in each, and whether it could be built in; one number is the same on all four systems:",
+    out = [first, "", said(lang, "How much is open in each, and whether it could be built in; one number is the same on all four systems:",
                                    "Сколько открыто в каждой и можно ли её вшить; одно число — на всех четырёх системах одинаково:"), "",
            line([said(lang, "Library", "Библиотека"), said(lang, "Open", "Открыто"), said(lang, "Could it be built in?", "Можно ли вшить?")]), "|---|---|---|"]
     for r in rows:
@@ -169,7 +277,7 @@ def parts(s):
 
 
 def oldest(his):
-    ids = his["open"] - his["glibc"]
+    ids = his["counted"]
     year = int(facts.points()["counted"][:4]) - 3
     first = min(ids, key=lambda x: [int(y) for y in re.findall(r"\d+", x)])
     return "%d; %s" % (sum(int(x.split("-")[1]) <= year for x in ids), first)
@@ -222,164 +330,113 @@ def debian(lang):
     return distribution(lang, ("debian-12", "debian-13"), [
         ("[ffmpeg](https://tracker.debian.org/pkg/ffmpeg)", lambda s: package(lang, s, "ffmpeg")),
         ("[ImageMagick](https://tracker.debian.org/pkg/imagemagick)", lambda s: package(lang, s, "imagemagick")),
-        (said(lang, "Open CVEs by the marks of Debian: `unimportant`", "Открытые CVE по пометкам Debian: `unimportant`"), mark("unimportant")),
+        (said(lang, "Open CVEs, by the marks of Debian: none yet", "Открытые CVE, по пометкам Debian: пометки ещё нет"), mark("")),
+        (said(lang, "\u2014 `no-dsa`: too minor for an advisory of its own", "— `no-dsa`: слишком мелкая для своего бюллетеня"), mark("no-dsa")),
+        (said(lang, "\u2014 `postponed`: to be fixed together with something more important", "— `postponed`: исправят вместе с чем-то более важным"), mark("postponed")),
         (said(lang, "\u2014 `ignored`: will not be fixed in this release", "— `ignored`: исправлять в этом выпуске не будут"), mark("ignored")),
-        ("\u2014 `postponed`" if lang == "en" else "— `postponed`", mark("postponed")), ("\u2014 `no-dsa`" if lang == "en" else "— `no-dsa`", mark("no-dsa")),
-        (said(lang, "\u2014 without a mark", "— без пометки"), mark("")),
         (years(lang), lambda s: oldest(parts(s)[0])),
+        (said(lang, "Beyond this count: `unimportant`, by the judgement of Debian the built packages are not affected", "Сверх этого счёта: `unimportant`, по оценке Debian, на собранные пакеты не влияет"), mark("unimportant")),
         (said(lang, "Beyond this count: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
               "Сверх этого счёта: трекер Debian их не считает, а по данным Ubuntu или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])
 
 
-def verdict(his, ours, lang, more, less, same):
-    """Ours against theirs in words: "2.4 times faster", "14% smaller", "78% longer"; under 5% it is the same."""
-    if abs(ours / his - 1) < .05:
-        return same
-    if ours < his:
-        if his / ours >= 2:
-            x = his / ours
-            return less[1] % ("%.0f" % x if x >= 10 else ("%.1f" % x).replace(".", "," if lang == "ru" else "."))
-        return less[0] % (100 * (1 - ours / his))
-    if ours / his >= 2:
-        return more[1] % ("%.1f" % (ours / his)).replace(".", "," if lang == "ru" else ".")
-    return more[0] % (100 * (ours / his - 1))
-
-
-def speed(lang):
-    """The time of the same work on Ubuntu 24.04, and which side is better, in words, without what the pictures and the text above
-    it say already. The four systems: facts/speed.md."""
-    import charts
-    d = facts.speed()[charts.ONE]
-    if not d:
-        return None
-    shown = {"av1-720p", "thumbs24", "x264-720p"}
-    out = [line(["", said(lang, "from Ubuntu", "из Ubuntu"), said(lang, "from us", "от нас"), said(lang, "ours is", "у нас")]), "|---|--:|--:|--:|"]
-    for task, en, ru in charts.TASKS:
-        if task in shown:
-            continue
-        a, b = d[task]["distribution"], d[task]["azsupport"]
-        if "none" in a:
-            out.append(line([said(lang, en, ru), said(lang, "cannot read it", "не открывает"), charts.ms(b["wall"], lang), said(lang, "**possible**", "**можно**")]))
-            continue
-        v = verdict(a["wall"], b["wall"], lang, (said(lang, "%.0f%% longer", "на %.0f%% дольше"), said(lang, "%s times longer", "в %s раза дольше")),
-                    (said(lang, "**%.0f%% faster**", "**на %.0f%% быстрее**"), said(lang, "**%s times faster**", "**в %s раза быстрее**")), said(lang, "the same", "так же"))
-        out.append(line([said(lang, en, ru), charts.ms(a["wall"], lang), charts.ms(b["wall"], lang), v]))
-    return "\n".join(out)
-
-
-def size(lang):
-    """The size of a file at the same quality on Ubuntu 24.04, and which side is better, in words."""
-    import charts
-    q = facts.quality()[charts.ONE]
-    if not q:
-        return None
-    out = [line([said(lang, "a file of the same quality", "файл того же качества"), said(lang, "from Ubuntu", "из Ubuntu"), said(lang, "from us", "от нас"), said(lang, "ours is", "наш")]), "|---|--:|--:|--:|"]
-    for k, en, ru in (("jpg", "photo, JPEG", "фото, JPEG"), ("webp", "photo, WebP", "фото, WebP"), ("avif", "photo, AVIF", "фото, AVIF"), ("h264", "video, H.264", "видео, H.264"), ("av1", "video, AV1", "видео, AV1")):
-        r = q.get(k)
-        if not r:
-            continue
-        if r["distribution"] is None:
-            out.append(line([said(lang, en, ru), said(lang, "one size at any `-quality`", "один при любом `-quality`") if k == "webp" else said(lang, "no encoder", "нет кодера"),
-                             charts.size_of(r["azsupport"], lang), said(lang, "**obeys `-quality`**", "**слушает `-quality`**") if k == "webp" else said(lang, "**possible**", "**можно**")]))
-            continue
-        v = verdict(r["distribution"], r["azsupport"], lang, (said(lang, "%.0f%% bigger", "на %.0f%% больше"), said(lang, "%s times bigger", "в %s раза больше")),
-                    (said(lang, "**%.0f%% smaller**", "**на %.0f%% меньше**"), said(lang, "**%s times smaller**", "**в %s раза меньше**")), said(lang, "the same", "такой же"))
-        out.append(line([said(lang, en, ru), charts.size_of(r["distribution"], lang), charts.size_of(r["azsupport"], lang), v]))
-    return "\n".join(out)
-
-
-TABLES = {"holes": holes, "libraries": libraries, "space": space, "video": times("av1-720p", "s"), "photo": times("thumbs24", "ms"), "manticore": manticore, "glibc": glibc, "left": left, "uploads": uploads, "speed": speed, "size": size, "ubuntu": ubuntu, "debian": debian}
+TABLES = {"holes": holes, "libraries": libraries, "space": space, "photo": price("jpg", 1), "video": price("av1", 0), "preset": preset, "elsewhere": elsewhere, "work": work,
+          "manticore": manticore, "glibc": glibc, "left": left, "uploads": uploads, "ubuntu": ubuntu, "debian": debian}
 
 
 # --- facts/speed.md -------------------------------------------------------------------------------
 
+SSIM2 = "https://github.com/cloudinary/ssimulacra2"
+VMAF = "https://github.com/Netflix/vmaf"
+VMAF_SCALE = "https://medium.com/netflix-techblog/vmaf-the-journey-continues-44b51ee9ed12"
+
+
 def speed_page(lang):
-    """facts/speed.md, facts/speed.ru.md: every task and every format on the four systems."""
+    """facts/speed.md, facts/speed.ru.md: every format and every task on the four systems."""
     import charts
     sp, q = facts.speed(), facts.quality()
-    if not any(sp.values()):
+    if not any(sp.values()) or not any(q.values()):
         return None
     t = lambda en, ru: said(lang, en, ru)
     sysv = {(r["system"], r["part"], r["key"]): r["value"] for r in facts.table("systems")}
-    names = dict((k, (en, ru)) for k, en, ru in charts.TASKS)
-    names.update({"start-magick": ("ImageMagick starts", "запуск ImageMagick"), "photo-jpeg-360": ("photo to JPEG, 360 px", "фото в JPEG, 360 px"), "x264-1080p": ("video to H.264, 1080p", "видео в H.264, 1080p")})
     S = list(facts.SYSTEMS.values())
-    none = lambda why: t("no encoder", "нет кодера") if why.startswith("not in") else t("fails", "не открывает")
-    o = [t("# Speed, memory and the size at the same quality", "# Скорость, память и размер при том же качестве"), "",
-         t("**English** · [Русский](speed.ru.md)", "[English](speed.md) · **Русский**"), "",
+    head = lambda first: [line([first] + [LABEL[s] for s in S]), "|---|---|---|---|---|"]
+    tasks = list(dict.fromkeys(k for s in S for k in sp[s]))
+
+    def pair(a, b):
+        """Theirs and ours: one text where it is the same."""
+        return a if a == b else "%s → %s" % (a or "—", b or "—")
+
+    o = [t("# Time, size and memory", "# Время, размер и память"), "", t("**English** · [Русский](speed.ru.md)", "[English](speed.md) · **Русский**"), "",
          t("The programs of the distribution against ours, in turn, on one machine of GitHub for each system, in a clean container of it with every update "
-           "([measure.yml](../.github/workflows/measure.yml), [speed.py](../tools/measure/speed.py), [encode.py](../tools/measure/encode.py), [score.py](../tools/measure/score.py)). First the distribution, then ours; a number alone is the same on both sides.",
+           "([measure.yml](../.github/workflows/measure.yml)). Ours are the packages for x86-64-v3, as the installation takes them on such a processor. First the distribution, then ours; a number alone is the same on both sides.",
            "Программы дистрибутива против наших, по очереди, на одной машине GitHub для каждой системы, в её чистом контейнере со всеми обновлениями "
-           "([measure.yml](../.github/workflows/measure.yml), [speed.py](../tools/measure/speed.py), [encode.py](../tools/measure/encode.py), [score.py](../tools/measure/score.py)). Сначала дистрибутив, потом наши; одно число — одинаково у обоих."), "",
-         line([t("System", "Система"), t("Machine", "Машина"), t("Measured", "Замер"), t("Run", "Прогон")]), "|---|---|---|---|"]
+           "([measure.yml](../.github/workflows/measure.yml)). Наши — пакеты для x86-64-v3, какие и ставятся на таком процессоре. Сначала дистрибутив, потом наши; одно число — одинаково у обоих."), "",
+         line([t("System", "Система"), t("Table", "Таблица"), t("Machine", "Машина"), t("Measured", "Замер"), t("Run", "Прогон")]), "|---|---|---|---|---|"]
     for s in S:
-        o.append(line([LABEL[s], "%s, %s %s" % (sysv[(s, "speed", "processor")].replace("(R)", ""), sysv[(s, "speed", "threads")], t("threads", "потока")), sysv[(s, "speed", "measured")],
-                       "[%s](%s)" % (sysv[(s, "speed", "run")].rsplit("/", 1)[1], sysv[(s, "speed", "run")])]))
+        for part, name in (("encode", t("the same quality", "то же качество")), ("speed", t("the same command", "та же команда"))):
+            o.append(line([LABEL[s], name, "%s, %s %s" % (sysv[(s, part, "processor")].replace("(R)", ""), sysv[(s, part, "threads")], t("threads", "потока")), sysv[(s, part, "measured")],
+                           "[%s](%s)" % (sysv[(s, part, "run")].rsplit("/", 1)[1], sysv[(s, part, "run")])]))
 
-    def pair(a, b, text):
-        x, y = text(a) if a is not None else None, text(b) if b is not None else None
-        return x if x == y else "%s → %s" % (x or "—", y or "—")
-
-    def tasks(title, key, text, note):
-        o.extend(["", "## " + title, "", note, "", line([t("Task", "Задача")] + [LABEL[s] for s in S]), "|---|---|---|---|---|"])
-        for task in dict.fromkeys(k for s in S for k in sp[s]):
-            cells = []
-            for s in S:
-                a, b = sp[s][task].get("distribution", {}), sp[s][task].get("azsupport", {})
-                if "none" in a:
-                    cells.append("%s → %s" % (none(a["none"]), text(b[key])) if b.get(key) is not None else "—")
-                else:
-                    cells.append(pair(a.get(key), b.get(key), text) if a.get(key) is not None or b.get(key) is not None else None)
-            if any(cells):
-                o.append(line([t(*names[task])] + [c or "" for c in cells]))
-
-    tasks(t("Time", "Время"), "wall", lambda v: charts.ms(v, lang), t("From the start of the program to its end, the median of the rounds. The photo has 9.4 megapixels (4608×2048) and becomes 1280 px wide; the video is 12 seconds of 1080p; "
-          "the thumbnails are 24 photos of 768×512, a program for each, one after the other.",
-          "От запуска программы до её конца, медиана запусков. Фото — 9,4 мегапикселя (4608×2048), на выходе 1280 px в ширину; видео — 12 секунд 1080p; превью — 24 снимка 768×512, на каждый — своя программа, одна за другой."))
-    tasks(t("Time of the processor", "Время процессора"), "cpu", lambda v: charts.ms(v, lang), t("All threads together: what the work costs a server that has more to do. Our ImageMagick works in one thread.", "Все потоки вместе: во что работа обходится серверу, который занят и другим. Наш ImageMagick работает в один поток."))
-    tasks(t("Memory", "Память"), "rss", lambda v: charts.number(v, lang) + t("\u00a0MB", "\u00a0МБ"), t("The most the program held at once.", "Сколько программа держала самое большее."))
-    o += ["", t("## The spread of the rounds", "## Разброс запусков"), "", t("The longest less the shortest, in % of the median; in brackets how many rounds.", "Самый долгий минус самый короткий, в % медианы; в скобках — сколько запусков."), "",
-          line([t("Task", "Задача")] + [LABEL[s] for s in S]), "|---|---|---|---|---|"]
-    for task in dict.fromkeys(k for s in S for k in sp[s]):
-        o.append(line([t(*names[task])] + ["%s → %s" % tuple("—" if "none" in x else "%.0f%% (%d)" % (x["spread"], x["rounds"]) for x in (sp[s][task]["distribution"], sp[s][task]["azsupport"])) for s in S]))
-    o += ["", t("## Size at the same quality", "## Размер при том же качестве"), "",
-          t("Photos: the 24 of the Kodak suite, each encoded at ten or eleven qualities; the size at SSIMULACRA2 %d (high quality) lies between the two files next to it, the mean of the photos. Videos: three clips of 100 frames of 1080p "
-            "(pedestrian_area, tractor, crowd_run of Xiph.org) at six CRF; the size at VMAF %d, the three together. In brackets how much bigger or smaller ours is." % (facts.SSIM, facts.VMAF),
-            "Фото: 24 снимка набора Kodak, каждый — в десяти-одиннадцати качествах; размер при SSIMULACRA2 %d (высокое качество) — между двумя соседними файлами, среднее снимков. Видео: три ролика по 100 кадров 1080p "
-            "(pedestrian_area, tractor, crowd_run с Xiph.org) в шести CRF; размер при VMAF %d, все три вместе. В скобках — насколько наш больше или меньше." % (facts.SSIM, facts.VMAF)), "",
-          line([t("Format", "Формат")] + [LABEL[s] for s in S]), "|---|---|---|---|---|"]
-    say = {"jpg": "JPEG", "webp": "WebP", "avif": "AVIF", "h264": t("H.264, `-preset medium`", "H.264, `-preset medium`"), "av1": "AV1, `-preset 8`"}
-    for p in sorted({k for s in S for k in q[s] if k.startswith("av1-") and k != "av1-8"}, reverse=True):
-        say[p] = t("AV1, ours at `-preset %s`, the distribution at 8", "AV1, наш с `-preset %s`, дистрибутив с 8") % p[4:]
-    for what, name in say.items():
-        cells = []
-        for s in S:
-            r = q[s].get(what)
-            if r is None:
-                cells.append("—")
-                continue
-            his = r["distribution"] or (q[s]["av1"]["distribution"] if what.startswith("av1-") else None)
-            wall = lambda x: ""
-            if what.startswith("av1"):
-                w0, w1 = q[s]["av1"]["wall"]["distribution"], r["wall"]["azsupport"]
-                wall = lambda x: t("; the time ×%.2f", "; время ×%.2f") % (w1 / w0) if w0 else ""
-            if his is None:
-                cells.append(("%s → %s" % (t("one size alone, whatever `-quality`", "один размер при любом `-quality`") if what == "webp" else t("no encoder", "нет кодера"), charts.size_of(r["azsupport"], lang))))
-            else:
-                d = 100 * (r["azsupport"] / his - 1)
-                cells.append(pair(his, r["azsupport"], lambda v: charts.size_of(v, lang)) + (" (%+.0f%%%s)" % (d, wall(0)) if abs(d) >= .5 or wall(0) else ""))
-        o.append(line([name] + [c.replace(".", ",") if lang == "ru" and "×" in c else c for c in cells]))
-    made = collections.OrderedDict((sysv[(s, "encode", "run")], sysv.get((s, "encode", "measured"), "")[:10]) for s in S if (s, "encode", "run") in sysv)
-    o += ["", t("Encoded and compared by ", "Закодировано и сравнено: ") + ", ".join("[%s](%s)" % (r.rsplit("/", 1)[1], r) + (t(" of ", " от ") + facts.dmy(d) if d else "") for r, d in made.items()) + t(
-        ", the two sides in turn on one machine for each system; the times are those of all the files of a row together.", ", две стороны по очереди на одной машине для каждой системы; время — всех файлов строки вместе.")] if made else []
+    # --- one job, one quality
+    o += ["", t("## Time and size at the same quality", "## Время и размер при том же качестве"), "",
+          t("The pictures of the page and the last three lines of its table of other work. Both numbers are of one job ([encode.py](../tools/measure/encode.py)): every file is made several times, the two sides in turn, and its time is the median; "
+            "its quality is measured afterwards, on one machine with one decoder ([score.py](../tools/measure/score.py)). The size and the time at a quality lie between the two files next to it.",
+            "Картинки страницы и последние три строки её таблицы другой работы. Оба числа — из одной работы ([encode.py](../tools/measure/encode.py)): каждый файл делается несколько раз, две стороны по очереди, его время — медиана; "
+            "качество меряется потом, на одной машине и одним декодером ([score.py](../tools/measure/score.py)). Размер и время при нужном качестве лежат между двумя соседними файлами."), "",
+          t("- Photos: the 24 of the Kodak suite, 768×512, the mean of one. The quality: [SSIMULACRA2](%s) %d of 100, high: with no original beside it the loss is not noticed.",
+            "- Фото: 24 снимка набора Kodak, 768×512, среднее на один. Качество: [SSIMULACRA2](%s) %d из 100, высокое: без оригинала рядом потерь не заметно.") % (SSIM2, facts.SSIM),
+          t("- Videos: 100 frames of 1080p of pedestrian_area, tractor and crowd_run of Xiph.org, ten seconds in all, encoded from copies without loss. The quality: [VMAF](%s) %d; its scale goes [from 20, bad, to 100, excellent](%s).",
+            "- Видео: по 100 кадров 1080p из pedestrian_area, tractor и crowd_run с Xiph.org, вместе десять секунд, кодируются из копий без потерь. Качество: [VMAF](%s) %d; её шкала — [от 20, плохо, до 100, отлично](%s).") % (VMAF, facts.VMAF, VMAF_SCALE),
+          t("- WebP: at `-quality 75`, where the two sides write the same file. ImageMagick of Ubuntu 24.04 writes every WebP at it, whatever `-quality` says.",
+            "- WebP: с `-quality 75`, где обе стороны пишут один и тот же файл. ImageMagick из Ubuntu 24.04 любой WebP сжимает так, что бы ни стояло в `-quality`."),
+          t("- AV1: SVT-AV1 at `-preset 8` on both sides. Ubuntu 22.04 has none: its libaom there, `%s`, the fastest its good mode goes.",
+            "- AV1: SVT-AV1 с `-preset 8` у обеих сторон. В Ubuntu 22.04 его нет: там её libaom, `%s`, быстрее его обычный режим не умеет.") % "-cpu-used 8 -row-mt 1", ""] + head(t("Format", "Формат"))
+    cell = lambda x: x and "%s, %s" % (charts.size_of(x[0], lang), charts.ms(x[1], lang))
+    for what, name in (("jpg", "JPEG"), ("webp", "WebP"), ("avif", "AVIF"), ("h264", "H.264, `-preset medium`"), ("av1", "AV1"), ("av1-6", t("AV1, ours at `-preset 6`", "AV1, наш с `-preset 6`"))):
+        o.append(line([name] + [pair(cell(q[s].get(what, {}).get("distribution")), cell(q[s].get(what, {}).get("azsupport"))) for s in S]))
     o += ["", t("The encoders of the distribution: ", "Кодеры дистрибутива: ") + "; ".join(
         "%s — %s" % (LABEL[s], ", ".join("%s %s" % (r["key"].split()[1], facts.upstream(r["value"])) for r in facts.table("systems") if r["system"] == s and r["part"] == "encode" and re.match(r"package lib(x264|svtav1enc|aom|webp7|jpeg)", r["key"]))) for s in S) + ".", "",
-        t("Ours: x264, SVT-AV1 (video and AVIF), libwebp and mozjpeg of [inside.tsv](inside.tsv), the same on every system.", "Наши: x264, SVT-AV1 (видео и AVIF), libwebp и mozjpeg из [inside.tsv](inside.tsv), одинаковые на всех системах."), "",
-        t("## The commands", "## Команды"), "", "```"]
-    for task in dict.fromkeys(k for s in S for k in sp[s]):
+        t("Ours: x264, SVT-AV1 (video and AVIF), libwebp and mozjpeg of [inside.tsv](inside.tsv), the same on every system.", "Наши: x264, SVT-AV1 (видео и AVIF), libwebp и mozjpeg из [inside.tsv](inside.tsv), одинаковые на всех системах.")]
+
+    # --- one command
+    o += ["", t("## The same command", "## Та же команда"), "",
+          t("What a server waits for, [speed.py](../tools/measure/speed.py): the same command of both sides. Of JPEG, AVIF and AV1 the two have another encoder, and the same setting is not the same quality: for those the table above. "
+            "The large photo has 9.4 megapixels (4608×2048) and becomes 1280 px wide; the video is 12 seconds of 1080p; the thumbnails are 24 photos of 768×512, a program for each, one after the other.",
+            "Чего ждёт сервер, [speed.py](../tools/measure/speed.py): одна и та же команда у обеих сторон. У JPEG, AVIF и AV1 кодеры разные, и та же настройка — ещё не то же качество: для них — таблица выше. "
+            "Большое фото — 9,4 мегапикселя (4608×2048), на выходе 1280 px в ширину; видео — 12 секунд 1080p; превью — 24 снимка 768×512, на каждый — своя программа, одна за другой.")]
+
+    def every(title, key, text, note):
+        o.extend(["", "### " + title, "", note, ""] + head(t("Task", "Задача")))
+        for task in tasks:
+            cells = []
+            for s in S:
+                a, b = (sp[s].get(task, {}).get(side, {}) for side in ("distribution", "azsupport"))
+                cells.append("" if not a and not b else pair(t("does not open it", "не открывает") if "none" in a else text(a[key]) if a.get(key) is not None else None, text(b[key]) if b.get(key) is not None else None))
+            if any(cells):
+                o.append(line([t(*TASKS[task])] + cells))
+
+    every(t("Time", "Время"), "wall", lambda v: charts.ms(v, lang), t("From the start of the program to its end, the median of the rounds.", "От запуска программы до её конца, медиана запусков."))
+    every(t("Time of the processor", "Время процессора"), "cpu", lambda v: charts.ms(v, lang), t("All threads together: what the work costs a server that has more to do. Our ImageMagick works in one thread.",
+          "Все потоки вместе: во что работа обходится серверу, который занят и другим. Наш ImageMagick работает в один поток."))
+    every(t("Memory", "Память"), "rss", lambda v: charts.number(v, lang) + t("\u00a0MB", "\u00a0МБ"), t("The most the program held at once.", "Сколько программа держала самое большее."))
+    o += ["", t("### The spread of the rounds", "### Разброс запусков"), "", t("The longest less the shortest, in % of the median; in brackets how many rounds.", "Самый долгий минус самый короткий, в % медианы; в скобках — сколько запусков."), ""] + head(t("Task", "Задача"))
+    spread = lambda x: "%.0f%% (%d)" % (x["spread"], x["rounds"]) if "spread" in x else "—"
+    for task in tasks:
+        o.append(line([t(*TASKS[task])] + ["%s → %s" % tuple(spread(sp[s][task].get(side, {})) for side in ("distribution", "azsupport")) if task in sp[s] else "" for s in S]))
+
+    # --- the commands: ours of every task, and those of the distribution that are another one but for the path
+    his, seen = [], set()
+    plain = lambda x: re.sub(r"\b(distribution|azsupport)\.", "x.", re.sub(r"^\S+/(magick|convert|ffmpeg)\b", lambda m: "ffmpeg" if m[1] == "ffmpeg" else "magick", x))
+    o += ["", t("### The commands", "### Команды"), "", "```"]
+    for task in [x for x in tasks if not x.endswith("-plugin")]:
         o.append(next(sp[s][task]["azsupport"]["command"] for s in S if "command" in sp[s][task].get("azsupport", {})))
-    o += ["```", "", t("The other side is the same with `/usr/bin`. Every round: [speed.tsv](speed.tsv); every file and its quality: [images.tsv](images.tsv), [videos.tsv](videos.tsv); the pictures and the videos: [inputs.tsv](inputs.tsv).",
-                      "Другая сторона — то же с `/usr/bin`. Каждый запуск — [speed.tsv](speed.tsv); каждый файл и его качество — [images.tsv](images.tsv), [videos.tsv](videos.tsv); картинки и ролики — [inputs.tsv](inputs.tsv)."), "", facts.brand("CR_FOOT")]
+        seen.add(plain(o[-1]))
+        his += [(s, x) for s in S for x in [sp[s][task].get("distribution", {}).get("command")] if x and plain(x) not in seen]
+    o += ["```", "", t("The other side is the same with `/usr/bin` (`convert` where it is ImageMagick 6)", "Другая сторона — то же с `/usr/bin` (`convert`, где это ImageMagick 6)") + (
+        t("; but AV1 on ", "; но AV1 в ") + "; ".join("%s: `%s`" % (LABEL[s], x[x.index("-c:v"):x.index(" -an")]) for s, x in his if "-c:v" in x) if his else "") + ".", "",
+        t("Every round: [speed.tsv](speed.tsv); every file, its time and its quality: [images.tsv](images.tsv), [videos.tsv](videos.tsv); the pictures and the videos: [inputs.tsv](inputs.tsv).",
+          "Каждый запуск — [speed.tsv](speed.tsv); каждый файл, его время и качество — [images.tsv](images.tsv), [videos.tsv](videos.tsv); картинки и ролики — [inputs.tsv](inputs.tsv)."), "", facts.brand("CR_FOOT")]
     return "\n".join(o) + "\n"
 
 
@@ -388,7 +445,7 @@ def main():
     if sys.argv[1:] and not check:
         sys.exit(__doc__)
     numbers, old = facts.numbers(), []
-    for page, lang in (("README.md", "en"), ("README.ru.md", "ru")):
+    for page, lang in (("README.md", "en"), ("README.ru.md", "ru"), ("facts/README.md", "en"), ("facts/README.ru.md", "ru")):
         p = os.path.join(facts.ROOT, page)
         text = open(p, encoding="utf-8").read()
 
