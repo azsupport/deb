@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 322" width="840" height="322" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
+<title>Что apt-get install ffmpeg и ImageMagick приносит на чистый сервер</title>
+<desc>пакетов: Ubuntu 22.04: ffmpeg imagemagick из Ubuntu и Debian — 243, azsupport-ffmpeg azsupport-imagemagick7 — 5; Ubuntu 24.04: 321, 5; Debian 12: 281, 4; Debian 13: 312, 5. МБ на диске: Ubuntu 22.04: 591, 80; Ubuntu 24.04: 822, 91; Debian 12: 726, 81; Debian 13: 813, 92.</desc>
+<text x="0.0" y="17.0" font-size="16" fill="#f0f6fc" font-weight="600">Что apt-get install ffmpeg и ImageMagick приносит на чистый сервер</text>
+<rect x="0.0" y="30.0" width="12" height="12" rx="3" fill="#6e7681"/>
+<text x="18.0" y="41.0" font-size="13" fill="#9198a1">ffmpeg imagemagick из Ubuntu и Debian</text>
+<rect x="306.5" y="30.0" width="12" height="12" rx="3" fill="#4493f8"/>
+<text x="324.5" y="41.0" font-size="13" fill="#9198a1">azsupport-ffmpeg azsupport-imagemagick7</text>
+<text x="106.2" y="66.0" font-size="13" fill="#f0f6fc" font-weight="600">пакетов</text>
+<path d="M106.7 72.0L106.7 278.0" stroke="#4a525c"/>
+<path d="M185.7 72.0L185.7 278.0" stroke="#262c36"/>
+<path d="M264.7 72.0L264.7 278.0" stroke="#262c36"/>
+<path d="M343.7 72.0L343.7 278.0" stroke="#262c36"/>
+<path d="M422.7 72.0L422.7 278.0" stroke="#262c36"/>
+<text x="0.0" y="98.0" font-size="14" fill="#f0f6fc">Ubuntu 22.04</text>
+<path d="M106.7 76.0h187.94a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-187.94z" fill="#6e7681"/>
+<text x="306.2" y="89.0" font-size="14" fill="#f0f6fc">243</text>
+<path d="M106.7 94.0h1.97a1.97 1.97 0 0 1 1.97 1.97v12.05a1.97 1.97 0 0 1 -1.97 1.97h-1.97z" fill="#4493f8"/>
+<text x="118.2" y="107.0" font-size="14" fill="#f0f6fc" font-weight="600">5</text>
+<text x="0.0" y="152.0" font-size="14" fill="#f0f6fc">Ubuntu 24.04</text>
+<path d="M106.7 130.0h249.56a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-249.56z" fill="#6e7681"/>
+<text x="367.8" y="143.0" font-size="14" fill="#f0f6fc">321</text>
+<path d="M106.7 148.0h1.97a1.97 1.97 0 0 1 1.97 1.97v12.05a1.97 1.97 0 0 1 -1.97 1.97h-1.97z" fill="#4493f8"/>
+<text x="118.2" y="161.0" font-size="14" fill="#f0f6fc" font-weight="600">5</text>
+<text x="0.0" y="206.0" font-size="14" fill="#f0f6fc">Debian 12</text>
+<path d="M106.7 184.0h217.96a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-217.96z" fill="#6e7681"/>
+<text x="336.2" y="197.0" font-size="14" fill="#f0f6fc">281</text>
+<path d="M106.7 202.0h1.58a1.58 1.58 0 0 1 1.58 1.58v12.84a1.58 1.58 0 0 1 -1.58 1.58h-1.58z" fill="#4493f8"/>
+<text x="117.4" y="215.0" font-size="14" fill="#f0f6fc" font-weight="600">4</text>
+<text x="0.0" y="260.0" font-size="14" fill="#f0f6fc">Debian 13</text>
+<path d="M106.7 238.0h242.45a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-242.45z" fill="#6e7681"/>
+<text x="360.7" y="251.0" font-size="14" fill="#f0f6fc">312</text>
+<path d="M106.7 256.0h1.97a1.97 1.97 0 0 1 1.97 1.97v12.05a1.97 1.97 0 0 1 -1.97 1.97h-1.97z" fill="#4493f8"/>
+<text x="118.2" y="269.0" font-size="14" fill="#f0f6fc" font-weight="600">5</text>
+<text x="106.2" y="293.0" font-size="12" fill="#9198a1">0</text>
+<text x="185.2" y="293.0" font-size="12" fill="#9198a1" text-anchor="middle">100</text>
+<text x="264.2" y="293.0" font-size="12" fill="#9198a1" text-anchor="middle">200</text>
+<text x="343.2" y="293.0" font-size="12" fill="#9198a1" text-anchor="middle">300</text>
+<text x="422.2" y="293.0" font-size="12" fill="#9198a1" text-anchor="middle">400</text>
+<text x="487.1" y="66.0" font-size="13" fill="#f0f6fc" font-weight="600">МБ на диске</text>
+<path d="M487.6 72.0L487.6 278.0" stroke="#4a525c"/>
+<path d="M566.6 72.0L566.6 278.0" stroke="#262c36"/>
+<path d="M645.6 72.0L645.6 278.0" stroke="#262c36"/>
+<path d="M724.6 72.0L724.6 278.0" stroke="#262c36"/>
+<path d="M803.6 72.0L803.6 278.0" stroke="#262c36"/>
+<path d="M487.6 76.0h182.60a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-182.60z" fill="#6e7681"/>
+<text x="681.7" y="89.0" font-size="14" fill="#f0f6fc">591</text>
+<path d="M487.6 94.0h21.27a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-21.27z" fill="#4493f8"/>
+<text x="520.4" y="107.0" font-size="14" fill="#f0f6fc" font-weight="600">80</text>
+<path d="M487.6 130.0h255.61a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-255.61z" fill="#6e7681"/>
+<text x="754.7" y="143.0" font-size="14" fill="#f0f6fc">822</text>
+<path d="M487.6 148.0h24.61a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-24.61z" fill="#4493f8"/>
+<text x="523.7" y="161.0" font-size="14" fill="#f0f6fc" font-weight="600">91</text>
+<path d="M487.6 184.0h225.38a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-225.38z" fill="#6e7681"/>
+<text x="724.5" y="197.0" font-size="14" fill="#f0f6fc">726</text>
+<path d="M487.6 202.0h21.47a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-21.47z" fill="#4493f8"/>
+<text x="520.6" y="215.0" font-size="14" fill="#f0f6fc" font-weight="600">81</text>
+<path d="M487.6 238.0h252.79a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-252.79z" fill="#6e7681"/>
+<text x="751.9" y="251.0" font-size="14" fill="#f0f6fc">813</text>
+<path d="M487.6 256.0h25.11a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-25.11z" fill="#4493f8"/>
+<text x="524.2" y="269.0" font-size="14" fill="#f0f6fc" font-weight="600">92</text>
+<text x="487.1" y="293.0" font-size="12" fill="#9198a1">0</text>
+<text x="566.1" y="293.0" font-size="12" fill="#9198a1" text-anchor="middle">250</text>
+<text x="645.1" y="293.0" font-size="12" fill="#9198a1" text-anchor="middle">500</text>
+<text x="724.1" y="293.0" font-size="12" fill="#9198a1" text-anchor="middle">750</text>
+<text x="803.1" y="293.0" font-size="12" fill="#9198a1" text-anchor="middle">1 000</text>
+<text x="0.0" y="316.0" font-size="12" fill="#9198a1">Так, как apt ставит по умолчанию, 22.12.2026.</text>
+</svg>

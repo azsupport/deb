@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 706" width="400" height="706" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
+<title>Manticore Search 32: the size of the packages</title>
+<desc>to download, MB: Ubuntu 22.04: manticore of Manticore Software — 149, azsupport-manticore32 with its columnar libraries — 57; Ubuntu 24.04: 149, 57; Debian 12: 149, 57; Debian 13: 149, 57. on the disk, MB: Ubuntu 22.04: 607, 380; Ubuntu 24.04: 607, 383; Debian 12: 607, 380; Debian 13: 607, 391.</desc>
+<text x="0.0" y="17.0" font-size="16" fill="#f0f6fc" font-weight="600">Manticore Search 32: the size of the packages</text>
+<rect x="0.0" y="30.0" width="12" height="12" rx="3" fill="#6e7681"/>
+<text x="18.0" y="41.0" font-size="13" fill="#9198a1">manticore of Manticore Software</text>
+<rect x="0.0" y="50.0" width="12" height="12" rx="3" fill="#4493f8"/>
+<text x="18.0" y="61.0" font-size="13" fill="#9198a1">azsupport-manticore32 with its columnar libraries</text>
+<text x="0.0" y="86.0" font-size="13" fill="#f0f6fc" font-weight="600">to download, MB</text>
+<text x="0.0" y="109.0" font-size="14" fill="#f0f6fc">Ubuntu 22.04</text>
+<path d="M0.0 116.0h356.51a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-356.51z" fill="#6e7681"/>
+<text x="368.5" y="129.0" font-size="14" fill="#f0f6fc">149</text>
+<path d="M0.0 134.0h134.11a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-134.11z" fill="#4493f8"/>
+<text x="146.1" y="147.0" font-size="14" fill="#f0f6fc" font-weight="600">57</text>
+<text x="0.0" y="177.0" font-size="14" fill="#f0f6fc">Ubuntu 24.04</text>
+<path d="M0.0 184.0h356.51a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-356.51z" fill="#6e7681"/>
+<text x="368.5" y="197.0" font-size="14" fill="#f0f6fc">149</text>
+<path d="M0.0 202.0h134.21a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-134.21z" fill="#4493f8"/>
+<text x="146.2" y="215.0" font-size="14" fill="#f0f6fc" font-weight="600">57</text>
+<text x="0.0" y="245.0" font-size="14" fill="#f0f6fc">Debian 12</text>
+<path d="M0.0 252.0h356.72a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-356.72z" fill="#6e7681"/>
+<text x="368.7" y="265.0" font-size="14" fill="#f0f6fc">149</text>
+<path d="M0.0 270.0h133.01a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-133.01z" fill="#4493f8"/>
+<text x="145.0" y="283.0" font-size="14" fill="#f0f6fc" font-weight="600">57</text>
+<text x="0.0" y="313.0" font-size="14" fill="#f0f6fc">Debian 13</text>
+<path d="M0.0 320.0h356.72a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-356.72z" fill="#6e7681"/>
+<text x="368.7" y="333.0" font-size="14" fill="#f0f6fc">149</text>
+<path d="M0.0 338.0h134.81a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-134.81z" fill="#4493f8"/>
+<text x="146.8" y="351.0" font-size="14" fill="#f0f6fc" font-weight="600">57</text>
+<text x="0.0" y="386.0" font-size="13" fill="#f0f6fc" font-weight="600">on the disk, MB</text>
+<text x="0.0" y="409.0" font-size="14" fill="#f0f6fc">Ubuntu 22.04</text>
+<path d="M0.0 416.0h271.38a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-271.38z" fill="#6e7681"/>
+<text x="283.4" y="429.0" font-size="14" fill="#f0f6fc">607</text>
+<path d="M0.0 434.0h168.36a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-168.36z" fill="#4493f8"/>
+<text x="180.4" y="447.0" font-size="14" fill="#f0f6fc" font-weight="600">380</text>
+<text x="0.0" y="477.0" font-size="14" fill="#f0f6fc">Ubuntu 24.04</text>
+<path d="M0.0 484.0h271.38a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-271.38z" fill="#6e7681"/>
+<text x="283.4" y="497.0" font-size="14" fill="#f0f6fc">607</text>
+<path d="M0.0 502.0h169.86a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-169.86z" fill="#4493f8"/>
+<text x="181.9" y="515.0" font-size="14" fill="#f0f6fc" font-weight="600">383</text>
+<text x="0.0" y="545.0" font-size="14" fill="#f0f6fc">Debian 12</text>
+<path d="M0.0 552.0h271.46a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-271.46z" fill="#6e7681"/>
+<text x="283.5" y="565.0" font-size="14" fill="#f0f6fc">607</text>
+<path d="M0.0 570.0h168.65a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-168.65z" fill="#4493f8"/>
+<text x="180.6" y="583.0" font-size="14" fill="#f0f6fc" font-weight="600">380</text>
+<text x="0.0" y="613.0" font-size="14" fill="#f0f6fc">Debian 13</text>
+<path d="M0.0 620.0h271.46a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-271.46z" fill="#6e7681"/>
+<text x="283.5" y="633.0" font-size="14" fill="#f0f6fc">607</text>
+<path d="M0.0 638.0h173.25a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-173.25z" fill="#4493f8"/>
+<text x="185.2" y="651.0" font-size="14" fill="#f0f6fc" font-weight="600">391</text>
+<text x="0.0" y="682.0" font-size="12" fill="#9198a1">22.12.2026. That of Manticore Software also holds Buddy, its</text>
+<text x="0.0" y="700.0" font-size="12" fill="#9198a1">PHP, backup and load, which are not packaged here.</text>
+</svg>

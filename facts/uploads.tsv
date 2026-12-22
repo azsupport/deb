@@ -1,0 +1,49 @@
+system	side	case	command	exit	result	detail
+ubuntu-22.04	distribution	svg-as-png	convert svg-as.png o-distribution-svg.png	0	done	
+ubuntu-22.04	distribution	text-file	convert text:secret.txt o-distribution-text.png	0	done	
+ubuntu-22.04	distribution	postscript-as-jpg	convert ps-as.jpg o-distribution-ps.png	1	refused	convert: no images defined `o-distribution-ps.png' @ error/convert.c/ConvertImageCommand/3229.
+ubuntu-22.04	distribution	msl-script	convert msl:evil-distribution.msl o-distribution-msl.png	-6	done	
+ubuntu-22.04	distribution	hls-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i hls-as.mp4 -c copy o-distribution-hls.mp4	1	refused	hls-as.mp4: Invalid data found when processing input
+ubuntu-22.04	distribution	concat-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i concat-as.mp4 -c copy o-distribution-concat.mp4	0	done	
+ubuntu-22.04	azsupport	svg-as-png	magick svg-as.png o-azsupport-svg.png	1	refused	magick: unable to open file '': Operation not permitted @ error/constitute.c/ReadImageInternal/817.
+ubuntu-22.04	azsupport	text-file	magick text:secret.txt o-azsupport-text.png	1	refused	magick: no decode delegate for this image format `secret.txt' @ error/constitute.c/ReadImageInternal/776.
+ubuntu-22.04	azsupport	postscript-as-jpg	magick ps-as.jpg o-azsupport-ps.png	1	refused	magick: no decode delegate for this image format `ps-as.jpg' @ error/constitute.c/ReadImageInternal/776.
+ubuntu-22.04	azsupport	msl-script	magick msl:evil-azsupport.msl o-azsupport-msl.png	1	refused	magick: no decode delegate for this image format `msl:evil-azsupport.msl' @ error/constitute.c/ReadImageInternal/776.
+ubuntu-22.04	azsupport	hls-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i hls-as.mp4 -c copy o-azsupport-hls.mp4	183	refused	Error opening input files: Invalid data found when processing input
+ubuntu-22.04	azsupport	concat-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i concat-as.mp4 -c copy o-azsupport-concat.mp4	183	refused	Error opening input files: Invalid data found when processing input
+ubuntu-24.04	distribution	svg-as-png	convert svg-as.png o-distribution-svg.png	0	done	
+ubuntu-24.04	distribution	text-file	convert text:secret.txt o-distribution-text.png	0	done	
+ubuntu-24.04	distribution	postscript-as-jpg	convert ps-as.jpg o-distribution-ps.png	0	done	
+ubuntu-24.04	distribution	msl-script	convert msl:evil-distribution.msl o-distribution-msl.png	-6	fails	
+ubuntu-24.04	distribution	hls-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i hls-as.mp4 -c copy o-distribution-hls.mp4	183	refused	Error opening input files: Invalid data found when processing input
+ubuntu-24.04	distribution	concat-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i concat-as.mp4 -c copy o-distribution-concat.mp4	0	done	
+ubuntu-24.04	azsupport	svg-as-png	magick svg-as.png o-azsupport-svg.png	1	refused	magick: unable to open file '': Operation not permitted @ error/constitute.c/ReadImageInternal/817.
+ubuntu-24.04	azsupport	text-file	magick text:secret.txt o-azsupport-text.png	1	refused	magick: no decode delegate for this image format `secret.txt' @ error/constitute.c/ReadImageInternal/776.
+ubuntu-24.04	azsupport	postscript-as-jpg	magick ps-as.jpg o-azsupport-ps.png	1	refused	magick: no decode delegate for this image format `ps-as.jpg' @ error/constitute.c/ReadImageInternal/776.
+ubuntu-24.04	azsupport	msl-script	magick msl:evil-azsupport.msl o-azsupport-msl.png	1	refused	magick: no decode delegate for this image format `msl:evil-azsupport.msl' @ error/constitute.c/ReadImageInternal/776.
+ubuntu-24.04	azsupport	hls-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i hls-as.mp4 -c copy o-azsupport-hls.mp4	183	refused	Error opening input files: Invalid data found when processing input
+ubuntu-24.04	azsupport	concat-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i concat-as.mp4 -c copy o-azsupport-concat.mp4	183	refused	Error opening input files: Invalid data found when processing input
+debian-12	distribution	svg-as-png	convert svg-as.png o-distribution-svg.png	1	refused	convert: no images defined `o-distribution-svg.png' @ error/convert.c/ConvertImageCommand/3234.
+debian-12	distribution	text-file	convert text:secret.txt o-distribution-text.png	-6	fails	convert: ../../magick/image.c:1183: DestroyImage: Assertion `image != (Image *) NULL' failed.
+debian-12	distribution	postscript-as-jpg	convert ps-as.jpg o-distribution-ps.png	1	refused	convert: no images defined `o-distribution-ps.png' @ error/convert.c/ConvertImageCommand/3234.
+debian-12	distribution	msl-script	convert msl:evil-distribution.msl o-distribution-msl.png	-6	fails	
+debian-12	distribution	hls-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i hls-as.mp4 -c copy o-distribution-hls.mp4	1	refused	hls-as.mp4: Invalid data found when processing input
+debian-12	distribution	concat-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i concat-as.mp4 -c copy o-distribution-concat.mp4	0	done	
+debian-12	azsupport	svg-as-png	magick svg-as.png o-azsupport-svg.png	1	refused	magick: unable to open file '': Operation not permitted @ error/constitute.c/ReadImageInternal/817.
+debian-12	azsupport	text-file	magick text:secret.txt o-azsupport-text.png	1	refused	magick: no decode delegate for this image format `secret.txt' @ error/constitute.c/ReadImageInternal/776.
+debian-12	azsupport	postscript-as-jpg	magick ps-as.jpg o-azsupport-ps.png	1	refused	magick: no decode delegate for this image format `ps-as.jpg' @ error/constitute.c/ReadImageInternal/776.
+debian-12	azsupport	msl-script	magick msl:evil-azsupport.msl o-azsupport-msl.png	1	refused	magick: no decode delegate for this image format `msl:evil-azsupport.msl' @ error/constitute.c/ReadImageInternal/776.
+debian-12	azsupport	hls-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i hls-as.mp4 -c copy o-azsupport-hls.mp4	183	refused	Error opening input files: Invalid data found when processing input
+debian-12	azsupport	concat-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i concat-as.mp4 -c copy o-azsupport-concat.mp4	183	refused	Error opening input files: Invalid data found when processing input
+debian-13	distribution	svg-as-png	magick svg-as.png o-distribution-svg.png	1	refused	magick: explicit coder not allowed `text:/tmp/uploads/secret.txt' @ error/constitute-private.h/StrictReadImage/64.
+debian-13	distribution	text-file	magick text:secret.txt o-distribution-text.png	0	done	
+debian-13	distribution	postscript-as-jpg	magick ps-as.jpg o-distribution-ps.png	0	done	
+debian-13	distribution	msl-script	magick msl:evil-distribution.msl o-distribution-msl.png	0	done	
+debian-13	distribution	hls-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i hls-as.mp4 -c copy o-distribution-hls.mp4	183	refused	Error opening input files: Invalid data found when processing input
+debian-13	distribution	concat-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i concat-as.mp4 -c copy o-distribution-concat.mp4	0	done	
+debian-13	azsupport	svg-as-png	magick svg-as.png o-azsupport-svg.png	1	refused	magick: unable to open file '': Operation not permitted @ error/constitute.c/ReadImageInternal/817.
+debian-13	azsupport	text-file	magick text:secret.txt o-azsupport-text.png	1	refused	magick: no decode delegate for this image format `secret.txt' @ error/constitute.c/ReadImageInternal/776.
+debian-13	azsupport	postscript-as-jpg	magick ps-as.jpg o-azsupport-ps.png	1	refused	magick: no decode delegate for this image format `ps-as.jpg' @ error/constitute.c/ReadImageInternal/776.
+debian-13	azsupport	msl-script	magick msl:evil-azsupport.msl o-azsupport-msl.png	1	refused	magick: no decode delegate for this image format `msl:evil-azsupport.msl' @ error/constitute.c/ReadImageInternal/776.
+debian-13	azsupport	hls-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i hls-as.mp4 -c copy o-azsupport-hls.mp4	183	refused	Error opening input files: Invalid data found when processing input
+debian-13	azsupport	concat-as-mp4	ffmpeg -nostdin -hide_banner -loglevel error -y -i concat-as.mp4 -c copy o-azsupport-concat.mp4	183	refused	Error opening input files: Invalid data found when processing input

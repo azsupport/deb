@@ -1,0 +1,217 @@
+system	side	package	file	bytes	type	relro	bind_now	ssp	fortify	cet	execstack	runpath	openssl
+ubuntu-22.04	distribution	sphinxsearch	/usr/bin/indexer	1997544	DYN	yes	yes	yes	10	IBT, SHSTK	no		
+ubuntu-22.04	distribution	sphinxsearch	/usr/bin/indextool	2103016	DYN	yes	yes	yes	10	IBT, SHSTK	no		
+ubuntu-22.04	distribution	sphinxsearch	/usr/bin/searchd	3757224	DYN	yes	yes	yes	13	IBT, SHSTK	no		
+ubuntu-22.04	distribution	sphinxsearch	/usr/bin/spelldump	59880	DYN	yes	yes	yes	8	IBT, SHSTK	no		
+ubuntu-22.04	distribution	sphinxsearch	/usr/bin/wordbreaker	47592	DYN	yes	yes	yes	4	IBT, SHSTK	no		
+ubuntu-22.04	manticore-software	manticore	/usr/bin/index_converter	36281744	DYN	yes	no	yes	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/bin/indexer	36289072	DYN	yes	no	yes	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/bin/indextool	36138152	DYN	yes	no	yes	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/bin/manticore-executor	51228144	DYN	yes	yes	no	0		no	/usr/local/lib	OpenSSL 3.5.9 29 Sep 2026
+ubuntu-22.04	manticore-software	manticore	/usr/bin/searchd	46843696	DYN	yes	no	yes	2		no		OpenSSL 3.6.1 27 Jan 2026
+ubuntu-22.04	manticore-software	manticore	/usr/bin/spelldump	36094040	DYN	yes	no	yes	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/bin/wordbreaker	36076632	DYN	yes	no	yes	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar.so	12352408	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar_avx2.so	12530424	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar_avx512.so	13328536	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn.so	4151272	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_avx2.so	4180720	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_avx512.so	4104272	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_embeddings.so	52677744	DYN	yes	yes	yes	7		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary.so	1509840	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary_avx2.so	1501712	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary_avx512.so	1486880	DYN	yes	no	no	0		no		
+ubuntu-22.04	manticore-software	manticore	/usr/share/manticore/modules/libgalera_manticore.so	2008776	DYN	yes	no	no	0		no		
+ubuntu-22.04	azsupport	azsupport-manticore32	/usr/local/bin/index_converter	42633104	DYN	yes	yes	yes	13		no		
+ubuntu-22.04	azsupport	azsupport-manticore32	/usr/local/bin/indexer	42801008	DYN	yes	yes	yes	13		no		
+ubuntu-22.04	azsupport	azsupport-manticore32	/usr/local/bin/indextool	42428240	DYN	yes	yes	yes	13		no		
+ubuntu-22.04	azsupport	azsupport-manticore32	/usr/local/bin/searchd	48445576	DYN	yes	yes	yes	15		no		
+ubuntu-22.04	azsupport	azsupport-manticore32	/usr/local/bin/spelldump	42387280	DYN	yes	yes	yes	14		no		
+ubuntu-22.04	azsupport	azsupport-manticore32	/usr/local/bin/wordbreaker	42370992	DYN	yes	yes	yes	13		no		
+ubuntu-22.04	azsupport	azsupport-manticore32	/usr/local/share/manticore/modules/libgalera_manticore.so	2826888	DYN	yes	yes	yes	6	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar.so	13355880	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx2.so	13355880	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx512.so	13491048	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn.so	3885960	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx2.so	3894152	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx512.so	3885960	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_embeddings.so	10873912	DYN	yes	yes	yes	4		no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary.so	1637288	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx2.so	1637288	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx512.so	1620904	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore14	/usr/local/bin/index_converter	40186992	DYN	yes	yes	yes	13		no		
+ubuntu-22.04	azsupport	azsupport-manticore14	/usr/local/bin/indexer	40358992	DYN	yes	yes	yes	13		no		
+ubuntu-22.04	azsupport	azsupport-manticore14	/usr/local/bin/indextool	39978032	DYN	yes	yes	yes	13		no		
+ubuntu-22.04	azsupport	azsupport-manticore14	/usr/local/bin/searchd	44772824	DYN	yes	yes	yes	15		no		
+ubuntu-22.04	azsupport	azsupport-manticore14	/usr/local/bin/spelldump	39941232	DYN	yes	yes	yes	14		no		
+ubuntu-22.04	azsupport	azsupport-manticore14	/usr/local/bin/wordbreaker	39933072	DYN	yes	yes	yes	13		no		
+ubuntu-22.04	azsupport	azsupport-manticore14	/usr/local/share/manticore/modules/libgalera_manticore.so	2826888	DYN	yes	yes	yes	6	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar.so	8735520	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx2.so	8735520	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn.so	1276768	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx2.so	1280864	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_embeddings.so	8032728	DYN	yes	yes	yes	4		no		
+ubuntu-22.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary.so	1502048	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-22.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx2.so	1502048	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	distribution	sphinxsearch	/usr/bin/indexer	2001640	DYN	yes	yes	yes	10	IBT, SHSTK	no		
+ubuntu-24.04	distribution	sphinxsearch	/usr/bin/indextool	2119400	DYN	yes	yes	yes	10	IBT, SHSTK	no		
+ubuntu-24.04	distribution	sphinxsearch	/usr/bin/searchd	3773576	DYN	yes	yes	yes	13	IBT, SHSTK	no		
+ubuntu-24.04	distribution	sphinxsearch	/usr/bin/spelldump	59880	DYN	yes	yes	yes	8	IBT, SHSTK	no		
+ubuntu-24.04	distribution	sphinxsearch	/usr/bin/wordbreaker	47592	DYN	yes	yes	yes	4	IBT, SHSTK	no		
+ubuntu-24.04	manticore-software	manticore	/usr/bin/index_converter	36281744	DYN	yes	no	yes	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/bin/indexer	36289072	DYN	yes	no	yes	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/bin/indextool	36138152	DYN	yes	no	yes	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/bin/manticore-executor	51228144	DYN	yes	yes	no	0		no	/usr/local/lib	OpenSSL 3.5.9 29 Sep 2026
+ubuntu-24.04	manticore-software	manticore	/usr/bin/searchd	46843696	DYN	yes	no	yes	2		no		OpenSSL 3.6.1 27 Jan 2026
+ubuntu-24.04	manticore-software	manticore	/usr/bin/spelldump	36094040	DYN	yes	no	yes	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/bin/wordbreaker	36076632	DYN	yes	no	yes	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar.so	12352408	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar_avx2.so	12530424	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar_avx512.so	13328536	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn.so	4151272	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_avx2.so	4180720	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_avx512.so	4104272	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_embeddings.so	52677744	DYN	yes	yes	yes	7		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary.so	1509840	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary_avx2.so	1501712	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary_avx512.so	1486880	DYN	yes	no	no	0		no		
+ubuntu-24.04	manticore-software	manticore	/usr/share/manticore/modules/libgalera_manticore.so	2008776	DYN	yes	no	no	0		no		
+ubuntu-24.04	azsupport	azsupport-manticore32	/usr/local/bin/index_converter	43059160	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32	/usr/local/bin/indexer	43198392	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32	/usr/local/bin/indextool	42842008	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32	/usr/local/bin/searchd	49006608	DYN	yes	yes	yes	17	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32	/usr/local/bin/spelldump	42805144	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32	/usr/local/bin/wordbreaker	42788856	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32	/usr/local/share/manticore/modules/libgalera_manticore.so	2830984	DYN	yes	yes	yes	10	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar.so	13392744	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx2.so	13392744	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx512.so	13548392	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn.so	4111240	DYN	yes	yes	yes	4	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx2.so	4123528	DYN	yes	yes	yes	4	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx512.so	4123528	DYN	yes	yes	yes	4	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_embeddings.so	10870936	DYN	yes	yes	yes	4		no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary.so	1538984	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx2.so	1538984	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx512.so	1518504	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14	/usr/local/bin/index_converter	40551608	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14	/usr/local/bin/indexer	40699032	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14	/usr/local/bin/indextool	40338552	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14	/usr/local/bin/searchd	45223296	DYN	yes	yes	yes	17	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14	/usr/local/bin/spelldump	40297656	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14	/usr/local/bin/wordbreaker	40285400	DYN	yes	yes	yes	15	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14	/usr/local/share/manticore/modules/libgalera_manticore.so	2830984	DYN	yes	yes	yes	10	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar.so	8715040	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx2.so	8715040	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn.so	1186656	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx2.so	1190752	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_embeddings.so	8029496	DYN	yes	yes	yes	4		no		
+ubuntu-24.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary.so	1403744	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+ubuntu-24.04	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx2.so	1403744	DYN	yes	yes	yes	3	IBT, SHSTK	no		
+debian-12	distribution	sphinxsearch	/usr/bin/indexer	3465064	DYN	yes	no	yes	9		no		
+debian-12	distribution	sphinxsearch	/usr/bin/indextool	3428168	DYN	yes	no	yes	9		no		
+debian-12	distribution	sphinxsearch	/usr/bin/searchd	4117000	DYN	yes	no	yes	12		no		
+debian-12	distribution	sphinxsearch	/usr/bin/spelldump	3415944	DYN	yes	no	yes	10		no		
+debian-12	distribution	sphinxsearch	/usr/bin/wordbreaker	3403688	DYN	yes	no	yes	9		no		
+debian-12	manticore-software	manticore	/usr/bin/index_converter	36282344	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/bin/indexer	36289704	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/bin/indextool	36138752	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/bin/manticore-executor	51228144	DYN	yes	yes	no	0		no	/usr/local/lib	OpenSSL 3.5.9 29 Sep 2026
+debian-12	manticore-software	manticore	/usr/bin/searchd	46846384	DYN	yes	no	no	0		no		OpenSSL 3.6.1 27 Jan 2026
+debian-12	manticore-software	manticore	/usr/bin/spelldump	36094672	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/bin/wordbreaker	36077232	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar.so	12390040	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar_avx2.so	12567608	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar_avx512.so	13365784	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn.so	4164632	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_avx2.so	4200288	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_avx512.so	4126704	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_embeddings.so	52677744	DYN	yes	yes	yes	7		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary.so	1509024	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary_avx2.so	1500544	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary_avx512.so	1485536	DYN	yes	no	no	0		no		
+debian-12	manticore-software	manticore	/usr/share/manticore/modules/libgalera_manticore.so	2016984	DYN	yes	no	no	0		no		
+debian-12	azsupport	azsupport-manticore32	/usr/local/bin/index_converter	42928008	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore32	/usr/local/bin/indexer	43083624	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore32	/usr/local/bin/indextool	42731336	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore32	/usr/local/bin/searchd	48740480	DYN	yes	yes	yes	17		no		
+debian-12	azsupport	azsupport-manticore32	/usr/local/bin/spelldump	42686280	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore32	/usr/local/bin/wordbreaker	42674088	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore32	/usr/local/share/manticore/modules/libgalera_manticore.so	2814440	DYN	yes	yes	yes	10		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar.so	13277896	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx2.so	13277896	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx512.so	13388488	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn.so	3717864	DYN	yes	yes	yes	4		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx2.so	3730152	DYN	yes	yes	yes	4		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx512.so	3721960	DYN	yes	yes	yes	4		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_embeddings.so	10870832	DYN	yes	yes	yes	4		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary.so	1510152	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx2.so	1510152	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx512.so	1489672	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore14	/usr/local/bin/index_converter	40412264	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore14	/usr/local/bin/indexer	40555592	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore14	/usr/local/bin/indextool	40203304	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore14	/usr/local/bin/searchd	45010352	DYN	yes	yes	yes	17		no		
+debian-12	azsupport	azsupport-manticore14	/usr/local/bin/spelldump	40166504	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore14	/usr/local/bin/wordbreaker	40150152	DYN	yes	yes	yes	15		no		
+debian-12	azsupport	azsupport-manticore14	/usr/local/share/manticore/modules/libgalera_manticore.so	2814440	DYN	yes	yes	yes	10		no		
+debian-12	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar.so	8637056	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx2.so	8637056	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn.so	1157824	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx2.so	1161920	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_embeddings.so	8028912	DYN	yes	yes	yes	4		no		
+debian-12	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary.so	1374912	DYN	yes	yes	yes	3		no		
+debian-12	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx2.so	1374912	DYN	yes	yes	yes	3		no		
+debian-13	distribution	sphinxsearch	/usr/bin/indexer	3759976	DYN	yes	no	yes	9		no		
+debian-13	distribution	sphinxsearch	/usr/bin/indextool	3727176	DYN	yes	no	yes	9		no		
+debian-13	distribution	sphinxsearch	/usr/bin/searchd	4465160	DYN	yes	no	yes	12		no		
+debian-13	distribution	sphinxsearch	/usr/bin/spelldump	3710856	DYN	yes	no	yes	10		no		
+debian-13	distribution	sphinxsearch	/usr/bin/wordbreaker	3694504	DYN	yes	no	yes	9		no		
+debian-13	manticore-software	manticore	/usr/bin/index_converter	36282344	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/bin/indexer	36289704	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/bin/indextool	36138752	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/bin/manticore-executor	51228144	DYN	yes	yes	no	0		no	/usr/local/lib	OpenSSL 3.5.9 29 Sep 2026
+debian-13	manticore-software	manticore	/usr/bin/searchd	46846384	DYN	yes	no	no	0		no		OpenSSL 3.6.1 27 Jan 2026
+debian-13	manticore-software	manticore	/usr/bin/spelldump	36094672	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/bin/wordbreaker	36077232	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar.so	12390040	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar_avx2.so	12567608	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_columnar_avx512.so	13365784	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn.so	4164632	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_avx2.so	4200288	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_avx512.so	4126704	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_knn_embeddings.so	52677744	DYN	yes	yes	yes	7		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary.so	1509024	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary_avx2.so	1500544	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/lib_manticore_secondary_avx512.so	1485536	DYN	yes	no	no	0		no		
+debian-13	manticore-software	manticore	/usr/share/manticore/modules/libgalera_manticore.so	2016984	DYN	yes	no	no	0		no		
+debian-13	azsupport	azsupport-manticore32	/usr/local/bin/index_converter	43903008	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore32	/usr/local/bin/indexer	44054528	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore32	/usr/local/bin/indextool	43689952	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore32	/usr/local/bin/searchd	50075736	DYN	yes	yes	yes	17		no		
+debian-13	azsupport	azsupport-manticore32	/usr/local/bin/spelldump	43640800	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore32	/usr/local/bin/wordbreaker	43624512	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore32	/usr/local/share/manticore/modules/libgalera_manticore.so	3011040	DYN	yes	yes	yes	10		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar.so	13560512	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx2.so	13560512	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx512.so	13712064	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn.so	4594400	DYN	yes	yes	yes	4		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx2.so	4606688	DYN	yes	yes	yes	4		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx512.so	4606688	DYN	yes	yes	yes	4		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_embeddings.so	10885064	DYN	yes	yes	yes	4		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary.so	1547008	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx2.so	1547008	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore32-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx512.so	1542912	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore14	/usr/local/bin/index_converter	41321728	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore14	/usr/local/bin/indexer	41485536	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore14	/usr/local/bin/indextool	41104576	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore14	/usr/local/bin/searchd	46050760	DYN	yes	yes	yes	17		no		
+debian-13	azsupport	azsupport-manticore14	/usr/local/bin/spelldump	41055488	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore14	/usr/local/bin/wordbreaker	41051424	DYN	yes	yes	yes	15		no		
+debian-13	azsupport	azsupport-manticore14	/usr/local/share/manticore/modules/libgalera_manticore.so	3011040	DYN	yes	yes	yes	10		no		
+debian-13	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar.so	8977016	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_columnar_avx2.so	8977016	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn.so	1178296	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_avx2.so	1186488	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_knn_embeddings.so	8043528	DYN	yes	yes	yes	4		no		
+debian-13	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary.so	1411768	DYN	yes	yes	yes	3		no		
+debian-13	azsupport	azsupport-manticore14-columnar	/usr/local/share/manticore/modules/lib_manticore_secondary_avx2.so	1411768	DYN	yes	yes	yes	3		no		

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 322" width="840" height="322" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
+<title>Manticore Search 32: размер пакетов</title>
+<desc>скачать, МБ: Ubuntu 22.04: manticore от Manticore Software — 149, azsupport-manticore32 с колоночными библиотеками — 57; Ubuntu 24.04: 149, 57; Debian 12: 149, 57; Debian 13: 149, 57. на диске, МБ: Ubuntu 22.04: 607, 380; Ubuntu 24.04: 607, 383; Debian 12: 607, 380; Debian 13: 607, 391.</desc>
+<text x="0.0" y="17.0" font-size="16" fill="#1f2328" font-weight="600">Manticore Search 32: размер пакетов</text>
+<rect x="0.0" y="30.0" width="12" height="12" rx="3" fill="#8c959f"/>
+<text x="18.0" y="41.0" font-size="13" fill="#59636e">manticore от Manticore Software</text>
+<rect x="255.1" y="30.0" width="12" height="12" rx="3" fill="#0969da"/>
+<text x="273.1" y="41.0" font-size="13" fill="#59636e">azsupport-manticore32 с колоночными библиотеками</text>
+<text x="106.2" y="66.0" font-size="13" fill="#1f2328" font-weight="600">скачать, МБ</text>
+<path d="M106.7 72.0L106.7 278.0" stroke="#afb8c1"/>
+<path d="M212.1 72.0L212.1 278.0" stroke="#e4e8ec"/>
+<path d="M317.4 72.0L317.4 278.0" stroke="#e4e8ec"/>
+<path d="M422.7 72.0L422.7 278.0" stroke="#e4e8ec"/>
+<text x="0.0" y="98.0" font-size="14" fill="#1f2328">Ubuntu 22.04</text>
+<path d="M106.7 76.0h309.73a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-309.73z" fill="#8c959f"/>
+<text x="428.0" y="89.0" font-size="14" fill="#1f2328">149</text>
+<path d="M106.7 94.0h116.19a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-116.19z" fill="#0969da"/>
+<text x="234.4" y="107.0" font-size="14" fill="#1f2328" font-weight="600">57</text>
+<text x="0.0" y="152.0" font-size="14" fill="#1f2328">Ubuntu 24.04</text>
+<path d="M106.7 130.0h309.73a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-309.73z" fill="#8c959f"/>
+<text x="428.0" y="143.0" font-size="14" fill="#1f2328">149</text>
+<path d="M106.7 148.0h116.28a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-116.28z" fill="#0969da"/>
+<text x="234.5" y="161.0" font-size="14" fill="#1f2328" font-weight="600">57</text>
+<text x="0.0" y="206.0" font-size="14" fill="#1f2328">Debian 12</text>
+<path d="M106.7 184.0h309.91a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-309.91z" fill="#8c959f"/>
+<text x="428.1" y="197.0" font-size="14" fill="#1f2328">149</text>
+<path d="M106.7 202.0h115.23a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-115.23z" fill="#0969da"/>
+<text x="233.5" y="215.0" font-size="14" fill="#1f2328" font-weight="600">57</text>
+<text x="0.0" y="260.0" font-size="14" fill="#1f2328">Debian 13</text>
+<path d="M106.7 238.0h309.91a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-309.91z" fill="#8c959f"/>
+<text x="428.1" y="251.0" font-size="14" fill="#1f2328">149</text>
+<path d="M106.7 256.0h116.80a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-116.80z" fill="#0969da"/>
+<text x="235.0" y="269.0" font-size="14" fill="#1f2328" font-weight="600">57</text>
+<text x="106.2" y="293.0" font-size="12" fill="#59636e">0</text>
+<text x="211.6" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">50</text>
+<text x="316.9" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">100</text>
+<text x="422.2" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">150</text>
+<text x="487.1" y="66.0" font-size="13" fill="#1f2328" font-weight="600">на диске, МБ</text>
+<path d="M487.6 72.0L487.6 278.0" stroke="#afb8c1"/>
+<path d="M566.6 72.0L566.6 278.0" stroke="#e4e8ec"/>
+<path d="M645.6 72.0L645.6 278.0" stroke="#e4e8ec"/>
+<path d="M724.6 72.0L724.6 278.0" stroke="#e4e8ec"/>
+<path d="M803.6 72.0L803.6 278.0" stroke="#e4e8ec"/>
+<path d="M487.6 76.0h235.64a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-235.64z" fill="#8c959f"/>
+<text x="734.8" y="89.0" font-size="14" fill="#1f2328">607</text>
+<path d="M487.6 94.0h146.00a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-146.00z" fill="#0969da"/>
+<text x="645.1" y="107.0" font-size="14" fill="#1f2328" font-weight="600">380</text>
+<path d="M487.6 130.0h235.64a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-235.64z" fill="#8c959f"/>
+<text x="734.8" y="143.0" font-size="14" fill="#1f2328">607</text>
+<path d="M487.6 148.0h147.30a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-147.30z" fill="#0969da"/>
+<text x="646.4" y="161.0" font-size="14" fill="#1f2328" font-weight="600">383</text>
+<path d="M487.6 184.0h235.71a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-235.71z" fill="#8c959f"/>
+<text x="734.8" y="197.0" font-size="14" fill="#1f2328">607</text>
+<path d="M487.6 202.0h146.24a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-146.24z" fill="#0969da"/>
+<text x="645.4" y="215.0" font-size="14" fill="#1f2328" font-weight="600">380</text>
+<path d="M487.6 238.0h235.71a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-235.71z" fill="#8c959f"/>
+<text x="734.8" y="251.0" font-size="14" fill="#1f2328">607</text>
+<path d="M487.6 256.0h150.25a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-150.25z" fill="#0969da"/>
+<text x="649.4" y="269.0" font-size="14" fill="#1f2328" font-weight="600">391</text>
+<text x="487.1" y="293.0" font-size="12" fill="#59636e">0</text>
+<text x="566.1" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">200</text>
+<text x="645.1" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">400</text>
+<text x="724.1" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">600</text>
+<text x="803.1" y="293.0" font-size="12" fill="#59636e" text-anchor="middle">800</text>
+<text x="0.0" y="316.0" font-size="12" fill="#59636e">22.12.2026. В пакете Manticore Software есть ещё Buddy, PHP для него, backup и load — здесь их нет.</text>
+</svg>

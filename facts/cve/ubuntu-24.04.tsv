@@ -1,0 +1,918 @@
+program	package	version	cve	state	fixed_in	priority	link	notice
+imagemagick	avahi	0.8-13ubuntu6.3	CVE-2024-52615	vulnerable		low	https://ubuntu.com/security/CVE-2024-52615	
+imagemagick	avahi	0.8-13ubuntu6.3	CVE-2025-59529	vulnerable		medium	https://ubuntu.com/security/CVE-2025-59529	
+imagemagick	avahi	0.8-13ubuntu6.3	CVE-2026-145353	vulnerable		medium	https://ubuntu.com/security/CVE-2026-145353	
+imagemagick	avahi	0.8-13ubuntu6.3	CVE-2026-145354	vulnerable		medium	https://ubuntu.com/security/CVE-2026-145354	
+imagemagick	avahi	0.8-13ubuntu6.3	CVE-2026-152646	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-152646	
+ffmpeg, imagemagick	cairo	1.18.0-3build1	CVE-2017-7475	vulnerable		low	https://ubuntu.com/security/CVE-2017-7475	
+ffmpeg, imagemagick	cairo	1.18.0-3build1	CVE-2018-18064	vulnerable		low	https://ubuntu.com/security/CVE-2018-18064	
+ffmpeg, imagemagick	cairo	1.18.0-3build1	CVE-2025-50422	vulnerable		low	https://ubuntu.com/security/CVE-2025-50422	
+ffmpeg	cjson	1.7.17-1	CVE-2023-26819	pro	1.7.17-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2023-26819	https://ubuntu.com/security/notices/USN-7973-1
+ffmpeg	cjson	1.7.17-1	CVE-2023-50471	pro	1.7.17-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2023-50471	https://ubuntu.com/security/notices/USN-6784-1
+ffmpeg	cjson	1.7.17-1	CVE-2023-50472	pro	1.7.17-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2023-50472	https://ubuntu.com/security/notices/USN-6784-1
+ffmpeg	cjson	1.7.17-1	CVE-2023-53154	pro	1.7.17-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2023-53154	https://ubuntu.com/security/notices/USN-7973-1
+ffmpeg	cjson	1.7.17-1	CVE-2024-31755	pro	1.7.17-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2024-31755	https://ubuntu.com/security/notices/USN-6784-1
+ffmpeg	cjson	1.7.17-1	CVE-2025-57052	pro	1.7.17-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2025-57052	https://ubuntu.com/security/notices/USN-7973-1
+ffmpeg	cjson	1.7.17-1	CVE-2026-16554	vulnerable		medium	https://ubuntu.com/security/CVE-2026-16554	
+ffmpeg	cjson	1.7.17-1	CVE-2026-29036	vulnerable		medium	https://ubuntu.com/security/CVE-2026-29036	
+ffmpeg	cjson	1.7.17-1	CVE-2026-67215	vulnerable		medium	https://ubuntu.com/security/CVE-2026-67215	
+ffmpeg	cjson	1.7.17-1	CVE-2026-67216	vulnerable		medium	https://ubuntu.com/security/CVE-2026-67216	
+ffmpeg	cjson	1.7.17-1	CVE-2026-67217	vulnerable		medium	https://ubuntu.com/security/CVE-2026-67217	
+ffmpeg	cjson	1.7.17-1	CVE-2026-87933	vulnerable		medium	https://ubuntu.com/security/CVE-2026-87933	
+imagemagick	cups	2.4.7-1.2ubuntu7.17	CVE-2026-55467	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-55467	
+imagemagick	cups	2.4.7-1.2ubuntu7.17	CVE-2026-87876	vulnerable		medium	https://ubuntu.com/security/CVE-2026-87876	
+imagemagick	djvulibre	3.5.28-2ubuntu0.24.04.3	CVE-2026-149826	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-149826	
+imagemagick	djvulibre	3.5.28-2ubuntu0.24.04.3	CVE-2026-149827	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-149827	
+imagemagick	djvulibre	3.5.28-2ubuntu0.24.04.3	CVE-2026-149828	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-149828	
+imagemagick	djvulibre	3.5.28-2ubuntu0.24.04.3	CVE-2026-149829	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-149829	
+ffmpeg, imagemagick	expat	2.6.1-2ubuntu0.9	CVE-2025-66382	vulnerable		medium	https://ubuntu.com/security/CVE-2025-66382	
+ffmpeg, imagemagick	expat	2.6.1-2ubuntu0.9	CVE-2026-154165	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154165	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-6602	vulnerable		medium	https://ubuntu.com/security/CVE-2023-6602	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-6603	pro	7:6.1.1-3ubuntu5+esm6	medium	https://ubuntu.com/security/CVE-2023-6603	https://ubuntu.com/security/notices/USN-7830-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-6605	pro	7:6.1.1-3ubuntu5+esm6	medium	https://ubuntu.com/security/CVE-2023-6605	https://ubuntu.com/security/notices/USN-7830-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-49501	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-49501	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-49502	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-49502	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-49528	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-49528	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-50007	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-50007	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-50008	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-50008	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-50009	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-50009	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-50010	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-50010	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-51793	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-51793	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-51794	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-51794	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-51795	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-51795	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-51796	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-51796	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2023-51798	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2023-51798	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-7055	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-7055	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-31578	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2024-31578	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-31582	pro	7:6.1.1-3ubuntu5+esm1	medium	https://ubuntu.com/security/CVE-2024-31582	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-31585	pro	7:6.1.1-3ubuntu5+esm1	?	https://ubuntu.com/security/CVE-2024-31585	https://ubuntu.com/security/notices/USN-6803-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-32228	vulnerable		medium	https://ubuntu.com/security/CVE-2024-32228	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-32230	pro	7:6.1.1-3ubuntu5+esm2	medium	https://ubuntu.com/security/CVE-2024-32230	https://ubuntu.com/security/notices/USN-6983-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-35365	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-35365	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-35366	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-35366	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-35367	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-35367	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-35368	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-35368	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-36613	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-36613	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-36616	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-36616	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-36617	pro	7:6.1.1-3ubuntu5+esm8	medium	https://ubuntu.com/security/CVE-2024-36617	https://ubuntu.com/security/notices/USN-8329-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-36618	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-36618	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2024-36619	pro	7:6.1.1-3ubuntu5+esm5	medium	https://ubuntu.com/security/CVE-2024-36619	https://ubuntu.com/security/notices/USN-7823-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-0518	pro	7:6.1.1-3ubuntu5+esm3	medium	https://ubuntu.com/security/CVE-2025-0518	https://ubuntu.com/security/notices/USN-7538-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-1594	pro	7:6.1.1-3ubuntu5+esm4	medium	https://ubuntu.com/security/CVE-2025-1594	https://ubuntu.com/security/notices/USN-7738-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-1816	pro	7:6.1.1-3ubuntu5+esm3	medium	https://ubuntu.com/security/CVE-2025-1816	https://ubuntu.com/security/notices/USN-7538-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-7700	pro	7:6.1.1-3ubuntu5+esm6	medium	https://ubuntu.com/security/CVE-2025-7700	https://ubuntu.com/security/notices/USN-7830-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-9951	pro	7:6.1.1-3ubuntu5+esm6	medium	https://ubuntu.com/security/CVE-2025-9951	https://ubuntu.com/security/notices/USN-7830-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-10256	pro	7:6.1.1-3ubuntu5+esm6	medium	https://ubuntu.com/security/CVE-2025-10256	https://ubuntu.com/security/notices/USN-7830-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-12343	pro	7:6.1.1-3ubuntu5+esm10	negligible	https://ubuntu.com/security/CVE-2025-12343	https://ubuntu.com/security/notices/USN-8469-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-22919	pro	7:6.1.1-3ubuntu5+esm3	medium	https://ubuntu.com/security/CVE-2025-22919	https://ubuntu.com/security/notices/USN-7538-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-22921	pro	7:6.1.1-3ubuntu5+esm3	medium	https://ubuntu.com/security/CVE-2025-22921	https://ubuntu.com/security/notices/USN-7538-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-25467	vulnerable		medium	https://ubuntu.com/security/CVE-2025-25467	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-25473	pro	7:6.1.1-3ubuntu5+esm3	medium	https://ubuntu.com/security/CVE-2025-25473	https://ubuntu.com/security/notices/USN-7538-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-52290	not-evaluated		medium	https://ubuntu.com/security/CVE-2025-52290	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-59728	pro	7:6.1.1-3ubuntu5+esm7	medium	https://ubuntu.com/security/CVE-2025-59728	https://ubuntu.com/security/notices/USN-7982-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-59731	pro	7:6.1.1-3ubuntu5+esm7	medium	https://ubuntu.com/security/CVE-2025-59731	https://ubuntu.com/security/notices/USN-7982-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-59732	pro	7:6.1.1-3ubuntu5+esm7	medium	https://ubuntu.com/security/CVE-2025-59732	https://ubuntu.com/security/notices/USN-7982-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-59733	pro	7:6.1.1-3ubuntu5+esm7	medium	https://ubuntu.com/security/CVE-2025-59733	https://ubuntu.com/security/notices/USN-7982-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-59734	vulnerable		medium	https://ubuntu.com/security/CVE-2025-59734	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-63757	pro	7:6.1.1-3ubuntu5+esm7	medium	https://ubuntu.com/security/CVE-2025-63757	https://ubuntu.com/security/notices/USN-7982-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-71475	not-evaluated		medium	https://ubuntu.com/security/CVE-2025-71475	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2025-71476	not-evaluated		medium	https://ubuntu.com/security/CVE-2025-71476	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-6385	vulnerable		medium	https://ubuntu.com/security/CVE-2026-6385	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-8461	vulnerable		medium	https://ubuntu.com/security/CVE-2026-8461	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-12706	vulnerable		medium	https://ubuntu.com/security/CVE-2026-12706	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-18393	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-18393	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-30754	pro	7:6.1.1-3ubuntu5+esm15	medium	https://ubuntu.com/security/CVE-2026-30754	https://ubuntu.com/security/notices/USN-8915-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-30997	vulnerable		medium	https://ubuntu.com/security/CVE-2026-30997	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-30998	vulnerable		medium	https://ubuntu.com/security/CVE-2026-30998	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-30999	vulnerable		medium	https://ubuntu.com/security/CVE-2026-30999	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-38344	pro	7:6.1.1-3ubuntu5+esm15	medium	https://ubuntu.com/security/CVE-2026-38344	https://ubuntu.com/security/notices/USN-8915-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-38345	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-38345	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-38346	pro	7:6.1.1-3ubuntu5+esm15	medium	https://ubuntu.com/security/CVE-2026-38346	https://ubuntu.com/security/notices/USN-8915-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-38347	pro	7:6.1.1-3ubuntu5+esm15	medium	https://ubuntu.com/security/CVE-2026-38347	https://ubuntu.com/security/notices/USN-8915-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-38348	pro	7:6.1.1-3ubuntu5+esm15	medium	https://ubuntu.com/security/CVE-2026-38348	https://ubuntu.com/security/notices/USN-8915-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-38349	pro	7:6.1.1-3ubuntu5+esm15	medium	https://ubuntu.com/security/CVE-2026-38349	https://ubuntu.com/security/notices/USN-8915-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-38350	pro	7:6.1.1-3ubuntu5+esm15	medium	https://ubuntu.com/security/CVE-2026-38350	https://ubuntu.com/security/notices/USN-8915-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-40962	pro	7:6.1.1-3ubuntu5+esm10	medium	https://ubuntu.com/security/CVE-2026-40962	https://ubuntu.com/security/notices/USN-8469-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-52295	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-52295	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-52296	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-52296	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-52297	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-52297	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-58049	vulnerable		medium	https://ubuntu.com/security/CVE-2026-58049	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-64830	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-64830	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-64832	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-64832	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-64833	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-64833	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-64834	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-64834	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-64835	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-64835	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-65703	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-65703	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-65704	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-65704	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-65705	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-65705	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-65706	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-65706	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-66036	pro	7:6.1.1-3ubuntu5+esm11	medium	https://ubuntu.com/security/CVE-2026-66036	https://ubuntu.com/security/notices/USN-8671-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-66038	pro	7:6.1.1-3ubuntu5+esm11	medium	https://ubuntu.com/security/CVE-2026-66038	https://ubuntu.com/security/notices/USN-8671-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-66039	pro	7:6.1.1-3ubuntu5+esm11	medium	https://ubuntu.com/security/CVE-2026-66039	https://ubuntu.com/security/notices/USN-8671-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-70628	pro	7:6.1.1-3ubuntu5+esm12	medium	https://ubuntu.com/security/CVE-2026-70628	https://ubuntu.com/security/notices/USN-8680-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-70629	vulnerable		medium	https://ubuntu.com/security/CVE-2026-70629	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-70630	vulnerable		medium	https://ubuntu.com/security/CVE-2026-70630	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-70631	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-70631	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-70632	pro	7:6.1.1-3ubuntu5+esm12	medium	https://ubuntu.com/security/CVE-2026-70632	https://ubuntu.com/security/notices/USN-8680-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-71212	vulnerable		medium	https://ubuntu.com/security/CVE-2026-71212	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-73681	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-73681	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-75141	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-75141	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-75142	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-75142	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-75143	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-75143	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-75144	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-75144	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-75145	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-75145	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-75146	pro	7:6.1.1-3ubuntu5+esm13	medium	https://ubuntu.com/security/CVE-2026-75146	https://ubuntu.com/security/notices/USN-8716-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-75147	pro	7:6.1.1-3ubuntu5+esm15	medium	https://ubuntu.com/security/CVE-2026-75147	https://ubuntu.com/security/notices/USN-8915-1
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-90815	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-90815	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-90816	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-90816	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-96611	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-96611	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107660	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107660	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107675	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107675	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107676	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107676	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107677	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107677	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107678	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107678	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107695	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107695	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107696	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107696	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107697	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107697	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-107698	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-107698	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-120210	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-120210	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-120243	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-120243	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-120244	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-120244	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-120245	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-120245	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-120246	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-120246	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-120247	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-120247	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125064	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125064	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125065	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125065	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125066	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125066	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125067	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125067	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125068	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125068	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125069	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125069	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125070	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125070	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125071	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125071	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125072	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125072	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125073	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125073	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125095	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125095	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125096	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125096	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125097	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125097	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125098	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125098	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125099	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125099	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125100	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125100	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125101	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125101	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125102	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125102	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125103	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125103	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125104	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125104	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125170	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125170	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125171	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125171	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125172	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125172	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125173	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125173	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125174	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125174	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125175	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125175	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125176	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125176	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125177	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125177	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125178	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125178	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125179	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125179	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125180	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125180	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125181	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125181	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125182	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125182	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125183	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125183	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125184	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125184	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125185	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125185	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125186	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125186	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125187	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125187	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125188	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125188	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125189	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125189	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125190	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125190	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125191	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125191	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125192	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125192	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125193	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125193	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125194	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125194	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125195	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125195	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125196	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125196	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125197	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125197	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125198	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125198	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125199	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125199	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125200	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125200	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125201	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125201	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125202	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125202	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125203	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125203	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125204	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125204	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125205	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125205	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125206	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125206	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125207	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125207	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125208	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125208	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125209	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125209	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125210	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125210	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125211	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125211	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125212	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125212	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125213	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125213	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125214	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125214	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125215	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125215	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125216	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125216	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125217	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125217	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125218	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125218	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125219	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125219	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125220	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125220	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125221	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125221	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125222	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125222	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125223	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125223	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125224	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125224	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125225	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125225	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125226	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125226	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125227	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125227	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125228	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125228	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125229	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125229	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125230	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125230	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125231	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125231	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125232	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125232	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125233	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125233	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125234	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125234	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125235	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125235	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125236	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125236	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125237	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125237	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125238	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125238	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125239	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125239	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125240	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125240	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125241	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125241	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125242	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125242	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125243	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125243	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125244	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125244	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125245	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125245	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125246	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125246	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125247	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125247	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125248	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125248	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125249	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125249	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125250	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125250	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125251	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125251	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125252	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125252	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125253	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125253	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125254	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125254	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125255	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125255	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125256	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125256	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125257	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125257	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125258	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125258	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125259	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125259	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125260	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125260	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125261	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125261	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125262	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125262	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125263	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125263	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125264	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125264	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125265	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125265	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125266	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125266	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125267	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125267	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125268	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125268	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125269	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125269	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-125270	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-125270	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-133519	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-133519	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135703	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135703	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135704	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135704	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135705	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135705	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135706	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135706	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135707	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135707	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135708	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135708	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135709	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135709	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135710	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135710	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135711	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135711	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135712	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135712	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135713	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135713	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135714	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135714	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135715	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135715	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135716	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135716	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135717	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135717	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135718	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135718	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135719	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135719	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135720	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135720	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135721	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135721	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135722	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135722	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135723	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135723	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135724	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135724	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135725	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135725	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135726	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135726	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135727	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135727	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135728	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135728	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135729	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135729	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135730	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135730	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135731	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135731	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135732	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135732	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135733	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135733	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135734	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135734	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135735	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135735	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135736	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135736	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135737	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135737	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135738	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135738	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135739	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135739	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135740	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135740	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135741	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135741	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135742	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135742	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135743	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135743	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135744	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135744	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-135745	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135745	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-137076	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-137076	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-137905	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-137905	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-137906	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-137906	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-137907	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-137907	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-137908	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-137908	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-137909	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-137909	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-137910	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-137910	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-137911	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-137911	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-141533	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-141533	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-144455	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-144455	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-144456	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-144456	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-145314	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-145314	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-150003	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-150003	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-150646	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-150646	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151018	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151018	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151019	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151019	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151020	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151020	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151021	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151021	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151022	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151022	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151023	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151023	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151024	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151024	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151025	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151025	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151026	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151026	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151027	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151027	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151028	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151028	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151029	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151029	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151030	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151030	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151031	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151031	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151032	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151032	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151033	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151033	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151034	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151034	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151035	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151035	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151036	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151036	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151037	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151037	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151038	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151038	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151039	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151039	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151040	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151040	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151041	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151041	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151042	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151042	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151043	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151043	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151044	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151044	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-151045	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151045	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154743	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154743	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154744	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154744	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154745	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154745	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154746	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154746	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154747	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154747	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154748	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154748	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154749	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154749	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154750	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154750	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154751	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154751	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154752	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154752	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154753	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154753	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154754	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154754	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154755	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154755	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154756	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154756	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154757	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154757	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154758	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154758	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154759	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154759	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154760	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154760	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154761	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154761	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154762	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154762	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154763	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154763	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154764	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154764	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154765	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154765	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154766	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154766	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154767	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154767	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154768	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154768	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154769	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154769	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-154770	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-154770	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-155675	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-155675	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156392	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156392	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156393	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156393	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156394	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156394	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156395	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156395	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156396	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156396	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156397	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156397	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156398	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156398	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156399	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156399	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156400	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156400	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156401	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156401	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156402	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156402	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156403	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156403	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156404	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156404	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156405	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156405	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156406	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156406	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156407	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156407	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156408	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156408	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156409	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156409	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156410	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156410	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156411	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156411	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156412	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156412	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156413	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156413	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156414	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156414	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156415	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156415	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156416	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156416	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156417	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156417	
+ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	CVE-2026-156418	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156418	
+ffmpeg	flac	1.4.3+ds-2.1ubuntu2	CVE-2026-132199	vulnerable		medium	https://ubuntu.com/security/CVE-2026-132199	
+ffmpeg	flac	1.4.3+ds-2.1ubuntu2	CVE-2026-132857	vulnerable		medium	https://ubuntu.com/security/CVE-2026-132857	
+ffmpeg	flac	1.4.3+ds-2.1ubuntu2	CVE-2026-137081	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137081	
+ffmpeg	game-music-emu	0.6.3-7build1	CVE-2026-111152	pro	0.6.3-7ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-111152	https://ubuntu.com/security/notices/USN-9865-1
+ffmpeg	game-music-emu	0.6.3-7build1	CVE-2026-111152	pro	0.6.3-7ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2026-111152	https://ubuntu.com/security/notices/USN-9788-1
+ffmpeg	game-music-emu	0.6.3-7build1	CVE-2026-111153	pro	0.6.3-7ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-111153	https://ubuntu.com/security/notices/USN-9865-1
+ffmpeg	game-music-emu	0.6.3-7build1	CVE-2026-111153	vulnerable		medium	https://ubuntu.com/security/CVE-2026-111153	
+ffmpeg	game-music-emu	0.6.3-7build1	CVE-2026-151647	pro	0.6.3-7ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-151647	https://ubuntu.com/security/notices/USN-9865-1
+ffmpeg	game-music-emu	0.6.3-7build1	CVE-2026-151648	pro	0.6.3-7ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-151648	https://ubuntu.com/security/notices/USN-9865-1
+ffmpeg, imagemagick	gcc-14	14.2.0-4ubuntu2~24.04.2	CVE-2026-114690	vulnerable		medium	https://ubuntu.com/security/CVE-2026-114690	
+ffmpeg, imagemagick	gcc-14	14.2.0-4ubuntu2~24.04.2	CVE-2026-114691	vulnerable		medium	https://ubuntu.com/security/CVE-2026-114691	
+ffmpeg, imagemagick	gcc-14	14.2.0-4ubuntu2~24.04.2	CVE-2026-115455	vulnerable		medium	https://ubuntu.com/security/CVE-2026-115455	
+ffmpeg, imagemagick	gcc-14	14.2.0-4ubuntu2~24.04.2	CVE-2026-115456	vulnerable		medium	https://ubuntu.com/security/CVE-2026-115456	
+ffmpeg, imagemagick	gcc-14	14.2.0-4ubuntu2~24.04.2	CVE-2026-125709	vulnerable		medium	https://ubuntu.com/security/CVE-2026-125709	
+ffmpeg	gdk-pixbuf	2.42.10+dfsg-3ubuntu3.4	CVE-2026-16768	vulnerable		medium	https://ubuntu.com/security/CVE-2026-16768	
+ffmpeg	gdk-pixbuf	2.42.10+dfsg-3ubuntu3.4	CVE-2026-18090	vulnerable		medium	https://ubuntu.com/security/CVE-2026-18090	
+imagemagick	ghostscript	10.02.1~dfsg1-0ubuntu7.10	CVE-2026-110133	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-110133	
+imagemagick	ghostscript	10.02.1~dfsg1-0ubuntu7.10	CVE-2026-112922	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-112922	
+ffmpeg, imagemagick	glib2.0	2.80.0-6ubuntu3.10	CVE-2026-86469	vulnerable		medium	https://ubuntu.com/security/CVE-2026-86469	
+ffmpeg, imagemagick	glib2.0	2.80.0-6ubuntu3.10	CVE-2026-139844	vulnerable		medium	https://ubuntu.com/security/CVE-2026-139844	
+ffmpeg, imagemagick	glib2.0	2.80.0-6ubuntu3.10	CVE-2026-140063	vulnerable		medium	https://ubuntu.com/security/CVE-2026-140063	
+ffmpeg, imagemagick	glib2.0	2.80.0-6ubuntu3.10	CVE-2026-140124	vulnerable		medium	https://ubuntu.com/security/CVE-2026-140124	
+ffmpeg, imagemagick	glibc	2.39-0ubuntu8.13	CVE-2016-20013	vulnerable		negligible	https://ubuntu.com/security/CVE-2016-20013	
+ffmpeg, imagemagick	glibc	2.39-0ubuntu8.13	CVE-2026-121757	vulnerable		medium	https://ubuntu.com/security/CVE-2026-121757	
+ffmpeg, imagemagick	glibc	2.39-0ubuntu8.13	CVE-2026-145112	vulnerable		medium	https://ubuntu.com/security/CVE-2026-145112	
+ffmpeg, imagemagick	glibc	2.39-0ubuntu8.13	CVE-2026-146837	vulnerable		medium	https://ubuntu.com/security/CVE-2026-146837	
+ffmpeg, imagemagick	glibc	2.39-0ubuntu8.13	CVE-2026-146838	vulnerable		medium	https://ubuntu.com/security/CVE-2026-146838	
+ffmpeg, imagemagick	glibc	2.39-0ubuntu8.13	CVE-2026-148716	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-148716	
+ffmpeg, imagemagick	gnutls28	3.8.3-1.1ubuntu3.6	CVE-2026-67693	vulnerable		medium	https://ubuntu.com/security/CVE-2026-67693	
+ffmpeg, imagemagick	gnutls28	3.8.3-1.1ubuntu3.6	CVE-2026-88647	vulnerable		medium	https://ubuntu.com/security/CVE-2026-88647	
+ffmpeg, imagemagick	gnutls28	3.8.3-1.1ubuntu3.6	CVE-2026-88648	vulnerable		medium	https://ubuntu.com/security/CVE-2026-88648	
+ffmpeg, imagemagick	gnutls28	3.8.3-1.1ubuntu3.6	CVE-2026-95184	vulnerable		medium	https://ubuntu.com/security/CVE-2026-95184	
+ffmpeg, imagemagick	gnutls28	3.8.3-1.1ubuntu3.6	CVE-2026-95209	vulnerable		medium	https://ubuntu.com/security/CVE-2026-95209	
+ffmpeg, imagemagick	gnutls28	3.8.3-1.1ubuntu3.6	CVE-2026-95210	vulnerable		medium	https://ubuntu.com/security/CVE-2026-95210	
+ffmpeg, imagemagick	gnutls28	3.8.3-1.1ubuntu3.6	CVE-2026-127039	vulnerable		medium	https://ubuntu.com/security/CVE-2026-127039	
+ffmpeg, imagemagick	gnutls28	3.8.3-1.1ubuntu3.6	CVE-2026-127040	vulnerable		medium	https://ubuntu.com/security/CVE-2026-127040	
+ffmpeg, imagemagick	icu	74.2-1ubuntu3.3	CVE-2026-137326	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137326	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2016-3715	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2016-3715	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2020-25664	vulnerable		medium	https://ubuntu.com/security/CVE-2020-25664	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2020-25675	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	low	https://ubuntu.com/security/CVE-2020-25675	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2020-27751	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	low	https://ubuntu.com/security/CVE-2020-27751	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2020-27757	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	low	https://ubuntu.com/security/CVE-2020-27757	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-43965	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm5	medium	https://ubuntu.com/security/CVE-2025-43965	https://ubuntu.com/security/notices/USN-8007-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-53014	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2025-53014	https://ubuntu.com/security/notices/USN-7728-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-53019	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2025-53019	https://ubuntu.com/security/notices/USN-7728-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-53101	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2025-53101	https://ubuntu.com/security/notices/USN-7728-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-55005	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2025-55005	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-55154	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2025-55154	https://ubuntu.com/security/notices/USN-7756-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-55160	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2025-55160	https://ubuntu.com/security/notices/USN-7756-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-55212	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2025-55212	https://ubuntu.com/security/notices/USN-7756-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-55298	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2025-55298	https://ubuntu.com/security/notices/USN-7812-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-57803	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2025-57803	https://ubuntu.com/security/notices/USN-7812-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-57807	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2025-57807	https://ubuntu.com/security/notices/USN-7756-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-62171	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2025-62171	https://ubuntu.com/security/notices/USN-7876-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-66628	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2025-66628	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-68469	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2025-68469	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-68618	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm5	medium	https://ubuntu.com/security/CVE-2025-68618	https://ubuntu.com/security/notices/USN-8007-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-68950	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm11	medium	https://ubuntu.com/security/CVE-2025-68950	https://ubuntu.com/security/notices/USN-8558-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2025-69204	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm5	medium	https://ubuntu.com/security/CVE-2025-69204	https://ubuntu.com/security/notices/USN-8007-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-23874	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-23874	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-23876	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm6	medium	https://ubuntu.com/security/CVE-2026-23876	https://ubuntu.com/security/notices/USN-8021-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-23952	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-23952	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-24481	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-24481	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-24484	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-24484	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-24484	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-24484	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-24485	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-24485	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25576	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25576	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25637	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25637	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25638	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25638	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25794	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25794	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25795	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25795	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25795	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-25795	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25796	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-25796	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25796	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25796	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25797	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25797	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25798	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25798	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25798	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-25798	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25799	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-25799	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25799	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25799	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25897	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25897	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25897	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm7	medium	https://ubuntu.com/security/CVE-2026-25897	https://ubuntu.com/security/notices/USN-8069-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25898	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm7	medium	https://ubuntu.com/security/CVE-2026-25898	https://ubuntu.com/security/notices/USN-8069-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25898	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25898	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25965	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm9	medium	https://ubuntu.com/security/CVE-2026-25965	https://ubuntu.com/security/notices/USN-8263-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25966	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-25966	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25968	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm7	medium	https://ubuntu.com/security/CVE-2026-25968	https://ubuntu.com/security/notices/USN-8069-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25970	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-25970	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25971	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-25971	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25971	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-25971	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25971	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-25971	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25983	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm7	medium	https://ubuntu.com/security/CVE-2026-25983	https://ubuntu.com/security/notices/USN-8069-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25985	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-25985	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25986	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm7	medium	https://ubuntu.com/security/CVE-2026-25986	https://ubuntu.com/security/notices/USN-8069-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25987	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm7	medium	https://ubuntu.com/security/CVE-2026-25987	https://ubuntu.com/security/notices/USN-8069-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25988	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-25988	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-25989	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-25989	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-26066	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-26066	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-26284	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm7	medium	https://ubuntu.com/security/CVE-2026-26284	https://ubuntu.com/security/notices/USN-8069-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-26983	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-26983	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-27798	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm10	medium	https://ubuntu.com/security/CVE-2026-27798	https://ubuntu.com/security/notices/USN-8468-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-27799	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm10	medium	https://ubuntu.com/security/CVE-2026-27799	https://ubuntu.com/security/notices/USN-8468-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28494	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-28494	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28686	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-28686	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28687	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-28687	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28688	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm11	medium	https://ubuntu.com/security/CVE-2026-28688	https://ubuntu.com/security/notices/USN-8558-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28689	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-28689	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28690	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm10	medium	https://ubuntu.com/security/CVE-2026-28690	https://ubuntu.com/security/notices/USN-8468-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28691	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm10	medium	https://ubuntu.com/security/CVE-2026-28691	https://ubuntu.com/security/notices/USN-8468-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28692	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm10	medium	https://ubuntu.com/security/CVE-2026-28692	https://ubuntu.com/security/notices/USN-8468-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-28693	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm10	medium	https://ubuntu.com/security/CVE-2026-28693	https://ubuntu.com/security/notices/USN-8468-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-30883	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-30883	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-30936	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm12	medium	https://ubuntu.com/security/CVE-2026-30936	https://ubuntu.com/security/notices/USN-8592-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-30937	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm12	medium	https://ubuntu.com/security/CVE-2026-30937	https://ubuntu.com/security/notices/USN-8592-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-31853	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm12	medium	https://ubuntu.com/security/CVE-2026-31853	https://ubuntu.com/security/notices/USN-8592-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-32259	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm12	medium	https://ubuntu.com/security/CVE-2026-32259	https://ubuntu.com/security/notices/USN-8592-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-32636	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm8	medium	https://ubuntu.com/security/CVE-2026-32636	https://ubuntu.com/security/notices/USN-8127-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33535	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm14	medium	https://ubuntu.com/security/CVE-2026-33535	https://ubuntu.com/security/notices/USN-8810-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33536	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm14	medium	https://ubuntu.com/security/CVE-2026-33536	https://ubuntu.com/security/notices/USN-8810-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33899	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-33899	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33899	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-33899	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33900	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm11	medium	https://ubuntu.com/security/CVE-2026-33900	https://ubuntu.com/security/notices/USN-8558-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33901	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-33901	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33901	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-33901	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33902	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-33902	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33905	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm11	medium	https://ubuntu.com/security/CVE-2026-33905	https://ubuntu.com/security/notices/USN-8558-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33908	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-33908	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-33908	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-33908	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-34238	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm14	medium	https://ubuntu.com/security/CVE-2026-34238	https://ubuntu.com/security/notices/USN-8810-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-40169	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-40169	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-40183	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-40183	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-40310	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm14	medium	https://ubuntu.com/security/CVE-2026-40310	https://ubuntu.com/security/notices/USN-8810-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-40311	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm14	medium	https://ubuntu.com/security/CVE-2026-40311	https://ubuntu.com/security/notices/USN-8810-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-40312	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm14	medium	https://ubuntu.com/security/CVE-2026-40312	https://ubuntu.com/security/notices/USN-8810-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-42050	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-42050	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-42050	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-42050	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-42326	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-42326	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-42326	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-42326	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45031	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-45031	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45031	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-45031	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45358	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-45358	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45358	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-45358	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45359	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-45359	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45359	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-45359	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45624	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-45624	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45624	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-45624	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45664	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-45664	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-45664	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-45664	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46520	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-46520	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46520	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-46520	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46521	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-46521	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46521	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-46521	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46522	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-46522	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46522	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-46522	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46523	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-46523	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46523	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-46523	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46557	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-46557	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46559	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-46559	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46559	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-46559	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46692	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-46692	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-46693	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-46693	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-47165	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-47165	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-47166	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-47166	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-48724	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-48724	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-48733	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-48733	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-48734	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-48734	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-48994	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-48994	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-48994	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-48994	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-49218	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-49218	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-49218	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-49218	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-49219	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-49219	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53460	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-53460	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53460	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-53460	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53461	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-53461	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53461	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-53461	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53463	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-53463	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53463	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-53463	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53464	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-53464	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53465	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-53465	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53466	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-53466	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-53467	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-53467	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-55510	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-55510	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-55577	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-55577	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-55594	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-55594	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-55595	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-55595	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-55597	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-55597	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-55597	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-55597	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-55628	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-55628	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56361	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm14	medium	https://ubuntu.com/security/CVE-2026-56361	https://ubuntu.com/security/notices/USN-8810-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56363	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-56363	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56365	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-56365	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56366	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-56366	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56367	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm15	medium	https://ubuntu.com/security/CVE-2026-56367	https://ubuntu.com/security/notices/USN-8859-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56368	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-56368	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56370	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-56370	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56371	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-56371	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56372	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-56372	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56373	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-56373	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56374	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-56374	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56376	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-56376	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56377	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-56377	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56378	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-56378	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-56379	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-56379	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61464	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61464	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61465	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-61465	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61857	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-61857	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61858	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61858	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61859	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61859	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61860	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61860	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61861	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61861	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61863	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-61863	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61864	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-61864	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61865	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-61865	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61866	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-61866	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61867	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61867	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61868	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61868	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61869	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61869	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61870	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-61870	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61871	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61871	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-61872	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-61872	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-62343	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-62343	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-62363	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-62363	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-62946	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm13	medium	https://ubuntu.com/security/CVE-2026-62946	https://ubuntu.com/security/notices/USN-8739-2
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-64685	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-64685	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-66011	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-66011	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-86420	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-86420	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-86421	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-86421	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-86423	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-86423	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-86424	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-86424	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-86425	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-86425	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-93586	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm15	medium	https://ubuntu.com/security/CVE-2026-93586	https://ubuntu.com/security/notices/USN-8859-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-93587	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm15	medium	https://ubuntu.com/security/CVE-2026-93587	https://ubuntu.com/security/notices/USN-8859-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-93588	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm15	medium	https://ubuntu.com/security/CVE-2026-93588	https://ubuntu.com/security/notices/USN-8859-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-93589	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm15	medium	https://ubuntu.com/security/CVE-2026-93589	https://ubuntu.com/security/notices/USN-8859-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-93590	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm15	medium	https://ubuntu.com/security/CVE-2026-93590	https://ubuntu.com/security/notices/USN-8859-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-102635	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-102635	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-105081	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-105081	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-105083	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-105083	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106564	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-106564	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106565	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-106565	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106566	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-106566	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106567	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-106567	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106568	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-106568	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106570	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-106570	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106571	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106571	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106572	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106572	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106573	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106573	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106574	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106574	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106575	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106575	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106576	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106576	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106577	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106577	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106578	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106578	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106579	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106579	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-106580	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-106580	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-107208	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm16	medium	https://ubuntu.com/security/CVE-2026-107208	https://ubuntu.com/security/notices/USN-9314-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-107208	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-107208	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-107209	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-107209	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-107210	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm17	medium	https://ubuntu.com/security/CVE-2026-107210	https://ubuntu.com/security/notices/USN-9469-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109258	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109258	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109259	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109259	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109260	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109260	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109261	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109261	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109262	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109262	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109263	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109263	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109264	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-109264	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109265	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109265	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109266	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109266	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109267	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-109267	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109267	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109267	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109268	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109268	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109269	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109269	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109270	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109270	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109272	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109272	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109273	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109273	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109274	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109274	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109275	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109275	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109276	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109276	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109277	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109277	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109278	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109278	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109279	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109279	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109280	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109280	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109281	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109281	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109282	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109282	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-109964	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-109964	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116140	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116140	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116141	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116141	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116142	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116142	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116143	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116143	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116144	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116144	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116145	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116145	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116146	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116146	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116147	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116147	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116148	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116148	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116149	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116149	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116151	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116151	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116152	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116152	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116153	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116153	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116154	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116154	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116155	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116155	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116156	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116156	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116157	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-116157	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116158	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116158	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116159	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116159	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-116160	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-116160	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-119124	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-119124	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-123273	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-123273	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130652	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130652	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130653	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130653	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130654	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130654	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130655	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130655	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130656	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130656	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130658	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130658	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130659	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130659	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130660	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130660	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130662	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm18	medium	https://ubuntu.com/security/CVE-2026-130662	https://ubuntu.com/security/notices/USN-9585-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130663	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130663	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130664	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130664	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130665	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130665	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130666	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130666	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130667	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130667	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130668	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130668	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130669	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130669	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-130670	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-130670	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-137464	pro	8:6.9.12.98+dfsg1-5.2ubuntu0.1~esm20	medium	https://ubuntu.com/security/CVE-2026-137464	https://ubuntu.com/security/notices/USN-9762-1
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140351	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140351	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140352	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140352	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140353	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140353	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140354	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140354	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140355	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140355	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140356	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140356	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140357	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140357	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140358	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140358	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140359	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140359	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140360	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140360	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140361	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140361	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140362	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140362	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140363	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140363	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140364	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140364	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140366	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140366	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140367	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140367	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140368	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140368	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140369	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140369	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140370	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140370	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140371	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140371	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140372	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140372	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140373	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140373	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140374	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140374	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140375	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140375	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140376	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140376	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140377	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140377	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-140378	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-140378	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-151153	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151153	
+imagemagick	imagemagick	8:6.9.12.98+dfsg1-5.2build2	CVE-2026-151767	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-151767	
+ffmpeg	jpeg-xl	0.7.0-10.2ubuntu6.1	CVE-2021-36691	vulnerable		negligible	https://ubuntu.com/security/CVE-2021-36691	
+ffmpeg	jpeg-xl	0.7.0-10.2ubuntu6.1	CVE-2026-82522	pro	0.7.0-10.2ubuntu6.1+esm1	medium	https://ubuntu.com/security/CVE-2026-82522	https://ubuntu.com/security/notices/USN-9839-1
+ffmpeg, imagemagick	krb5	1.20.1-6ubuntu2.13	CVE-2026-131917	vulnerable		medium	https://ubuntu.com/security/CVE-2026-131917	
+ffmpeg, imagemagick	krb5	1.20.1-6ubuntu2.13	CVE-2026-155441	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-155441	
+ffmpeg	libass	1:0.17.1-2build1	CVE-2020-24994	pro	1:0.17.1-2ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2020-24994	https://ubuntu.com/security/notices/USN-8815-1
+ffmpeg	libass	1:0.17.1-2build1	CVE-2020-26682	pro	1:0.17.1-2ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2020-26682	https://ubuntu.com/security/notices/USN-8815-1
+ffmpeg	libass	1:0.17.1-2build1	CVE-2026-61626	pro	1:0.17.1-2ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2026-61626	https://ubuntu.com/security/notices/USN-8815-1
+ffmpeg	libass	1:0.17.1-2build1	CVE-2026-61627	pro	1:0.17.1-2ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2026-61627	https://ubuntu.com/security/notices/USN-8815-1
+ffmpeg	libass	1:0.17.1-2build1	CVE-2026-95127	vulnerable		medium	https://ubuntu.com/security/CVE-2026-95127	
+ffmpeg	libbluray	1:1.3.4-1build1	CVE-2026-112282	vulnerable		medium	https://ubuntu.com/security/CVE-2026-112282	
+ffmpeg	libbluray	1:1.3.4-1build1	CVE-2026-112283	vulnerable		medium	https://ubuntu.com/security/CVE-2026-112283	
+ffmpeg	libcaca	0.99.beta20-4ubuntu0.2	CVE-2026-150132	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-150132	
+ffmpeg	libcaca	0.99.beta20-4ubuntu0.2	CVE-2026-150133	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-150133	
+ffmpeg	libcaca	0.99.beta20-4ubuntu0.2	CVE-2026-150134	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-150134	
+ffmpeg	libcdio	2.1.0-4.1ubuntu1.2	CVE-2026-146825	vulnerable		medium	https://ubuntu.com/security/CVE-2026-146825	
+imagemagick	libheif	1.17.6-1ubuntu4.11	CVE-2025-68431	vulnerable		medium	https://ubuntu.com/security/CVE-2025-68431	
+imagemagick	libheif	1.17.6-1ubuntu4.11	CVE-2026-142498	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-142498	
+imagemagick	libheif	1.17.6-1ubuntu4.11	CVE-2026-142504	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-142504	
+ffmpeg, imagemagick	libjpeg-turbo	2.1.5-2ubuntu2	CVE-2018-10126	vulnerable		low	https://ubuntu.com/security/CVE-2018-10126	
+imagemagick	libraw	0.21.2-2.1ubuntu0.24.04.2	CVE-2026-88387	not-evaluated		low	https://ubuntu.com/security/CVE-2026-88387	
+imagemagick	libraw	0.21.2-2.1ubuntu0.24.04.2	CVE-2026-111272	vulnerable		medium	https://ubuntu.com/security/CVE-2026-111272	
+imagemagick	libraw	0.21.2-2.1ubuntu0.24.04.2	CVE-2026-135167	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135167	
+imagemagick	libraw	0.21.2-2.1ubuntu0.24.04.2	CVE-2026-135176	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135176	
+imagemagick	libraw	0.21.2-2.1ubuntu0.24.04.2	CVE-2026-135177	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-135177	
+imagemagick	libraw	0.21.2-2.1ubuntu0.24.04.2	CVE-2026-150694	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-150694	
+imagemagick	libraw	0.21.2-2.1ubuntu0.24.04.2	CVE-2026-150718	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-150718	
+ffmpeg	libsndfile	1.2.2-1ubuntu5.24.04.3	CVE-2026-88372	vulnerable		medium	https://ubuntu.com/security/CVE-2026-88372	
+ffmpeg	libva	2.20.0-2ubuntu0.2	CVE-2023-39929	pro	2.20.0-2ubuntu0.2+esm1	medium	https://ubuntu.com/security/CVE-2023-39929	https://ubuntu.com/security/notices/USN-9790-1
+ffmpeg	libva	2.20.0-2ubuntu0.2	CVE-2026-56438	pro	2.20.0-2ubuntu0.2+esm1	medium	https://ubuntu.com/security/CVE-2026-56438	https://ubuntu.com/security/notices/USN-9790-1
+ffmpeg	libvorbis	1.3.7-1build3	CVE-2026-137078	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137078	
+ffmpeg	libvorbis	1.3.7-1build3	CVE-2026-137079	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137079	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-11979	vulnerable		negligible	https://ubuntu.com/security/CVE-2026-11979	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-137067	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137067	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-137068	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137068	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-137069	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137069	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-137072	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137072	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-137073	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137073	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-137074	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137074	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-137075	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137075	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-137082	vulnerable		medium	https://ubuntu.com/security/CVE-2026-137082	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3ubuntu3.10	CVE-2026-156182	not-evaluated		medium	https://ubuntu.com/security/CVE-2026-156182	
+ffmpeg	mbedtls	2.28.8-1	CVE-2018-1000520	vulnerable		low	https://ubuntu.com/security/CVE-2018-1000520	
+ffmpeg	mbedtls	2.28.8-1	CVE-2021-44732	pro	2.28.8-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2021-44732	https://ubuntu.com/security/notices/USN-8123-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2022-35409	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2022-35409	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2022-46392	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2022-46392	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2022-46393	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2022-46393	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2023-43615	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2023-43615	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2024-23170	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2024-23170	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2024-23775	pro	2.28.8-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2024-23775	https://ubuntu.com/security/notices/USN-8123-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2024-45157	pro	2.28.8-1ubuntu0.1~esm2	negligible	https://ubuntu.com/security/CVE-2024-45157	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2025-27809	vulnerable		medium	https://ubuntu.com/security/CVE-2025-27809	
+ffmpeg	mbedtls	2.28.8-1	CVE-2025-27810	pro	2.28.8-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2025-27810	https://ubuntu.com/security/notices/USN-8123-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2025-47917	pro	2.28.8-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2025-47917	https://ubuntu.com/security/notices/USN-8123-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2025-48965	pro	2.28.8-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2025-48965	https://ubuntu.com/security/notices/USN-8123-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2025-52496	pro	2.28.8-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2025-52496	https://ubuntu.com/security/notices/USN-8123-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2025-52497	pro	2.28.8-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2025-52497	https://ubuntu.com/security/notices/USN-8123-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2025-54764	vulnerable		medium	https://ubuntu.com/security/CVE-2025-54764	
+ffmpeg	mbedtls	2.28.8-1	CVE-2025-59438	vulnerable		medium	https://ubuntu.com/security/CVE-2025-59438	
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-25832	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-25832	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-25834	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-25834	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-25835	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-25835	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-34871	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-34871	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-34872	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-34872	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-34873	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-34873	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-34874	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-34874	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-34875	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-34875	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-34876	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-34876	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-34877	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-34877	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-35336	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-35336	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-49300	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-49300	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50579	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-50579	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50581	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-50581	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50582	pro	2.28.8-1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2026-50582	https://ubuntu.com/security/notices/USN-9795-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50584	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-50584	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50585	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-50585	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50586	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-50586	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50587	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-50587	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50640	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-50640	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-50713	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-50713	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-54435	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-54435	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-54435	vulnerable		medium	https://ubuntu.com/security/CVE-2026-54435	
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-54441	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-54441	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-73064	pro	2.28.8-1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-73064	https://ubuntu.com/security/notices/USN-9281-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-90470	pro	2.28.8-1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2026-90470	https://ubuntu.com/security/notices/USN-9795-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-90475	pro	2.28.8-1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2026-90475	https://ubuntu.com/security/notices/USN-9795-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-93776	pro	2.28.8-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-93776	https://ubuntu.com/security/notices/USN-9785-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-93777	pro	2.28.8-1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2026-93777	https://ubuntu.com/security/notices/USN-9795-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-93831	pro	2.28.8-1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2026-93831	https://ubuntu.com/security/notices/USN-9795-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-93833	pro	2.28.8-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-93833	https://ubuntu.com/security/notices/USN-9785-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-93835	pro	2.28.8-1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2026-93835	https://ubuntu.com/security/notices/USN-9795-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-93842	pro	2.28.8-1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2026-93842	https://ubuntu.com/security/notices/USN-9795-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-93843	pro	2.28.8-1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2026-93843	https://ubuntu.com/security/notices/USN-9795-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-115489	pro	2.28.8-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-115489	https://ubuntu.com/security/notices/USN-9785-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-115490	pro	2.28.8-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-115490	https://ubuntu.com/security/notices/USN-9785-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-115491	pro	2.28.8-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-115491	https://ubuntu.com/security/notices/USN-9785-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-115492	vulnerable		medium	https://ubuntu.com/security/CVE-2026-115492	
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-115493	pro	2.28.8-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-115493	https://ubuntu.com/security/notices/USN-9785-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-116375	pro	2.28.8-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-116375	https://ubuntu.com/security/notices/USN-9785-1
+ffmpeg	mbedtls	2.28.8-1	CVE-2026-116462	pro	2.28.8-1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-116462	https://ubuntu.com/security/notices/USN-9785-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2021-20298	pro	3.1.5-5.1ubuntu0.1~esm3	negligible	https://ubuntu.com/security/CVE-2021-20298	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2021-20299	pro	3.1.5-5.1ubuntu0.1~esm3	negligible	https://ubuntu.com/security/CVE-2021-20299	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2021-20300	pro	3.1.5-5.1ubuntu0.1~esm3	low	https://ubuntu.com/security/CVE-2021-20300	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2021-20302	pro	3.1.5-5.1ubuntu0.1~esm3	negligible	https://ubuntu.com/security/CVE-2021-20302	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2021-20303	pro	3.1.5-5.1ubuntu0.1~esm3	low	https://ubuntu.com/security/CVE-2021-20303	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2021-45942	pro	3.1.5-5.1ubuntu0.1~esm3	low	https://ubuntu.com/security/CVE-2021-45942	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2021-45942	pro	3.1.5-5.1ubuntu0.1~esm2	low	https://ubuntu.com/security/CVE-2021-45942	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2023-5841	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2023-5841	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2024-31047	pro	3.1.5-5.1ubuntu0.1~esm4	medium	https://ubuntu.com/security/CVE-2024-31047	https://ubuntu.com/security/notices/USN-9883-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2025-12495	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2025-12495	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2025-12839	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2025-12839	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-27622	pro	3.1.5-5.1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2026-27622	https://ubuntu.com/security/notices/USN-8259-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-34380	pro	3.1.5-5.1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2026-34380	https://ubuntu.com/security/notices/USN-8259-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-34588	pro	3.1.5-5.1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2026-34588	https://ubuntu.com/security/notices/USN-8259-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-41142	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-41142	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-41142	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-41142	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-42216	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-42216	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-42217	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-42217	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-54920	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-54920	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-55059	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-55059	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-55059	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-55059	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-55373	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-55373	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-55373	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-55373	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59183	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59183	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59184	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-59184	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59184	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59184	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59186	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-59186	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59186	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59186	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59189	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59189	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59189	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-59189	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59981	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-59981	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59981	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59981	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59982	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59982	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59982	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-59982	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59983	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59983	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59984	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59984	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-59985	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-59985	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-61555	pro	3.1.5-5.1ubuntu0.1~esm3	medium	https://ubuntu.com/security/CVE-2026-61555	https://ubuntu.com/security/notices/USN-9390-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-61555	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-61555	https://ubuntu.com/security/notices/USN-9301-1
+imagemagick	openexr	3.1.5-5.1build3	CVE-2026-68515	pro	3.1.5-5.1ubuntu0.1~esm2	medium	https://ubuntu.com/security/CVE-2026-68515	https://ubuntu.com/security/notices/USN-9301-1
+ffmpeg, imagemagick	openjpeg2	2.5.0-2ubuntu0.6	CVE-2023-39328	vulnerable		medium	https://ubuntu.com/security/CVE-2023-39328	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2ubuntu0.6	CVE-2023-39329	vulnerable		medium	https://ubuntu.com/security/CVE-2023-39329	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2ubuntu0.6	CVE-2026-147812	vulnerable		medium	https://ubuntu.com/security/CVE-2026-147812	
+ffmpeg	openssl	3.0.13-0ubuntu3.18	CVE-2026-95690	vulnerable		medium	https://ubuntu.com/security/CVE-2026-95690	
+ffmpeg	openssl	3.0.13-0ubuntu3.18	CVE-2026-120666	vulnerable		medium	https://ubuntu.com/security/CVE-2026-120666	
+ffmpeg	openssl	3.0.13-0ubuntu3.18	CVE-2026-121481	vulnerable		medium	https://ubuntu.com/security/CVE-2026-121481	
+ffmpeg, imagemagick	pixman	0.42.2-1build1	CVE-2023-37769	vulnerable		medium	https://ubuntu.com/security/CVE-2023-37769	
+ffmpeg	pocketsphinx	0.8.0+real5prealpha+1-15ubuntu5	CVE-2026-142205	vulnerable		medium	https://ubuntu.com/security/CVE-2026-142205	
+ffmpeg	slang2	2.3.3-3ubuntu0.1	CVE-2023-45927	vulnerable		low	https://ubuntu.com/security/CVE-2023-45927	
+ffmpeg	sphinxbase	0.8+5prealpha+1-17build2	CVE-2026-54559	vulnerable		medium	https://ubuntu.com/security/CVE-2026-54559	
+ffmpeg	srt	1.5.3-1build2	CVE-2026-55868	pro	1.5.3-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2026-55868	https://ubuntu.com/security/notices/USN-8764-1
+ffmpeg	srt	1.5.3-1build2	CVE-2026-55869	pro	1.5.3-1ubuntu0.1~esm1	medium	https://ubuntu.com/security/CVE-2026-55869	https://ubuntu.com/security/notices/USN-8764-1
+ffmpeg, imagemagick	systemd	255.4-1ubuntu8.19	CVE-2026-40228	vulnerable		low	https://ubuntu.com/security/CVE-2026-40228	
+ffmpeg, imagemagick	util-linux	2.39.3-9ubuntu6.7	CVE-2026-78410	vulnerable		medium	https://ubuntu.com/security/CVE-2026-78410	
+ffmpeg	x264	2:0.164.3108+git31e19f9-1	CVE-2025-25467	vulnerable		medium	https://ubuntu.com/security/CVE-2025-25467	
+ffmpeg	zvbi	0.2.42-2	CVE-2025-2173	pro	0.2.42-2ubuntu0.24.04.1~esm1	medium	https://ubuntu.com/security/CVE-2025-2173	https://ubuntu.com/security/notices/USN-7367-1
+ffmpeg	zvbi	0.2.42-2	CVE-2025-2174	pro	0.2.42-2ubuntu0.24.04.1~esm1	medium	https://ubuntu.com/security/CVE-2025-2174	https://ubuntu.com/security/notices/USN-7367-1
+ffmpeg	zvbi	0.2.42-2	CVE-2025-2175	pro	0.2.42-2ubuntu0.24.04.1~esm1	medium	https://ubuntu.com/security/CVE-2025-2175	https://ubuntu.com/security/notices/USN-7367-1
+ffmpeg	zvbi	0.2.42-2	CVE-2025-2176	pro	0.2.42-2ubuntu0.24.04.1~esm1	medium	https://ubuntu.com/security/CVE-2025-2176	https://ubuntu.com/security/notices/USN-7367-1
+ffmpeg	zvbi	0.2.42-2	CVE-2025-2177	pro	0.2.42-2ubuntu0.24.04.1~esm1	medium	https://ubuntu.com/security/CVE-2025-2177	https://ubuntu.com/security/notices/USN-7367-1
+ffmpeg	zvbi	0.2.42-2	CVE-2026-110654	vulnerable		medium	https://ubuntu.com/security/CVE-2026-110654	

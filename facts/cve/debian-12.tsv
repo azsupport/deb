@@ -1,0 +1,747 @@
+program	package	version	cve	state	fixed_in	priority	link	notice
+ffmpeg	alsa-lib	1.2.8-1	CVE-2026-25068	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-25068	
+ffmpeg	alsa-lib	1.2.8-1	CVE-2026-56109	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-56109	
+ffmpeg	alsa-lib	1.2.8-1	CVE-2026-90781	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-90781	
+ffmpeg	alsa-lib	1.2.8-1	CVE-2026-96674	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-96674	
+ffmpeg	alsa-lib	1.2.8-1	CVE-2026-96675	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-96675	
+ffmpeg, imagemagick	aom	3.6.0-1+deb12u3	CVE-2023-6879	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-6879	
+ffmpeg, imagemagick	aom	3.6.0-1+deb12u3	CVE-2023-39616	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-39616	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2024-52615	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-52615	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2024-52616	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-52616	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2025-59529	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-59529	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2025-68276	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-68276	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2025-68468	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-68468	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2025-68471	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-68471	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2026-24401	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-24401	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2026-34933	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34933	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2026-59987	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59987	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2026-145353	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-145353	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2026-145354	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-145354	
+imagemagick	avahi	0.8-10+deb12u1	CVE-2026-152646	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-152646	
+ffmpeg, imagemagick	bzip2	1.0.8-5	CVE-2026-42250	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-42250	
+ffmpeg, imagemagick	cairo	1.16.0-7	CVE-2017-7475	open		low	https://security-tracker.debian.org/tracker/CVE-2017-7475	
+ffmpeg, imagemagick	cairo	1.16.0-7	CVE-2018-18064	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2018-18064	
+ffmpeg, imagemagick	cairo	1.16.0-7	CVE-2019-6461	open		low	https://security-tracker.debian.org/tracker/CVE-2019-6461	
+ffmpeg, imagemagick	cairo	1.16.0-7	CVE-2019-6462	open		low	https://security-tracker.debian.org/tracker/CVE-2019-6462	
+ffmpeg, imagemagick	cairo	1.16.0-7	CVE-2025-50422	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-50422	
+ffmpeg	cjson	1.7.15-1+deb12u4	CVE-2026-16554	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-16554	
+ffmpeg	cjson	1.7.15-1+deb12u4	CVE-2026-29036	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-29036	
+ffmpeg	cjson	1.7.15-1+deb12u4	CVE-2026-67215	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-67215	
+ffmpeg	cjson	1.7.15-1+deb12u4	CVE-2026-67216	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-67216	
+ffmpeg	cjson	1.7.15-1+deb12u4	CVE-2026-67217	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-67217	
+ffmpeg	cjson	1.7.15-1+deb12u4	CVE-2026-87933	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-87933	
+imagemagick	cups	2.4.2-3+deb12u11	CVE-2014-8166	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2014-8166	
+imagemagick	cups	2.4.2-3+deb12u11	CVE-2026-34990	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34990	
+imagemagick	cups	2.4.2-3+deb12u11	CVE-2026-87876	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-87876	
+imagemagick	cups	2.4.2-3+deb12u11	CVE-2026-118978	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-118978	
+ffmpeg, imagemagick	dav1d	1.0.0-2+deb12u1	CVE-2023-32570	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-32570	
+ffmpeg, imagemagick	dbus	1.14.10-1~deb12u2	CVE-2026-128885	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-128885	
+imagemagick	djvulibre	3.5.28-2.2~deb12u1	CVE-2026-145798	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-145798	
+imagemagick	djvulibre	3.5.28-2.2~deb12u1	CVE-2026-145799	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-145799	
+imagemagick	djvulibre	3.5.28-2.2~deb12u1	CVE-2026-146832	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-146832	
+imagemagick	djvulibre	3.5.28-2.2~deb12u1	CVE-2026-149826	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-149826	
+imagemagick	djvulibre	3.5.28-2.2~deb12u1	CVE-2026-149827	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-149827	
+imagemagick	djvulibre	3.5.28-2.2~deb12u1	CVE-2026-149828	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-149828	
+imagemagick	djvulibre	3.5.28-2.2~deb12u1	CVE-2026-149829	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-149829	
+ffmpeg, imagemagick	expat	2.5.0-1+deb12u6	CVE-2023-52426	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-52426	
+ffmpeg, imagemagick	expat	2.5.0-1+deb12u6	CVE-2025-66382	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-66382	
+ffmpeg, imagemagick	expat	2.5.0-1+deb12u6	CVE-2026-139881	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-139881	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2023-6601	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-6601	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2023-49528	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-49528	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2024-31578	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-31578	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2024-35369	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-35369	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2024-36615	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-36615	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2025-10256	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-10256	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2025-22921	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-22921	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2025-71475	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-71475	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2025-71476	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-71476	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-8461	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-8461	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-13858	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-13858	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-18393	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-18393	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-30999	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-30999	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-38347	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-38347	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-38350	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-38350	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-52296	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-52296	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-58049	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-58049	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-64830	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-64830	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-64832	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-64832	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-64833	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-64833	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-64834	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-64834	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-64835	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-64835	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-65703	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-65703	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-65704	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-65704	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-65705	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-65705	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-65706	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-65706	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-66036	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-66036	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-66037	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-66037	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-66038	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-66038	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-66039	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-66039	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-66040	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-66040	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-70628	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-70628	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-70629	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-70629	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-70630	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-70630	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-70631	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-70631	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-70632	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-70632	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-73681	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-73681	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-75141	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-75141	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-75142	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-75142	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-75143	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-75143	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-75144	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-75144	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-75146	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-75146	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-90816	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-90816	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-107660	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-107660	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-107675	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107675	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-107676	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107676	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-107677	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107677	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-107678	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107678	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-107695	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107695	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-107696	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107696	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-107697	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107697	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-120210	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-120210	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-120243	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-120243	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-120244	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-120244	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-120245	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-120245	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-120246	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-120246	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-120247	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-120247	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125064	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125064	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125065	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125065	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125066	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125066	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125067	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125067	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125068	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125068	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125069	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125069	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125070	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125070	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125071	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125071	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125072	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125072	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125073	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125073	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125095	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125095	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125096	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125096	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125097	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125097	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125098	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125098	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125099	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125099	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125100	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125100	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125101	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125101	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125102	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125102	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125103	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125103	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125104	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125104	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125170	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125170	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125171	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125171	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125172	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125172	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125173	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125173	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125174	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125174	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125175	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125175	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125176	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125176	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125177	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125177	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125178	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125178	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125179	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125179	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125181	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125181	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125182	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125182	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125183	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125183	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125184	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125184	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125185	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125185	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125186	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125186	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125187	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125187	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125188	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125188	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125190	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125190	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125191	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125191	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125192	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125192	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125193	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125193	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125194	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125194	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125195	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125195	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125197	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125197	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125198	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125198	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125199	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125199	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125200	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125200	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125201	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125201	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125202	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125202	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125203	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125203	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125204	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125204	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125205	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125205	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125206	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125206	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125207	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125207	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125208	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125208	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125209	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125209	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125210	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125210	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125211	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125211	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125212	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125212	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125213	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125213	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125214	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125214	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125215	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125215	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125216	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125216	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125217	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125217	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125218	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125218	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125219	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125219	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125220	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125220	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125221	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125221	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125222	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125222	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125224	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125224	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125225	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125225	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125226	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125226	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125227	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125227	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125228	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125228	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125229	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125229	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125230	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125230	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125231	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125231	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125232	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125232	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125233	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125233	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125234	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125234	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125235	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125235	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125236	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125236	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125237	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125237	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125238	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125238	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125239	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125239	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125241	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125241	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125242	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125242	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125243	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125243	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125244	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125244	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125245	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125245	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125246	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125246	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125247	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125247	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125249	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125249	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125250	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125250	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125251	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125251	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125252	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125252	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125253	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125253	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125254	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125254	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125255	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125255	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125256	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125256	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125257	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125257	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125258	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125258	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125259	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125259	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125260	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125260	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125261	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125261	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125262	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125262	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125263	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125263	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125264	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125264	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125265	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125265	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125267	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125267	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125268	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125268	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125269	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125269	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-125270	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125270	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-133519	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-133519	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135703	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135703	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135704	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135704	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135705	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135705	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135706	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135706	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135707	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135707	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135709	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135709	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135710	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135710	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135711	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135711	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135712	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135712	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135713	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135713	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135714	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135714	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135715	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135715	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135716	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135716	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135718	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135718	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135719	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135719	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135721	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135721	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135722	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135722	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135723	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135723	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135724	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135724	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135725	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135725	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135726	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135726	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135727	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135727	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135728	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135728	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135729	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135729	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135730	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135730	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135731	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135731	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135732	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135732	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135733	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135733	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135734	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135734	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135735	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135735	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135736	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135736	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135737	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135737	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135738	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135738	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135739	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135739	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135740	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135740	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135741	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135741	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135742	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135742	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135743	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135743	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135744	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135744	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-135745	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-135745	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-137076	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137076	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-137905	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137905	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-137906	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137906	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-137907	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137907	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-137908	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137908	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-137909	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137909	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-137910	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137910	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-137911	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137911	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-144455	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-144455	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-144456	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-144456	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-145314	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-145314	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-150003	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-150003	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-150646	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-150646	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151018	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151018	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151019	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151019	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151020	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151020	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151021	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151021	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151022	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151022	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151023	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151023	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151024	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151024	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151025	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151025	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151026	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151026	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151027	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151027	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151028	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151028	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151029	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151029	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151030	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151030	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151031	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151031	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151032	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151032	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151033	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151033	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151034	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151034	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151035	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151035	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151036	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151036	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151037	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151037	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151038	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151038	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151039	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151039	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151040	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151040	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151041	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151041	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151042	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151042	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151043	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151043	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151044	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151044	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-151045	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151045	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154745	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154745	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154748	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154748	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154752	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154752	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154754	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154754	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154757	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154757	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154758	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154758	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154760	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154760	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154761	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154761	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154762	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154762	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154763	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154763	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154764	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154764	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154765	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154765	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154766	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154766	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154767	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154767	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154768	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154768	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-154770	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-154770	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-155675	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-155675	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156392	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156392	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156393	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156393	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156394	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156394	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156395	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156395	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156396	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156396	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156397	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156397	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156398	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156398	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156399	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156399	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156400	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156400	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156401	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156401	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156402	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156402	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156403	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156403	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156404	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156404	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156405	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156405	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156406	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156406	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156407	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156407	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156408	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156408	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156410	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156410	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156411	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156411	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156412	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156412	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156413	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156413	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156414	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156414	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156415	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156415	
+ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	CVE-2026-156416	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156416	
+ffmpeg	flac	1.4.2+ds-2	CVE-2026-132199	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-132199	
+ffmpeg	flac	1.4.2+ds-2	CVE-2026-132857	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-132857	
+ffmpeg	flac	1.4.2+ds-2	CVE-2026-137081	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-137081	
+ffmpeg, imagemagick	freetype	2.12.1+dfsg-5+deb12u4	CVE-2026-95512	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-95512	
+ffmpeg	game-music-emu	0.6.3-6	CVE-2026-111152	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-111152	
+ffmpeg	game-music-emu	0.6.3-6	CVE-2026-111153	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-111153	
+ffmpeg	game-music-emu	0.6.3-6	CVE-2026-151647	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151647	
+ffmpeg	game-music-emu	0.6.3-6	CVE-2026-151648	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151648	
+ffmpeg, imagemagick	gcc-12	12.2.0-14+deb12u1	CVE-2022-27943	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2022-27943	
+ffmpeg, imagemagick	gcc-12	12.2.0-14+deb12u1	CVE-2026-95619	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-95619	
+ffmpeg, imagemagick	gcc-12	12.2.0-14+deb12u1	CVE-2026-102010	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-102010	
+ffmpeg, imagemagick	gcc-12	12.2.0-14+deb12u1	CVE-2026-114690	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-114690	
+ffmpeg, imagemagick	gcc-12	12.2.0-14+deb12u1	CVE-2026-114691	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-114691	
+ffmpeg, imagemagick	gcc-12	12.2.0-14+deb12u1	CVE-2026-115456	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-115456	
+ffmpeg, imagemagick	gcc-12	12.2.0-14+deb12u1	CVE-2026-125709	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-125709	
+ffmpeg	gdk-pixbuf	2.42.10+dfsg-1+deb12u4	CVE-2026-16768	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-16768	
+ffmpeg	gdk-pixbuf	2.42.10+dfsg-1+deb12u4	CVE-2026-18090	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-18090	
+ffmpeg	gdk-pixbuf	2.42.10+dfsg-1+deb12u4	CVE-2026-81893	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-81893	
+imagemagick	ghostscript	10.0.0~dfsg-11+deb12u9	CVE-2023-38560	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-38560	
+imagemagick	ghostscript	10.0.0~dfsg-11+deb12u9	CVE-2024-29511	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2024-29511	
+imagemagick	ghostscript	10.0.0~dfsg-11+deb12u9	CVE-2025-48708	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-48708	
+imagemagick	ghostscript	10.0.0~dfsg-11+deb12u9	CVE-2025-59800	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-59800	
+imagemagick	ghostscript	10.0.0~dfsg-11+deb12u9	CVE-2025-59801	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-59801	
+imagemagick	ghostscript	10.0.0~dfsg-11+deb12u9	CVE-2026-110133	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-110133	
+imagemagick	ghostscript	10.0.0~dfsg-11+deb12u9	CVE-2026-112922	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112922	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2012-0039	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2012-0039	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-15588	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-15588	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-16118	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-16118	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-58010	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-58010	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-58011	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-58011	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-58012	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-58012	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-58013	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-58013	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-58014	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-58014	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-58015	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-58015	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-58016	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-58016	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-86469	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-86469	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-139844	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-139844	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-140063	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140063	
+ffmpeg, imagemagick	glib2.0	2.74.6-2+deb12u9	CVE-2026-140124	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140124	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2010-4756	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2010-4756	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2018-20796	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2018-20796	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2019-9192	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2019-9192	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2019-1010022	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2019-1010022	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2019-1010023	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2019-1010023	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2019-1010024	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2019-1010024	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2019-1010025	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2019-1010025	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-5435	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-5435	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-5450	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-5450	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-5928	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-5928	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-6238	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-6238	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-6368	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-6368	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-6791	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-6791	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-8674	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-8674	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-18374	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-18374	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-19499	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-19499	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-19542	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-19542	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-77117	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-77117	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-80489	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-80489	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-84243	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-84243	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-86805	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-86805	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-89092	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-89092	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-95818	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-95818	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-97399	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-97399	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-100290	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-100290	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-121757	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-121757	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-124024	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-124024	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-145112	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-145112	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-146837	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-146837	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-146838	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-146838	
+ffmpeg, imagemagick	glibc	2.36-9+deb12u15	CVE-2026-148716	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-148716	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2011-3389	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2011-3389	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2026-67693	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-67693	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2026-88647	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-88647	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2026-88648	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-88648	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2026-95184	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-95184	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2026-95210	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-95210	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2026-127039	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-127039	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2026-127040	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-127040	
+ffmpeg, imagemagick	gnutls28	3.7.9-2+deb12u7	CVE-2026-127231	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-127231	
+ffmpeg, imagemagick	harfbuzz	6.0.0+dfsg-3	CVE-2023-25193	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-25193	
+ffmpeg, imagemagick	harfbuzz	6.0.0+dfsg-3	CVE-2026-22693	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-22693	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2005-0406	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2005-0406	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2008-3134	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2008-3134	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2016-8678	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-8678	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2017-7275	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2017-7275	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2017-11754	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2017-11754	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2017-11755	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2017-11755	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2018-15607	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2018-15607	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2023-34152	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-34152	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2025-55160	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-55160	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-66011	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-66011	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-137464	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137464	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140351	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140351	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140353	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140353	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140354	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140354	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140355	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140355	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140356	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140356	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140357	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140357	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140358	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140358	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140359	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140359	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140360	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140360	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140361	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140361	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140362	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140362	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140363	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140363	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140364	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140364	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140366	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140366	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140367	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140367	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140368	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140368	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140369	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140369	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140370	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140370	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140371	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140371	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140372	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140372	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140373	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140373	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140374	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140374	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140375	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140375	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140376	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140376	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140377	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140377	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-140378	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-140378	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-151153	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151153	
+imagemagick	imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16	CVE-2026-151767	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-151767	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2023-22656	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-22656	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2023-45221	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-45221	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2023-47169	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-47169	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2023-47282	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-47282	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2023-48368	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-48368	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2023-48727	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-48727	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2024-21783	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-21783	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2024-21808	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-21808	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2024-28030	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-28030	
+ffmpeg	intel-mediasdk	22.5.4-1	CVE-2024-28051	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-28051	
+imagemagick	jbig2dec	0.19-3+deb12u1	CVE-2023-46361	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-46361	
+imagemagick	jbigkit	2.1-6.1	CVE-2017-9937	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2017-9937	
+ffmpeg	jpeg-xl	0.7.0-10+deb12u1	CVE-2021-36691	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2021-36691	
+ffmpeg	jpeg-xl	0.7.0-10+deb12u1	CVE-2025-12474	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-12474	
+ffmpeg	jpeg-xl	0.7.0-10+deb12u1	CVE-2025-70103	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-70103	
+ffmpeg	jpeg-xl	0.7.0-10+deb12u1	CVE-2026-52584	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-52584	
+ffmpeg	jpeg-xl	0.7.0-10+deb12u1	CVE-2026-82522	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-82522	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2018-5709	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2018-5709	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2024-26458	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2024-26458	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2024-26461	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2024-26461	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-11850	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-11850	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-71199	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-71199	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-71200	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-71200	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-107364	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107364	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-107708	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107708	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-107778	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107778	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-107884	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107884	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-111423	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-111423	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112314	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112314	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112315	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112315	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112316	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112316	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112317	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112317	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112318	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112318	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112319	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112319	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112320	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112320	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112321	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112321	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112322	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112322	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-112323	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-112323	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-118380	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-118380	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-119079	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-119079	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-131917	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-131917	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-131918	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-131918	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-137717	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137717	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-138338	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-138338	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-144713	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-144713	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-144714	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-144714	
+ffmpeg, imagemagick	krb5	1.20.1-2+deb12u5	CVE-2026-144716	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-144716	
+ffmpeg, imagemagick	lcms2	2.14-2+deb12u1	CVE-2025-29070	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-29070	
+ffmpeg	libass	1:0.17.1-1+deb12u1	CVE-2026-95127	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-95127	
+ffmpeg	libcaca	0.99.beta20-3+deb12u1	CVE-2022-0856	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2022-0856	
+ffmpeg	libcaca	0.99.beta20-3+deb12u1	CVE-2026-150132	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-150132	
+ffmpeg	libcaca	0.99.beta20-3+deb12u1	CVE-2026-150133	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-150133	
+ffmpeg	libcaca	0.99.beta20-3+deb12u1	CVE-2026-150134	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-150134	
+ffmpeg	libcdio	2.1.0-4	CVE-2026-146825	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-146825	
+imagemagick	libde265	1.0.11-1+deb12u4	CVE-2025-61147	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-61147	
+ffmpeg, imagemagick	libgcrypt20	1.10.1-3+deb12u1	CVE-2018-6829	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2018-6829	
+ffmpeg, imagemagick	libgcrypt20	1.10.1-3+deb12u1	CVE-2024-2236	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2024-2236	
+ffmpeg	libglvnd	1.6.0-1	CVE-2023-45924	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-45924	
+imagemagick	libheif	1.15.1-1+deb12u3	CVE-2023-49463	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-49463	
+imagemagick	libheif	1.15.1-1+deb12u3	CVE-2024-25269	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2024-25269	
+imagemagick	libheif	1.15.1-1+deb12u3	CVE-2026-3949	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-3949	
+imagemagick	libidn	1.41-1	CVE-2026-57053	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-57053	
+ffmpeg, imagemagick	libpng1.6	1.6.39-2+deb12u6	CVE-2021-4214	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2021-4214	
+ffmpeg, imagemagick	libpng1.6	1.6.39-2+deb12u6	CVE-2025-28162	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-28162	
+ffmpeg, imagemagick	libpng1.6	1.6.39-2+deb12u6	CVE-2025-28164	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-28164	
+ffmpeg, imagemagick	libpng1.6	1.6.39-2+deb12u6	CVE-2026-3713	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-3713	
+ffmpeg	libsndfile	1.2.0-1+deb12u1	CVE-2024-50613	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-50613	
+ffmpeg	libsndfile	1.2.0-1+deb12u1	CVE-2025-56226	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-56226	
+ffmpeg	libsndfile	1.2.0-1+deb12u1	CVE-2026-37555	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-37555	
+ffmpeg	libsndfile	1.2.0-1+deb12u1	CVE-2026-88372	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-88372	
+ffmpeg	libsndfile	1.2.0-1+deb12u1	CVE-2026-88386	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-88386	
+ffmpeg	libsndfile	1.2.0-1+deb12u1	CVE-2026-109828	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-109828	
+ffmpeg, imagemagick	libtasn1-6	4.19.0-2+deb12u1	CVE-2025-13151	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-13151	
+ffmpeg	libtheora	1.1.1+dfsg.1-16.1+deb12u1	CVE-2026-5673	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-5673	
+ffmpeg	libusb-1.0	2:1.0.26-1	CVE-2026-23679	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-23679	
+ffmpeg	libusb-1.0	2:1.0.26-1	CVE-2026-47104	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-47104	
+ffmpeg	libva	2.17.0-1	CVE-2026-56438	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-56438	
+ffmpeg	libvorbis	1.3.7-1	CVE-2026-137078	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137078	
+ffmpeg	libvorbis	1.3.7-1	CVE-2026-137079	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137079	
+imagemagick	libwmf	0.2.12-5.1	CVE-2007-3476	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2007-3476	
+imagemagick	libwmf	0.2.12-5.1	CVE-2007-3477	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2007-3477	
+imagemagick	libwmf	0.2.12-5.1	CVE-2007-3996	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2007-3996	
+imagemagick	libwmf	0.2.12-5.1	CVE-2009-3546	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2009-3546	
+ffmpeg, imagemagick	libx11	2:1.8.4-2+deb12u2	CVE-2026-88806	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-88806	
+ffmpeg, imagemagick	libx11	2:1.8.4-2+deb12u2	CVE-2026-94283	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-94283	
+ffmpeg, imagemagick	libx11	2:1.8.4-2+deb12u2	CVE-2026-94284	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-94284	
+ffmpeg, imagemagick	libx11	2:1.8.4-2+deb12u2	CVE-2026-94285	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-94285	
+ffmpeg	libxi	2:1.8-1	CVE-2026-93541	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-93541	
+ffmpeg	libxi	2:1.8-1	CVE-2026-93542	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-93542	
+ffmpeg	libxi	2:1.8-1	CVE-2026-93543	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-93543	
+ffmpeg	libxi	2:1.8-1	CVE-2026-93544	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-93544	
+ffmpeg	libxi	2:1.8-1	CVE-2026-93545	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-93545	
+ffmpeg	libxi	2:1.8-1	CVE-2026-94281	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-94281	
+ffmpeg	libxi	2:1.8-1	CVE-2026-94282	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-94282	
+ffmpeg	libxi	2:1.8-1	CVE-2026-109089	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-109089	
+ffmpeg	libxi	2:1.8-1	CVE-2026-109090	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-109090	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-6653	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-6653	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-11979	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-11979	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-74860	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-74860	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-76781	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-76781	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-86138	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-86138	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-86140	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-86140	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-86142	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-86142	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-86143	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-86143	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-86144	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-86144	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-137067	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137067	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-137068	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137068	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-137069	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137069	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-137072	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137072	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-137073	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-137073	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-137074	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-137074	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-137075	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137075	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-137082	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-137082	
+ffmpeg, imagemagick	libxml2	2.9.14+dfsg-1.3~deb12u6	CVE-2026-156182	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-156182	
+ffmpeg, imagemagick	libxrender	1:0.9.10-1.1	CVE-2026-88807	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-88807	
+ffmpeg	mbedtls	2.28.3-1	CVE-2018-1000520	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2018-1000520	
+ffmpeg	mbedtls	2.28.3-1	CVE-2023-43615	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-43615	
+ffmpeg	mbedtls	2.28.3-1	CVE-2024-23170	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-23170	
+ffmpeg	mbedtls	2.28.3-1	CVE-2024-23775	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-23775	
+ffmpeg	mbedtls	2.28.3-1	CVE-2024-28755	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-28755	
+ffmpeg	mbedtls	2.28.3-1	CVE-2024-28960	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-28960	
+ffmpeg	mbedtls	2.28.3-1	CVE-2024-45157	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2024-45157	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-27809	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-27809	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-27810	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-27810	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-47917	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2025-47917	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-48965	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2025-48965	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-52496	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2025-52496	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-52497	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2025-52497	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-54764	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2025-54764	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-59438	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2025-59438	
+ffmpeg	mbedtls	2.28.3-1	CVE-2025-66442	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-66442	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-25832	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-25832	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-25833	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-25833	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-25835	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-25835	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-34871	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-34871	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-34872	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34872	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-34873	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34873	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-34874	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34874	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-34875	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34875	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-34876	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34876	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-34877	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-34877	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-35336	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-35336	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-49300	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-49300	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50579	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50579	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50580	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50580	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50581	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50581	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50582	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50582	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50583	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50583	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50584	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50584	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50585	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50585	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50586	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50586	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50587	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50587	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50588	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50588	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50640	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50640	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-50713	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-50713	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-54435	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-54435	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-54441	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-54441	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-73064	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-73064	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-90469	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-90469	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-90470	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-90470	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-90475	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-90475	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93776	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93776	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93777	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93777	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93831	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93831	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93833	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93833	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93835	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93835	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93842	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93842	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93843	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93843	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93844	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93844	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-93845	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-93845	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-115488	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-115488	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-115489	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-115489	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-115490	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-115490	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-115491	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-115491	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-115492	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-115492	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-115493	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-115493	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-116375	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-116375	
+ffmpeg	mbedtls	2.28.3-1	CVE-2026-116462	open		end-of-life	https://security-tracker.debian.org/tracker/CVE-2026-116462	
+ffmpeg	mesa	22.3.6-1+deb12u2	CVE-2023-45913	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-45913	
+ffmpeg	mesa	22.3.6-1+deb12u2	CVE-2023-45919	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-45919	
+ffmpeg	mesa	22.3.6-1+deb12u2	CVE-2023-45922	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-45922	
+ffmpeg	mesa	22.3.6-1+deb12u2	CVE-2023-45931	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-45931	
+ffmpeg	ncurses	6.4-4	CVE-2023-50495	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-50495	
+ffmpeg	ncurses	6.4-4	CVE-2025-6141	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-6141	
+ffmpeg	ncurses	6.4-4	CVE-2025-69720	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-69720	
+imagemagick	openexr	3.1.5-5	CVE-2023-5841	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-5841	
+imagemagick	openexr	3.1.5-5	CVE-2024-31047	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2024-31047	
+imagemagick	openexr	3.1.5-5	CVE-2025-12495	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-12495	
+imagemagick	openexr	3.1.5-5	CVE-2025-12839	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-12839	
+imagemagick	openexr	3.1.5-5	CVE-2025-12840	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-12840	
+imagemagick	openexr	3.1.5-5	CVE-2025-48074	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-48074	
+imagemagick	openexr	3.1.5-5	CVE-2025-64181	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2025-64181	
+imagemagick	openexr	3.1.5-5	CVE-2026-27622	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-27622	
+imagemagick	openexr	3.1.5-5	CVE-2026-34379	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34379	
+imagemagick	openexr	3.1.5-5	CVE-2026-34380	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34380	
+imagemagick	openexr	3.1.5-5	CVE-2026-34543	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34543	
+imagemagick	openexr	3.1.5-5	CVE-2026-34544	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34544	
+imagemagick	openexr	3.1.5-5	CVE-2026-34545	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34545	
+imagemagick	openexr	3.1.5-5	CVE-2026-34588	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34588	
+imagemagick	openexr	3.1.5-5	CVE-2026-34589	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-34589	
+imagemagick	openexr	3.1.5-5	CVE-2026-40244	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-40244	
+imagemagick	openexr	3.1.5-5	CVE-2026-40250	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-40250	
+imagemagick	openexr	3.1.5-5	CVE-2026-41142	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-41142	
+imagemagick	openexr	3.1.5-5	CVE-2026-42216	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-42216	
+imagemagick	openexr	3.1.5-5	CVE-2026-42217	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-42217	
+imagemagick	openexr	3.1.5-5	CVE-2026-53532	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-53532	
+imagemagick	openexr	3.1.5-5	CVE-2026-54920	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-54920	
+imagemagick	openexr	3.1.5-5	CVE-2026-55059	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-55059	
+imagemagick	openexr	3.1.5-5	CVE-2026-55371	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-55371	
+imagemagick	openexr	3.1.5-5	CVE-2026-55373	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-55373	
+imagemagick	openexr	3.1.5-5	CVE-2026-59183	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59183	
+imagemagick	openexr	3.1.5-5	CVE-2026-59184	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59184	
+imagemagick	openexr	3.1.5-5	CVE-2026-59186	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59186	
+imagemagick	openexr	3.1.5-5	CVE-2026-59187	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59187	
+imagemagick	openexr	3.1.5-5	CVE-2026-59189	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59189	
+imagemagick	openexr	3.1.5-5	CVE-2026-59981	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59981	
+imagemagick	openexr	3.1.5-5	CVE-2026-59982	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59982	
+imagemagick	openexr	3.1.5-5	CVE-2026-59983	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59983	
+imagemagick	openexr	3.1.5-5	CVE-2026-59984	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59984	
+imagemagick	openexr	3.1.5-5	CVE-2026-59985	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-59985	
+imagemagick	openexr	3.1.5-5	CVE-2026-61555	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-61555	
+imagemagick	openexr	3.1.5-5	CVE-2026-68515	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-68515	
+imagemagick	openexr	3.1.5-5	CVE-2026-68516	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-68516	
+imagemagick	openexr	3.1.5-5	CVE-2026-88384	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-88384	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2016-9113	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-9113	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2016-9114	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-9114	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2016-9115	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-9115	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2016-9116	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-9116	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2016-9117	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-9117	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2016-9580	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-9580	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2016-9581	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-9581	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2016-10505	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2016-10505	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2018-16376	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2018-16376	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2019-6988	open		low	https://security-tracker.debian.org/tracker/CVE-2019-6988	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2023-39327	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-39327	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2023-39328	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-39328	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2023-39329	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-39329	
+ffmpeg, imagemagick	openjpeg2	2.5.0-2+deb12u3	CVE-2026-107080	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107080	
+ffmpeg	openssl	3.0.22-1~deb12u2	CVE-2025-27587	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-27587	
+ffmpeg	openssl	3.0.22-1~deb12u2	CVE-2026-84786	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-84786	
+ffmpeg	openssl	3.0.22-1~deb12u2	CVE-2026-95690	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-95690	
+ffmpeg	openssl	3.0.22-1~deb12u2	CVE-2026-107493	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107493	
+ffmpeg	openssl	3.0.22-1~deb12u2	CVE-2026-107496	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-107496	
+ffmpeg	openssl	3.0.22-1~deb12u2	CVE-2026-120666	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-120666	
+ffmpeg	openssl	3.0.22-1~deb12u2	CVE-2026-121481	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-121481	
+ffmpeg, imagemagick	p11-kit	0.24.1-2	CVE-2026-13757	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-13757	
+ffmpeg, imagemagick	p11-kit	0.24.1-2	CVE-2026-18938	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-18938	
+ffmpeg, imagemagick	pango1.0	1.50.12+ds-1	CVE-2026-147322	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-147322	
+ffmpeg, imagemagick	pango1.0	1.50.12+ds-1	CVE-2026-147323	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-147323	
+ffmpeg, imagemagick	pixman	0.42.2-1	CVE-2023-37769	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-37769	
+ffmpeg	slang2	2.3.3-3	CVE-2023-45927	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-45927	
+ffmpeg	slang2	2.3.3-3	CVE-2023-45929	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-45929	
+ffmpeg	speex	1.2.1-2	CVE-2026-116741	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-116741	
+ffmpeg, imagemagick	systemd	252.39-1~deb12u2	CVE-2013-4392	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2013-4392	
+ffmpeg, imagemagick	systemd	252.39-1~deb12u2	CVE-2023-31437	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-31437	
+ffmpeg, imagemagick	systemd	252.39-1~deb12u2	CVE-2023-31438	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-31438	
+ffmpeg, imagemagick	systemd	252.39-1~deb12u2	CVE-2023-31439	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-31439	
+ffmpeg, imagemagick	systemd	252.39-1~deb12u2	CVE-2026-15059	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-15059	
+ffmpeg, imagemagick	systemd	252.39-1~deb12u2	CVE-2026-16742	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-16742	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2017-16232	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2017-16232	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2018-10126	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2018-10126	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2022-1210	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2022-1210	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2023-1916	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-1916	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2023-3164	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-3164	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2023-6228	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2023-6228	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2023-6277	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-6277	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2023-52355	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-52355	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-8176	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-8176	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-8177	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-8177	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-8534	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-8534	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-8851	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-8851	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-8961	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-8961	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-9165	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-9165	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-61143	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-61143	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-61144	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-61144	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2025-61145	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-61145	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2026-36849	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-36849	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2026-52491	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-52491	
+imagemagick	tiff	4.5.0-6+deb12u5	CVE-2026-52492	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-52492	
+ffmpeg, imagemagick	util-linux	2.38.1-5+deb12u4	CVE-2022-0563	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2022-0563	
+ffmpeg, imagemagick	util-linux	2.38.1-5+deb12u4	CVE-2025-14104	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-14104	
+ffmpeg, imagemagick	util-linux	2.38.1-5+deb12u4	CVE-2026-3184	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2026-3184	
+ffmpeg	x264	2:0.164.3095+gitbaee400-3	CVE-2025-25467	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2025-25467	
+ffmpeg, imagemagick	zlib	1:1.2.13.dfsg-1+deb12u1	CVE-2023-45853	open		not yet assigned	https://security-tracker.debian.org/tracker/CVE-2023-45853	
+ffmpeg	zvbi	0.2.41-1+deb12u1	CVE-2026-110654	open		unimportant	https://security-tracker.debian.org/tracker/CVE-2026-110654	
