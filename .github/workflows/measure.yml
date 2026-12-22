@@ -12,12 +12,13 @@ name: measure
 #   score   their quality, all of them on one machine with one decoder
 #   page    apart from the rest (parts: page): the pages of the site as tools/page.sh makes them from this branch, printed the
 #           same way: a look at a change before it is in main
+#   live    apart too (parts: live): whether the site shows the pages and the pictures of this commit, after a push to main
 
 on:
   workflow_dispatch:
     inputs:
       parts:
-        description: 'What to measure: all, or some of facts, speed, encode (with score), separated by commas; or page'
+        description: 'What to measure: all, or some of facts, speed, encode (with score), separated by commas; or page; or live'
         required: false
         default: 'all'
 
@@ -47,8 +48,19 @@ jobs:
           tar -C site -cJf - . | base64 -w 180
           echo "-----END RESULTS-----"
 
+  live:
+    if: inputs.parts == 'live'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: The site against this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh tools/measure/live.sh
+
   inputs:
-    if: inputs.parts != 'facts' && inputs.parts != 'page'
+    if: inputs.parts != 'facts' && inputs.parts != 'page' && inputs.parts != 'live'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -76,7 +88,7 @@ jobs:
 
   system:
     needs: inputs
-    if: ${{ always() && inputs.parts != 'page' && needs.inputs.result != 'failure' && needs.inputs.result != 'cancelled' }}
+    if: ${{ always() && inputs.parts != 'page' && inputs.parts != 'live' && needs.inputs.result != 'failure' && needs.inputs.result != 'cancelled' }}
     name: ${{ matrix.part }} (${{ matrix.image }})
     runs-on: ubuntu-24.04
     timeout-minutes: 120
