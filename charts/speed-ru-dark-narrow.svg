@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 781" width="400" height="781" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
+<title>Та же работа на Ubuntu 24.04: сколько она занимает</title>
+<desc>время: запуск ffmpeg: пакеты Ubuntu — 28 мс, пакеты этого сайта — 0,9 мс; видео в AV1, 720p: 12,3 с, 5,1 с; фото в AVIF: 419 мс, 261 мс; фото HEIC в JPEG: не открывает, 673 мс; кадр видео в JPEG: 280 мс, 267 мс; видео в H.264, 720p: 7,0 с, 6,9 с; фото в WebP: 240 мс, 299 мс; фото в JPEG: 180 мс, 320 мс; 24 превью, JPEG: 348 мс, 838 мс. время процессора, все потоки: запуск ffmpeg: 27 мс, 0,8 мс; видео в AV1, 720p: 42,8 с, 17,1 с; фото в AVIF: 1,0 с, 277 мс; фото HEIC в JPEG: не открывает, 677 мс; кадр видео в JPEG: 850 мс, 799 мс; видео в H.264, 720p: 26,2 с, 26,1 с; фото в WebP: 517 мс, 298 мс; фото в JPEG: 456 мс, 319 мс; 24 превью, JPEG: 821 мс, 834 мс.</desc>
+<text x="0.0" y="17.0" font-size="16" fill="#f0f6fc" font-weight="600">Та же работа на Ubuntu 24.04: сколько она</text>
+<text x="0.0" y="38.0" font-size="16" fill="#f0f6fc" font-weight="600">занимает</text>
+<rect x="0.0" y="51.0" width="12" height="12" rx="3" fill="#6e7681"/>
+<text x="18.0" y="62.0" font-size="13" fill="#9198a1">пакеты Ubuntu</text>
+<rect x="139.7" y="51.0" width="12" height="12" rx="3" fill="#4493f8"/>
+<text x="157.7" y="62.0" font-size="13" fill="#9198a1">пакеты этого сайта</text>
+<text x="0.0" y="87.0" font-size="13" fill="#f0f6fc" font-weight="600">время</text>
+<text x="0.0" y="110.0" font-size="14" fill="#f0f6fc">запуск ffmpeg</text>
+<path d="M0.0 117.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#6e7681"/>
+<text x="336.6" y="130.0" font-size="14" fill="#f0f6fc">28 мс</text>
+<path d="M0.0 135.0h6.27a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-6.27z" fill="#4493f8"/>
+<text x="18.3" y="148.0" font-size="14" fill="#f0f6fc" font-weight="600">0,9 мс</text>
+<text x="0.0" y="178.0" font-size="14" fill="#f0f6fc">видео в AV1, 720p</text>
+<path d="M0.0 185.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#6e7681"/>
+<text x="336.6" y="198.0" font-size="14" fill="#f0f6fc">12,3 с</text>
+<path d="M0.0 203.0h132.96a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-132.96z" fill="#4493f8"/>
+<text x="145.0" y="216.0" font-size="14" fill="#f0f6fc" font-weight="600">5,1 с</text>
+<text x="0.0" y="246.0" font-size="14" fill="#f0f6fc">фото в AVIF</text>
+<path d="M0.0 253.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#6e7681"/>
+<text x="336.6" y="266.0" font-size="14" fill="#f0f6fc">419 мс</text>
+<path d="M0.0 271.0h201.14a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-201.14z" fill="#4493f8"/>
+<text x="213.1" y="284.0" font-size="14" fill="#f0f6fc" font-weight="600">261 мс</text>
+<text x="0.0" y="314.0" font-size="14" fill="#f0f6fc">фото HEIC в JPEG</text>
+<text x="6.0" y="333.5" font-size="13" fill="#9198a1">не открывает</text>
+<path d="M0.0 339.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#4493f8"/>
+<text x="336.6" y="352.0" font-size="14" fill="#f0f6fc" font-weight="600">673 мс</text>
+<text x="0.0" y="382.0" font-size="14" fill="#f0f6fc">кадр видео в JPEG</text>
+<path d="M0.0 389.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#6e7681"/>
+<text x="336.6" y="402.0" font-size="14" fill="#f0f6fc">280 мс</text>
+<path d="M0.0 407.0h310.04a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-310.04z" fill="#4493f8"/>
+<text x="322.0" y="420.0" font-size="14" fill="#f0f6fc" font-weight="600">267 мс</text>
+<text x="0.0" y="450.0" font-size="14" fill="#f0f6fc">видео в H.264, 720p</text>
+<path d="M0.0 457.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#6e7681"/>
+<text x="336.6" y="470.0" font-size="14" fill="#f0f6fc">7,0 с</text>
+<path d="M0.0 475.0h322.00a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-322.00z" fill="#4493f8"/>
+<text x="334.0" y="488.0" font-size="14" fill="#f0f6fc" font-weight="600">6,9 с</text>
+<text x="0.0" y="518.0" font-size="14" fill="#f0f6fc">фото в WebP</text>
+<path d="M0.0 525.0h260.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-260.62z" fill="#6e7681"/>
+<text x="272.6" y="538.0" font-size="14" fill="#f0f6fc">240 мс</text>
+<path d="M0.0 543.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#4493f8"/>
+<text x="336.6" y="556.0" font-size="14" fill="#f0f6fc" font-weight="600">299 мс</text>
+<text x="0.0" y="586.0" font-size="14" fill="#f0f6fc">фото в JPEG</text>
+<path d="M0.0 593.0h180.85a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-180.85z" fill="#6e7681"/>
+<text x="192.9" y="606.0" font-size="14" fill="#f0f6fc">180 мс</text>
+<path d="M0.0 611.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#4493f8"/>
+<text x="336.6" y="624.0" font-size="14" fill="#f0f6fc" font-weight="600">320 мс</text>
+<text x="0.0" y="654.0" font-size="14" fill="#f0f6fc">24 превью, JPEG</text>
+<path d="M0.0 661.0h132.35a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-132.35z" fill="#6e7681"/>
+<text x="144.3" y="674.0" font-size="14" fill="#f0f6fc">348 мс</text>
+<path d="M0.0 679.0h324.62a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-324.62z" fill="#4493f8"/>
+<text x="336.6" y="692.0" font-size="14" fill="#f0f6fc" font-weight="600">838 мс</text>
+<text x="0.0" y="721.0" font-size="12" fill="#9198a1">Медианы 5–30 запусков по очереди на одной машине GitHub</text>
+<text x="0.0" y="739.0" font-size="12" fill="#9198a1">(Intel(R) Xeon(R) 6975P-C, 4 потока), 22.12.2026; у каждой пары</text>
+<text x="0.0" y="757.0" font-size="12" fill="#9198a1">своя шкала. Фото — 9,4 мегапикселя, на выходе 1280 px в</text>
+<text x="0.0" y="775.0" font-size="12" fill="#9198a1">ширину; видео — 12 секунд 1080p.</text>
+</svg>

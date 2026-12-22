@@ -14,6 +14,7 @@ import base64
 import collections
 import csv
 import io
+import math
 import os
 import re
 import shutil
@@ -208,6 +209,74 @@ def install():
     return d
 
 
+def speed():
+    """{system: {task: {side: {"wall", "cpu": ms, "rss": MB, "bytes": the medians; "rounds", "spread": the longest less the
+    shortest in % of the median, "command"}}}}; {"none": why} for a side that does not do the task."""
+    r = collections.OrderedDict((s, collections.OrderedDict()) for s in SYSTEMS.values())
+    lines = collections.OrderedDict()
+    for x in table("speed"):
+        lines.setdefault((x["system"], x["task"], x["side"]), []).append(x)
+    for (s, task, side), v in lines.items():
+        if not v[0]["wall_ms"]:
+            r[s].setdefault(task, {})[side] = {"none": v[0]["command"]}
+            continue
+        wall = [float(x["wall_ms"]) for x in v]
+        rss = [float(x["rss_kb"]) for x in v if x["rss_kb"]]
+        r[s].setdefault(task, {})[side] = {
+            "wall": median(wall), "cpu": median([float(x["cpu_ms"]) for x in v]), "rss": max(rss) / 1024 if rss else None,
+            "bytes": median([float(x["bytes"] or 0) for x in v]), "rounds": len(v), "spread": 100 * (max(wall) - min(wall)) / median(wall),
+            "command": v[0]["command"]}
+    return r
+
+
+# the quality the sizes are compared at: SSIMULACRA2 of a photo (70: high quality), VMAF of a video
+SSIM, VMAF = 70, 90
+
+
+def at(points, q):
+    """The size at the quality q: between the two files next to it, the logarithm of the size in proportion; None when no file
+    is better or none worse. points: [(quality, bytes)]."""
+    p = sorted(points)
+    for (q0, b0), (q1, b1) in zip(p, p[1:]):
+        if q0 <= q <= q1 and q1 > q0:
+            return math.exp(math.log(b0) + (math.log(b1) - math.log(b0)) * (q - q0) / (q1 - q0))
+    return None
+
+
+def quality():
+    """{system: {what: {"distribution", "azsupport": bytes at the same quality, "ratio": ours to theirs (the median, the least,
+    the most), "wall": {side: ms to make the files}}}}: jpg, webp, avif - the mean photo at SSIM; h264, av1 and av1-<preset> -
+    the three clips together at VMAF. A side that has one file for every quality (or no encoder) is None."""
+    pics, clips = collections.defaultdict(list), collections.defaultdict(list)
+    for x in table("images"):
+        pics[(x["system"], x["format"], x["side"], x["photo"])].append((float(x["ssimulacra2"]), int(x["bytes"])))
+    time = collections.Counter()
+    for x in table("videos"):
+        m = re.search(r"-preset (\d+)", x["settings"])
+        for what in [x["codec"]] if x["codec"] != "av1" else ["av1-" + m.group(1)] + (["av1"] if m.group(1) == "8" else []):
+            clips[(x["system"], what, x["side"], x["clip"])].append((float(x["vmaf"]), int(x["bytes"])))
+            time[(x["system"], what, x["side"])] += float(x["wall_ms"])
+    out = collections.OrderedDict((s, collections.OrderedDict()) for s in SYSTEMS.values())
+    for src, q, kind in ((pics, SSIM, "mean"), (clips, VMAF, "sum")):
+        names = sorted({k[3] for k in src})
+        for s in out:
+            for what in dict.fromkeys(k[1] for k in src):
+                size = {}
+                for side in ("distribution", "azsupport"):
+                    v = [at(src[(s, what, side, n)], q) if len(set(src[(s, what, side, n)])) > 1 else None for n in names]
+                    size[side] = v if all(v) else None
+                if not any(size.values()):
+                    continue
+                r = {side: (sum(v) / (len(v) if kind == "mean" else 1) if v else None) for side, v in size.items()}
+                r["wall"] = {side: time[(s, what, side)] for side in size}
+                if all(size.values()):
+                    ratio = sorted(a / b for a, b in zip(size["azsupport"], size["distribution"]))
+                    r["ratio"] = (median(ratio), ratio[0], ratio[-1])
+                    r["all"] = r["azsupport"] / r["distribution"]
+                out[s][what] = r
+    return out
+
+
 def manticore():
     """{system: {"software"|"32"|"14": (bytes to download, bytes on the disk, version)}}"""
     d = collections.OrderedDict((s, {}) for s in SYSTEMS.values())
@@ -233,33 +302,25 @@ def numbers():
         put("cve_day", dmy(points["counted"]))
         put("ubuntu_day", dmy(points["counted"]))
         put("debian_day", dmy(points["counted"]))
-        for side, x in (("his", "distribution"), ("ours", "azsupport")):
-            v = [len(c[s][x]["open"]) for s in c]
-            put("cve_%s_min" % side, min(v))
-            put("cve_%s_max" % side, max(v))
+        years = lambda ids: sorted(ids, key=lambda x: [int(y) for y in re.findall(r"\d+", x)])
         for s in c:
             his, k = c[s]["distribution"], ("ubuntu_" if s.startswith("ubuntu") else "debian_") + SHORT[s]
+            # as the bars of the chart: without glibc, whose CVE stand apart
+            n_of = lambda ids: len(ids - his["glibc"])
             if s.startswith("ubuntu"):
-                put(k, len(his["pro"]))
-                put(k + "_vuln", len(his["vulnerable"]))
-                put(k + "_open", len(his["open"]))
-                put(k + "_triage", len(his["not-evaluated"]))
-            else:
-                put(k, len(his["open"]))
+                put(k + "_pro", n_of(his["pro"]))
+                put(k + "_nofix", n_of(his["vulnerable"] - his["pro"]))
+                put(k + "_later", len(his["not-evaluated"]))
             for m in ("critical", "high", "medium", "low", "negligible") if s.startswith("ubuntu") else ("unimportant", "ignored", "postponed", "no-dsa"):
-                put("%s_%s" % (k, m.replace("-", "")), len(his["mark:" + m]))
-            put(k + "_nomark", len(his["mark:"]))
-            years = lambda ids: sorted(ids, key=lambda x: [int(y) for y in re.findall(r"\d+", x)])
-            put(k + "_old", sum(int(x.split("-")[1]) <= int(points["counted"][:4]) - 3 for x in his["open"]))
-            put(k + "_oldest", years(his["open"])[0])
-            put("ours_" + SHORT[s], len(c[s]["azsupport"]["open"]))
-            put("glibc_" + SHORT[s], len(his["glibc"]))
-        g = table("cve/glibc")
-        open12 = [r for r in g if r["debian-12"]]
-        put("glibc_12_fixed13", sum(r["fixed_13"] not in ("", "not listed") for r in open12))
-        put("glibc_old", sum(int(r["cve"].split("-")[1]) <= 2019 for r in open12))
-        put("glibc_all", len(g))
-        put("glibc_called", sum(" calls it: " in r["ours"] for r in g))
+                put("%s_%s" % (k, m.replace("-", "")), n_of(his["mark:" + m]))
+            put(k + "_nomark", n_of(his["mark:"]))
+            put(k + "_old", sum(int(x.split("-")[1]) <= int(points["counted"][:4]) - 3 for x in his["open"] - his["glibc"]))
+            put(k + "_oldest", years(his["open"] - his["glibc"])[0])
+        g = [r for r in table("cve/glibc") if r["debian-12"]]
+        put("glibc_12_fixed13", sum(r["fixed_13"] not in ("", "not listed") for r in g))
+        old = [r["cve"].split("-")[1] for r in g if r["debian-12"] == "unimportant"]
+        if old:
+            put("glibc_old", "%s\u2013%s" % (min(old), max(old)))
     return n
 
 

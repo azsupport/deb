@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 356" width="840" height="356" role="img" font-family="-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,&#x27;Noto Sans&#x27;,Helvetica,Arial,sans-serif">
+<title>Размер файла при том же качестве, Ubuntu 24.04</title>
+<desc>фото, JPEG: пакеты Ubuntu — 57 КБ, пакеты этого сайта — 49 КБ; фото, WebP: не слушает -quality: размер всегда один, 51 КБ; фото, AVIF: 45 КБ, 54 КБ; видео, H.264: 8,3 МБ, 8,3 МБ; видео, AV1: 5,9 МБ, 6,9 МБ.</desc>
+<text x="0.0" y="17.0" font-size="16" fill="#1f2328" font-weight="600">Размер файла при том же качестве, Ubuntu 24.04</text>
+<rect x="0.0" y="30.0" width="12" height="12" rx="3" fill="#8c959f"/>
+<text x="18.0" y="41.0" font-size="13" fill="#59636e">пакеты Ubuntu</text>
+<rect x="139.7" y="30.0" width="12" height="12" rx="3" fill="#0969da"/>
+<text x="157.7" y="41.0" font-size="13" fill="#59636e">пакеты этого сайта</text>
+<path d="M105.7 52.0L105.7 312.0" stroke="#afb8c1"/>
+<text x="0.0" y="78.0" font-size="14" fill="#1f2328">фото, JPEG</text>
+<path d="M105.7 56.0h669.06a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-669.06z" fill="#8c959f"/>
+<text x="786.2" y="69.0" font-size="14" fill="#1f2328">57 КБ</text>
+<path d="M105.7 74.0h576.46a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-576.46z" fill="#0969da"/>
+<text x="693.6" y="87.0" font-size="14" fill="#1f2328" font-weight="600">49 КБ</text>
+<text x="0.0" y="132.0" font-size="14" fill="#1f2328">фото, WebP</text>
+<text x="111.2" y="122.5" font-size="13" fill="#59636e">не слушает -quality: размер всегда один</text>
+<path d="M105.7 128.0h669.06a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-669.06z" fill="#0969da"/>
+<text x="786.2" y="141.0" font-size="14" fill="#1f2328" font-weight="600">51 КБ</text>
+<text x="0.0" y="186.0" font-size="14" fill="#1f2328">фото, AVIF</text>
+<path d="M105.7 164.0h557.28a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-557.28z" fill="#8c959f"/>
+<text x="674.5" y="177.0" font-size="14" fill="#1f2328">45 КБ</text>
+<path d="M105.7 182.0h669.06a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-669.06z" fill="#0969da"/>
+<text x="786.2" y="195.0" font-size="14" fill="#1f2328" font-weight="600">54 КБ</text>
+<text x="0.0" y="240.0" font-size="14" fill="#1f2328">видео, H.264</text>
+<path d="M105.7 218.0h669.06a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-669.06z" fill="#8c959f"/>
+<text x="786.2" y="231.0" font-size="14" fill="#1f2328">8,3 МБ</text>
+<path d="M105.7 236.0h669.05a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-669.05z" fill="#0969da"/>
+<text x="786.2" y="249.0" font-size="14" fill="#1f2328" font-weight="600">8,3 МБ</text>
+<text x="0.0" y="294.0" font-size="14" fill="#1f2328">видео, AV1</text>
+<path d="M105.7 272.0h569.32a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-569.32z" fill="#8c959f"/>
+<text x="686.5" y="285.0" font-size="14" fill="#1f2328">5,9 МБ</text>
+<path d="M105.7 290.0h669.06a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-669.06z" fill="#0969da"/>
+<text x="786.2" y="303.0" font-size="14" fill="#1f2328" font-weight="600">6,9 МБ</text>
+<text x="0.0" y="332.0" font-size="12" fill="#59636e">Фото — среднее 24 снимков набора Kodak, 768×512, при SSIMULACRA2 70. Видео — три ролика по 4 секунды 1080p вместе, при</text>
+<text x="0.0" y="350.0" font-size="12" fill="#59636e">VMAF 90. У каждой пары своя шкала; 22.12.2026.</text>
+</svg>

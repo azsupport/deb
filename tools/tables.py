@@ -36,38 +36,36 @@ def line(cells):
 
 
 def glibc(lang):
-    """What is open in glibc, a line per system: how many, how the distribution marks them, the old ones, those Debian 13 has
-    fixed already."""
+    """How each distribution marks what is open in its glibc. The count itself stands under the name of the system in the chart."""
     rows = facts.table("cve/glibc")
     if not rows:
         return None
     # the lists of the systems have the columns of the table of glibc under their names
-    out = [line([said(lang, "System", "Система"), said(lang, "Open", "Открыто"), said(lang, "The marks of the distribution", "Пометки дистрибутива"),
-                 said(lang, "Of 2019 and older", "2019 года и старше"), said(lang, "Fixed in Debian 13 already", "Уже исправлены в Debian 13")]),
-           "|---|---|---|---|---|"]
+    out = [line([said(lang, "System", "Система"), said(lang, "How the distribution marks the open CVEs of its glibc", "Как дистрибутив помечает открытые CVE своей glibc")]), "|---|---|"]
     for s in facts.SYSTEMS.values():
         here = [r for r in rows if r[s] and "not evaluated" not in r[s]]
         later = [r for r in rows if "not evaluated" in r[s]]
         n = collections.Counter("" if r[s] == "no mark" else r[s] for r in here)
         # a no-break space: a number stays with its mark
-        marks = ["%s\u00a0%d" % ("`%s`" % m if m else said(lang, "no mark yet", "без пометки"), n[m]) for m in sorted(n, key=lambda m: (-n[m], MARKS.index(m)))]
-        marks = ", ".join(marks) + (said(lang, "; %d more not evaluated yet", "; ещё не оценено %d") % len(later) if later else "")
-        old = [r for r in here if int(r["cve"].split("-")[1]) <= 2019]
-        fixed = [r for r in here if r["fixed_13"] and r["fixed_13"] != "not listed"]
-        out.append(line([LABEL[s], len(here), marks, len(old), "" if s == "debian-13" else len(fixed)]))
+        marks = ", ".join("%s\u00a0%d" % ("`%s`" % m if m else said(lang, "no mark yet", "без пометки"), n[m]) for m in sorted(n, key=lambda m: (-n[m], MARKS.index(m))))
+        if later:
+            marks += said(lang, "; %d more, not evaluated yet, not in the count", "; ещё %d не оценена, в счёт не входит" if len(later) == 1 else "; ещё %d не оценены, в счёт не входят") % len(later)
+        out.append(line([LABEL[s], marks]))
     return "\n".join(out)
 
 
 def left(lang):
-    """What is open in our packages, a line per library, and whether it could be built in."""
-    rows = facts.table("cve/left")
+    """What is open in our packages besides glibc, a line per library, and whether it could be built in."""
+    rows = [r for r in facts.table("cve/left") if r["library"] != "glibc"]
     if not rows:
         return None
     can = {"no": said(lang, "no: ", "нет: "), "yes": said(lang, "yes: ", "да: "), "inside": ""}
-    out = [line([said(lang, "Library", "Библиотека")] + [LABEL[s] for s in facts.SYSTEMS.values()] + [said(lang, "Could it be built in?", "Можно ли вшить?")]),
-           "|---|---|---|---|---|---|"]
+    out = [line([said(lang, "Library", "Библиотека"), said(lang, "Open", "Открыто"), said(lang, "Could it be built in?", "Можно ли вшить?")]), "|---|---|---|"]
     for r in rows:
-        out.append(line([LIBRARY[lang].get(r["library"], r["library"])] + [r[s] if r[s] != "0" else "" for s in facts.SYSTEMS.values()] + [can[r["built_in"]] + r["why_" + lang]]))
+        n = [r[s] for s in facts.SYSTEMS.values()]
+        # one number where it is the same on the four systems
+        text = n[0] if len(set(n)) == 1 else ", ".join("%s\u00a0—\u00a0%s" % (LABEL[s], x) for s, x in zip(facts.SYSTEMS.values(), n) if x != "0")
+        out.append(line([LIBRARY[lang].get(r["library"], r["library"]), text, can[r["built_in"]] + r["why_" + lang]]))
     return "\n".join(out)
 
 

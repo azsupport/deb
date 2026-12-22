@@ -9,45 +9,45 @@
 <text x="18.0" y="82.0" font-size="13" fill="#9198a1">azsupport-ffmpeg azsupport-imagemagick7</text>
 <text x="0.0" y="107.0" font-size="13" fill="#f0f6fc" font-weight="600">пакетов</text>
 <text x="0.0" y="130.0" font-size="14" fill="#f0f6fc">Ubuntu 22.04</text>
-<path d="M0.0 137.0h216.57a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-216.57z" fill="#6e7681"/>
-<text x="228.6" y="150.0" font-size="14" fill="#f0f6fc">243</text>
-<path d="M0.0 155.0h2.27a2.27 2.27 0 0 1 2.27 2.27v11.46a2.27 2.27 0 0 1 -2.27 2.27h-2.27z" fill="#4493f8"/>
+<path d="M0.0 137.0h214.11a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-214.11z" fill="#6e7681"/>
+<text x="226.1" y="150.0" font-size="14" fill="#f0f6fc">243</text>
+<path d="M0.0 155.0h2.24a2.24 2.24 0 0 1 2.24 2.24v11.51a2.24 2.24 0 0 1 -2.24 2.24h-2.24z" fill="#4493f8"/>
 <text x="12.5" y="168.0" font-size="14" fill="#f0f6fc" font-weight="600">5</text>
 <text x="0.0" y="198.0" font-size="14" fill="#f0f6fc">Ubuntu 24.04</text>
-<path d="M0.0 205.0h287.37a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-287.37z" fill="#6e7681"/>
-<text x="299.4" y="218.0" font-size="14" fill="#f0f6fc">321</text>
-<path d="M0.0 223.0h2.27a2.27 2.27 0 0 1 2.27 2.27v11.46a2.27 2.27 0 0 1 -2.27 2.27h-2.27z" fill="#4493f8"/>
+<path d="M0.0 205.0h284.13a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-284.13z" fill="#6e7681"/>
+<text x="296.1" y="218.0" font-size="14" fill="#f0f6fc">321</text>
+<path d="M0.0 223.0h2.24a2.24 2.24 0 0 1 2.24 2.24v11.51a2.24 2.24 0 0 1 -2.24 2.24h-2.24z" fill="#4493f8"/>
 <text x="12.5" y="236.0" font-size="14" fill="#f0f6fc" font-weight="600">5</text>
 <text x="0.0" y="266.0" font-size="14" fill="#f0f6fc">Debian 12</text>
-<path d="M0.0 273.0h251.06a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-251.06z" fill="#6e7681"/>
-<text x="263.1" y="286.0" font-size="14" fill="#f0f6fc">281</text>
-<path d="M0.0 291.0h1.82a1.82 1.82 0 0 1 1.82 1.82v12.37a1.82 1.82 0 0 1 -1.82 1.82h-1.82z" fill="#4493f8"/>
+<path d="M0.0 273.0h248.22a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-248.22z" fill="#6e7681"/>
+<text x="260.2" y="286.0" font-size="14" fill="#f0f6fc">281</text>
+<path d="M0.0 291.0h1.80a1.80 1.80 0 0 1 1.80 1.80v12.41a1.80 1.80 0 0 1 -1.80 1.80h-1.80z" fill="#4493f8"/>
 <text x="11.6" y="304.0" font-size="14" fill="#f0f6fc" font-weight="600">4</text>
 <text x="0.0" y="334.0" font-size="14" fill="#f0f6fc">Debian 13</text>
-<path d="M0.0 341.0h279.20a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-279.20z" fill="#6e7681"/>
-<text x="291.2" y="354.0" font-size="14" fill="#f0f6fc">312</text>
-<path d="M0.0 359.0h2.27a2.27 2.27 0 0 1 2.27 2.27v11.46a2.27 2.27 0 0 1 -2.27 2.27h-2.27z" fill="#4493f8"/>
+<path d="M0.0 341.0h276.05a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-276.05z" fill="#6e7681"/>
+<text x="288.0" y="354.0" font-size="14" fill="#f0f6fc">312</text>
+<path d="M0.0 359.0h2.24a2.24 2.24 0 0 1 2.24 2.24v11.51a2.24 2.24 0 0 1 -2.24 2.24h-2.24z" fill="#4493f8"/>
 <text x="12.5" y="372.0" font-size="14" fill="#f0f6fc" font-weight="600">5</text>
 <text x="0.0" y="407.0" font-size="13" fill="#f0f6fc" font-weight="600">МБ на диске</text>
 <text x="0.0" y="430.0" font-size="14" fill="#f0f6fc">Ubuntu 22.04</text>
-<path d="M0.0 437.0h210.43a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-210.43z" fill="#6e7681"/>
-<text x="222.4" y="450.0" font-size="14" fill="#f0f6fc">591</text>
-<path d="M0.0 455.0h25.04a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-25.04z" fill="#4493f8"/>
-<text x="37.0" y="468.0" font-size="14" fill="#f0f6fc" font-weight="600">80</text>
+<path d="M0.0 437.0h208.04a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-208.04z" fill="#6e7681"/>
+<text x="220.0" y="450.0" font-size="14" fill="#f0f6fc">591</text>
+<path d="M0.0 455.0h24.72a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-24.72z" fill="#4493f8"/>
+<text x="36.7" y="468.0" font-size="14" fill="#f0f6fc" font-weight="600">80</text>
 <text x="0.0" y="498.0" font-size="14" fill="#f0f6fc">Ubuntu 24.04</text>
-<path d="M0.0 505.0h294.32a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-294.32z" fill="#6e7681"/>
-<text x="306.3" y="518.0" font-size="14" fill="#f0f6fc">822</text>
-<path d="M0.0 523.0h28.88a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-28.88z" fill="#4493f8"/>
-<text x="40.9" y="536.0" font-size="14" fill="#f0f6fc" font-weight="600">91</text>
+<path d="M0.0 505.0h291.00a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-291.00z" fill="#6e7681"/>
+<text x="303.0" y="518.0" font-size="14" fill="#f0f6fc">822</text>
+<path d="M0.0 523.0h28.51a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-28.51z" fill="#4493f8"/>
+<text x="40.5" y="536.0" font-size="14" fill="#f0f6fc" font-weight="600">91</text>
 <text x="0.0" y="566.0" font-size="14" fill="#f0f6fc">Debian 12</text>
-<path d="M0.0 573.0h259.58a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-259.58z" fill="#6e7681"/>
-<text x="271.6" y="586.0" font-size="14" fill="#f0f6fc">726</text>
-<path d="M0.0 591.0h25.27a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-25.27z" fill="#4493f8"/>
-<text x="37.3" y="604.0" font-size="14" fill="#f0f6fc" font-weight="600">81</text>
+<path d="M0.0 573.0h256.65a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-256.65z" fill="#6e7681"/>
+<text x="268.6" y="586.0" font-size="14" fill="#f0f6fc">726</text>
+<path d="M0.0 591.0h24.94a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-24.94z" fill="#4493f8"/>
+<text x="36.9" y="604.0" font-size="14" fill="#f0f6fc" font-weight="600">81</text>
 <text x="0.0" y="634.0" font-size="14" fill="#f0f6fc">Debian 13</text>
-<path d="M0.0 641.0h291.08a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-291.08z" fill="#6e7681"/>
-<text x="303.1" y="654.0" font-size="14" fill="#f0f6fc">813</text>
-<path d="M0.0 659.0h29.45a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-29.45z" fill="#4493f8"/>
-<text x="41.4" y="672.0" font-size="14" fill="#f0f6fc" font-weight="600">92</text>
+<path d="M0.0 641.0h287.80a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-287.80z" fill="#6e7681"/>
+<text x="299.8" y="654.0" font-size="14" fill="#f0f6fc">813</text>
+<path d="M0.0 659.0h29.07a4.00 4.00 0 0 1 4.00 4.00v8.00a4.00 4.00 0 0 1 -4.00 4.00h-29.07z" fill="#4493f8"/>
+<text x="41.1" y="672.0" font-size="14" fill="#f0f6fc" font-weight="600">92</text>
 <text x="0.0" y="703.0" font-size="12" fill="#9198a1">Так, как apt ставит по умолчанию, 22.12.2026.</text>
 </svg>

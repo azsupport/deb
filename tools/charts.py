@@ -9,8 +9,9 @@ to <!--/chart-->: the pictures with a text of their numbers for who does not see
   python3 -I tools/charts.py --palette azsupport --out <directory> [--name <chart>]
                                              the same charts in the colours of azsupport.com, for the page of it
 
-Bars begin at zero. The packages of the distribution are gray, ours in one colour, the same in every chart; what both load
-alike (glibc) has a third colour, and stands first in both bars. Python alone.
+Bars begin at zero. The packages of the distribution are gray, ours in one colour, the same in every chart. A number stands
+once: what is the same on both sides (the CVE of glibc) is no part of the bars, it stands under the name of the system. Python
+alone.
 """
 import argparse
 import html
@@ -24,14 +25,13 @@ import facts  # noqa: E402
 
 ROOT = facts.ROOT
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-# text: the ink of names and values; soft: of the rest; grid, base: the lines; his: the distribution; ours; both: what is the
-# same on both sides. The pages are white and #0d1117 (GitHub and deb.azsupport.dev), the three colours stand 3:1 against them
-# and apart for the colour-blind
+# text: the ink of names and values; soft: of the rest; grid, base: the lines; his: the distribution; ours. The pages are
+# white and #0d1117 (GitHub and deb.azsupport.dev), both colours stand 3:1 against them and apart for the colour-blind
 PALETTES = {
-    "github": {"light": {"text": "#1f2328", "soft": "#59636e", "grid": "#e4e8ec", "base": "#afb8c1", "his": "#8c959f", "ours": "#0969da", "both": "#bf8700"},
-               "dark": {"text": "#f0f6fc", "soft": "#9198a1", "grid": "#262c36", "base": "#4a525c", "his": "#6e7681", "ours": "#4493f8", "both": "#c69026"}},
-    "azsupport": {"light": {"text": "#1a1a1a", "soft": "#595959", "grid": "#e2e2e2", "base": "#aaaaaa", "his": "#8f8f8f", "ours": "#b5010f", "both": "#0a6fc2"},
-                  "dark": {"text": "#f2f2f2", "soft": "#a6a6a6", "grid": "#2e2e2e", "base": "#555555", "his": "#9c9c9c", "ours": "#f0525a", "both": "#3b82f6"}},
+    "github": {"light": {"text": "#1f2328", "soft": "#59636e", "grid": "#e4e8ec", "base": "#afb8c1", "his": "#8c959f", "ours": "#0969da"},
+               "dark": {"text": "#f0f6fc", "soft": "#9198a1", "grid": "#262c36", "base": "#4a525c", "his": "#6e7681", "ours": "#4493f8"}},
+    "azsupport": {"light": {"text": "#1a1a1a", "soft": "#595959", "grid": "#e2e2e2", "base": "#aaaaaa", "his": "#8f8f8f", "ours": "#b5010f"},
+                  "dark": {"text": "#f2f2f2", "soft": "#a6a6a6", "grid": "#2e2e2e", "base": "#555555", "his": "#9c9c9c", "ours": "#f0525a"}},
 }
 # the width of a letter in parts of the size (Arial; the letters not here: 0.56), and a reserve for wider fonts
 NARROW = {**dict.fromkeys("ijl.,:;|!'", .26), **dict.fromkeys(" frtI()-/", .33), **dict.fromkeys("mwMWшщжюфмыЖШЩЮФМЫ—", .82),
@@ -87,10 +87,6 @@ class Svg:
         self.out.append('<path d="M%.1f %.1fh%.2fa%.2f %.2f 0 0 1 %.2f %.2fv%.2fa%.2f %.2f 0 0 1 -%.2f %.2fh-%.2fz" fill="%s"/>' % (
             x, y, max(w - r, 0), r, r, r, r, h - 2 * r, r, r, r, r, max(w - r, 0), self.pal[fill]))
 
-    def block(self, x, y, w, h, fill):
-        """The first part of a bar of two: square on both sides."""
-        self.out.append('<path d="M%.1f %.1fh%.2fv%.2fh-%.2fz" fill="%s"/>' % (x, y, w, h, w, self.pal[fill]))
-
     def swatch(self, x, y, fill):
         self.out.append('<rect x="%.1f" y="%.1f" width="12" height="12" rx="3" fill="%s"/>' % (x, y, self.pal[fill]))
 
@@ -101,17 +97,23 @@ class Svg:
 
 def bars(c, lang, pal, narrow):
     """A chart of pairs of bars: c = {title, legend: (his, ours), note, panels: [{title, unit, digits, rows: [(name, his,
-    ours)]}]}, one or two panels on one line of names; on a phone one under the other, the names over their bars. With
-    part = "of them %s in ...": his and ours are (all, the part both have alike), and the legend has a third name."""
+    ours)]}]}, one or two panels on one line of names; on a phone one under the other, the names over their bars.
+    sub = a line under the title; a name (name, small) has a small line under it. A panel with
+    each = True has a scale for each pair, its longer bar as wide as the panel, and no axis; label = the text of a value. narrow =
+    the panels of a phone, when not all of them. A side with nothing to show is a text in the place of its bar."""
+    panels = [c["panels"][i] for i in c["narrow"]] if narrow and "narrow" in c else c["panels"]
     w = 400 if narrow else 840
     s = Svg(w, pal, c["title"], describe(c, lang))
     y = 0
     for x in wrap(c["title"], 16, w, True):
         y += 21
         s.text(0, y - 4, x, 16, bold=True)
+    for x in wrap(c["sub"], 13, w) if c.get("sub") else []:
+        y += 18
+        s.text(0, y - 2, x, 13, "soft")
     # the legend: on one line where it fits
     x, y = 0, y + 9
-    for fill, name in zip(("his", "ours", "both"), c["legend"]):
+    for fill, name in zip(("his", "ours"), c["legend"]):
         need = 18 + width(name, 13)
         if x and x + need > w:
             x, y = 0, y + 20
@@ -120,16 +122,17 @@ def bars(c, lang, pal, narrow):
         x += need + 22
     y += 12
     th, pair, gap = 16, 2, 20
-    names = max(width(r[0], 14) for p in c["panels"] for r in p["rows"]) + 14
-    n = len(c["panels"])
-    whole = lambda v: v[0] if isinstance(v, tuple) else v
-    said_ = lambda v, p: number(whole(v), lang, p.get("digits", 0)) + (p.get("suffix") or "")
-    part = lambda v: c["part"] % number(v[1], lang) if isinstance(v, tuple) and v[1] else ""
-    long = lambda v, p: width(said_(v, p), 14, True) + width(part(v), 13)
-    room = lambda p: max(long(v, p) for r in p["rows"] for v in r[1:] if v is not None) + 10
+    name_of = lambda r: r[0] if isinstance(r[0], tuple) else (r[0], "")
+    small = any(name_of(r)[1] for p in panels for r in p["rows"])
+    names = max(max(width(name_of(r)[0], 14), width(name_of(r)[1], 12)) for p in panels for r in p["rows"]) + 14
+    n = len(panels)
+    there = lambda v: v is not None and not isinstance(v, str)
+    long = lambda v, p: width(value(v, p, lang), 14, True)
+    # on a phone the letters may be wider than here: more room at the right edge
+    room = lambda p: max(long(v, p) for r in p["rows"] for v in r[1:] if there(v)) * (1.15 if narrow else 1) + 10
     cols = [(names, w - names)] if n == 1 else [(names + i * ((w - names + 28) / n), (w - names + 28) / n - 28) for i in range(n)]
     top = y
-    for i, p in enumerate(c["panels"]):
+    for i, p in enumerate(panels):
         x0, pw = (0, w) if narrow else cols[i]
         y = y if narrow else top
         if p.get("title"):
@@ -138,44 +141,43 @@ def bars(c, lang, pal, narrow):
             y += 10
         else:
             y += 14
-        scale = ticks(max(whole(v) for r in p["rows"] for v in r[1:] if v is not None))
+        scale = ticks(max(v for r in p["rows"] for v in r[1:] if there(v)))
         bw = pw - room(p)
         k = bw / scale[-1]
-        g = 20 if narrow else 0
+        g = (34 if small else 20) if narrow else 0
         plot = len(p["rows"]) * (g + 2 * th + pair) + (len(p["rows"]) - 1) * (gap - (6 if narrow else 0))
         behind, y0, labels = len(s.out), y - 4, []
         for name, his, ours in p["rows"]:
+            if p.get("each"):
+                k = bw / max(v for v in (his, ours) if there(v))
+            name, under = name_of((name,))
             if narrow:
                 s.text(0, y + 13, name, 14)
+                if under:
+                    s.text(0, y + 28, under, 12, "soft")
                 y += g
             elif i == 0:
-                s.text(0, y + th + 6, name, 14)
+                s.text(0, y + th + (6 if not under else -2), name, 14)
+                if under:
+                    s.text(0, y + 2 * th - 2, under, 12, "soft")
             for v, fill in ((his, "his"), (ours, "ours")):
-                if v is None:
-                    s.text(x0 + 6, y + th - 3.5, c["none"], 13, "soft")
+                if not there(v):
+                    s.text(x0 + 6, y + th - 3.5, v or c["none"], 13, "soft")
                 else:
-                    at, w1 = x0 + (0 if narrow else .5), max(whole(v) * k, 1.5)
-                    if isinstance(v, tuple) and v[1]:
-                        # the part both have alike first, a gap of 2, the rest; nothing under 2 wide, or it is not seen
-                        w2 = max(v[1] * k, 2)
-                        rest = 0 if v[0] == v[1] else max(w1 - w2 - 2, 2)
-                        w1 = w2 + 2 + rest if rest else w2
-                        if rest:
-                            s.block(at, y, w2, th, "both")
-                            s.bar(at + w2 + 2, y, rest, th, fill)
-                        else:
-                            s.bar(at, y, w2, th, "both")
-                    else:
-                        s.bar(at, y, w1, th, fill)
-                    t = said_(v, p)
-                    s.text(x0 + w1 + 8, y + th - 3, t, 14, bold=fill == "ours")
-                    if part(v):
-                        s.text(x0 + w1 + 8 + width(t, 14, fill == "ours") / RESERVE, y + th - 3, part(v), 13, "soft")
+                    w1 = max(v * k, 1.5)
+                    s.bar(x0 + (0 if narrow else .5), y, w1, th, fill)
+                    s.text(x0 + w1 + 8, y + th - 3, value(v, p, lang), 14, bold=fill == "ours")
                     labels.append((x0 + w1 + 4, x0 + w1 + 12 + long(v, p), y - 1, y + th + 1))
                 y += th + (pair if fill == "his" else 0)
             y += gap - (6 if narrow else 0)
         y -= gap - (6 if narrow else 0)
-        if not narrow:
+        if p.get("each"):
+            if not narrow:
+                front, s.out = s.out[behind:], s.out[:behind]
+                s.line(x0 + .5, y0, x0 + .5, y0 + plot + 10, "base")
+                s.out += front
+            y += 6
+        elif not narrow:
             # the lines of the scale behind the bars, open where a number stands
             front, s.out = s.out[behind:], s.out[:behind]
             for t in scale:
@@ -197,14 +199,20 @@ def bars(c, lang, pal, narrow):
     return s.done()
 
 
+def value(v, p, lang):
+    """The text of a value of a panel."""
+    return p["label"](v, lang) if "label" in p else number(v, lang, p.get("digits", 0)) + (p.get("suffix") or "")
+
+
 def describe(c, lang):
     """The numbers of a chart in words."""
     out = []
     for p in c["panels"]:
         rows = []
         for name, his, ours in p["rows"]:
-            v = [c["none"] if x is None else number(x[0] if isinstance(x, tuple) else x, lang, p.get("digits", 0)) + (p.get("suffix") or "") +
-                 (c["part"] % number(x[1], lang) if isinstance(x, tuple) and x[1] else "") for x in (his, ours)]
+            v = [c["none"] if x is None else x if isinstance(x, str) else value(x, p, lang) for x in (his, ours)]
+            if isinstance(name, tuple):
+                name = "%s (%s)" % name
             rows.append("%s — %s, %s — %s" % (c["legend"][0], v[0], c["legend"][1], v[1]) if not rows and p is c["panels"][0] else "%s, %s" % (v[0], v[1]))
             rows[-1] = "%s: %s" % (name, rows[-1])
         out.append(((p["title"] + ": ") if p.get("title") else "") + "; ".join(rows))
@@ -226,15 +234,17 @@ def cve(lang):
     if not any(d[s]["distribution"]["open"] for s in d):
         return None
     when = day({r["what"]: r["value"] for r in facts.table("cve/points")}["counted"])
+    # glibc is one file for both sides: its CVE stand once, under the name of the system
+    glibc = {s: d[s]["distribution"]["glibc"] for s in d}
     return {
-        "title": said(lang, "Known vulnerabilities (CVE) still open in ffmpeg, ImageMagick and every library they load",
-                      "Известные уязвимости (CVE), ещё открытые в ffmpeg, ImageMagick и каждой библиотеке, которую они грузят"),
-        "legend": said(lang, ("the packages of Ubuntu and Debian", "the packages of this site", "glibc of the system, the same for both"),
-                       ("пакеты Ubuntu и Debian", "пакеты этого сайта", "glibc системы, одна и та же для обоих")),
-        "none": "", "part": said(lang, ", %s of them in glibc", ", из них %s в glibc"),
+        "title": said(lang, "Open vulnerabilities (CVE) in ffmpeg, ImageMagick and their libraries, without glibc of the system",
+                      "Открытые уязвимости (CVE) в ffmpeg, ImageMagick и их библиотеках, без glibc системы"),
+        "sub": said(lang, "glibc of the system is one for both; its CVE stand apart, under the name of the system.", "glibc системы одна для обоих, её CVE — отдельно, под названием системы."),
+        "legend": said(lang, ("the packages of Ubuntu and Debian", "the packages of this site"), ("пакеты Ubuntu и Debian", "пакеты этого сайта")),
+        "none": "",
         "note": said(lang, "Counted on %s by the data of Canonical and the security tracker of Debian; Ubuntu without a Pro subscription." % when,
                      "Подсчёт %s по данным Canonical и трекера безопасности Debian; Ubuntu — без подписки Pro." % when),
-        "panels": [{"rows": [(facts.LABEL[s],) + tuple((len(d[s][x]["open"]), len(d[s][x]["glibc"])) for x in ("distribution", "azsupport")) for s in d]}]}
+        "panels": [{"rows": [((facts.LABEL[s], "glibc: %d" % len(glibc[s])),) + tuple(len(d[s][x]["open"] - glibc[s]) for x in ("distribution", "azsupport")) for s in d]}]}
 
 
 def libraries(lang):
@@ -282,12 +292,73 @@ def manticore(lang):
         "panels": [{"title": said(lang, "to download, MB", "скачать, МБ"), "rows": row(0)}, {"title": said(lang, "on the disk, MB", "на диске, МБ"), "rows": row(1)}]}
 
 
+def ms(v, lang):
+    """A time: milliseconds, or seconds from one on."""
+    return number(v / 1000, lang, 1) + said(lang, " s", " с") if v >= 1000 else number(v, lang, 0 if v >= 10 else 1) + said(lang, " ms", " мс")
+
+
+def size_of(v, lang):
+    return number(v / 1e6, lang, 1) + said(lang, " MB", " МБ") if v >= 1e6 else number(v / 1e3, lang) + said(lang, " KB", " КБ")
+
+
+# the system of the charts of speed and size: the others are in facts/speed.md
+ONE = "ubuntu-24.04"
+TASKS = [("start-ffmpeg", "ffmpeg starts", "запуск ffmpeg"), ("av1-720p", "video to AV1, 720p", "видео в AV1, 720p"),
+         ("photo-avif-1280", "photo to AVIF", "фото в AVIF"), ("heic-jpeg-1280", "photo HEIC to JPEG", "фото HEIC в JPEG"),
+         ("frame-jpeg-640", "frame of a video to JPEG", "кадр видео в JPEG"), ("x264-720p", "video to H.264, 720p", "видео в H.264, 720p"),
+         ("photo-webp-1280", "photo to WebP", "фото в WebP"), ("photo-jpeg-1280", "photo to JPEG", "фото в JPEG"),
+         ("thumbs24", "24 thumbnails, JPEG", "24 превью, JPEG")]
+
+
+def speeds(lang):
+    d = facts.speed()[ONE]
+    if not d:
+        return None
+    cpu = {r["value"] for r in facts.table("systems") if r["system"] == ONE and r["part"] == "speed" and r["key"] == "processor"}
+
+    def rows(key):
+        out = []
+        for task, en, ru in TASKS:
+            v = [d[task][side].get(key) if key in d[task][side] else said(lang, "cannot read it", "не открывает") if task.startswith("heic") else
+                 said(lang, "has no encoder", "нет кодера") for side in ("distribution", "azsupport")]
+            out.append((said(lang, en, ru), v[0], v[1]))
+        return out
+
+    return {
+        "title": said(lang, "The same work on Ubuntu 24.04: how long it takes", "Та же работа на Ubuntu 24.04: сколько она занимает"),
+        "legend": said(lang, ("the packages of Ubuntu", "the packages of this site"), ("пакеты Ubuntu", "пакеты этого сайта")),
+        "none": "", "narrow": [0],
+        "note": said(lang, "Medians of 5 to 30 rounds in turn on one machine of GitHub (%s, 4 threads), %s; a scale of its own for each pair. The photo has 9.4 megapixels and "
+                     "becomes 1280 px wide; the video is 12 seconds of 1080p." % (", ".join(sorted(cpu)), measured("speed")),
+                     "Медианы 5–30 запусков по очереди на одной машине GitHub (%s, 4 потока), %s; у каждой пары своя шкала. Фото — 9,4 мегапикселя, на выходе 1280 px в ширину; "
+                     "видео — 12 секунд 1080p." % (", ".join(sorted(cpu)), measured("speed"))),
+        "panels": [{"title": said(lang, "time", "время"), "each": True, "label": ms, "rows": rows("wall")},
+                   {"title": said(lang, "time of the processor, all threads", "время процессора, все потоки"), "each": True, "label": ms, "rows": rows("cpu")}]}
+
+
+def sizes(lang):
+    q = facts.quality()[ONE]
+    if not q:
+        return None
+    one = said(lang, "ignores -quality: one size alone", "не слушает -quality: размер всегда один")
+    rows = [(said(lang, en, ru), q[k]["distribution"] or (one if k == "webp" else said(lang, "has no encoder", "нет кодера")), q[k]["azsupport"])
+            for k, en, ru in (("jpg", "photo, JPEG", "фото, JPEG"), ("webp", "photo, WebP", "фото, WebP"), ("avif", "photo, AVIF", "фото, AVIF"),
+                              ("h264", "video, H.264", "видео, H.264"), ("av1", "video, AV1", "видео, AV1")) if k in q]
+    return {
+        "title": said(lang, "The size of a file at the same quality, Ubuntu 24.04", "Размер файла при том же качестве, Ubuntu 24.04"),
+        "legend": said(lang, ("the packages of Ubuntu", "the packages of this site"), ("пакеты Ubuntu", "пакеты этого сайта")),
+        "none": "",
+        "note": said(lang, "A photo: the mean of the 24 of the Kodak suite, 768×512, at SSIMULACRA2 %d. A video: three clips of 4 seconds of 1080p together, at VMAF %d. A scale of its own for each pair; %s." % (facts.SSIM, facts.VMAF, measured("encode")),
+                     "Фото — среднее 24 снимков набора Kodak, 768×512, при SSIMULACRA2 %d. Видео — три ролика по 4 секунды 1080p вместе, при VMAF %d. У каждой пары своя шкала; %s." % (facts.SSIM, facts.VMAF, measured("encode"))),
+        "panels": [{"each": True, "label": size_of, "rows": rows}]}
+
+
 def measured(part):
     """The day of a part of the measurements (the last one of its systems)."""
     return day(max(r["value"] for r in facts.table("systems") if r["part"] == part and r["key"] == "measured"))
 
 
-CHARTS = [("cve", cve), ("libraries", libraries), ("install", installs), ("manticore", manticore)]
+CHARTS = [("cve", cve), ("libraries", libraries), ("speed", speeds), ("size", sizes), ("install", installs), ("manticore", manticore)]
 
 
 # --- the files and the pages ----------------------------------------------------------------------

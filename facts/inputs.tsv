@@ -1,0 +1,34 @@
+system	name	bytes	sha256	what
+inputs	kodak/01.png	736501	a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd	photo 1 of the Kodak suite
+inputs	kodak/02.png	617995	4f4b74a79237e311d72cad958237b5f7088d8bce1c82305ebefe1a70e3022dfd	photo 2 of the Kodak suite
+inputs	kodak/03.png	502888	e25ca1ff2f0c0cb5fdfd5f9b0a0bb21ac4c3de3c84a67f35b09a85d3306249db	photo 3 of the Kodak suite
+inputs	kodak/04.png	637432	e3b946107c5d3441c022f678d0c3caf1e224d81b1604ba840a4f88e562de61aa	photo 4 of the Kodak suite
+inputs	kodak/05.png	785610	10349e963c5c813d327852f82c1795fa4148d69fedffc4c589bee458e3ac3d53	photo 5 of the Kodak suite
+inputs	kodak/06.png	618959	363510303b715d4cbc384e1ce227e466b613a09e1b71ae985882bf8e7fbd9b18	photo 6 of the Kodak suite
+inputs	kodak/07.png	566322	b77d3f006f42414bb242222e0482e750c0fb9e5ee8d4bed2f6f11c5605fe54a4	photo 7 of the Kodak suite
+inputs	kodak/08.png	788470	ba23983c76b4832ee0e8af0592664756841a16779acd69f792e268fb6d13d6e7	photo 8 of the Kodak suite
+inputs	kodak/09.png	582899	6a4361c2fc194feb4edaa9f9a4a0620fb9943e460ac7fdf037fb0f6dd6607a7d	photo 9 of the Kodak suite
+inputs	kodak/10.png	593463	9dfb70f5867c29ff9ed6313683f19b3d867849e40fbc0c4c54a4a89df341cf23	photo 10 of the Kodak suite
+inputs	kodak/11.png	621023	7936814b58b5387fce2e4e2488b4ec830dadd95fa9520f358ddb30990b50f2b6	photo 11 of the Kodak suite
+inputs	kodak/12.png	531024	d78c37c2f04f23761ed2367dd77e2db584ddd4c3950833fecf89f199a8126980	photo 12 of the Kodak suite
+inputs	kodak/13.png	822712	bc34a3ce58dea09dce1704c997171602de90cb34d0c8503a988b77f473d39b08	photo 13 of the Kodak suite
+inputs	kodak/14.png	692201	55a94550ff18f3246c4074fd32b77b0c74447c26b6ad274d564d999c0450ba6e	photo 14 of the Kodak suite
+inputs	kodak/15.png	612582	7538cbb80cb9103606c48b806eae57d56c885c7f90b9b3be70a41160f9cbb683	photo 15 of the Kodak suite
+inputs	kodak/16.png	534247	a89c7268ccd4718ba424a99fc4643c572cf692ca6eae887185ceb4e9f11d2e54	photo 16 of the Kodak suite
+inputs	kodak/17.png	602078	37afcc89fbdcb76d9518e04b2fc011027e2f4cd14b3b2f83cefd721641a47c5b	photo 17 of the Kodak suite
+inputs	kodak/18.png	780947	1a9258c365988961d87a0598725b609139c303ad48a5aad6c503c3b1a87849aa	photo 18 of the Kodak suite
+inputs	kodak/19.png	671476	b7450b264b1b0a411390d8931b112c27905a992520fc90569dc4b920aa32bbdc	photo 19 of the Kodak suite
+inputs	kodak/20.png	492462	3b46c71e3b92a563820ba32936be8330c586c41f938efd94be938386aae4328a	photo 20 of the Kodak suite
+inputs	kodak/21.png	637051	ac958597c82073f6bb65129c68f72b651db5b9efd82e11547d07350214bc268b	photo 21 of the Kodak suite
+inputs	kodak/22.png	701970	1cee58eb1f2d9c7ebb254d208a03c783ce6cf2c4d8c2cf45e235dd23b4ce1b29	photo 22 of the Kodak suite
+inputs	kodak/23.png	557596	e3111a2fd4da24af15d6459ef9eacfe54106b38e27b4a21821b75c3f5d2d5baf	photo 23 of the Kodak suite
+inputs	kodak/24.png	706397	1071c68372cc5a01435c2c225a5cf7d4bb803846ec08bb6b3d6721b156d7cb96	photo 24 of the Kodak suite
+inputs	photo.jpg	3024426	803d4d50c10d8b37f8d2ae7b3bd49c4d35e7461bade4c25086a1c1aac3c056b7	the 24 photos as one JPEG, 4608x2048, quality 92, 4:2:0
+inputs	photo.heic	2365525	7afcb486ea5c1948fdc4a079ff0eb0bc8da7bd85fa31ec10df53b0f324742b27	the same picture as HEIC (x265, quality 60)
+inputs	pedestrian_area.y4m	311040636	d2b796a3dfcb43ecfa75fa51f06d1c51eb56e9d962f7356721d2d2ba54ab1c18	the first 100 frames of pedestrian_area_1080p25 of media.xiph.org
+inputs	tractor.y4m	311040636	2806d862f4dd48fc2f5c74848ff077ebe0489f19bcea738981cb2f6f018a6ece	the first 100 frames of tractor_1080p25 of media.xiph.org
+inputs	crowd_run.y4m	311040636	bc193766ebe5a7f55fdaf3b4467bc116d29de48aaabe005c3933379d46abe2a8	the first 100 frames of crowd_run_1080p50 of media.xiph.org
+inputs	pedestrian_area.mp4	102244930	791d6e45892cb38f2b6dbdd52962aec241944c141a205f6feb3c52c8fc74a542	pedestrian_area without loss (x264 -qp 0)
+inputs	tractor.mp4	124666931	1f899392ce3aaf883e36af3196a386b525c1f510e71ed018af87a3c4f2fcfae4	tractor without loss (x264 -qp 0)
+inputs	crowd_run.mp4	160187115	5ce2d58b681b6d8949ad8d18360fb9255b18a586a33b1455e676a6daf3fe56f3	crowd_run without loss (x264 -qp 0)
+inputs	upload.mp4	38398978	8321309ab42ca15cbd20e5baf43ad97866310db173ca3d40c93d2e17d002901a	the three clips, 1080p, 25 frames a second, x264 CRF 18

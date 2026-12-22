@@ -56,6 +56,7 @@ pre{background:var(--shade);padding:16px;overflow:auto;border-radius:6px;line-he
 table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow:auto;margin:0 0 16px}
 th,td{border:1px solid var(--line);padding:6px 13px}th{background:var(--shade);font-weight:600}tr:nth-child(2n){background:var(--shade)}
 picture{display:block;margin:0 0 16px}img{max-width:100%;height:auto}
+@media (max-width:640px){table{font-size:14px;line-height:1.4}th,td{padding:4px 7px}td code,th code{padding:.1em .25em}}
 footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:90%}
 </style>
 </head><body>
