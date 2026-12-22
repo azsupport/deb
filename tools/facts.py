@@ -400,10 +400,10 @@ def numbers():
     s, q = speed()["ubuntu-24.04"], quality()["ubuntu-24.04"]
     if s:
         for side, x in (("his", "distribution"), ("ours", "azsupport")):
-            put("photo_cpu_" + side, s["photo-jpeg-1280"][x]["cpu"])
             put("photo_rss_" + side, s["photo-avif-1280"][x]["rss"])
             put("x264_rss_" + side, s["x264-720p"][x]["rss"])
         put("x264_time", s["x264-720p"]["azsupport"]["wall"] / 1000, 1)
+        put("photo_cpu_less", "%.0f%%" % (100 * (1 - s["photo-jpeg-1280"]["azsupport"]["cpu"] / s["photo-jpeg-1280"]["distribution"]["cpu"])))
     if q:
         put("jpeg_smaller", 100 * (1 - q["jpg"]["all"]))
         put("avif_bigger", 100 * (q["avif"]["all"] - 1))
@@ -435,13 +435,18 @@ def claims():
     if e:
         ours = [r for r in e if r["side"] == "azsupport" and r["kind"] == "program"]
         say(ours and all(r["bind_now"] == "yes" and r["ssp"] == "yes" and r["type"] == "DYN" and int(r["fortify"] or 0) for r in ours), "each of our programs is a PIE with full RELRO, the stack protector and _FORTIFY_SOURCE")
+        say(not any(r["package"].startswith("azsupport") for r in e if r["side"] == "azsupport" and r["kind"] != "program"), "our programs load the libraries of the system alone")
     if u:
         say(not any(r["side"] == "azsupport" and r["result"] == "done" for r in u), "our programs refuse every disguised file")
     x = speed()["ubuntu-24.04"].get("x264-720p", {})
     if x:
         say(abs(x["azsupport"]["wall"] / x["distribution"]["wall"] - 1) < .05, "H.264 takes the same time on both sides")
-        t = speed()["ubuntu-24.04"]["thumbs24"]
-        say(t["distribution"]["wall"] < t["azsupport"]["wall"], "Ubuntu is faster with the 24 thumbnails")
+        w = {k: {i: v["azsupport"][i] / v["distribution"][i] for i in ("wall", "cpu", "rss") if v["distribution"].get(i)} for k, v in speed()["ubuntu-24.04"].items() if "none" not in v["distribution"]}
+        say(w["thumbs24"]["wall"] > 1 and w["thumbs24"]["cpu"] > .95, "24 thumbnails: Ubuntu is faster, and ours take no less of the processor")
+        say(w["photo-jpeg-1280"]["wall"] > 1 and w["photo-jpeg-1280"]["cpu"] < 1, "a large photo to JPEG: a longer wait with ours, less work for the processor")
+        say(w["photo-webp-1280"]["wall"] > 1, "WebP takes longer with ours")
+        say(w["photo-avif-1280"]["wall"] < 1 and w["av1-720p"]["wall"] < 1, "AVIF and AV1 are faster with ours")
+        say(w["photo-avif-1280"]["rss"] > 1 and w["x264-720p"]["rss"] < 1, "our ImageMagick needs more memory, our ffmpeg less")
     q = quality()["ubuntu-24.04"]
     if q:
         say(q["jpg"]["all"] < 1 and q["avif"]["all"] > 1 and q["av1"]["all"] > 1, "our JPEG is smaller at the same quality, our AVIF and AV1 bigger")

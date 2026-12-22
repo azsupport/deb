@@ -52,11 +52,11 @@ def form(n, lang, en, ru):
 
 def ms(v, lang):
     """A time: milliseconds, or seconds from one on."""
-    return number(v / 1000, lang, 1) + said(lang, " s", " с") if v >= 1000 else number(v, lang, 0 if v >= 10 else 1) + said(lang, " ms", " мс")
+    return number(v / 1000, lang, 1) + said(lang, "\u00a0s", "\u00a0с") if v >= 1000 else number(v, lang, 0 if v >= 10 else 1) + said(lang, "\u00a0ms", "\u00a0мс")
 
 
 def size_of(v, lang):
-    return number(v / 1e6, lang, 1) + said(lang, " MB", " МБ") if v >= 1e6 else number(v / 1e3, lang) + said(lang, " KB", " КБ")
+    return number(v / 1e6, lang, 1) + said(lang, "\u00a0MB", "\u00a0МБ") if v >= 1e6 else number(v / 1e3, lang) + said(lang, "\u00a0KB", "\u00a0КБ")
 
 
 # --- what each picture compares -------------------------------------------------------------------

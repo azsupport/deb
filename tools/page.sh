@@ -31,12 +31,14 @@ fi
 # the links of the README: the other language, the charts of the site, the files of this repository on GitHub; the anchors
 # of the headings without the prefix GitHub gives them in its pages, on the heading itself: the API
 # puts the id on an empty <a class="anchor"> after it, which only the CSS of GitHub shows, and a
-# link of the contents to an element not drawn goes nowhere (04.12.2026, on an iPhone)
+# link of the contents to an element not drawn goes nowhere (04.12.2026, on an iPhone); a paragraph that is a link alone
+# (how it was counted) is a small one
 sed -E -e 's#<div class="markdown-heading"><(h[1-6])([^>]*)>(.*)</\1><a id="(user-content-)?([^"]*)" class="anchor"[^>]*>(<span[^>]*></span>)?</a>#<div class="markdown-heading"><\1 id="\5"\2>\3</\1>#' \
     -e 's#href="README\.ru\.md"#href="/ru/"#g' -e 's#href="README\.md"#href="/"#g' \
     -e 's#(src|srcset|href)="charts/#\1="/charts/#g' \
     -e 's#href="([^"\#/:][^":]*)"#href="https://github.com/azsupport/deb/blob/main/\1"#g' \
-    -e 's#(id|name)="user-content-#\1="#g' "$w/body.html" > "$w/body2.html" || exit 1
+    -e 's#(id|name)="user-content-#\1="#g' \
+    -e 's#^<p( dir="auto")?>(<a [^>]*>[^<]*</a></p>)$#<p class="how">\2#' "$w/body.html" > "$w/body2.html" || exit 1
 n="$(grep -c 'class="anchor"' "$w/body2.html")"
 [ "$n" = 0 ] || echo "::warning title=apt::$md: $n headings keep their id on <a class=\"anchor\"> (a new form of the markdown API?): the links of the contents go there"
 {
@@ -46,18 +48,34 @@ n="$(grep -c 'class="anchor"' "$w/body2.html")"
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <style>
-:root{--ink:#1f2328;--soft:#59636e;--paper:#fff;--link:#0969da;--line:#d1d9e0;--shade:#f6f8fa;--code:#818b981f}
-@media (prefers-color-scheme:dark){:root{--ink:#f0f6fc;--soft:#9198a1;--paper:#0d1117;--link:#4493f8;--line:#3d444d;--shade:#151b23;--code:#656c7633}}
-body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);max-width:62rem;margin:2rem auto;padding:0 1rem;overflow-wrap:break-word}
-a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-h1,h2{border-bottom:1px solid var(--line);padding-bottom:.3em}h1,h2,h3{line-height:1.25;margin:1.5em 0 1em}
-code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.2em .4em;border-radius:6px}
-pre{background:var(--shade);padding:16px;overflow:auto;border-radius:6px;line-height:1.45}pre code{background:none;padding:0;font-size:85%}
-table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow:auto;margin:0 0 16px}
-th,td{border:1px solid var(--line);padding:6px 13px}th{background:var(--shade);font-weight:600}tr:nth-child(2n){background:var(--shade)}
-picture{display:block;margin:0 0 16px}img{max-width:100%;height:auto}
-@media (max-width:640px){table{font-size:14px;line-height:1.4}th,td{padding:4px 7px}td code,th code{padding:.1em .25em}}
-footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:90%}
+:root{--ink:#1a1d21;--soft:#69717c;--paper:#fff;--line:#e6e9ed;--shade:#f5f6f8;--good:#0f7a4a}
+@media (prefers-color-scheme:dark){:root{--ink:#eef2f7;--soft:#969fad;--paper:#0d1117;--line:#262c36;--shade:#161b22;--good:#62d397}}
+*{box-sizing:border-box}
+body{font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);max-width:48rem;margin:2.5rem auto;padding:0 1rem;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-weight:600;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:28px;margin:0 0 1rem}h2{font-size:24px;margin:3.5rem 0 .6rem}h3{font-size:17px;letter-spacing:-.005em;margin:2.2rem 0 .7rem}
+p,ul,pre,picture{margin:0 0 1rem}ul{padding-left:1.2rem}li{margin:.35rem 0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+strong{font-weight:600}
+code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--shade);padding:.2em .4em;border-radius:6px}
+pre{background:var(--shade);padding:16px;overflow:auto;border-radius:12px;line-height:1.5}pre code{background:none;padding:0;font-size:85%}
+picture{display:block}img{display:block;max-width:100%;height:auto}
+/* tables: hair lines alone, the figures of a column under each other */
+table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse;margin:0 0 1.2rem;font-size:15px;line-height:1.5}
+th,td{padding:10px 24px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}tbody tr:last-child td{border-bottom:0}
+th{font-size:13px;font-weight:400;color:var(--soft);vertical-align:bottom;padding-bottom:7px}
+[align=right]{text-align:right}td[align=right]{font-weight:500;font-variant-numeric:tabular-nums}td[align=right] strong{font-weight:500;color:var(--good)}[align=right] code{white-space:nowrap}
+/* under a question: the line above its picture, the table as wide as the picture, the line below; the two lines after the first */
+table:has(th[align=right]){display:table;width:100%}
+p:has(+picture),p:has(+p>picture),p:has(>picture)+p,picture+p,p:has(>picture)+table+p,picture+table+p,.markdown-heading+p:has(+.markdown-heading),
+p:has(>strong:only-child)+p,p:has(>strong:only-child)+p+p,p.how{color:var(--soft);font-size:14px}
+/* a table of four columns of text is wider than the page of text, in the middle; on a phone it is moved with a finger */
+table:has(tr>:nth-child(4)):not(:has([align=right])){--wide:min(62rem,100vw - 2rem);width:var(--wide);max-width:var(--wide);margin-left:calc((100% - var(--wide))/2)}
+table:has(tr>:nth-child(4)):not(:has([align=right])) td{min-width:9rem}
+@media (min-width:641px){[align=right]{white-space:nowrap}}
+@media (max-width:640px){body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}}
+footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:14px}
 </style>
 </head><body>
 EOF

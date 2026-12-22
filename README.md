@@ -9,44 +9,28 @@ Not affiliated with Canonical, the Debian Project, FFmpeg, ImageMagick or Mantic
 
 Every number below is counted by scripts from open tables: [the sources, the commands of the measurements and how to repeat it all](facts/README.md).
 
-## Contents
-
-- [How many holes in ffmpeg and ImageMagick](#how-many-holes-in-ffmpeg-and-imagemagick)
-- [How many library files come along](#how-many-library-files-come-along)
-- [How much space it takes](#how-much-space-it-takes)
-- [Who is faster with photos and videos](#who-is-faster-with-photos-and-videos)
-- [What if the picture is not a picture](#what-if-the-picture-is-not-a-picture)
-- [What is worse here](#what-is-worse-here)
-- [Ubuntu and Debian in detail](#ubuntu-and-debian-in-detail)
-- [What you get](#what-you-get)
-- [Manticore Search: why](#manticore-search-why)
-- [Manticore Search: what you get](#manticore-search-what-you-get)
-- [The packages](#the-packages)
-- [Install](#install)
-- [The key](#the-key)
-- [Layout](#layout)
-- [Credits and licenses](#credits-and-licenses)
+[Holes](#how-many-holes-in-ffmpeg-and-imagemagick) · [Libraries](#how-many-library-files-come-along) · [Space](#how-much-space-it-takes) ·
+[Speed](#who-is-faster-with-photos-and-videos) · [Files of strangers](#what-if-the-picture-is-not-a-picture) · [What is worse](#what-is-worse-here) ·
+[Ubuntu and Debian](#ubuntu-and-debian-in-detail) · [What is inside](#what-you-get) · [Manticore Search](#manticore-search-why) ·
+[Packages](#the-packages) · [Install](#install) · [The key](#the-key) · [Layout](#layout) · [Licenses](#credits-and-licenses)
 
 ## How many holes in ffmpeg and ImageMagick
 
-Together with the libraries they load. We count the known security holes (CVE) that nobody has closed yet.
-
-**Ubuntu 24.04**
+Known to everybody and not closed yet, the libraries of the programs included. Ubuntu 24.04
 
 <!--chart:holes-->
 <picture><source media="(max-width: 640px)" srcset="charts/holes-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 522 holes; from us — 53 holes." src="charts/holes-en.svg"></picture>
 <!--/chart-->
 
 <!--table:holes-->
-| Other systems | from the system | from us |
+|  | from the system | from us |
 |---|--:|--:|
 | Ubuntu 22.04 | 515 | **49** |
 | Debian 12 | 715 | **57** |
 | Debian 13 | 410 | **56** |
 <!--/table-->
 
-The holes of the system itself are not in this count: they are the same wherever you take the programs from. The ordinary update of the
-system closes them.
+The holes of the system itself are not counted: they are the same wherever the programs come from.
 
 [How it was counted](facts/README.md#the-cves)
 
@@ -77,8 +61,8 @@ team keeps it until 30.06.2028 ([the announcement of Debian](https://www.debian.
 
 ### What else is open with us
 
-The other libraries are inside the programs and are renewed with the package. By library, and whether it could be built in; one number is
-the same on each of the four systems:
+The other libraries are inside the programs and are renewed with the package. How much is open in each, and whether it could be built in;
+one number is the same on all four systems:
 
 <!--table:left-->
 | Library | Open | Could it be built in? |
@@ -93,90 +77,87 @@ the same on each of the four systems:
 
 ## How many library files come along
 
-A library is code of others that a program loads and hands every file to that is sent in. The more of them, the more places for the next
-hole.
-
-**Ubuntu 24.04**
+A library is other people's code, and every file sent in passes through it. Ubuntu 24.04
 
 <!--chart:libraries-->
 <picture><source media="(max-width: 640px)" srcset="charts/libraries-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 367 files; from us — 6 files." src="charts/libraries-en.svg"></picture>
 <!--/chart-->
 
 <!--table:libraries-->
-| Other systems | from the system | from us |
+|  | from the system | from us |
 |---|--:|--:|
 | Ubuntu 22.04 | 356 | **6** |
 | Debian 12 | 367 | **6** |
 | Debian 13 | 379 | **6** |
 <!--/table-->
 
-Our programs load the libraries of the system itself alone. The others are inside them ([which, and what versions](facts/inside.tsv)).
+Our programs load the libraries of the system itself alone, the others are inside them ([which, and what versions](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
 
 ## How much space it takes
 
-ffmpeg and ImageMagick with everything that apt installs along with them.
-
-**Ubuntu 24.04**
+ffmpeg and ImageMagick with everything apt installs along with them. Ubuntu 24.04
 
 <!--chart:space-->
 <picture><source media="(max-width: 640px)" srcset="charts/space-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 822 MB; from us — 91 MB." src="charts/space-en.svg"></picture>
 <!--/chart-->
 
 <!--table:space-->
-| Other systems | from the system | from us |
+|  | from the system | from us |
 |---|--:|--:|
-| Ubuntu 22.04 | 591 MB | **80 MB** |
-| Debian 12 | 726 MB | **81 MB** |
-| Debian 13 | 813 MB | **92 MB** |
+| Ubuntu 22.04 | 591 MB | **80 MB** |
+| Debian 12 | 726 MB | **81 MB** |
+| Debian 13 | 813 MB | **92 MB** |
 <!--/table-->
 
 [How it was counted](facts/README.md#the-measurements)
 
 ## Who is faster with photos and videos
 
-The same work on one machine with Ubuntu 24.04, in turn.
+The same work on one machine, in turn. Ubuntu 24.04
 
-**A video of 12 seconds to AV1, 720p**
+### Video: 12 seconds to AV1, 720p
 
 <!--chart:video-->
 <picture><source media="(max-width: 640px)" srcset="charts/video-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 12.3 seconds; from us — 5.1 seconds." src="charts/video-en.svg"></picture>
 <!--/chart-->
 
-A video to H.264 takes the same, <!--n:x264_time-->6.9<!--/n--> seconds: the encoder is the same.
+To H.264 it takes the same, <!--n:x264_time-->6.9<!--/n--> seconds: the encoder is the same.
 
-**24 photos to thumbnails, JPEG**
+### Photos: 24 thumbnails in JPEG
 
 <!--chart:photo-->
 <picture><source media="(max-width: 640px)" srcset="charts/photo-en-narrow.svg"><img alt="Ubuntu 24.04: from Ubuntu — 0.35 seconds; from us — 0.84 seconds." src="charts/photo-en.svg"></picture>
 <!--/chart-->
 
-Here Ubuntu is faster: our JPEG takes longer to compress, and the file comes out smaller.
+Here Ubuntu is faster: our JPEG takes longer to compress, and its file is smaller.
+
+### Other work, and the size of the files
 
 <!--table:speed-->
-| Other work | From Ubuntu | From us | Ours is |
-|---|---|---|---|
-| ffmpeg starts | 28 ms | 0.9 ms | **32 times faster** |
-| photo to AVIF | 419 ms | 261 ms | **38% faster** |
-| photo HEIC to JPEG | cannot read it | 673 ms | **possible** |
-| frame of a video to JPEG | 280 ms | 267 ms | the same |
-| photo to WebP | 240 ms | 299 ms | 24% longer |
-| photo to JPEG | 180 ms | 320 ms | 78% longer |
+|  | from Ubuntu | from us | ours is |
+|---|--:|--:|--:|
+| ffmpeg starts | 28 ms | 0.9 ms | **32 times faster** |
+| photo to AVIF | 419 ms | 261 ms | **38% faster** |
+| photo HEIC to JPEG | cannot read it | 673 ms | **possible** |
+| frame of a video to JPEG | 280 ms | 267 ms | the same |
+| photo to WebP | 240 ms | 299 ms | 24% longer |
+| photo to JPEG | 180 ms | 320 ms | 78% longer |
 <!--/table-->
 
 <!--table:size-->
-| A file of the same quality | From Ubuntu | From us | Ours is |
-|---|---|---|---|
-| photo, JPEG | 57 KB | 49 KB | **14% smaller** |
-| photo, WebP | one size alone, whatever `-quality` | 51 KB | **obeys `-quality`** |
-| photo, AVIF | 45 KB | 54 KB | 20% bigger |
-| video, H.264 | 8.3 MB | 8.3 MB | the same |
-| video, AV1 | 5.9 MB | 6.9 MB | 17% bigger |
+| a file of the same quality | from Ubuntu | from us | ours is |
+|---|--:|--:|--:|
+| photo, JPEG | 57 KB | 49 KB | **14% smaller** |
+| photo, WebP | one size at any `-quality` | 51 KB | **obeys `-quality`** |
+| photo, AVIF | 45 KB | 54 KB | 20% bigger |
+| video, H.264 | 8.3 MB | 8.3 MB | the same |
+| video, AV1 | 5.9 MB | 6.9 MB | 17% bigger |
 <!--/table-->
 
-Our ImageMagick works in one thread, so the wait is longer, but a large photo takes less of the processor: <!--n:photo_cpu_ours-->319<!--/n--> ms against <!--n:photo_cpu_his-->456<!--/n-->. AVIF and
-AV1 are encoded by SVT-AV1 with us: it is faster, but at the default settings it compresses less.
+Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->30%<!--/n--> less work for the processor. AVIF and AV1 are encoded
+by SVT-AV1 with us: it is faster, but at the default settings it compresses less.
 
 [How it was measured, the other systems, memory](facts/speed.md)
 
@@ -207,6 +188,7 @@ configured as they are, do not:
   no HLS, DASH and subtitles, no encoder of VP9, Opus and MP3, and HEVC is encoded by the graphics card alone. ImageMagick opens
   the <!--n:coders_ours-->32<!--/n--> formats a site needs against <!--n:coders_his-->247–271<!--/n-->: no SVG, PDF, TIFF and PSD ([the full lists](facts/formats.tsv)).
 - **JPEG and WebP take longer**, and thumbnails of small photos do not even take less of the processor: the price of mozjpeg and of one thread.
+- **AVIF and AV1 weigh more** at the same quality: the price of the speed of SVT-AV1.
 - **ImageMagick needs more memory**: <!--n:photo_rss_ours-->160<!--/n--> MB against <!--n:photo_rss_his-->109<!--/n--> for the same photo on Ubuntu 24.04. ffmpeg needs less: <!--n:x264_rss_ours-->304<!--/n--> against <!--n:x264_rss_his-->361<!--/n--> MB for a video of 720p.
 - **Programs alone, no libraries.** The PHP extension imagick, libvips and others need the libraries of the distribution, with all their
   vulnerabilities.
@@ -276,6 +258,8 @@ versions, or sources that disagree.
 Debian and Ubuntu ship no Manticore Search: only Sphinx 2.2.11 of 19.07.2016 (Debian main, Ubuntu universe), the
 search server that Manticore continued in 2017. Manticore Software gives Manticore in its own apt repository and as a
 Docker image; the Snap Store has neither.
+
+How much space the line 32 takes with its columnar libraries. Ubuntu 24.04
 
 <!--chart:manticore-->
 <picture><source media="(max-width: 640px)" srcset="charts/manticore-en-narrow.svg"><img alt="Ubuntu 24.04: from its authors — 607 MB; from us — 383 MB." src="charts/manticore-en.svg"></picture>
@@ -419,7 +403,7 @@ that ports has not published yet, and the site has not either, is left out with 
 - FFmpeg and ImageMagick: each under its own licence, in its package (`/usr/local/share/licenses/ffmpeg/`,
   `/usr/local/share/licenses/ImageMagick7/`); the libraries built into them (x264, dav1d, libheif...): each under its
   own, in `/usr/local/share/doc/<package>/licenses/<library>/` of every package that has the library inside; the
-  note on the licence of FFmpeg is in [What you get](#what-you-get).
+  note on the licence of FFmpeg is in [What is worse here](#what-is-worse-here).
 - Manticore Search (GPL-3.0-or-later) and Manticore Columnar (Apache-2.0): in their packages
   (`/usr/local/share/licenses/manticore<line>/`, `/usr/local/share/licenses/manticore<line>-columnar/`), with the
   libraries built into them (`/usr/local/share/doc/<package>/licenses/<library>/`) and the crates of the embeddings

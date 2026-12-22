@@ -61,7 +61,7 @@ def glibc(lang):
 def others(values, lang, text=str):
     """The systems that the picture above does not show: {system: (theirs, ours)}; the better side bold."""
     import charts
-    out = [line([said(lang, "Other systems", "Другие системы"), said(lang, "from the system", "из системы"), said(lang, "from us", "от нас")]), "|---|--:|--:|"]
+    out = [line(["", said(lang, "from the system", "из системы"), said(lang, "from us", "от нас")]), "|---|--:|--:|"]
     for s in facts.SYSTEMS.values():
         if s != charts.ONE and s in values:
             v = values[s]
@@ -80,7 +80,7 @@ def libraries(lang):
 
 def space(lang):
     d = facts.install()
-    return others({s: tuple(d[s][side]["both"][2] / 1e6 for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang, lambda v: said(lang, "%d MB", "%d МБ") % round(v))
+    return others({s: tuple(d[s][side]["both"][2] / 1e6 for side in ("distribution", "azsupport")) for s in d if d[s]["distribution"]}, lang, lambda v: said(lang, "%d\u00a0MB", "%d\u00a0МБ") % round(v))
 
 
 def left(lang):
@@ -215,7 +215,7 @@ def speed(lang):
     if not d:
         return None
     shown = {"av1-720p", "thumbs24", "x264-720p"}
-    out = [line([said(lang, "Other work", "Другая работа"), said(lang, "From Ubuntu", "Из Ubuntu"), said(lang, "From us", "От нас"), said(lang, "Ours is", "У нас")]), "|---|---|---|---|"]
+    out = [line(["", said(lang, "from Ubuntu", "из Ubuntu"), said(lang, "from us", "от нас"), said(lang, "ours is", "у нас")]), "|---|--:|--:|--:|"]
     for task, en, ru in charts.TASKS:
         if task in shown:
             continue
@@ -235,13 +235,13 @@ def size(lang):
     q = facts.quality()[charts.ONE]
     if not q:
         return None
-    out = [line([said(lang, "A file of the same quality", "Файл того же качества"), said(lang, "From Ubuntu", "Из Ubuntu"), said(lang, "From us", "От нас"), said(lang, "Ours is", "Наш")]), "|---|---|---|---|"]
+    out = [line([said(lang, "a file of the same quality", "файл того же качества"), said(lang, "from Ubuntu", "из Ubuntu"), said(lang, "from us", "от нас"), said(lang, "ours is", "наш")]), "|---|--:|--:|--:|"]
     for k, en, ru in (("jpg", "photo, JPEG", "фото, JPEG"), ("webp", "photo, WebP", "фото, WebP"), ("avif", "photo, AVIF", "фото, AVIF"), ("h264", "video, H.264", "видео, H.264"), ("av1", "video, AV1", "видео, AV1")):
         r = q.get(k)
         if not r:
             continue
         if r["distribution"] is None:
-            out.append(line([said(lang, en, ru), said(lang, "one size alone, whatever `-quality`", "один размер при любом `-quality`") if k == "webp" else said(lang, "no encoder", "нет кодера"),
+            out.append(line([said(lang, en, ru), said(lang, "one size at any `-quality`", "один при любом `-quality`") if k == "webp" else said(lang, "no encoder", "нет кодера"),
                              charts.size_of(r["azsupport"], lang), said(lang, "**obeys `-quality`**", "**слушает `-quality`**") if k == "webp" else said(lang, "**possible**", "**можно**")]))
             continue
         v = verdict(r["distribution"], r["azsupport"], lang, (said(lang, "%.0f%% bigger", "на %.0f%% больше"), said(lang, "%s times bigger", "в %s раза больше")),
@@ -299,7 +299,7 @@ def speed_page(lang):
           "the thumbnails are 24 photos of 768×512, a program for each, one after the other.",
           "От запуска программы до её конца, медиана запусков. Фото — 9,4 мегапикселя (4608×2048), на выходе 1280 px в ширину; видео — 12 секунд 1080p; превью — 24 снимка 768×512, на каждый — своя программа, одна за другой."))
     tasks(t("Time of the processor", "Время процессора"), "cpu", lambda v: charts.ms(v, lang), t("All threads together: what the work costs a server that has more to do. Our ImageMagick works in one thread.", "Все потоки вместе: во что работа обходится серверу, который занят и другим. Наш ImageMagick работает в один поток."))
-    tasks(t("Memory", "Память"), "rss", lambda v: charts.number(v, lang) + t(" MB", " МБ"), t("The most the program held at once.", "Сколько программа держала самое большее."))
+    tasks(t("Memory", "Память"), "rss", lambda v: charts.number(v, lang) + t("\u00a0MB", "\u00a0МБ"), t("The most the program held at once.", "Сколько программа держала самое большее."))
     o += ["", t("## The spread of the rounds", "## Разброс запусков"), "", t("The longest less the shortest, in % of the median; in brackets how many rounds.", "Самый долгий минус самый короткий, в % медианы; в скобках — сколько запусков."), "",
           line([t("Task", "Задача")] + [LABEL[s] for s in S]), "|---|---|---|---|---|"]
     for task in dict.fromkeys(k for s in S for k in sp[s]):
