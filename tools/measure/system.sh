@@ -147,6 +147,12 @@ facts)
     ;;
 speed)
     python3 "$here/speed.py" "$in" "$out/speed.tsv" || die speed.py
+    # ImageMagick of Ubuntu 24.04 opens no HEIC as apt installs it, and does with one more package: with it too
+    if awk -F '\t' '$1 == "heic-jpeg-1280" && $2 == "distribution" && $4 == "" { f = 1 } END { exit !f }' "$out/speed.tsv" &&
+            apt-get install -y -q --no-install-recommends libheif-plugin-libde265 > /tmp/quiet.log 2>&1; then
+        python3 "$here/speed.py" "$in" /tmp/heic.tsv heic-jpeg-1280 || die "speed.py, HEIC"
+        sed -n 's/^heic-jpeg-1280\t/heic-jpeg-1280-plugin\t/p' /tmp/heic.tsv >> "$out/speed.tsv"
+    fi
     ;;
 encode)
     python3 "$here/encode.py" "$in" "$out" || die encode.py

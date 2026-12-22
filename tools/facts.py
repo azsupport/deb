@@ -138,8 +138,8 @@ def take(d):
     if parts["inputs"]:
         write("inputs", ["system", "name", "bytes", "sha256", "what"], read("inputs", parts["inputs"]["inputs"], "inputs.tsv"))
     if parts["score"]:
-        for n, cols in (("images", ["system", "side", "photo", "format", "quality", "bytes", "ssimulacra2"]),
-                        ("videos", ["system", "side", "clip", "codec", "settings", "bytes", "wall_ms", "cpu_ms", "vmaf", "psnr_y"])):
+        for n, cols in (("images", ["system", "side", "photo", "format", "quality", "bytes", "wall_ms", "cpu_ms", "rounds", "ssimulacra2"]),
+                        ("videos", ["system", "side", "clip", "codec", "settings", "bytes", "wall_ms", "cpu_ms", "rounds", "vmaf", "psnr_y"])):
             new = rows(os.path.join(parts["score"]["score"], n + ".tsv"))
             for r in new:
                 r["system"] = SYSTEMS.get(r["system"], r["system"])

@@ -3,9 +3,9 @@
 """score.py <inputs> <directory of the encoded files of every system> <directory>: the quality of every file of encode.py
 against its original, on one machine, with one decoder for each format.
 
-  <directory>/images.tsv  system, side, photo, format, quality, bytes, ssimulacra2 (100: the same picture; about 90: no
-                          difference to see, 70: high, 50: medium quality)
-  <directory>/videos.tsv  system, side, clip, codec, settings, bytes, wall_ms, cpu_ms, vmaf (0 to 100), psnr_y
+  <directory>/images.tsv  system, side, photo, format, quality, bytes, wall_ms, cpu_ms, rounds, ssimulacra2 (100: the same
+                          picture; about 90: no difference to see, 70: high, 50: medium quality)
+  <directory>/videos.tsv  system, side, clip, codec, settings, bytes, wall_ms, cpu_ms, rounds, vmaf (0 to 100), psnr_y
 
 In a container of Debian 13 with libjxl-devtools (ssimulacra2), libjpeg-turbo-progs (djpeg), webp (dwebp), libavif-bin
 (avifdec), ffmpeg; vmaf - the program of github.com/Netflix/vmaf, release 3.0.0, its model vmaf_v0.6.1 (the path in VMAF).
@@ -73,18 +73,18 @@ def main():
     with concurrent.futures.ProcessPoolExecutor(os.cpu_count()) as ex:
         score = dict(zip(keys, (x[1] for x in ex.map(image, [jobs[k] for k in keys], chunksize=8))))
     with open(os.path.join(d, "images.tsv"), "w", encoding="utf-8") as f:
-        f.write("system\tside\tphoto\tformat\tquality\tbytes\tssimulacra2\n")
+        f.write("system\tside\tphoto\tformat\tquality\tbytes\twall_ms\tcpu_ms\trounds\tssimulacra2\n")
         for s in systems:
             for r in im[s]:
-                f.write("%s\t%s\t%s\t%s\t%s\t%s\t%.4f\n" % (s, r["side"], r["photo"], r["format"], r["quality"], r["bytes"], score[(r["sha256"], r["photo"])]))
+                f.write("%s\t%.4f\n" % ("\t".join((s,) + tuple(r[x] for x in ("side", "photo", "format", "quality", "bytes", "wall_ms", "cpu_ms", "rounds"))), score[(r["sha256"], r["photo"])]))
     seen = {}
     with open(os.path.join(d, "videos.tsv"), "w", encoding="utf-8") as f:
-        f.write("system\tside\tclip\tcodec\tsettings\tbytes\twall_ms\tcpu_ms\tvmaf\tpsnr_y\n")
+        f.write("system\tside\tclip\tcodec\tsettings\tbytes\twall_ms\tcpu_ms\trounds\tvmaf\tpsnr_y\n")
         for s in systems:
             for r in vi[s]:
                 if r["sha256"] not in seen:
                     seen[r["sha256"]] = video(os.path.join(enc, s, "files", r["sha256"][:32] + ".mp4"), os.path.join(inp, r["clip"] + ".mp4"))
-                f.write("%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%.4f\t%.4f\n" % ((s, r["side"], r["clip"], r["codec"], r["settings"], r["bytes"], r["wall_ms"], r["cpu_ms"]) + seen[r["sha256"]]))
+                f.write("%s\t%.4f\t%.4f\n" % (("\t".join((s,) + tuple(r[x] for x in ("side", "clip", "codec", "settings", "bytes", "wall_ms", "cpu_ms", "rounds"))),) + seen[r["sha256"]]))
             f.flush()
     print("videos: %d files, %d of them different" % (sum(len(x) for x in vi.values()), len(seen)))
     for x in refs.values():

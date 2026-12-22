@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
-"""speed.py <inputs> <speed.tsv>: the same work by the programs of the distribution and by ours, on one machine, one after
+"""speed.py <inputs> <speed.tsv> [task,...]: the same work by the programs of the distribution and by ours, on one machine, one after
 the other: the time, the processor time, the memory, the size of the result.
 
 Each task is one process as a site starts it (thumbs24: 24 of them), the two sides in turn, their order changed in every
 round; a first run of each is not counted (the files come from the disk then). wall_ms - from the start of the process to
 its end; cpu_ms - the processor time of all its threads; rss_kb - the most memory it held, from /usr/bin/time in rounds of
-their own; bytes - the file written.
+their own; bytes - the file written. The same command is not the same quality where the two sides have another encoder (JPEG,
+AVIF, AV1): encode.py and score.py compare those at one quality.
 """
 import os
 import re
@@ -17,6 +18,8 @@ import time
 
 FF = {"distribution": "/usr/bin/ffmpeg", "azsupport": "/usr/local/bin/ffmpeg"}
 Q = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
+# libaom, the encoder of AV1 of a distribution without SVT-AV1 (Ubuntu 22.04), at the fastest its good mode goes, by the quality
+AOM = ["-c:v", "libaom-av1", "-cpu-used", "8", "-row-mt", "1", "-b:v", "0"]
 
 
 def magick():
@@ -68,7 +71,7 @@ def main():
         small.append(o)
     enc = {s: encoders(FF[s]) for s in FF}
     # the encoder of AV1 of each side for a video of a site: SVT-AV1 where it is there
-    av1 = {s: ["-c:v", "libsvtav1", "-preset", "8", "-crf", "35"] if "libsvtav1" in enc[s] else None for s in FF}
+    av1 = {s: ["-c:v", "libsvtav1", "-preset", "8", "-crf", "35"] if "libsvtav1" in enc[s] else AOM + ["-crf", "35"] if "libaom-av1" in enc[s] else None for s in FF}
 
     def o(side, ext):
         return os.path.join(w, "%s.%s" % (side, ext))
@@ -79,7 +82,8 @@ def main():
         ("start-magick", 30, lambda s: ([[im[s], "-version"]], None)),
         ("photo-jpeg-360", 9, lambda s: ([[im[s], photo, "-resize", "360x", "-strip", "-quality", "85", o(s, "jpg")]], o(s, "jpg"))),
         ("photo-jpeg-1280", 9, lambda s: ([[im[s], photo, "-resize", "1280x", "-strip", "-quality", "85", o(s, "jpg")]], o(s, "jpg"))),
-        ("photo-webp-1280", 9, lambda s: ([[im[s], photo, "-resize", "1280x", "-strip", "-quality", "80", o(s, "webp")]], o(s, "webp"))),
+        # 75: ImageMagick of Ubuntu 24.04 writes every WebP at it, whatever it is asked for
+        ("photo-webp-1280", 9, lambda s: ([[im[s], photo, "-resize", "1280x", "-strip", "-quality", "75", o(s, "webp")]], o(s, "webp"))),
         ("photo-avif-1280", 5, lambda s: ([[im[s], photo, "-resize", "1280x", "-strip", "-quality", "60", o(s, "avif")]], o(s, "avif"))),
         ("heic-jpeg-1280", 5, lambda s: ([[im[s], heic, "-resize", "1280x", "-strip", "-quality", "85", o(s, "jpg")]], o(s, "jpg"))),
         ("thumbs24", 9, lambda s: ([[im[s], p, "-resize", "360x", "-strip", "-quality", "85", o(s, "jpg")] for p in small], o(s, "jpg"))),
