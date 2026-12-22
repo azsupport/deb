@@ -129,7 +129,7 @@ facts)
         for side in distribution azsupport; do
             ff=/usr/bin/ffmpeg; m="$im"
             [ "$side" = distribution ] || { ff=/usr/local/bin/ffmpeg; m=/usr/local/bin/magick; }
-            for k in demuxers muxers; do "$ff" -hide_banner -$k 2> /dev/null | awk -v s="$side" -v k="$k" '$1 ~ /^[DE]+d?$/ && NF > 2 && $2 != "=" { n = $2; $1 = $2 = ""; sub(/^ +/, ""); print s "\tffmpeg\t" k "\t" n "\t" $0 }'; done
+            for k in demuxers muxers; do "$ff" -hide_banner -$k 2> /dev/null | awk -v s="$side" -v k="$k" '$1 ~ /^[DE]+d?$/ && NF > 2 && $2 != "=" { if ($2 == "d") { $2 = $3; $3 = "" } n = $2; $1 = $2 = ""; sub(/^ +/, ""); print s "\tffmpeg\t" k "\t" n "\t" $0 }'; done
             for k in decoders encoders; do "$ff" -hide_banner -$k 2> /dev/null | awk -v s="$side" -v k="$k" '$1 ~ /^[VAS][.FSXBD]+$/ && $2 != "=" { n = $2; $1 = $2 = ""; sub(/^ +/, ""); print s "\tffmpeg\t" k "\t" n "\t" $0 }'; done
             "$ff" -hide_banner -filters 2> /dev/null | awk -v s="$side" '$3 ~ /->/ { n = $2; print s "\tffmpeg\tfilters\t" n "\t" $3 }'
             "$ff" -hide_banner -bsfs 2> /dev/null | awk -v s="$side" 'NR > 1 && NF == 1 { print s "\tffmpeg\tbsfs\t" $1 "\t" }'
