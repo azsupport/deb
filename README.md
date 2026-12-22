@@ -96,7 +96,7 @@ A library is other people's code, and every file sent in passes through it. Ubun
 | Debian 13 | 379 | **6** |
 <!--/table-->
 
-Our programs load only libraries of the system itself, the rest are inside them ([the&nbsp;list](facts/inside.tsv)).
+From the system: <!--n:system_libs-->glibc, the C++ library (GCC), bzip2 and zlib<!--/n-->; the other libraries are inside the programs ([the&nbsp;list](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
 
@@ -274,7 +274,7 @@ versions, or sources that disagree.
 
 | What | In detail |
 |---|---|
-| **Current** | FFmpeg <!--n:v_ffmpeg-->9.1<!--/n--> and ImageMagick <!--n:v_imagemagick-->7.1.2<!--/n-->, and their libraries current too (libheif, libde265, dav1d, SVT-AV1, x264, FreeType, libpng, libwebp, ...), all inside the programs ([versions and sums](facts/inside.tsv)) |
+| **Current** | FFmpeg <!--n:v_ffmpeg-->9.1<!--/n-->, ImageMagick <!--n:v_imagemagick-->7.1.2<!--/n--> and current releases of their libraries inside them ([files and sums](facts/inside.tsv)).<br>In both: <!--n:inside_both-->SVT-AV1 4.3.1, dav1d 1.5.5, mozjpeg 4.1.5, libwebp 1.6.0<!--/n-->.<br>In ffmpeg: <!--n:inside_ffmpeg-->x264 0.165.3223, fdk-aac 3.0.0<!--/n-->.<br>In ImageMagick: <!--n:inside_imagemagick-->libheif 1.23.7, libde265 1.1.3, libpng 1.6.59, FreeType 2.15.0, Fontconfig 2.18.4, Expat 2.11.0, Little CMS 2.20<!--/n-->.<br>From the system: <!--n:system_libs-->glibc, the C++ library (GCC), bzip2 and zlib<!--/n--> |
 | **Hardened** | PIE, full RELRO (BIND_NOW), `_FORTIFY_SOURCE`, the stack protector and the stack clash protection in every program ([readelf](facts/elf.tsv)) |
 | **Only what a site needs** | ffmpeg: a short list of formats and decoders, the protocols `file` and `pipe` only; ImageMagick: JPEG, PNG, WebP, GIF, BMP, HEIC and AVIF, and a policy that refuses the rest (SVG, PDF, PostScript, MSL, TIFF, `text:`, URLs, `@` files) |
 | **Lighter JPEG** | ImageMagick and an own JPEG encoder of ffmpeg on mozjpeg; the accurate DCT at any quality; a thumbnail straight from the frame of a video, compressed once and in its colours |

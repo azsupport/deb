@@ -30,6 +30,10 @@ REPO = "azsupport/deb"
 SYSTEMS = collections.OrderedDict([("ubuntu22", "ubuntu-22.04"), ("ubuntu24", "ubuntu-24.04"), ("debian12", "debian-12"), ("debian13", "debian-13")])
 LABEL = {"ubuntu-22.04": "Ubuntu 22.04", "ubuntu-24.04": "Ubuntu 24.04", "debian-12": "Debian 12", "debian-13": "Debian 13"}
 SHORT = {"ubuntu-22.04": "2204", "ubuntu-24.04": "2404", "debian-12": "12", "debian-13": "13"}
+# the names of the libraries for a reader, in the order they are told; one that is not here goes last, under its own name
+NAMES = collections.OrderedDict([("svt-av1", "SVT-AV1"), ("dav1d", "dav1d"), ("mozjpeg", "mozjpeg"), ("libwebp", "libwebp"), ("zlib", "zlib"), ("x264", "x264"), ("fdk-aac", "fdk-aac"),
+                                 ("libheif", "libheif"), ("libde265", "libde265"), ("libpng1.6", "libpng"), ("freetype", "FreeType"), ("fontconfig", "Fontconfig"), ("expat", "Expat"),
+                                 ("lcms2", "Little CMS"), ("bzip2", "bzip2"), ("gcc", "GCC")])
 STAMP = re.compile(r"^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ")
 
 
@@ -216,6 +220,18 @@ def inside():
     return len({r["name"] for r in table("inside") if not r["program"].startswith("manticore")} - {"ffmpeg", "imagemagick"})
 
 
+def from_system():
+    """The libraries that our programs load of the system, by the source packages of the files (gcc-14 is gcc): glibc first."""
+    x = {re.sub(r"^gcc-\d+$", "gcc", r["source"]) for r in table("elf") if r["side"] == "azsupport" and r["kind"] != "program"}
+    return sorted(x, key=lambda s: (s != "glibc", s != "gcc", s))
+
+
+def listed(names, lang, cpp=("the C++ library (GCC)", "библиотека C++ (GCC)")):
+    """Names in a row, the last after an "and"."""
+    x = [cpp[lang == "ru"] if s == "gcc" else NAMES.get(s, s) for s in names]
+    return (", ".join(x[:-1]) + (" and " if lang == "en" else " и ") if len(x) > 1 else "") + x[-1] if x else ""
+
+
 def versions():
     """{(system, side, package): (upstream version, day of the package, whether it came after the release)}; ImageMagick with
     its own number of the patch, 6.9.11-60."""
@@ -395,6 +411,21 @@ def numbers():
     for r in table("inside"):
         if r["program"] == "manticore32":
             put("v_" + r["name"], r["version"])
+    # what is inside ffmpeg and ImageMagick, with the versions (one list of sources for the four systems), and what is not
+    w = collections.OrderedDict((r["name"], (r["program"], r["version"])) for r in table("inside") if not r["program"].startswith("manticore") and r["name"] not in ("ffmpeg", "imagemagick"))
+    order = lambda s: (list(NAMES).index(re.sub(r"^gcc-\d+$", "gcc", s)) if re.sub(r"^gcc-\d+$", "gcc", s) in NAMES else len(NAMES), s)
+    for key, programs in (("both", "ffmpeg, imagemagick"), ("ffmpeg", "ffmpeg"), ("imagemagick", "imagemagick")):
+        x = []
+        for s in sorted(w, key=order):
+            # libgcc is in both programs, the C++ library in ImageMagick alone
+            gcc = s.startswith("gcc-")
+            if ("imagemagick" if gcc else w[s][0]) == programs:
+                x.append(["%s\u00a0%s" % (("the C++ library of GCC", "библиотека C++ из GCC")[i] if gcc else NAMES.get(s, s), w[s][1]) for i in (0, 1)])
+        if x:
+            n["inside_" + key] = tuple(", ".join(y[i] for y in x) for i in (0, 1))
+    s = from_system()
+    if s:
+        n["system_libs"] = ("glibc alone", "одна glibc") if s == ["glibc"] else (listed(s, "en"), listed(s, "ru"))
     # what the programs read and write: facts/formats.tsv
     f = collections.defaultdict(set)
     for r in table("formats"):

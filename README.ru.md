@@ -95,7 +95,7 @@ CVE <!--n:glibc_old-->2010–2019<!--/n--> годов, они открыты и 
 | Debian 13 | 379 | **6** |
 <!--/table-->
 
-Наши программы загружают только библиотеки самой системы, остальные — внутри них ([список](facts/inside.tsv)).
+Из системы — <!--n:system_libs-->glibc, библиотека C++ (GCC), bzip2 и zlib<!--/n-->; остальные библиотеки — внутри программ ([список](facts/inside.tsv)).
 
 [Как считали](facts/README.ru.md#замеры)
 
@@ -273,7 +273,7 @@ CVE List эту версию включает. «Возможно» — те, ч
 
 | Что | Подробно |
 |---|---|
-| **Свежие** | FFmpeg <!--n:v_ffmpeg-->9.1<!--/n--> и ImageMagick <!--n:v_imagemagick-->7.1.2<!--/n--> и свежие их библиотеки (libheif, libde265, dav1d, SVT-AV1, x264, FreeType, libpng, libwebp…), все внутри программ ([версии и суммы](facts/inside.tsv)) |
+| **Свежие** | FFmpeg <!--n:v_ffmpeg-->9.1<!--/n-->, ImageMagick <!--n:v_imagemagick-->7.1.2<!--/n--> и внутри них — свежие выпуски их библиотек ([файлы и суммы](facts/inside.tsv)).<br>В обеих: <!--n:inside_both-->SVT-AV1 4.3.1, dav1d 1.5.5, mozjpeg 4.1.5, libwebp 1.6.0<!--/n-->.<br>В ffmpeg: <!--n:inside_ffmpeg-->x264 0.165.3223, fdk-aac 3.0.0<!--/n-->.<br>В ImageMagick: <!--n:inside_imagemagick-->libheif 1.23.7, libde265 1.1.3, libpng 1.6.59, FreeType 2.15.0, Fontconfig 2.18.4, Expat 2.11.0, Little CMS 2.20<!--/n-->.<br>Из системы: <!--n:system_libs-->glibc, библиотека C++ (GCC), bzip2 и zlib<!--/n--> |
 | **Защищённые** | PIE, полный RELRO (BIND_NOW), `_FORTIFY_SOURCE`, защита стека и защита от stack clash в каждой программе ([readelf](facts/elf.tsv)) |
 | **Только то, что нужно сайту** | ffmpeg: короткий список форматов и декодеров, из протоколов — только `file` и `pipe`; ImageMagick: JPEG, PNG, WebP, GIF, BMP, HEIC и AVIF и политика, которая отклоняет остальное (SVG, PDF, PostScript, MSL, TIFF, `text:`, адреса, файлы `@`) |
 | **JPEG легче** | ImageMagick и собственный кодер JPEG в ffmpeg на mozjpeg; точный DCT при любом качестве; превью прямо из кадра видео — одним сжатием и в его цветах |
