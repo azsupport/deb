@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 """tables.py - the tables and the numbers of the pages that come from facts/ (tools/facts.py): in README.md and README.ru.md
-the text from <!--table:NAME--> to <!--/table-->, and there and in facts/README.md every number between <!--n:KEY--> and
-<!--/n--> whose key tools/facts.py knows (its command numbers); a number of another key stays as it is. And facts/speed.md and
-speed.ru.md, the measurements of every system.
+the text from <!--table:NAME--> to <!--/table-->, and there, in facts/README.md and in facts/manticore-checks.md every number between
+<!--n:KEY--> and <!--/n--> whose key tools/facts.py knows (its command numbers); a number of another key stays as it is. And
+facts/speed.md and speed.ru.md, the measurements of every system.
 
   python3 -I tools/tables.py            all of them again
   python3 -I tools/tables.py --check    1 when a page is not as the tables are (nothing written)
@@ -444,7 +444,7 @@ def main():
     if sys.argv[1:] and not check:
         sys.exit(__doc__)
     numbers, old = facts.numbers(), []
-    for page, lang in (("README.md", "en"), ("README.ru.md", "ru"), ("facts/README.md", "en"), ("facts/README.ru.md", "ru")):
+    for page, lang in ((d + n + x, lang) for d, n in (("", "README"), ("facts/", "README"), ("facts/", "manticore-checks")) for x, lang in ((".md", "en"), (".ru.md", "ru"))):
         p = os.path.join(facts.ROOT, page)
         text = open(p, encoding="utf-8").read()
 

@@ -1,415 +1,244 @@
-system	side	clip	codec	settings	bytes	wall_ms	cpu_ms	vmaf	psnr_y
-ubuntu-22.04	distribution	pedestrian_area	h264	-preset medium -crf 18	6567477	9910.3	37293.5	99.5632	42.3671
-ubuntu-22.04	distribution	pedestrian_area	h264	-preset medium -crf 21	3345785	8492.8	31624.4	98.5856	41.4423
-ubuntu-22.04	distribution	pedestrian_area	h264	-preset medium -crf 24	2138709	7592.5	28102.8	95.9892	40.4257
-ubuntu-22.04	distribution	pedestrian_area	h264	-preset medium -crf 27	1476110	7058.2	26063.6	91.2556	39.2521
-ubuntu-22.04	distribution	pedestrian_area	h264	-preset medium -crf 30	1049319	6618.2	24307.4	84.6559	37.9541
-ubuntu-22.04	distribution	pedestrian_area	h264	-preset medium -crf 33	761905	6191.2	22784.4	75.8325	36.5560
-ubuntu-22.04	distribution	tractor	h264	-preset medium -crf 18	10161702	11360.2	43020.3	99.9469	41.0220
-ubuntu-22.04	distribution	tractor	h264	-preset medium -crf 21	5934174	10039.5	37864.0	99.9294	39.6036
-ubuntu-22.04	distribution	tractor	h264	-preset medium -crf 24	3705530	9016.4	33817.2	99.6538	38.2306
-ubuntu-22.04	distribution	tractor	h264	-preset medium -crf 27	2450468	8339.8	31097.1	96.1531	36.7782
-ubuntu-22.04	distribution	tractor	h264	-preset medium -crf 30	1674171	7671.3	28675.8	89.2555	35.2467
-ubuntu-22.04	distribution	tractor	h264	-preset medium -crf 33	1170088	7266.4	27024.5	80.1698	33.6574
-ubuntu-22.04	distribution	crowd_run	h264	-preset medium -crf 18	13536648	12738.8	48139.3	98.6747	36.2429
-ubuntu-22.04	distribution	crowd_run	h264	-preset medium -crf 21	8174279	11332.7	42716.1	95.6367	34.4353
-ubuntu-22.04	distribution	crowd_run	h264	-preset medium -crf 24	5310432	10432.6	39519.2	90.5551	32.6307
-ubuntu-22.04	distribution	crowd_run	h264	-preset medium -crf 27	3512299	9830.4	37008.8	83.3359	30.7903
-ubuntu-22.04	distribution	crowd_run	h264	-preset medium -crf 30	2328419	9313.8	34998.0	73.7597	28.9723
-ubuntu-22.04	distribution	crowd_run	h264	-preset medium -crf 33	1532780	8797.4	33049.2	61.9004	27.2639
-ubuntu-22.04	azsupport	pedestrian_area	h264	-preset medium -crf 18	6567510	10309.2	37955.9	99.5632	42.3671
-ubuntu-22.04	azsupport	pedestrian_area	h264	-preset medium -crf 21	3345818	8473.5	32040.7	98.5856	41.4423
-ubuntu-22.04	azsupport	pedestrian_area	h264	-preset medium -crf 24	2138742	7695.6	28737.2	95.9892	40.4257
-ubuntu-22.04	azsupport	pedestrian_area	h264	-preset medium -crf 27	1476143	7083.8	26432.7	91.2556	39.2521
-ubuntu-22.04	azsupport	pedestrian_area	h264	-preset medium -crf 30	1049352	6686.9	24592.1	84.6559	37.9541
-ubuntu-22.04	azsupport	pedestrian_area	h264	-preset medium -crf 33	761938	6195.3	22875.1	75.8325	36.5560
-ubuntu-22.04	azsupport	tractor	h264	-preset medium -crf 18	10161735	11380.1	43133.2	99.9469	41.0220
-ubuntu-22.04	azsupport	tractor	h264	-preset medium -crf 21	5934207	10039.8	37790.4	99.9294	39.6036
-ubuntu-22.04	azsupport	tractor	h264	-preset medium -crf 24	3705563	9073.0	33947.4	99.6538	38.2306
-ubuntu-22.04	azsupport	tractor	h264	-preset medium -crf 27	2450067	8331.5	31193.9	96.1434	36.7781
-ubuntu-22.04	azsupport	tractor	h264	-preset medium -crf 30	1672988	7685.8	28746.1	89.2453	35.2488
-ubuntu-22.04	azsupport	tractor	h264	-preset medium -crf 33	1170072	7271.4	26960.1	80.0985	33.6599
-ubuntu-22.04	azsupport	crowd_run	h264	-preset medium -crf 18	13536681	12652.7	48045.7	98.6747	36.2429
-ubuntu-22.04	azsupport	crowd_run	h264	-preset medium -crf 21	8174312	11327.1	42851.8	95.6367	34.4353
-ubuntu-22.04	azsupport	crowd_run	h264	-preset medium -crf 24	5310465	10459.0	39464.5	90.5551	32.6307
-ubuntu-22.04	azsupport	crowd_run	h264	-preset medium -crf 27	3512332	9856.5	36881.1	83.3359	30.7903
-ubuntu-22.04	azsupport	crowd_run	h264	-preset medium -crf 30	2328452	9233.2	34801.2	73.7597	28.9723
-ubuntu-22.04	azsupport	crowd_run	h264	-preset medium -crf 33	1532813	8765.1	32775.1	61.9004	27.2639
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 8 -crf 20	4076909	5383.9	19136.1	99.5577	42.3908
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 8 -crf 27	2352185	5168.2	18549.6	98.7823	41.6729
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 8 -crf 34	1467135	5102.5	18374.4	96.7020	40.8124
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 8 -crf 41	898682	5146.6	18547.2	92.0437	39.6434
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 8 -crf 48	571138	5043.9	18203.6	85.4296	38.3410
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 8 -crf 55	351182	5054.2	18296.3	75.9448	36.7528
-ubuntu-22.04	azsupport	tractor	av1	-preset 8 -crf 20	10800453	6746.1	23772.2	99.9541	41.8464
-ubuntu-22.04	azsupport	tractor	av1	-preset 8 -crf 27	6108073	6428.3	23080.9	99.9388	40.3355
-ubuntu-22.04	azsupport	tractor	av1	-preset 8 -crf 34	3492369	6318.3	22793.3	99.7892	38.8597
-ubuntu-22.04	azsupport	tractor	av1	-preset 8 -crf 41	2057109	6316.7	22989.6	96.6740	37.3560
-ubuntu-22.04	azsupport	tractor	av1	-preset 8 -crf 48	1292809	6236.1	22843.5	90.6163	35.9251
-ubuntu-22.04	azsupport	tractor	av1	-preset 8 -crf 55	718442	6513.9	23836.6	81.5296	34.2399
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 8 -crf 20	29007135	9696.7	33900.7	99.9599	39.2981
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 8 -crf 27	16587252	9506.9	33940.8	99.7547	37.1495
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 8 -crf 34	9736650	9088.5	32892.2	97.3092	34.9995
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 8 -crf 41	5359473	8695.1	31786.8	91.4118	32.7705
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 8 -crf 48	3038172	8394.7	30915.4	82.9693	30.7658
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 8 -crf 55	1671183	8065.9	29849.2	71.7018	28.8909
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 7 -crf 20	3867855	6034.0	21129.4	99.5760	42.4311
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 7 -crf 27	2268950	6190.4	21755.7	98.8893	41.7097
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 7 -crf 34	1390497	6354.9	22404.4	96.8572	40.8613
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 7 -crf 41	862780	6385.5	22570.7	92.4020	39.7568
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 7 -crf 48	548745	6759.1	24093.8	86.2733	38.5859
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 7 -crf 55	345365	6342.7	22551.2	77.2331	37.0013
-ubuntu-22.04	azsupport	tractor	av1	-preset 7 -crf 20	10483514	7739.0	26785.5	99.9469	41.8336
-ubuntu-22.04	azsupport	tractor	av1	-preset 7 -crf 27	5904914	7544.7	26573.1	99.9307	40.2765
-ubuntu-22.04	azsupport	tractor	av1	-preset 7 -crf 34	3338272	7801.1	27775.7	99.7967	38.7483
-ubuntu-22.04	azsupport	tractor	av1	-preset 7 -crf 41	1861011	7993.0	28775.5	96.7143	37.2037
-ubuntu-22.04	azsupport	tractor	av1	-preset 7 -crf 48	1126999	8481.6	30736.1	90.5490	35.8013
-ubuntu-22.04	azsupport	tractor	av1	-preset 7 -crf 55	658788	8446.0	30530.3	81.8458	34.2797
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 7 -crf 20	28268281	10575.5	36429.0	99.9524	39.3231
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 7 -crf 27	16121398	10436.9	36992.9	99.7568	37.1125
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 7 -crf 34	9405192	10414.0	36757.6	97.4340	34.9941
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 7 -crf 41	5180093	9923.7	35608.5	91.4069	32.7731
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 7 -crf 48	2942632	9910.8	35491.7	83.3679	30.8363
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 7 -crf 55	1588756	9885.8	35781.4	71.6920	28.8904
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 6 -crf 20	3587624	6643.5	23676.8	99.6831	42.4835
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 6 -crf 27	2134380	7308.0	26113.9	99.1504	41.8120
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 6 -crf 34	1315518	8017.6	28977.3	97.4411	41.0063
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 6 -crf 41	823018	8026.3	29115.1	93.0339	39.9283
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 6 -crf 48	531293	8288.8	30158.1	87.1851	38.7754
-ubuntu-22.04	azsupport	pedestrian_area	av1	-preset 6 -crf 55	333859	8235.4	29827.8	78.8996	37.3079
-ubuntu-22.04	azsupport	tractor	av1	-preset 6 -crf 20	10454698	8648.9	30331.2	99.9481	41.8185
-ubuntu-22.04	azsupport	tractor	av1	-preset 6 -crf 27	5725306	8540.1	30256.6	99.9305	40.2954
-ubuntu-22.04	azsupport	tractor	av1	-preset 6 -crf 34	3202754	8896.8	32116.1	99.8476	38.7861
-ubuntu-22.04	azsupport	tractor	av1	-preset 6 -crf 41	1743971	9895.1	36064.6	97.1091	37.3504
-ubuntu-22.04	azsupport	tractor	av1	-preset 6 -crf 48	1081700	10174.2	37268.6	91.1417	35.9483
-ubuntu-22.04	azsupport	tractor	av1	-preset 6 -crf 55	636924	10694.4	39297.4	83.1068	34.5190
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 6 -crf 20	27365795	11429.6	39783.8	99.9531	39.2946
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 6 -crf 27	15708839	11396.5	40533.9	99.8564	37.1258
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 6 -crf 34	8989056	11656.7	41926.4	97.6857	35.0021
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 6 -crf 41	4904979	12341.1	44887.5	91.7152	32.7785
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 6 -crf 48	2806440	12604.8	46199.9	83.7668	30.8853
-ubuntu-22.04	azsupport	crowd_run	av1	-preset 6 -crf 55	1551035	12785.6	47056.1	72.5387	29.0045
-ubuntu-24.04	distribution	pedestrian_area	h264	-preset medium -crf 18	6567477	5959.6	22384.8	99.5632	42.3671
-ubuntu-24.04	distribution	pedestrian_area	h264	-preset medium -crf 21	3345785	5129.5	18892.8	98.5856	41.4423
-ubuntu-24.04	distribution	pedestrian_area	h264	-preset medium -crf 24	2138709	4581.5	16922.7	95.9892	40.4257
-ubuntu-24.04	distribution	pedestrian_area	h264	-preset medium -crf 27	1476110	4283.5	15621.3	91.2556	39.2521
-ubuntu-24.04	distribution	pedestrian_area	h264	-preset medium -crf 30	1049319	4046.0	14738.4	84.6559	37.9541
-ubuntu-24.04	distribution	pedestrian_area	h264	-preset medium -crf 33	761905	3833.1	13871.1	75.8325	36.5560
-ubuntu-24.04	distribution	tractor	h264	-preset medium -crf 18	10161702	6868.1	25742.2	99.9469	41.0220
-ubuntu-24.04	distribution	tractor	h264	-preset medium -crf 21	5934174	6059.3	22550.6	99.9294	39.6036
-ubuntu-24.04	distribution	tractor	h264	-preset medium -crf 24	3705530	5487.7	20270.0	99.6538	38.2306
-ubuntu-24.04	distribution	tractor	h264	-preset medium -crf 27	2450468	5074.6	18738.2	96.1531	36.7782
-ubuntu-24.04	distribution	tractor	h264	-preset medium -crf 30	1674171	4807.2	17581.6	89.2555	35.2467
-ubuntu-24.04	distribution	tractor	h264	-preset medium -crf 33	1170088	4535.8	16480.3	80.1698	33.6574
-ubuntu-24.04	distribution	crowd_run	h264	-preset medium -crf 18	13536648	7703.8	29044.7	98.6747	36.2429
-ubuntu-24.04	distribution	crowd_run	h264	-preset medium -crf 21	8174279	7031.8	26207.9	95.6367	34.4353
-ubuntu-24.04	distribution	crowd_run	h264	-preset medium -crf 24	5310432	6507.6	24302.9	90.5551	32.6307
-ubuntu-24.04	distribution	crowd_run	h264	-preset medium -crf 27	3512299	6108.2	22959.2	83.3359	30.7903
-ubuntu-24.04	distribution	crowd_run	h264	-preset medium -crf 30	2328419	5940.1	21925.3	73.7597	28.9723
-ubuntu-24.04	distribution	crowd_run	h264	-preset medium -crf 33	1532780	5566.6	20604.0	61.9004	27.2639
-ubuntu-24.04	distribution	pedestrian_area	av1	-preset 8 -crf 20	2948164	6458.6	22495.3	99.3675	42.1934
-ubuntu-24.04	distribution	pedestrian_area	av1	-preset 8 -crf 27	1950033	6059.0	21354.1	98.7509	41.6430
-ubuntu-24.04	distribution	pedestrian_area	av1	-preset 8 -crf 34	1269627	5753.6	20227.1	96.7901	40.8604
-ubuntu-24.04	distribution	pedestrian_area	av1	-preset 8 -crf 41	821846	5589.8	19660.2	92.5029	39.8316
-ubuntu-24.04	distribution	pedestrian_area	av1	-preset 8 -crf 48	546391	5543.2	19385.0	86.6114	38.6813
-ubuntu-24.04	distribution	pedestrian_area	av1	-preset 8 -crf 55	353234	5427.6	18974.5	78.2374	37.2210
-ubuntu-24.04	distribution	tractor	av1	-preset 8 -crf 20	7665456	8856.6	31708.9	99.9494	41.0211
-ubuntu-24.04	distribution	tractor	av1	-preset 8 -crf 27	4866436	8771.8	31505.0	99.9338	40.0900
-ubuntu-24.04	distribution	tractor	av1	-preset 8 -crf 34	2794348	8173.8	29252.6	99.7328	38.7193
-ubuntu-24.04	distribution	tractor	av1	-preset 8 -crf 41	1657194	7562.5	26730.1	96.3561	37.2849
-ubuntu-24.04	distribution	tractor	av1	-preset 8 -crf 48	1062838	6822.8	24195.7	90.4630	35.9298
-ubuntu-24.04	distribution	tractor	av1	-preset 8 -crf 55	680003	6307.4	22521.5	82.3759	34.4099
-ubuntu-24.04	distribution	crowd_run	av1	-preset 8 -crf 20	21597689	13850.6	49949.7	99.9553	38.9457
-ubuntu-24.04	distribution	crowd_run	av1	-preset 8 -crf 27	13233566	13606.6	49584.4	99.7525	37.0341
-ubuntu-24.04	distribution	crowd_run	av1	-preset 8 -crf 34	7725502	12400.9	45301.1	96.9471	34.9001
-ubuntu-24.04	distribution	crowd_run	av1	-preset 8 -crf 41	4478775	11344.3	41290.6	91.1711	32.7972
-ubuntu-24.04	distribution	crowd_run	av1	-preset 8 -crf 48	2685144	10623.2	38643.6	83.3475	30.9251
-ubuntu-24.04	distribution	crowd_run	av1	-preset 8 -crf 55	1646765	9978.9	36336.7	73.8214	29.2888
-ubuntu-24.04	azsupport	pedestrian_area	h264	-preset medium -crf 18	6567510	5976.5	22397.3	99.5632	42.3671
-ubuntu-24.04	azsupport	pedestrian_area	h264	-preset medium -crf 21	3345818	5309.0	18758.2	98.5856	41.4423
-ubuntu-24.04	azsupport	pedestrian_area	h264	-preset medium -crf 24	2138742	4576.0	16955.6	95.9892	40.4257
-ubuntu-24.04	azsupport	pedestrian_area	h264	-preset medium -crf 27	1476143	4235.9	15675.7	91.2556	39.2521
-ubuntu-24.04	azsupport	pedestrian_area	h264	-preset medium -crf 30	1049352	3962.4	14483.7	84.6559	37.9541
-ubuntu-24.04	azsupport	pedestrian_area	h264	-preset medium -crf 33	761938	3750.5	13762.6	75.8325	36.5560
-ubuntu-24.04	azsupport	tractor	h264	-preset medium -crf 18	10161735	6794.1	25629.5	99.9469	41.0220
-ubuntu-24.04	azsupport	tractor	h264	-preset medium -crf 21	5934207	6061.3	22608.1	99.9294	39.6036
-ubuntu-24.04	azsupport	tractor	h264	-preset medium -crf 24	3705563	5551.3	20688.3	99.6538	38.2306
-ubuntu-24.04	azsupport	tractor	h264	-preset medium -crf 27	2450067	5215.6	19198.7	96.1434	36.7781
-ubuntu-24.04	azsupport	tractor	h264	-preset medium -crf 30	1672988	4792.1	17795.6	89.2453	35.2488
-ubuntu-24.04	azsupport	tractor	h264	-preset medium -crf 33	1170072	4516.5	16536.3	80.0985	33.6599
-ubuntu-24.04	azsupport	crowd_run	h264	-preset medium -crf 18	13536681	7843.5	29285.3	98.6747	36.2429
-ubuntu-24.04	azsupport	crowd_run	h264	-preset medium -crf 21	8174312	6931.4	25899.6	95.6367	34.4353
-ubuntu-24.04	azsupport	crowd_run	h264	-preset medium -crf 24	5310465	6438.5	24241.2	90.5551	32.6307
-ubuntu-24.04	azsupport	crowd_run	h264	-preset medium -crf 27	3512332	6108.8	23008.2	83.3359	30.7903
-ubuntu-24.04	azsupport	crowd_run	h264	-preset medium -crf 30	2328452	5732.9	21523.0	73.7597	28.9723
-ubuntu-24.04	azsupport	crowd_run	h264	-preset medium -crf 33	1532813	5383.8	20331.4	61.9004	27.2639
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 8 -crf 20	4076909	3422.1	11940.0	99.5577	42.3908
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 8 -crf 27	2352185	3262.7	11541.3	98.7823	41.6729
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 8 -crf 34	1467135	3097.7	11053.7	96.7020	40.8124
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 8 -crf 41	898682	3080.2	11060.1	92.0437	39.6434
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 8 -crf 48	571138	3024.0	10789.4	85.4296	38.3410
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 8 -crf 55	351182	3086.6	11115.0	75.9448	36.7528
-ubuntu-24.04	azsupport	tractor	av1	-preset 8 -crf 20	10800453	4356.3	14991.7	99.9541	41.8464
-ubuntu-24.04	azsupport	tractor	av1	-preset 8 -crf 27	6108073	4071.5	14287.4	99.9388	40.3355
-ubuntu-24.04	azsupport	tractor	av1	-preset 8 -crf 34	3492369	3885.5	13844.2	99.7892	38.8597
-ubuntu-24.04	azsupport	tractor	av1	-preset 8 -crf 41	2057109	3838.4	13733.1	96.6740	37.3560
-ubuntu-24.04	azsupport	tractor	av1	-preset 8 -crf 48	1292809	3791.1	13719.1	90.6163	35.9251
-ubuntu-24.04	azsupport	tractor	av1	-preset 8 -crf 55	718442	3800.0	13812.8	81.5296	34.2399
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 8 -crf 20	29007135	6341.3	21605.0	99.9599	39.2981
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 8 -crf 27	16587252	6012.4	21114.1	99.7547	37.1495
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 8 -crf 34	9736650	5678.8	20294.9	97.3092	34.9995
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 8 -crf 41	5359473	5416.2	19426.3	91.4118	32.7705
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 8 -crf 48	3038172	5177.5	18751.8	82.9693	30.7658
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 8 -crf 55	1671183	4930.0	18100.4	71.7018	28.8909
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 7 -crf 20	3867855	3734.1	12719.2	99.5760	42.4311
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 7 -crf 27	2268950	3690.7	12744.4	98.8893	41.7097
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 7 -crf 34	1390497	3670.4	12751.2	96.8572	40.8613
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 7 -crf 41	862780	3669.2	12750.6	92.4020	39.7568
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 7 -crf 48	548745	3811.7	13318.2	86.2733	38.5859
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 7 -crf 55	345365	3643.1	12682.8	77.2331	37.0013
-ubuntu-24.04	azsupport	tractor	av1	-preset 7 -crf 20	10483514	4797.6	16243.3	99.9469	41.8336
-ubuntu-24.04	azsupport	tractor	av1	-preset 7 -crf 27	5904914	4574.2	15753.9	99.9307	40.2765
-ubuntu-24.04	azsupport	tractor	av1	-preset 7 -crf 34	3338272	4531.9	15706.5	99.7967	38.7483
-ubuntu-24.04	azsupport	tractor	av1	-preset 7 -crf 41	1861011	4645.7	16336.8	96.7143	37.2037
-ubuntu-24.04	azsupport	tractor	av1	-preset 7 -crf 48	1126999	4732.7	16785.2	90.5490	35.8013
-ubuntu-24.04	azsupport	tractor	av1	-preset 7 -crf 55	658788	4705.7	16806.0	81.8458	34.2797
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 7 -crf 20	28268281	6826.5	22784.4	99.9524	39.3231
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 7 -crf 27	16121398	6497.0	22533.9	99.7568	37.1125
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 7 -crf 34	9405192	6251.1	21892.9	97.4340	34.9941
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 7 -crf 41	5180093	5950.0	21048.3	91.4069	32.7731
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 7 -crf 48	2942632	5903.3	20991.9	83.3679	30.8363
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 7 -crf 55	1588756	5835.1	20900.0	71.6920	28.8904
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 6 -crf 20	3587624	3930.4	13588.2	99.6831	42.4835
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 6 -crf 27	2134380	4094.7	14286.1	99.1504	41.8120
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 6 -crf 34	1315518	4262.8	15067.2	97.4411	41.0063
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 6 -crf 41	823018	4223.8	14987.6	93.0339	39.9283
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 6 -crf 48	531293	4341.1	15389.6	87.1851	38.7754
-ubuntu-24.04	azsupport	pedestrian_area	av1	-preset 6 -crf 55	333859	4328.5	15380.3	78.8996	37.3079
-ubuntu-24.04	azsupport	tractor	av1	-preset 6 -crf 20	10454698	5124.3	17455.6	99.9481	41.8185
-ubuntu-24.04	azsupport	tractor	av1	-preset 6 -crf 27	5725306	4796.4	16716.6	99.9305	40.2954
-ubuntu-24.04	azsupport	tractor	av1	-preset 6 -crf 34	3202754	5041.1	17770.0	99.8476	38.7861
-ubuntu-24.04	azsupport	tractor	av1	-preset 6 -crf 41	1743971	5505.5	19580.9	97.1091	37.3504
-ubuntu-24.04	azsupport	tractor	av1	-preset 6 -crf 48	1081700	5567.0	19900.7	91.1417	35.9483
-ubuntu-24.04	azsupport	tractor	av1	-preset 6 -crf 55	636924	5786.1	20828.3	83.1068	34.5190
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 6 -crf 20	27365795	7079.4	23920.5	99.9531	39.2946
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 6 -crf 27	15708839	6869.5	23818.8	99.8564	37.1258
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 6 -crf 34	8989056	6923.1	24491.2	97.6857	35.0021
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 6 -crf 41	4904979	7133.9	25434.3	91.7152	32.7785
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 6 -crf 48	2806440	7096.6	25564.3	83.7668	30.8853
-ubuntu-24.04	azsupport	crowd_run	av1	-preset 6 -crf 55	1551035	7058.3	25359.8	72.5387	29.0045
-debian-12	distribution	pedestrian_area	h264	-preset medium -crf 18	6567477	7388.3	27878.7	99.5632	42.3671
-debian-12	distribution	pedestrian_area	h264	-preset medium -crf 21	3345785	6352.1	23574.6	98.5856	41.4423
-debian-12	distribution	pedestrian_area	h264	-preset medium -crf 24	2138709	5688.5	21020.7	95.9892	40.4257
-debian-12	distribution	pedestrian_area	h264	-preset medium -crf 27	1476110	5313.9	19505.9	91.2556	39.2521
-debian-12	distribution	pedestrian_area	h264	-preset medium -crf 30	1049319	5048.8	18359.7	84.6559	37.9541
-debian-12	distribution	pedestrian_area	h264	-preset medium -crf 33	761905	4845.9	17730.5	75.8325	36.5560
-debian-12	distribution	tractor	h264	-preset medium -crf 18	10161702	8704.7	32814.3	99.9469	41.0220
-debian-12	distribution	tractor	h264	-preset medium -crf 21	5934174	7667.4	28910.1	99.9294	39.6036
-debian-12	distribution	tractor	h264	-preset medium -crf 24	3705530	6868.9	25569.2	99.6538	38.2306
-debian-12	distribution	tractor	h264	-preset medium -crf 27	2450468	6457.5	24043.5	96.1531	36.7782
-debian-12	distribution	tractor	h264	-preset medium -crf 30	1674171	6019.9	22326.3	89.2555	35.2467
-debian-12	distribution	tractor	h264	-preset medium -crf 33	1170088	5693.9	20998.3	80.1698	33.6574
-debian-12	distribution	crowd_run	h264	-preset medium -crf 18	13536648	9811.9	36951.2	98.6747	36.2429
-debian-12	distribution	crowd_run	h264	-preset medium -crf 21	8174279	8785.6	32941.4	95.6367	34.4353
-debian-12	distribution	crowd_run	h264	-preset medium -crf 24	5310432	8147.5	30622.6	90.5551	32.6307
-debian-12	distribution	crowd_run	h264	-preset medium -crf 27	3512299	7678.0	28929.4	83.3359	30.7903
-debian-12	distribution	crowd_run	h264	-preset medium -crf 30	2328419	7318.1	27204.5	73.7597	28.9723
-debian-12	distribution	crowd_run	h264	-preset medium -crf 33	1532780	6942.8	25881.8	61.9004	27.2639
-debian-12	distribution	pedestrian_area	av1	-preset 8 -crf 20	3019466	6771.3	24146.7	99.4525	42.1953
-debian-12	distribution	pedestrian_area	av1	-preset 8 -crf 27	1988345	6860.5	24750.6	98.7741	41.6060
-debian-12	distribution	pedestrian_area	av1	-preset 8 -crf 34	1280124	6997.8	25157.2	96.8246	40.8391
-debian-12	distribution	pedestrian_area	av1	-preset 8 -crf 41	803441	6917.9	24897.1	92.1153	39.7242
-debian-12	distribution	pedestrian_area	av1	-preset 8 -crf 48	524226	6722.6	24189.6	85.3758	38.4198
-debian-12	distribution	pedestrian_area	av1	-preset 8 -crf 55	336725	6593.2	23794.7	76.5567	36.9523
-debian-12	distribution	tractor	av1	-preset 8 -crf 20	7224212	8788.4	31616.1	99.9494	40.7982
-debian-12	distribution	tractor	av1	-preset 8 -crf 27	4556028	9715.4	35595.4	99.8941	39.9740
-debian-12	distribution	tractor	av1	-preset 8 -crf 34	2657707	10060.2	37070.0	99.7552	38.7356
-debian-12	distribution	tractor	av1	-preset 8 -crf 41	1577214	9158.5	33614.8	96.0639	37.2623
-debian-12	distribution	tractor	av1	-preset 8 -crf 48	1002752	8202.2	29921.0	89.1993	35.7686
-debian-12	distribution	tractor	av1	-preset 8 -crf 55	644377	7800.3	28296.6	80.7159	34.2158
-debian-12	distribution	crowd_run	av1	-preset 8 -crf 20	21154664	16793.7	62413.1	99.9576	38.8376
-debian-12	distribution	crowd_run	av1	-preset 8 -crf 27	12817333	17305.1	64538.0	99.7832	36.9293
-debian-12	distribution	crowd_run	av1	-preset 8 -crf 34	7583058	15861.6	59309.0	97.0459	34.8871
-debian-12	distribution	crowd_run	av1	-preset 8 -crf 41	4357455	14221.9	53166.6	90.8884	32.7396
-debian-12	distribution	crowd_run	av1	-preset 8 -crf 48	2533749	12677.8	47140.0	82.0929	30.7212
-debian-12	distribution	crowd_run	av1	-preset 8 -crf 55	1524238	11652.2	43075.5	71.5243	29.0059
-debian-12	azsupport	pedestrian_area	h264	-preset medium -crf 18	6567510	7973.7	28909.5	99.5632	42.3671
-debian-12	azsupport	pedestrian_area	h264	-preset medium -crf 21	3345818	6584.3	24407.3	98.5856	41.4423
-debian-12	azsupport	pedestrian_area	h264	-preset medium -crf 24	2138742	5864.8	21930.3	95.9892	40.4257
-debian-12	azsupport	pedestrian_area	h264	-preset medium -crf 27	1476143	5451.7	20138.4	91.2556	39.2521
-debian-12	azsupport	pedestrian_area	h264	-preset medium -crf 30	1049352	5081.9	18726.8	84.6559	37.9541
-debian-12	azsupport	pedestrian_area	h264	-preset medium -crf 33	761938	4786.5	17677.6	75.8325	36.5560
-debian-12	azsupport	tractor	h264	-preset medium -crf 18	10161735	8709.9	33039.4	99.9469	41.0220
-debian-12	azsupport	tractor	h264	-preset medium -crf 21	5934207	7695.3	28894.3	99.9294	39.6036
-debian-12	azsupport	tractor	h264	-preset medium -crf 24	3705563	6931.2	26133.3	99.6538	38.2306
-debian-12	azsupport	tractor	h264	-preset medium -crf 27	2450067	6488.5	24087.0	96.1434	36.7781
-debian-12	azsupport	tractor	h264	-preset medium -crf 30	1672988	6027.2	22440.5	89.2453	35.2488
-debian-12	azsupport	tractor	h264	-preset medium -crf 33	1170072	5665.4	21088.9	80.0985	33.6599
-debian-12	azsupport	crowd_run	h264	-preset medium -crf 18	13536681	9827.8	36889.5	98.6747	36.2429
-debian-12	azsupport	crowd_run	h264	-preset medium -crf 21	8174312	8717.9	32691.6	95.6367	34.4353
-debian-12	azsupport	crowd_run	h264	-preset medium -crf 24	5310465	8060.9	30433.2	90.5551	32.6307
-debian-12	azsupport	crowd_run	h264	-preset medium -crf 27	3512332	7626.7	28699.3	83.3359	30.7903
-debian-12	azsupport	crowd_run	h264	-preset medium -crf 30	2328452	7146.5	26974.9	73.7597	28.9723
-debian-12	azsupport	crowd_run	h264	-preset medium -crf 33	1532813	6775.8	25394.7	61.9004	27.2639
-debian-12	azsupport	pedestrian_area	av1	-preset 8 -crf 20	4076909	4205.4	14851.0	99.5577	42.3908
-debian-12	azsupport	pedestrian_area	av1	-preset 8 -crf 27	2352185	3963.3	14236.3	98.7823	41.6729
-debian-12	azsupport	pedestrian_area	av1	-preset 8 -crf 34	1467135	3880.0	13901.1	96.7020	40.8124
-debian-12	azsupport	pedestrian_area	av1	-preset 8 -crf 41	898682	3868.4	13963.8	92.0437	39.6434
-debian-12	azsupport	pedestrian_area	av1	-preset 8 -crf 48	571138	3820.4	13790.0	85.4296	38.3410
-debian-12	azsupport	pedestrian_area	av1	-preset 8 -crf 55	351182	3822.6	13823.5	75.9448	36.7528
-debian-12	azsupport	tractor	av1	-preset 8 -crf 20	10800453	5247.5	18410.3	99.9541	41.8464
-debian-12	azsupport	tractor	av1	-preset 8 -crf 27	6108073	4981.9	17888.3	99.9388	40.3355
-debian-12	azsupport	tractor	av1	-preset 8 -crf 34	3492369	4892.7	17449.3	99.7892	38.8597
-debian-12	azsupport	tractor	av1	-preset 8 -crf 41	2057109	4788.3	17439.8	96.6740	37.3560
-debian-12	azsupport	tractor	av1	-preset 8 -crf 48	1292809	4778.4	17367.4	90.6163	35.9251
-debian-12	azsupport	tractor	av1	-preset 8 -crf 55	718442	4944.7	18124.6	81.5296	34.2399
-debian-12	azsupport	crowd_run	av1	-preset 8 -crf 20	29007135	7699.2	26885.7	99.9599	39.2981
-debian-12	azsupport	crowd_run	av1	-preset 8 -crf 27	16587252	7504.2	26836.9	99.7547	37.1495
-debian-12	azsupport	crowd_run	av1	-preset 8 -crf 34	9736650	7173.8	25880.3	97.3092	34.9995
-debian-12	azsupport	crowd_run	av1	-preset 8 -crf 41	5359473	6786.0	24798.5	91.4118	32.7705
-debian-12	azsupport	crowd_run	av1	-preset 8 -crf 48	3038172	6544.6	24023.2	82.9693	30.7658
-debian-12	azsupport	crowd_run	av1	-preset 8 -crf 55	1671183	6283.6	23156.0	71.7018	28.8909
-debian-12	azsupport	pedestrian_area	av1	-preset 7 -crf 20	3867855	4633.6	16073.7	99.5760	42.4311
-debian-12	azsupport	pedestrian_area	av1	-preset 7 -crf 27	2268950	4626.0	16239.6	98.8893	41.7097
-debian-12	azsupport	pedestrian_area	av1	-preset 7 -crf 34	1390497	4758.4	16717.7	96.8572	40.8613
-debian-12	azsupport	pedestrian_area	av1	-preset 7 -crf 41	862780	4757.2	16735.1	92.4020	39.7568
-debian-12	azsupport	pedestrian_area	av1	-preset 7 -crf 48	548745	4959.3	17643.3	86.2733	38.5859
-debian-12	azsupport	pedestrian_area	av1	-preset 7 -crf 55	345365	4759.1	16861.2	77.2331	37.0013
-debian-12	azsupport	tractor	av1	-preset 7 -crf 20	10483514	6023.0	20851.9	99.9469	41.8336
-debian-12	azsupport	tractor	av1	-preset 7 -crf 27	5904914	5919.0	20591.8	99.9307	40.2765
-debian-12	azsupport	tractor	av1	-preset 7 -crf 34	3338272	6012.1	21244.0	99.7967	38.7483
-debian-12	azsupport	tractor	av1	-preset 7 -crf 41	1861011	6024.5	21588.5	96.7143	37.2037
-debian-12	azsupport	tractor	av1	-preset 7 -crf 48	1126999	6333.1	22801.2	90.5490	35.8013
-debian-12	azsupport	tractor	av1	-preset 7 -crf 55	658788	6340.2	22849.9	81.8458	34.2797
-debian-12	azsupport	crowd_run	av1	-preset 7 -crf 20	28268281	8313.8	28584.5	99.9524	39.3231
-debian-12	azsupport	crowd_run	av1	-preset 7 -crf 27	16121398	8089.9	28590.6	99.7568	37.1125
-debian-12	azsupport	crowd_run	av1	-preset 7 -crf 34	9405192	7900.6	28106.6	97.4340	34.9941
-debian-12	azsupport	crowd_run	av1	-preset 7 -crf 41	5180093	7620.6	27179.2	91.4069	32.7731
-debian-12	azsupport	crowd_run	av1	-preset 7 -crf 48	2942632	7420.3	26659.0	83.3679	30.8363
-debian-12	azsupport	crowd_run	av1	-preset 7 -crf 55	1588756	7403.1	26706.9	71.6920	28.8904
-debian-12	azsupport	pedestrian_area	av1	-preset 6 -crf 20	3587624	4894.3	17317.8	99.6831	42.4835
-debian-12	azsupport	pedestrian_area	av1	-preset 6 -crf 27	2134380	5227.5	18667.1	99.1504	41.8120
-debian-12	azsupport	pedestrian_area	av1	-preset 6 -crf 34	1315518	5624.7	20220.1	97.4411	41.0063
-debian-12	azsupport	pedestrian_area	av1	-preset 6 -crf 41	823018	5624.4	20226.8	93.0339	39.9283
-debian-12	azsupport	pedestrian_area	av1	-preset 6 -crf 48	531293	5759.2	20827.8	87.1851	38.7754
-debian-12	azsupport	pedestrian_area	av1	-preset 6 -crf 55	333859	5732.8	20614.5	78.8996	37.3079
-debian-12	azsupport	tractor	av1	-preset 6 -crf 20	10454698	6449.9	22540.9	99.9481	41.8185
-debian-12	azsupport	tractor	av1	-preset 6 -crf 27	5725306	6275.8	22244.7	99.9305	40.2954
-debian-12	azsupport	tractor	av1	-preset 6 -crf 34	3202754	6427.2	23142.9	99.8476	38.7861
-debian-12	azsupport	tractor	av1	-preset 6 -crf 41	1743971	6996.5	25417.7	97.1091	37.3504
-debian-12	azsupport	tractor	av1	-preset 6 -crf 48	1081700	7129.6	26091.1	91.1417	35.9483
-debian-12	azsupport	tractor	av1	-preset 6 -crf 55	636924	7454.4	27280.3	83.1068	34.5190
-debian-12	azsupport	crowd_run	av1	-preset 6 -crf 20	27365795	8679.5	30109.6	99.9531	39.2946
-debian-12	azsupport	crowd_run	av1	-preset 6 -crf 27	15708839	8556.9	30429.2	99.8564	37.1258
-debian-12	azsupport	crowd_run	av1	-preset 6 -crf 34	8989056	8742.5	31335.8	97.6857	35.0021
-debian-12	azsupport	crowd_run	av1	-preset 6 -crf 41	4904979	9069.4	33030.7	91.7152	32.7785
-debian-12	azsupport	crowd_run	av1	-preset 6 -crf 48	2806440	9206.8	33721.4	83.7668	30.8853
-debian-12	azsupport	crowd_run	av1	-preset 6 -crf 55	1551035	9243.5	33845.9	72.5387	29.0045
-debian-13	distribution	pedestrian_area	h264	-preset medium -crf 18	6567476	7245.9	27556.3	99.5632	42.3671
-debian-13	distribution	pedestrian_area	h264	-preset medium -crf 21	3345928	6099.7	23307.1	98.5824	41.4418
-debian-13	distribution	pedestrian_area	h264	-preset medium -crf 24	2138708	5534.5	20924.6	95.9892	40.4257
-debian-13	distribution	pedestrian_area	h264	-preset medium -crf 27	1476109	5062.3	19190.5	91.2556	39.2521
-debian-13	distribution	pedestrian_area	h264	-preset medium -crf 30	1048970	4701.5	17928.3	84.6488	37.9539
-debian-13	distribution	pedestrian_area	h264	-preset medium -crf 33	761904	4494.6	16962.7	75.8325	36.5560
-debian-13	distribution	tractor	h264	-preset medium -crf 18	10161701	8247.4	31674.9	99.9469	41.0220
-debian-13	distribution	tractor	h264	-preset medium -crf 21	5934173	7264.1	27891.7	99.9294	39.6036
-debian-13	distribution	tractor	h264	-preset medium -crf 24	3705529	6552.3	25165.7	99.6538	38.2306
-debian-13	distribution	tractor	h264	-preset medium -crf 27	2450033	6006.6	23079.2	96.1434	36.7781
-debian-13	distribution	tractor	h264	-preset medium -crf 30	1672954	5568.6	21344.1	89.2453	35.2488
-debian-13	distribution	tractor	h264	-preset medium -crf 33	1170038	5283.1	20038.7	80.0985	33.6599
-debian-13	distribution	crowd_run	h264	-preset medium -crf 18	13536647	9326.3	35567.2	98.6747	36.2429
-debian-13	distribution	crowd_run	h264	-preset medium -crf 21	8174278	8414.7	31698.5	95.6367	34.4353
-debian-13	distribution	crowd_run	h264	-preset medium -crf 24	5310431	7665.6	29391.2	90.5551	32.6307
-debian-13	distribution	crowd_run	h264	-preset medium -crf 27	3512298	7284.3	27779.3	83.3359	30.7903
-debian-13	distribution	crowd_run	h264	-preset medium -crf 30	2328418	6827.9	26214.5	73.7597	28.9723
-debian-13	distribution	crowd_run	h264	-preset medium -crf 33	1532779	6426.7	24658.9	61.9004	27.2639
-debian-13	distribution	pedestrian_area	av1	-preset 8 -crf 20	3250668	6007.9	21373.0	99.4759	42.3361
-debian-13	distribution	pedestrian_area	av1	-preset 8 -crf 27	2061966	5809.3	20654.4	98.8445	41.7155
-debian-13	distribution	pedestrian_area	av1	-preset 8 -crf 34	1291362	5868.0	20913.2	96.8686	40.8988
-debian-13	distribution	pedestrian_area	av1	-preset 8 -crf 41	818362	5775.1	20677.6	92.2883	39.8156
-debian-13	distribution	pedestrian_area	av1	-preset 8 -crf 48	536873	5693.8	20345.6	85.9557	38.5970
-debian-13	distribution	pedestrian_area	av1	-preset 8 -crf 55	338690	5973.4	21478.9	77.7135	37.1964
-debian-13	distribution	tractor	av1	-preset 8 -crf 20	9112268	8145.4	28626.6	99.9464	41.5709
-debian-13	distribution	tractor	av1	-preset 8 -crf 27	5321781	7896.4	28243.8	99.9270	40.1223
-debian-13	distribution	tractor	av1	-preset 8 -crf 34	3010492	7565.4	27473.4	99.6964	38.6040
-debian-13	distribution	tractor	av1	-preset 8 -crf 41	1761393	7408.1	27193.1	96.2392	37.1201
-debian-13	distribution	tractor	av1	-preset 8 -crf 48	1092749	7425.1	27177.5	89.7399	35.7021
-debian-13	distribution	tractor	av1	-preset 8 -crf 55	652130	7669.4	28000.2	81.7019	34.3214
-debian-13	distribution	crowd_run	av1	-preset 8 -crf 20	24095508	11271.3	39934.2	99.9521	38.9911
-debian-13	distribution	crowd_run	av1	-preset 8 -crf 27	14850944	11034.2	39676.2	99.7308	36.9674
-debian-13	distribution	crowd_run	av1	-preset 8 -crf 34	8459700	10663.2	38754.8	96.8109	34.8008
-debian-13	distribution	crowd_run	av1	-preset 8 -crf 41	4731603	10185.9	37124.1	90.6605	32.6268
-debian-13	distribution	crowd_run	av1	-preset 8 -crf 48	2698420	9833.7	36172.9	81.9893	30.6470
-debian-13	distribution	crowd_run	av1	-preset 8 -crf 55	1516598	9441.5	34830.5	70.3112	28.7682
-debian-13	azsupport	pedestrian_area	h264	-preset medium -crf 18	6567510	7840.3	28049.8	99.5632	42.3671
-debian-13	azsupport	pedestrian_area	h264	-preset medium -crf 21	3345962	6526.8	24239.4	98.5824	41.4418
-debian-13	azsupport	pedestrian_area	h264	-preset medium -crf 24	2138742	5780.1	21207.7	95.9892	40.4257
-debian-13	azsupport	pedestrian_area	h264	-preset medium -crf 27	1476143	5354.3	19541.6	91.2556	39.2521
-debian-13	azsupport	pedestrian_area	h264	-preset medium -crf 30	1049004	5046.8	18403.2	84.6488	37.9539
-debian-13	azsupport	pedestrian_area	h264	-preset medium -crf 33	761938	4783.0	17336.8	75.8325	36.5560
-debian-13	azsupport	tractor	h264	-preset medium -crf 18	10161735	8565.5	31955.8	99.9469	41.0220
-debian-13	azsupport	tractor	h264	-preset medium -crf 21	5934207	7584.2	28257.1	99.9294	39.6036
-debian-13	azsupport	tractor	h264	-preset medium -crf 24	3705563	6863.4	25378.9	99.6538	38.2306
-debian-13	azsupport	tractor	h264	-preset medium -crf 27	2450067	6351.1	23367.9	96.1434	36.7781
-debian-13	azsupport	tractor	h264	-preset medium -crf 30	1672988	5895.0	21605.5	89.2453	35.2488
-debian-13	azsupport	tractor	h264	-preset medium -crf 33	1170072	5556.9	20283.1	80.0985	33.6599
-debian-13	azsupport	crowd_run	h264	-preset medium -crf 18	13536681	9561.3	35911.5	98.6747	36.2429
-debian-13	azsupport	crowd_run	h264	-preset medium -crf 21	8174312	8499.6	31836.2	95.6367	34.4353
-debian-13	azsupport	crowd_run	h264	-preset medium -crf 24	5310465	7850.7	29473.0	90.5551	32.6307
-debian-13	azsupport	crowd_run	h264	-preset medium -crf 27	3512332	7517.4	27923.6	83.3359	30.7903
-debian-13	azsupport	crowd_run	h264	-preset medium -crf 30	2328452	7194.4	26789.2	73.7597	28.9723
-debian-13	azsupport	crowd_run	h264	-preset medium -crf 33	1532813	6671.2	24651.4	61.9004	27.2639
-debian-13	azsupport	pedestrian_area	av1	-preset 8 -crf 20	4076909	4251.1	14913.1	99.5577	42.3908
-debian-13	azsupport	pedestrian_area	av1	-preset 8 -crf 27	2352185	4104.9	14484.0	98.7823	41.6729
-debian-13	azsupport	pedestrian_area	av1	-preset 8 -crf 34	1467135	4008.8	14150.2	96.7020	40.8124
-debian-13	azsupport	pedestrian_area	av1	-preset 8 -crf 41	898682	3923.0	14072.5	92.0437	39.6434
-debian-13	azsupport	pedestrian_area	av1	-preset 8 -crf 48	571138	3873.0	13770.4	85.4296	38.3410
-debian-13	azsupport	pedestrian_area	av1	-preset 8 -crf 55	351182	3834.9	13779.2	75.9448	36.7528
-debian-13	azsupport	tractor	av1	-preset 8 -crf 20	10800453	5437.3	18963.7	99.9541	41.8464
-debian-13	azsupport	tractor	av1	-preset 8 -crf 27	6108073	5290.7	18686.3	99.9388	40.3355
-debian-13	azsupport	tractor	av1	-preset 8 -crf 34	3492369	5110.9	18220.6	99.7892	38.8597
-debian-13	azsupport	tractor	av1	-preset 8 -crf 41	2057109	5036.0	18087.8	96.6740	37.3560
-debian-13	azsupport	tractor	av1	-preset 8 -crf 48	1292809	4927.6	17791.8	90.6163	35.9251
-debian-13	azsupport	tractor	av1	-preset 8 -crf 55	718442	5081.5	18389.4	81.5296	34.2399
-debian-13	azsupport	crowd_run	av1	-preset 8 -crf 20	29007135	7840.7	27133.6	99.9599	39.2981
-debian-13	azsupport	crowd_run	av1	-preset 8 -crf 27	16587252	7970.7	28183.5	99.7547	37.1495
-debian-13	azsupport	crowd_run	av1	-preset 8 -crf 34	9736650	7575.3	27287.4	97.3092	34.9995
-debian-13	azsupport	crowd_run	av1	-preset 8 -crf 41	5359473	7241.5	26197.1	91.4118	32.7705
-debian-13	azsupport	crowd_run	av1	-preset 8 -crf 48	3038172	6928.9	25325.5	82.9693	30.7658
-debian-13	azsupport	crowd_run	av1	-preset 8 -crf 55	1671183	6565.6	23997.7	71.7018	28.8909
-debian-13	azsupport	pedestrian_area	av1	-preset 7 -crf 20	3867855	4832.3	16690.9	99.5760	42.4311
-debian-13	azsupport	pedestrian_area	av1	-preset 7 -crf 27	2268950	4878.0	17012.0	98.8893	41.7097
-debian-13	azsupport	pedestrian_area	av1	-preset 7 -crf 34	1390497	4988.3	17434.2	96.8572	40.8613
-debian-13	azsupport	pedestrian_area	av1	-preset 7 -crf 41	862780	4958.7	17466.1	92.4020	39.7568
-debian-13	azsupport	pedestrian_area	av1	-preset 7 -crf 48	548745	5184.0	18258.0	86.2733	38.5859
-debian-13	azsupport	pedestrian_area	av1	-preset 7 -crf 55	345365	4942.5	17395.0	77.2331	37.0013
-debian-13	azsupport	tractor	av1	-preset 7 -crf 20	10483514	6345.4	21765.1	99.9469	41.8336
-debian-13	azsupport	tractor	av1	-preset 7 -crf 27	5904914	6246.2	21843.6	99.9307	40.2765
-debian-13	azsupport	tractor	av1	-preset 7 -crf 34	3338272	6399.6	22637.2	99.7967	38.7483
-debian-13	azsupport	tractor	av1	-preset 7 -crf 41	1861011	6525.4	23216.3	96.7143	37.2037
-debian-13	azsupport	tractor	av1	-preset 7 -crf 48	1126999	6821.9	24506.5	90.5490	35.8013
-debian-13	azsupport	tractor	av1	-preset 7 -crf 55	658788	6717.3	24158.1	81.8458	34.2797
-debian-13	azsupport	crowd_run	av1	-preset 7 -crf 20	28268281	8675.2	29634.1	99.9524	39.3231
-debian-13	azsupport	crowd_run	av1	-preset 7 -crf 27	16121398	8761.8	30834.1	99.7568	37.1125
-debian-13	azsupport	crowd_run	av1	-preset 7 -crf 34	9405192	8636.3	30673.8	97.4340	34.9941
-debian-13	azsupport	crowd_run	av1	-preset 7 -crf 41	5180093	8407.2	30069.7	91.4069	32.7731
-debian-13	azsupport	crowd_run	av1	-preset 7 -crf 48	2942632	8200.3	29479.6	83.3679	30.8363
-debian-13	azsupport	crowd_run	av1	-preset 7 -crf 55	1588756	8106.7	29295.2	71.6920	28.8904
-debian-13	azsupport	pedestrian_area	av1	-preset 6 -crf 20	3587624	5315.2	18707.4	99.6831	42.4835
-debian-13	azsupport	pedestrian_area	av1	-preset 6 -crf 27	2134380	5737.6	20522.5	99.1504	41.8120
-debian-13	azsupport	pedestrian_area	av1	-preset 6 -crf 34	1315518	6204.5	22392.8	97.4411	41.0063
-debian-13	azsupport	pedestrian_area	av1	-preset 6 -crf 41	823018	6165.4	22262.4	93.0339	39.9283
-debian-13	azsupport	pedestrian_area	av1	-preset 6 -crf 48	531293	6339.1	22873.5	87.1851	38.7754
-debian-13	azsupport	pedestrian_area	av1	-preset 6 -crf 55	333859	6225.5	22441.6	78.8996	37.3079
-debian-13	azsupport	tractor	av1	-preset 6 -crf 20	10454698	7050.6	24719.8	99.9481	41.8185
-debian-13	azsupport	tractor	av1	-preset 6 -crf 27	5725306	6979.5	24818.2	99.9305	40.2954
-debian-13	azsupport	tractor	av1	-preset 6 -crf 34	3202754	7214.2	25974.3	99.8476	38.7861
-debian-13	azsupport	tractor	av1	-preset 6 -crf 41	1743971	7917.7	28841.5	97.1091	37.3504
-debian-13	azsupport	tractor	av1	-preset 6 -crf 48	1081700	8063.6	29481.4	91.1417	35.9483
-debian-13	azsupport	tractor	av1	-preset 6 -crf 55	636924	8417.3	30679.2	83.1068	34.5190
-debian-13	azsupport	crowd_run	av1	-preset 6 -crf 20	27365795	9232.7	32150.0	99.9531	39.2946
-debian-13	azsupport	crowd_run	av1	-preset 6 -crf 27	15708839	9510.3	33999.5	99.8564	37.1258
-debian-13	azsupport	crowd_run	av1	-preset 6 -crf 34	8989056	9940.8	35765.9	97.6857	35.0021
-debian-13	azsupport	crowd_run	av1	-preset 6 -crf 41	4904979	10417.2	37867.3	91.7152	32.7785
-debian-13	azsupport	crowd_run	av1	-preset 6 -crf 48	2806440	10662.5	39188.1	83.7668	30.8853
-debian-13	azsupport	crowd_run	av1	-preset 6 -crf 55	1551035	10467.8	38452.3	72.5387	29.0045
+system	side	clip	codec	settings	bytes	wall_ms	cpu_ms	rounds	vmaf	psnr_y
+ubuntu-22.04	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 21	3345785	6298.6	23397.2	3	98.5856	41.4423
+ubuntu-22.04	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 21	3345818	6345.9	23757.8	3	98.5856	41.4423
+ubuntu-22.04	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 24	2138709	5738.2	21219.2	3	95.9892	40.4257
+ubuntu-22.04	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 24	2138742	5734.8	21460.8	3	95.9892	40.4257
+ubuntu-22.04	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 27	1476110	5355.4	19658.8	3	91.2556	39.2521
+ubuntu-22.04	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 27	1476143	5319.3	19702.1	3	91.2556	39.2521
+ubuntu-22.04	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 30	1049319	5027.8	18399.4	3	84.6559	37.9541
+ubuntu-22.04	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 30	1049352	5002.9	18515.1	3	84.6559	37.9541
+ubuntu-22.04	distribution	tractor	h264	-c:v libx264 -preset medium -crf 21	5934174	7642.0	28633.2	3	99.9294	39.6036
+ubuntu-22.04	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 21	5934207	7647.2	28761.9	3	99.9294	39.6036
+ubuntu-22.04	distribution	tractor	h264	-c:v libx264 -preset medium -crf 24	3705530	6897.8	25659.0	3	99.6538	38.2306
+ubuntu-22.04	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 24	3705563	6846.3	25620.5	3	99.6538	38.2306
+ubuntu-22.04	distribution	tractor	h264	-c:v libx264 -preset medium -crf 27	2450468	6378.5	23680.2	3	96.1531	36.7782
+ubuntu-22.04	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 27	2450067	6327.0	23599.5	3	96.1434	36.7781
+ubuntu-22.04	distribution	tractor	h264	-c:v libx264 -preset medium -crf 30	1674171	5918.3	21777.4	3	89.2555	35.2467
+ubuntu-22.04	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 30	1672988	5930.0	21985.3	3	89.2453	35.2488
+ubuntu-22.04	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 21	8174279	8644.2	32544.9	3	95.6367	34.4353
+ubuntu-22.04	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 21	8174312	8594.3	32297.3	3	95.6367	34.4353
+ubuntu-22.04	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 24	5310432	8052.0	30136.2	3	90.5551	32.6307
+ubuntu-22.04	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 24	5310465	7969.2	30019.1	3	90.5551	32.6307
+ubuntu-22.04	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 27	3512299	7525.5	28265.1	3	83.3359	30.7903
+ubuntu-22.04	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 27	3512332	7502.2	28054.5	3	83.3359	30.7903
+ubuntu-22.04	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 30	2328419	7039.3	26377.5	3	73.7597	28.9723
+ubuntu-22.04	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 30	2328452	6974.3	26248.1	3	73.7597	28.9723
+ubuntu-22.04	distribution	pedestrian_area	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 27	1912930	27327.1	93929.2	3	99.0008	41.9448
+ubuntu-22.04	distribution	pedestrian_area	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 34	1229296	24242.6	82997.4	3	96.8745	41.0711
+ubuntu-22.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 34	1467135	3860.5	13846.7	3	96.7020	40.8124
+ubuntu-22.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 34	1315518	5754.4	20510.9	3	97.4411	41.0063
+ubuntu-22.04	distribution	pedestrian_area	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 41	781320	22047.8	74937.7	3	92.1768	39.9135
+ubuntu-22.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 41	898682	3875.6	13906.4	3	92.0437	39.6434
+ubuntu-22.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 41	823018	5742.4	20550.3	3	93.0339	39.9283
+ubuntu-22.04	distribution	pedestrian_area	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 48	505058	19750.4	67165.6	3	85.3789	38.5549
+ubuntu-22.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 48	571138	3797.0	13610.7	3	85.4296	38.3410
+ubuntu-22.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 48	531293	5873.9	21011.6	3	87.1851	38.7754
+ubuntu-22.04	distribution	pedestrian_area	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 55	325408	17678.9	60442.3	3	76.2436	36.9759
+ubuntu-22.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 55	351182	3824.2	13670.3	3	75.9448	36.7528
+ubuntu-22.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 55	333859	5766.3	20767.6	3	78.8996	37.3079
+ubuntu-22.04	distribution	tractor	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 27	4212120	37581.1	128585.9	3	99.9163	40.0147
+ubuntu-22.04	distribution	tractor	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 34	2529960	31952.4	109314.2	3	99.4852	38.6158
+ubuntu-22.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 34	3492369	4852.7	17327.3	3	99.7892	38.8597
+ubuntu-22.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 34	3202754	6531.5	23341.3	3	99.8476	38.7861
+ubuntu-22.04	distribution	tractor	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 41	1563696	28049.8	95843.7	3	95.0847	37.1437
+ubuntu-22.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 41	2057109	4788.5	17311.0	3	96.6740	37.3560
+ubuntu-22.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 41	1743971	7078.7	25496.2	3	97.1091	37.3504
+ubuntu-22.04	distribution	tractor	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 48	993458	25891.0	88569.7	3	88.3614	35.6759
+ubuntu-22.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 48	1292809	4785.6	17314.9	3	90.6163	35.9251
+ubuntu-22.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 48	1081700	7259.2	26283.9	3	91.1417	35.9483
+ubuntu-22.04	distribution	tractor	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 55	620937	22645.9	77593.2	3	78.9495	33.9793
+ubuntu-22.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 55	718442	4831.3	17599.8	3	81.5296	34.2399
+ubuntu-22.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 55	636924	7467.2	27298.9	3	83.1068	34.5190
+ubuntu-22.04	distribution	crowd_run	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 27	11323447	54937.5	190205.2	3	99.5065	36.6291
+ubuntu-22.04	distribution	crowd_run	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 34	7113636	46857.2	161726.5	3	95.7256	34.6784
+ubuntu-22.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 34	9736650	6939.2	24854.2	3	97.3092	34.9995
+ubuntu-22.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 34	8989056	8665.6	30785.7	3	97.6857	35.0021
+ubuntu-22.04	distribution	crowd_run	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 41	4350636	40606.7	139515.3	3	89.2641	32.6688
+ubuntu-22.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 41	5359473	6570.5	23756.9	3	91.4118	32.7705
+ubuntu-22.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 41	4904979	8996.6	32391.4	3	91.7152	32.7785
+ubuntu-22.04	distribution	crowd_run	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 48	2663063	36420.8	124474.1	3	80.6238	30.7704
+ubuntu-22.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 48	3038172	6352.5	23190.9	3	82.9693	30.7658
+ubuntu-22.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 48	2806440	9204.3	33303.3	3	83.7668	30.8853
+ubuntu-22.04	distribution	crowd_run	av1	-c:v libaom-av1 -cpu-used 8 -row-mt 1 -b:v 0 -crf 55	1592283	31327.7	107047.9	3	69.3191	28.9418
+ubuntu-22.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 55	1671183	6108.0	22389.9	3	71.7018	28.8909
+ubuntu-22.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 55	1551035	9112.6	33203.4	3	72.5387	29.0045
+ubuntu-24.04	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 21	3345785	8155.4	30094.5	3	98.5856	41.4423
+ubuntu-24.04	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 21	3345818	8072.0	29885.4	3	98.5856	41.4423
+ubuntu-24.04	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 24	2138709	7234.0	26553.7	3	95.9892	40.4257
+ubuntu-24.04	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 24	2138742	7272.1	26542.3	3	95.9892	40.4257
+ubuntu-24.04	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 27	1476110	6609.7	24174.9	3	91.2556	39.2521
+ubuntu-24.04	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 27	1476143	6622.6	24274.9	3	91.2556	39.2521
+ubuntu-24.04	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 30	1049319	6112.7	22293.2	3	84.6559	37.9541
+ubuntu-24.04	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 30	1049352	6079.8	22256.7	3	84.6559	37.9541
+ubuntu-24.04	distribution	tractor	h264	-c:v libx264 -preset medium -crf 21	5933480	9516.2	35394.7	3	99.9294	39.6032
+ubuntu-24.04	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 21	5933513	9525.0	35351.5	3	99.9294	39.6032
+ubuntu-24.04	distribution	tractor	h264	-c:v libx264 -preset medium -crf 24	3705353	8574.7	31693.1	3	99.6544	38.2306
+ubuntu-24.04	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 24	3705386	8551.4	31657.9	3	99.6544	38.2306
+ubuntu-24.04	distribution	tractor	h264	-c:v libx264 -preset medium -crf 27	2450698	7870.9	28985.2	3	96.1565	36.7784
+ubuntu-24.04	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 27	2450071	7814.1	28810.5	3	96.1441	36.7775
+ubuntu-24.04	distribution	tractor	h264	-c:v libx264 -preset medium -crf 30	1674172	7273.9	26849.6	3	89.2549	35.2474
+ubuntu-24.04	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 30	1673149	7249.0	26529.0	3	89.2408	35.2492
+ubuntu-24.04	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 21	8174279	10678.0	39776.7	3	95.6367	34.4353
+ubuntu-24.04	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 21	8174312	10544.8	39562.4	3	95.6367	34.4353
+ubuntu-24.04	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 24	5310432	9872.0	36779.9	3	90.5551	32.6307
+ubuntu-24.04	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 24	5310465	9786.5	36628.5	3	90.5551	32.6307
+ubuntu-24.04	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 27	3512299	9273.0	34671.8	3	83.3359	30.7903
+ubuntu-24.04	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 27	3512332	9169.5	34285.8	3	83.3359	30.7903
+ubuntu-24.04	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 30	2328419	8734.1	32640.7	3	73.7597	28.9723
+ubuntu-24.04	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 30	2328452	8663.8	32151.2	3	73.7597	28.9723
+ubuntu-24.04	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 34	1269627	8797.4	31532.7	3	96.7901	40.8604
+ubuntu-24.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 34	1467135	4732.9	16965.2	3	96.7020	40.8124
+ubuntu-24.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 34	1315518	7701.2	27814.9	3	97.4411	41.0063
+ubuntu-24.04	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 41	821846	8485.7	30309.4	3	92.5029	39.8316
+ubuntu-24.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 41	898682	4823.1	17311.6	3	92.0437	39.6434
+ubuntu-24.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 41	823018	7734.6	28023.7	3	93.0339	39.9283
+ubuntu-24.04	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 48	546391	8345.1	29944.8	3	86.6114	38.6813
+ubuntu-24.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 48	571138	4724.3	16949.6	3	85.4296	38.3410
+ubuntu-24.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 48	531293	7975.7	29077.0	3	87.1851	38.7754
+ubuntu-24.04	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 55	353234	8036.3	28628.7	3	78.2374	37.2210
+ubuntu-24.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 55	351182	4764.5	17186.8	3	75.9448	36.7528
+ubuntu-24.04	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 55	333859	7950.3	28906.1	3	78.8996	37.3079
+ubuntu-24.04	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 34	2794348	12548.2	45546.0	3	99.7328	38.7193
+ubuntu-24.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 34	3492369	5948.9	21188.0	3	99.7892	38.8597
+ubuntu-24.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 34	3202754	8522.9	30919.6	3	99.8476	38.7861
+ubuntu-24.04	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 41	1657194	11404.9	41268.2	3	96.3561	37.2849
+ubuntu-24.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 41	2057109	5989.2	21628.2	3	96.6740	37.3560
+ubuntu-24.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 41	1743971	9641.4	35136.2	3	97.1091	37.3504
+ubuntu-24.04	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 48	1062838	10405.9	37548.8	3	90.4630	35.9298
+ubuntu-24.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 48	1292809	5953.3	21527.6	3	90.6163	35.9251
+ubuntu-24.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 48	1081700	9889.1	36314.9	3	91.1417	35.9483
+ubuntu-24.04	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 55	680003	9591.9	34628.0	3	82.3759	34.4099
+ubuntu-24.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 55	718442	6232.4	22673.3	3	81.5296	34.2399
+ubuntu-24.04	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 55	636924	10441.6	38431.7	3	83.1068	34.5190
+ubuntu-24.04	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 34	7725502	19568.7	72196.1	3	96.9471	34.9001
+ubuntu-24.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 34	9736650	8777.0	31635.9	3	97.3092	34.9995
+ubuntu-24.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 34	8989056	11509.1	41478.3	3	97.6857	35.0021
+ubuntu-24.04	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 41	4478775	17658.7	64970.8	3	91.1711	32.7972
+ubuntu-24.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 41	5359473	8325.2	30262.4	3	91.4118	32.7705
+ubuntu-24.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 41	4904979	12234.6	44440.3	3	91.7152	32.7785
+ubuntu-24.04	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 48	2685144	16259.4	59970.3	3	83.3475	30.9251
+ubuntu-24.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 48	3038172	8044.6	29383.8	3	82.9693	30.7658
+ubuntu-24.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 48	2806440	12632.4	46175.0	3	83.7668	30.8853
+ubuntu-24.04	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 55	1646765	15363.1	56644.1	3	73.8214	29.2888
+ubuntu-24.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 55	1671183	7792.2	28557.5	3	71.7018	28.8909
+ubuntu-24.04	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 55	1551035	12699.6	46721.6	3	72.5387	29.0045
+debian-12	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 21	3345785	8184.6	30061.7	3	98.5856	41.4423
+debian-12	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 21	3345818	8201.2	30332.5	3	98.5856	41.4423
+debian-12	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 24	2138709	7390.6	26931.3	3	95.9892	40.4257
+debian-12	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 24	2138742	7347.2	26985.4	3	95.9892	40.4257
+debian-12	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 27	1476110	6838.8	24873.4	3	91.2556	39.2521
+debian-12	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 27	1476143	6815.9	24832.0	3	91.2556	39.2521
+debian-12	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 30	1049319	6428.9	23103.2	3	84.6559	37.9541
+debian-12	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 30	1049352	6410.4	23182.4	3	84.6559	37.9541
+debian-12	distribution	tractor	h264	-c:v libx264 -preset medium -crf 21	5933480	9639.8	35825.7	3	99.9294	39.6032
+debian-12	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 21	5933513	9683.8	36036.5	3	99.9294	39.6032
+debian-12	distribution	tractor	h264	-c:v libx264 -preset medium -crf 24	3705353	8823.2	32411.8	3	99.6544	38.2306
+debian-12	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 24	3705386	8773.8	32440.1	3	99.6544	38.2306
+debian-12	distribution	tractor	h264	-c:v libx264 -preset medium -crf 27	2450698	8229.1	29961.6	3	96.1565	36.7784
+debian-12	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 27	2450071	8100.6	29797.2	3	96.1441	36.7775
+debian-12	distribution	tractor	h264	-c:v libx264 -preset medium -crf 30	1674172	7676.1	27821.4	3	89.2549	35.2474
+debian-12	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 30	1673149	7609.2	27858.9	3	89.2408	35.2492
+debian-12	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 21	8174279	11062.7	41205.1	3	95.6367	34.4353
+debian-12	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 21	8174312	11022.5	41097.5	3	95.6367	34.4353
+debian-12	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 24	5310432	10234.4	38001.4	3	90.5551	32.6307
+debian-12	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 24	5310465	10163.5	38050.9	3	90.5551	32.6307
+debian-12	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 27	3512299	9677.5	35866.8	3	83.3359	30.7903
+debian-12	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 27	3512332	9602.2	35635.4	3	83.3359	30.7903
+debian-12	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 30	2328419	9016.8	33632.4	3	73.7597	28.9723
+debian-12	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 30	2328452	9020.3	33537.4	3	73.7597	28.9723
+debian-12	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 34	1280124	8952.6	32227.5	3	96.8246	40.8391
+debian-12	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 34	1467135	5202.3	18634.4	3	96.7020	40.8124
+debian-12	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 34	1315518	8547.9	30940.9	3	97.4411	41.0063
+debian-12	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 41	803441	8737.1	31507.2	3	92.1153	39.7242
+debian-12	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 41	898682	5171.8	18633.3	3	92.0437	39.6434
+debian-12	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 41	823018	8463.8	30766.7	3	93.0339	39.9283
+debian-12	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 48	524226	8443.1	30449.4	3	85.3758	38.4198
+debian-12	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 48	571138	5078.5	18296.9	3	85.4296	38.3410
+debian-12	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 48	531293	8688.0	31737.0	3	87.1851	38.7754
+debian-12	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 55	336725	8277.5	29928.7	3	76.5567	36.9523
+debian-12	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 55	351182	5136.0	18492.2	3	75.9448	36.7528
+debian-12	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 55	333859	8656.4	31551.3	3	78.8996	37.3079
+debian-12	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 34	2657707	13012.6	47843.5	3	99.7552	38.7356
+debian-12	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 34	3492369	6717.5	24027.5	3	99.7892	38.8597
+debian-12	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 34	3202754	9909.6	35946.3	3	99.8476	38.7861
+debian-12	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 41	1577214	11801.9	43230.3	3	96.0639	37.2623
+debian-12	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 41	2057109	6671.1	24115.7	3	96.6740	37.3560
+debian-12	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 41	1743971	10932.6	40034.0	3	97.1091	37.3504
+debian-12	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 48	1002752	10482.5	38092.4	3	89.1993	35.7686
+debian-12	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 48	1292809	6581.9	23913.9	3	90.6163	35.9251
+debian-12	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 48	1081700	11216.4	41287.1	3	91.1417	35.9483
+debian-12	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 55	644377	9881.7	35830.8	3	80.7159	34.2158
+debian-12	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 55	718442	6756.8	24721.3	3	81.5296	34.2399
+debian-12	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 55	636924	11731.9	43279.9	3	83.1068	34.5190
+debian-12	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 34	7583058	20674.8	77209.6	3	97.0459	34.8871
+debian-12	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 34	9736650	9926.6	35920.7	3	97.3092	34.9995
+debian-12	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 34	8989056	13323.0	48296.3	3	97.6857	35.0021
+debian-12	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 41	4357455	18520.0	69145.6	3	90.8884	32.7396
+debian-12	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 41	5359473	9458.4	34559.2	3	91.4118	32.7705
+debian-12	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 41	4904979	14073.1	51361.7	3	91.7152	32.7785
+debian-12	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 48	2533749	16262.4	60518.2	3	82.0929	30.7212
+debian-12	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 48	3038172	9058.2	33261.4	3	82.9693	30.7658
+debian-12	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 48	2806440	14274.6	52447.7	3	83.7668	30.8853
+debian-12	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 55	1524238	14813.6	54986.7	3	71.5243	29.0059
+debian-12	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 55	1671183	8619.6	31756.5	3	71.7018	28.8909
+debian-12	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 55	1551035	14276.5	52711.6	3	72.5387	29.0045
+debian-13	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 21	3345928	8465.5	32686.1	3	98.5824	41.4418
+debian-13	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 21	3345962	8643.4	32421.8	3	98.5824	41.4418
+debian-13	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 24	2138708	7677.3	29595.1	3	95.9892	40.4257
+debian-13	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 24	2138742	7816.4	29206.1	3	95.9892	40.4257
+debian-13	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 27	1476109	7169.4	27350.4	3	91.2556	39.2521
+debian-13	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 27	1476143	7221.9	26890.7	3	91.2556	39.2521
+debian-13	distribution	pedestrian_area	h264	-c:v libx264 -preset medium -crf 30	1048970	6673.4	25366.0	3	84.6488	37.9539
+debian-13	azsupport	pedestrian_area	h264	-c:v libx264 -preset medium -crf 30	1049004	6734.8	25051.3	3	84.6488	37.9539
+debian-13	distribution	tractor	h264	-c:v libx264 -preset medium -crf 21	5934173	10256.1	39723.5	3	99.9294	39.6036
+debian-13	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 21	5934207	10388.4	39105.3	3	99.9294	39.6036
+debian-13	distribution	tractor	h264	-c:v libx264 -preset medium -crf 24	3705529	9177.2	35357.5	3	99.6538	38.2306
+debian-13	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 24	3705563	9299.3	34809.4	3	99.6538	38.2306
+debian-13	distribution	tractor	h264	-c:v libx264 -preset medium -crf 27	2450033	8389.0	32368.2	3	96.1434	36.7781
+debian-13	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 27	2450067	8419.4	31635.0	3	96.1434	36.7781
+debian-13	distribution	tractor	h264	-c:v libx264 -preset medium -crf 30	1672954	7776.9	30009.5	3	89.2453	35.2488
+debian-13	azsupport	tractor	h264	-c:v libx264 -preset medium -crf 30	1672988	7861.3	29259.9	3	89.2453	35.2488
+debian-13	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 21	8174278	11675.9	44786.8	3	95.6367	34.4353
+debian-13	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 21	8174312	11678.5	44279.1	3	95.6367	34.4353
+debian-13	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 24	5310431	10776.6	41401.8	3	90.5551	32.6307
+debian-13	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 24	5310465	10805.7	41039.6	3	90.5551	32.6307
+debian-13	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 27	3512298	10244.9	39324.5	3	83.3359	30.7903
+debian-13	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 27	3512332	10177.8	38353.2	3	83.3359	30.7903
+debian-13	distribution	crowd_run	h264	-c:v libx264 -preset medium -crf 30	2328418	9699.9	37314.3	3	73.7597	28.9723
+debian-13	azsupport	crowd_run	h264	-c:v libx264 -preset medium -crf 30	2328452	9702.4	36571.8	3	73.7597	28.9723
+debian-13	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 34	1291362	7446.0	27067.8	3	96.8686	40.8988
+debian-13	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 34	1467135	5222.3	18957.5	3	96.7020	40.8124
+debian-13	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 34	1315518	7958.7	28875.9	3	97.4411	41.0063
+debian-13	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 41	818362	7387.6	26771.6	3	92.2883	39.8156
+debian-13	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 41	898682	5161.6	18867.1	3	92.0437	39.6434
+debian-13	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 41	823018	7841.4	28498.7	3	93.0339	39.9283
+debian-13	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 48	536873	7331.8	26616.6	3	85.9557	38.5970
+debian-13	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 48	571138	5217.3	19022.7	3	85.4296	38.3410
+debian-13	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 48	531293	8149.0	29697.5	3	87.1851	38.7754
+debian-13	distribution	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 55	338690	7738.9	28002.2	3	77.7135	37.1964
+debian-13	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 8 -crf 55	351182	5225.3	19130.5	3	75.9448	36.7528
+debian-13	azsupport	pedestrian_area	av1	-c:v libsvtav1 -preset 6 -crf 55	333859	8149.7	29596.3	3	78.8996	37.3079
+debian-13	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 34	3010492	9423.0	34527.0	3	99.6964	38.6040
+debian-13	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 34	3492369	6588.7	24035.5	3	99.7892	38.8597
+debian-13	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 34	3202754	9018.8	32690.0	3	99.8476	38.7861
+debian-13	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 41	1761393	9500.6	34878.7	3	96.2392	37.1201
+debian-13	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 41	2057109	6611.1	24202.8	3	96.6740	37.3560
+debian-13	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 41	1743971	10034.8	36594.8	3	97.1091	37.3504
+debian-13	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 48	1092749	9442.9	34910.4	3	89.7399	35.7021
+debian-13	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 48	1292809	6592.2	24182.4	3	90.6163	35.9251
+debian-13	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 48	1081700	10318.4	37868.1	3	91.1417	35.9483
+debian-13	distribution	tractor	av1	-c:v libsvtav1 -preset 8 -crf 55	652130	9782.4	36214.6	3	81.7019	34.3214
+debian-13	azsupport	tractor	av1	-c:v libsvtav1 -preset 8 -crf 55	718442	6733.5	24909.4	3	81.5296	34.2399
+debian-13	azsupport	tractor	av1	-c:v libsvtav1 -preset 6 -crf 55	636924	10696.1	39423.5	3	83.1068	34.5190
+debian-13	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 34	8459700	13381.7	48852.2	3	96.8109	34.8008
+debian-13	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 34	9736650	9788.5	35736.7	3	97.3092	34.9995
+debian-13	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 34	8989056	12388.9	44731.7	3	97.6857	35.0021
+debian-13	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 41	4731603	12570.7	46279.2	3	90.6605	32.6268
+debian-13	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 41	5359473	9329.3	34218.9	3	91.4118	32.7705
+debian-13	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 41	4904979	13014.7	47550.3	3	91.7152	32.7785
+debian-13	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 48	2698420	12104.7	44866.6	3	81.9893	30.6470
+debian-13	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 48	3038172	8985.0	33208.3	3	82.9693	30.7658
+debian-13	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 48	2806440	13160.6	48363.0	3	83.7668	30.8853
+debian-13	distribution	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 55	1516598	11798.6	43926.2	3	70.3112	28.7682
+debian-13	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 8 -crf 55	1671183	8637.7	32075.0	3	71.7018	28.8909
+debian-13	azsupport	crowd_run	av1	-c:v libsvtav1 -preset 6 -crf 55	1551035	13203.7	48689.4	3	72.5387	29.0045

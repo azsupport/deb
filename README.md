@@ -27,9 +27,9 @@ Known to everybody and not closed yet, the libraries of the programs included. U
 <!--table:holes-->
 |  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 22.04 | 515 | **49** |
-| Debian 12 | 715 | **57** |
-| Debian 13 | 410 | **56** |
+| Ubuntu 22.04 | *515* | **49** |
+| Debian 12 | *603* | **57** |
+| Debian 13 | *322* | **56** |
 <!--/table-->
 
 The counts of Ubuntu and Debian are their own. The holes of the system itself are not counted: they are the same wherever the programs come from.
@@ -66,7 +66,7 @@ team keeps it until 30.06.2028 ([the announcement of Debian](https://www.debian.
 ### What else is open with us
 
 <!--table:left-->
-The other libraries are inside the programs and are renewed with the package; the C++ library (GCC), bzip2 and zlib still come from the system.
+The other libraries are inside the programs and are renewed with the package; the C++ library (GCC), bzip2 and zlib still come from the system. 2,211 CVEs are known of them and of the programs themselves: 2,121 are fixed in our versions, 1 closed by our patches, 41 do not concern this build ([the reason of each](facts/cve/azsupport.tsv)).
 
 How much is open in each, and whether it could be built in; one number is the same on all four systems:
 
@@ -85,12 +85,18 @@ How much is open in each, and whether it could be built in; one number is the sa
 A hole in a library is a hole in the program. Those built in count too. Ubuntu&nbsp;24.04
 
 <!--chart:libraries-->
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 176 libraries; from us — 17 libraries." src="charts/libraries-en.svg">
 <!--/chart-->
 
 <!--table:libraries-->
+|  | theirs | ours |
+|---|--:|--:|
+| Ubuntu 22.04 | *164* | **17** |
+| Debian 12 | *174* | **17** |
+| Debian 13 | *173* | **17** |
 <!--/table-->
 
-From the system: <!--n:system_libs-->?<!--/n-->; the others are inside the programs ([the&nbsp;list](facts/inside.tsv)).
+From the system: <!--n:system_libs-->glibc, the C++ library (GCC), bzip2 and zlib<!--/n-->; the others are inside the programs ([the&nbsp;list](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
 
@@ -101,9 +107,17 @@ From the system: <!--n:system_libs-->?<!--/n-->; the others are inside the progr
 ffmpeg and ImageMagick with everything apt installs along with them by default. Ubuntu&nbsp;24.04
 
 <!--chart:space-->
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 822 MB, 321 packages; from us — 91 MB, 5 packages." src="charts/space-en.svg">
 <!--/chart-->
 
 <!--table:space-->
+|  | theirs | ours |
+|---|--:|--:|
+| Ubuntu 22.04 | *591* | **80** |
+| Debian 12 | *726* | **81** |
+| Debian 13 | *813* | **92** |
+
+Without the packages that apt only recommends: 467 MB, 204 packages; ours do not change.
 <!--/table-->
 
 [How it was counted](facts/README.md#the-measurements)
@@ -115,11 +129,18 @@ ffmpeg and ImageMagick with everything apt installs along with them by default. 
 The same photos in JPEG at one quality: with no original beside them the loss is not noticed ([how&nbsp;it&nbsp;was&nbsp;measured](facts/speed.md#time-and-size-at-the-same-quality)). Ubuntu&nbsp;24.04
 
 <!--chart:photo-->
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 57 kilobytes; from us — 49 kilobytes." src="charts/photo-en.svg">
 <!--/chart-->
 
 **What it costs: more time to compress**
 
 <!--table:photo-->
+|  | theirs | ours |
+|---|--:|--:|
+| Ubuntu 24.04 | **20 ms** | *58 ms* |
+| Ubuntu 22.04 | **16 ms** | *45 ms* |
+| Debian 12 | **23 ms** | *62 ms* |
+| Debian 13 | **21 ms** | *61 ms* |
 <!--/table-->
 
 A photo is compressed once and downloaded by every visitor.
@@ -133,19 +154,28 @@ On the other systems the files are of the same size.
 The same ten seconds of 1080p in AV1 at one quality: 90 of 100 by VMAF, the measure of Netflix ([how&nbsp;it&nbsp;was&nbsp;measured](facts/speed.md#time-and-size-at-the-same-quality)). Ubuntu&nbsp;24.04
 
 <!--chart:video-->
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 36.2 seconds; from us — 19.0 seconds." src="charts/video-en.svg">
 <!--/chart-->
 
 **What it costs: a larger file**
 
 <!--table:video-->
+|  | theirs | ours |
+|---|--:|--:|
+| Ubuntu 24.04 | **5.9 MB** | *6.9 MB* |
+| Ubuntu 22.04 | **6.4 MB** | *6.9 MB* |
+| Debian 12 | **5.9 MB** | *6.9 MB* |
+| Debian 13 | **6.4 MB** | *6.9 MB* |
 <!--/table-->
 
 <!--table:preset-->
+With `-preset 6` the file is only 2% larger than Ubuntu's, and still ready 17% sooner.
 <!--/table-->
 
 <br clear="left">
 
 <!--table:elsewhere-->
+On the other systems, theirs → ours: Ubuntu 22.04 — 89.0 → 15.2 s, Debian 12 — 37.6 → 21.1 s, Debian 13 — 29.3 → 21.1 s. Ubuntu 22.04 has no SVT-AV1: its libaom there, at the fastest of its good mode. With `-preset 6`: Debian 12 — a file 2% larger, 10% sooner; Debian 13 — a file 5% smaller, 7% later.
 <!--/table-->
 
 ## Other work
@@ -153,12 +183,22 @@ The same ten seconds of 1080p in AV1 at one quality: 90 of 100 by VMAF, the meas
 The same command on one machine, in turn. Ubuntu&nbsp;24.04
 
 <!--table:work-->
+|  | from Ubuntu | from us |
+|---|--:|--:|
+| ffmpeg starts | *39 ms* | **1.3 ms** |
+| large photo to JPEG | **224 ms** | *420 ms* |
+| 24 thumbnails in JPEG | **463 ms** | *1.3 s* |
+| photo HEIC to JPEG | 869 ms | 909 ms |
+| frame of a video to JPEG | 379 ms | 366 ms |
+| photo to WebP | 58 ms, 49 KB | 60 ms, 49 KB |
+| photo to AVIF | *176 ms*, **45 KB** | **53 ms**, *54 KB* |
+| video to H.264 | 23.7 s, 8.3 MB | 23.6 s, 8.3 MB |
 <!--/table-->
 
 WebP, AVIF and H.264: the time and the file at the same quality, as above. Ubuntu 24.04 opens HEIC with the package `libheif-plugin-libde265` alone, which does
-not come with ImageMagick: measured with it. Whatever `-quality` says, every WebP is compressed at quality 75 there.
+not come with ImageMagick: measured with it. Whatever `-quality` says, every WebP is compressed at quality&nbsp;75 there.
 
-Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->?<!--/n--> less work for the processor. AVIF is encoded by SVT-AV1
+Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->27%<!--/n--> less work for the processor. AVIF is encoded by SVT-AV1
 with us: sooner, but the file is larger.
 
 [How it was measured, the other systems, memory](facts/speed.md)
@@ -189,7 +229,7 @@ configured as they are, do not:
 - **Fewer formats.** ffmpeg reads <!--n:demuxers_ours-->9<!--/n--> formats against <!--n:demuxers_his-->340–372<!--/n-->, has <!--n:decoders_ours-->27<!--/n--> decoders against <!--n:decoders_his-->507–537<!--/n--> and <!--n:encoders_ours-->11<!--/n--> encoders against <!--n:encoders_his-->209–225<!--/n-->:
   no HLS, DASH and subtitles, no encoder of VP9, Opus and MP3, and HEVC is encoded by the graphics card alone. ImageMagick opens
   the <!--n:coders_ours-->32<!--/n--> formats a site needs against <!--n:coders_his-->247–271<!--/n-->: no SVG, PDF, TIFF and PSD ([the full lists](facts/formats.tsv)).
-- **JPEG and WebP take longer**, and thumbnails of small photos do not even take less of the processor: the price of mozjpeg and of one thread.
+- **JPEG takes longer, and so does WebP of a large photo**; thumbnails of small photos take no less of the processor either: the price of mozjpeg and of one thread.
 - **AVIF and AV1 weigh more** at the same quality: the price of the speed of SVT-AV1.
 - **ImageMagick needs more memory**: <!--n:photo_rss_ours-->160<!--/n--> MB against <!--n:photo_rss_his-->109<!--/n--> for the same photo on Ubuntu 24.04. ffmpeg needs less: <!--n:x264_rss_ours-->304<!--/n--> against <!--n:x264_rss_his-->361<!--/n--> MB for a video of 720p.
 - **Programs alone, no libraries.** The PHP extension imagick, libvips and others need the libraries of the distribution, with all their
@@ -228,12 +268,12 @@ of their vulnerabilities open in a release: there is no fixed version for it at 
 |---|---|---|
 | [ffmpeg](https://tracker.debian.org/pkg/ffmpeg) | 5.1.9 of 13.05.2026 | 7.1.6 of 04.12.2026 |
 | [ImageMagick](https://tracker.debian.org/pkg/imagemagick) | 6.9.11-60; no ImageMagick 7 | 7.1.1-43 of 25.11.2026 |
-| Open CVEs by the marks of Debian: `unimportant` | 112 | 88 |
-| — `ignored`: will not be fixed in this release | 20 | 4 |
-| — `postponed` | 103 | 67 |
+| Open CVEs, by the marks of Debian: none yet | 438 | 109 |
 | — `no-dsa` | 42 | 142 |
-| — without a mark | 438 | 109 |
-| — with numbers of 2023 and older; the oldest | 81; CVE-2005-0406 | 54; CVE-2005-0406 |
+| — `postponed` | 103 | 67 |
+| — `ignored`: will not be fixed in this release | 20 | 4 |
+| — with numbers of 2023 and older; the oldest | 24; CVE-2017-7475 | 5; CVE-2017-7475 |
+| Beyond this count: `unimportant`, those that by the judgement of Debian do not affect the built packages | 112 | 88 |
 | Beyond this count: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 2 (and possibly 32 more) | 3 (and possibly 24 more) |
 <!--/table-->
 
@@ -252,7 +292,7 @@ versions, or sources that disagree.
 | **Lighter JPEG** | ImageMagick and an own JPEG encoder of ffmpeg on mozjpeg; the accurate DCT at any quality; a thumbnail straight from the frame of a video, compressed once and in its colours |
 | **Plays everywhere** | H.264 always 8-bit 4:2:0 in the limited range, which phones and Safari play, also from a 10-bit or 4:2:2 source; without `-pix_fmt` the ffmpeg of the distributions leaves such a source as it is, and it does not play there ([the check](facts/playback.tsv)) |
 | **NVIDIA** | NVENC (H.264, HEVC, AV1), NVDEC and the CUDA filters with a driver 530.41 or newer; without a GPU ffmpeg works as usual |
-| **Tested** | the tests of the FreeBSD packages of [azsupport/ports](https://github.com/azsupport/ports), about 200 checks of ffmpeg and 80 of ImageMagick, on all eight builds (four releases, two processor levels) |
+| **Tested** | each of the eight builds (four systems, two levels of the processor) passes the tests of the FreeBSD packages of [azsupport/ports](https://github.com/azsupport/ports) before it is published; checks: ffmpeg <!--n:checks_ffmpeg-->208<!--/n-->, ImageMagick <!--n:checks_imagemagick-->88–89<!--/n--> ([by build](facts/checks.tsv)) |
 | **Updated by apt** | the repository is made anew right after each build and comes with `apt upgrade`; the version before the newest stays in the pool for a way back |
 
 ## Manticore Search: why
@@ -270,9 +310,11 @@ How much space the line&nbsp;32 takes with its columnar libraries. Ubuntu&nbsp;2
 <!--table:manticore-->
 |  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 22.04 | 607 | **380** |
-| Debian 12 | 607 | **380** |
-| Debian 13 | 607 | **391** |
+| Ubuntu 22.04 | *607* | **380** |
+| Debian 12 | *607* | **380** |
+| Debian 13 | *607* | **391** |
+
+The packages of its authors also hold Buddy and the PHP it runs on: ours do not.
 <!--/table-->
 
 <br clear="left">
@@ -311,7 +353,7 @@ results: <!--n:image_size-->726<!--/n--> MB, Ubuntu 24.04 inside.
 | **The kernel** | `vm.max_map_count` 262144, which searchd needs for many or large tables (it maps their files into memory), only where the system has less, now or after a reboot: `/etc/sysctl.d/70-azsupport-manticore.conf` when the sysctl files of the system give less at a boot (read as systemd-sysctl reads them), a value now less set at once; 262144 or more is left as it is; a purge removes the file when unchanged |
 | **Logs** | every day at 00:00 by its own timer `manticore-logrotate.timer` (also after a boot that missed it), 14 kept, compressed; searchd reopens its logs, no line lost |
 | **systemd** | `manticore.service`, and `manticore@<name>.service` for more searchd, each with its config, ports, data and pid file; a config whose `pid_file` is not that of its unit is refused at once; not enabled on install; an upgrade restarts the searchd that run |
-| **Tested** | each of the eight builds of each line installed by apt and run: 61 (14) and 63 (32) checks on Ubuntu (with systemd), 57 and 59 in the containers of Debian (16.12.2026): the user (312) and its rights, the libraries searchd loads, an RT table with stem_enru, icu_chinese and jieba_chinese, the lemmatizers with the dictionaries of `azsupport-manticore-lemmatizer` (en, ru_all and de; de_v2 and uk in 32), the sections of `manticore.d` and a moved config, the rotation, an upgrade, a Galera cluster, a columnar table with KNN, the build of the libraries the processor takes, the removal, 312 taken by another user (the ids of the system and the warning), and `vm.max_map_count`: the value at a boot read as systemd-sysctl reads it, no file setting it (the file written; 65530 set to 262144 at once), a file of the system with 1048576 (no file), a switch of the line with `apt-get install --purge` and in two steps (the file there), `/proc/sys` read-only (the warning, the install goes on), an upgrade (a changed file kept, one as written removed when not needed), a file read after it with less (a warning), a purge (removed as written, kept when changed) |
+| **Tested** | before it is published each build is installed by apt and put to work: search, dictionaries, a cluster, an upgrade; checks: <!--n:checks_manticore-->57–63<!--/n--> ([which](facts/manticore-checks.md), [by build](facts/checks.tsv)) |
 | **Updated by apt** | as FFmpeg and ImageMagick: a new build comes with `apt upgrade` |
 
 Not packaged, as in the FreeBSD ports:
@@ -341,10 +383,10 @@ The apt repository of azsupport for Ubuntu 24.04 (noble) and 22.04 (jammy) and f
 
 They are built by [azsupport/ports](https://github.com/azsupport/ports) (`tools/ubuntu/`, the workflow
 `ubuntu.yml`: the versions, patches and options of its FreeBSD packages, the libraries inside the programs) and
-published in its releases `azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2>` (each built on its release); this
-repository makes the apt repository of them
-(`tools/build.sh`, the workflow `apt.yml`, on GitHub Pages: run right after each new build, and by an hourly
-schedule, which GitHub runs every few hours).
+published in its releases `azsupport-<system>-amd64<v3|v2>`: a release for each system (`ubuntu24`, `ubuntu22`,
+`debian13`, `debian12`) and each level of the processor, built on that very system. This repository makes the apt
+repository of them (`tools/build.sh`, the workflow `apt.yml`, on GitHub Pages: run right after each new build, and by an
+hourly schedule, which GitHub runs every few hours).
 
 ## Install
 

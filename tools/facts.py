@@ -8,7 +8,7 @@
   python3 -I tools/facts.py numbers                           key<TAB>English<TAB>Russian: every number of the pages
 
 The tables (facts/README.md says what each column is): systems, install, elf, formats, uploads, manticore, manticore-elf,
-speed, inputs, images, videos; facts/cve/ comes from the count of the CVE. Python alone, nothing of others.
+speed, inputs, images, videos; facts/cve/, inside and checks come with the builds, from who makes them. Python alone, nothing of others.
 """
 import base64
 import collections
@@ -445,6 +445,12 @@ def numbers():
     s = from_system()
     if s:
         n["system_libs"] = ("glibc alone", "одна glibc") if s == ["glibc"] else (listed(s, "en"), listed(s, "ru"))
+    # how many checks a build passed before it was published
+    x = table("checks")
+    if x:
+        for key in ("ffmpeg", "imagemagick", "manticore"):
+            y = [int(r["passed"]) for r in x if r["package"].startswith("azsupport-" + key)]
+            put("checks_" + key, "%d\u2013%d" % (min(y), max(y)) if min(y) != max(y) else str(y[0]))
     # what the programs read and write: facts/formats.tsv
     f = collections.defaultdict(set)
     for r in table("formats"):
@@ -525,7 +531,7 @@ def claims():
         w = {k: {i: v["azsupport"][i] / v["distribution"][i] for i in ("wall", "cpu", "rss") if v["distribution"].get(i)} for k, v in x.items() if "none" not in v["distribution"]}
         say(w["thumbs24"]["wall"] > 1 and w["thumbs24"]["cpu"] > .95, "24 thumbnails: Ubuntu is sooner, and ours take no less of the processor")
         say(w["photo-jpeg-1280"]["wall"] > 1 and w["photo-jpeg-1280"]["cpu"] < 1, "a large photo to JPEG: a longer wait with ours, less work for the processor")
-        say(w["photo-webp-1280"]["wall"] > 1, "WebP takes longer with ours")
+        say(w["photo-webp-1280"]["wall"] > 1.05, "WebP of a large photo takes longer with ours")
         say(w["photo-avif-1280"]["rss"] > 1 and w["x264-720p"]["rss"] < 1, "our ImageMagick needs more memory, our ffmpeg less")
         say("none" in x["heic-jpeg-1280"]["distribution"] and "wall" in x.get("heic-jpeg-1280-plugin", {}).get("distribution", {}), "Ubuntu 24.04 opens HEIC with the package libheif-plugin-libde265 alone, which apt does not install with ImageMagick")
     q = quality()
@@ -535,12 +541,22 @@ def claims():
         say(all(max(x) < min(x) * 1.01 for x in ([q[s]["jpg"][side][0] for s in q] for side in ("distribution", "azsupport"))), "the files in JPEG are of the same size on the four systems")
         say(all(time[s].get("av1", 2) < .95 and size[s].get("av1", 0) > 1.005 for s in q), "a video in AV1: at one quality ours is ready sooner and the file is larger, on every system")
         say(size["ubuntu-24.04"]["avif"] > 1.005 and time["ubuntu-24.04"]["avif"] < .95, "AVIF of ours at one quality: sooner, a larger file")
-        say(all(abs(size[s]["webp"] - 1) < .005 for s in q), "WebP at -quality 75 is the same file from both sides")
+        files = collections.defaultdict(set)
+        for r in table("images"):
+            if r["format"] == "webp" and r["quality"] == "75":
+                files[(r["system"], r["photo"])].add((r["bytes"], r["ssimulacra2"]))
+        say(all(len(v) == 1 for v in files.values()), "WebP at -quality 75 is the same file from both sides")
         files = collections.defaultdict(set)
         for r in table("images"):
             if r["format"] == "webp":
                 files[(r["system"], r["side"], r["photo"])].add(r["bytes"])
         say(all((len(v) == 1) == (k[:2] == ("ubuntu-24.04", "distribution")) for k, v in files.items()), "ImageMagick of Ubuntu 24.04, and it alone, writes every WebP at one quality")
+    x = collections.defaultdict(list)
+    for r in table("checks"):
+        x[r["package"]].append(r)
+    if x:
+        say(len(x) == 4 and all(len({(r["system"], r["level"]) for r in v}) == 2 * len(SYSTEMS) and all(r["failed"] == "0" and int(r["passed"]) for r in v) for v in x.values()),
+            "each of the eight builds of a package passed every check before it was published")
     p = table("playback")
     if p:
         say(all(r["plays"] == ("yes" if r["side"] == "azsupport" else "no") for r in p), "of a source in 10 bits or 4:2:2 ours make a video that plays everywhere, the distributions one that does not")
