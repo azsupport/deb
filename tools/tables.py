@@ -170,7 +170,7 @@ def package(lang, s, name):
         v += ", " + text % day if day else ""
     elif day:
         v += said(lang, " of %s", " от %s") % day
-    return v + (said(lang, "; no ImageMagick 7", "; ImageMagick 7 нет") if name == "imagemagick" and v.startswith("6.") else "")
+    return v + (said(lang, "; no ImageMagick\u00a07", "; ImageMagick\u00a07 нет") if name == "imagemagick" and v.startswith("6.") else "")
 
 
 def crosscheck(lang):
@@ -182,7 +182,7 @@ def crosscheck(lang):
 
 def years(lang):
     y = int(facts.points()["counted"][:4]) - 3
-    return said(lang, "- with numbers of %d and older; the oldest" % y, "— с номерами %d года и старше; самая старая" % y)
+    return said(lang, "\u2014 with numbers of %d and older; the oldest" % y, "— с номерами %d года и старше; самая старая" % y)
 
 
 def ubuntu(lang):
@@ -195,8 +195,8 @@ def ubuntu(lang):
         ("[ffmpeg](https://launchpad.net/ubuntu/+source/ffmpeg)", lambda s: package(lang, s, "ffmpeg")),
         ("[ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick)", lambda s: package(lang, s, "imagemagick")),
         (said(lang, "Open CVEs: fixed, but only for the subscribers of Ubuntu Pro", "Открытые CVE: исправлены, но только для подписчиков Ubuntu Pro"), lambda s: parts(s)[1]("pro")),
-        (said(lang, "- fixed nowhere, not even in Pro", "— не исправлены нигде, даже в Pro"), nofix),
-        (said(lang, "- the priority Ubuntu gives them", "— какой приоритет им даёт Ubuntu"), marks),
+        (said(lang, "\u2014 fixed nowhere, not even in Pro", "— не исправлены нигде, даже в Pro"), nofix),
+        (said(lang, "\u2014 the priority Ubuntu gives them", "— какой приоритет им даёт Ubuntu"), marks),
         (years(lang), lambda s: oldest(parts(s)[0])),
         (said(lang, "Beyond this count: not evaluated by Ubuntu yet (needs-triage)", "Сверх этого счёта: Ubuntu их ещё не оценила (needs-triage)"), lambda s: len(parts(s)[0]["not-evaluated"])),
         (said(lang, "Beyond this count: not counted by Ubuntu's tracker, but the data of Debian or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
@@ -211,9 +211,9 @@ def debian(lang):
         ("[ffmpeg](https://tracker.debian.org/pkg/ffmpeg)", lambda s: package(lang, s, "ffmpeg")),
         ("[ImageMagick](https://tracker.debian.org/pkg/imagemagick)", lambda s: package(lang, s, "imagemagick")),
         (said(lang, "Open CVEs by the marks of Debian: `unimportant`", "Открытые CVE по пометкам Debian: `unimportant`"), mark("unimportant")),
-        (said(lang, "- `ignored`: will not be fixed in this release", "— `ignored`: исправлять в этом выпуске не будут"), mark("ignored")),
-        ("- `postponed`" if lang == "en" else "— `postponed`", mark("postponed")), ("- `no-dsa`" if lang == "en" else "— `no-dsa`", mark("no-dsa")),
-        (said(lang, "- without a mark", "— без пометки"), mark("")),
+        (said(lang, "\u2014 `ignored`: will not be fixed in this release", "— `ignored`: исправлять в этом выпуске не будут"), mark("ignored")),
+        ("\u2014 `postponed`" if lang == "en" else "— `postponed`", mark("postponed")), ("\u2014 `no-dsa`" if lang == "en" else "— `no-dsa`", mark("no-dsa")),
+        (said(lang, "\u2014 without a mark", "— без пометки"), mark("")),
         (years(lang), lambda s: oldest(parts(s)[0])),
         (said(lang, "Beyond this count: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv))",
               "Сверх этого счёта: трекер Debian их не считает, а по данным Ubuntu или записи CVE эта версия затронута ([наша сверка](facts/cve/extra.tsv))"), crosscheck(lang))])

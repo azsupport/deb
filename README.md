@@ -239,11 +239,11 @@ By Ubuntu's own data, its [security notices and CVE records](https://github.com/
 | What | Ubuntu 22.04 | Ubuntu 24.04 |
 |---|---|---|
 | [ffmpeg](https://launchpad.net/ubuntu/+source/ffmpeg) | 4.4.2, the last free update of 19.05.2022 | 6.1.1, no free update since its package of 05.04.2024 |
-| [ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick) | 6.9.11-60, the last free update of 19.07.2024; no ImageMagick 7 | 6.9.12-98, no free update since its package of 31.03.2024; no ImageMagick 7 |
+| [ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick) | 6.9.11-60, the last free update of 19.07.2024; no ImageMagick 7 | 6.9.12-98, no free update since its package of 31.03.2024; no ImageMagick 7 |
 | Open CVEs: fixed, but only for the subscribers of Ubuntu Pro | 438 | 430 |
-| - fixed nowhere, not even in Pro | 77 | 92 |
-| - the priority Ubuntu gives them | `medium` 480, `low` 25, `negligible` 9, none 1 | `medium` 500, `low` 14, `negligible` 7, none 1 |
-| - with numbers of 2023 and older; the oldest | 78; CVE-2016-3715 | 48; CVE-2016-3715 |
+| — fixed nowhere, not even in Pro | 77 | 92 |
+| — the priority Ubuntu gives them | `medium` 480, `low` 25, `negligible` 9, none 1 | `medium` 500, `low` 14, `negligible` 7, none 1 |
+| — with numbers of 2023 and older; the oldest | 78; CVE-2016-3715 | 48; CVE-2016-3715 |
 | Beyond this count: not evaluated by Ubuntu yet (needs-triage) | 349 | 344 |
 | Beyond this count: not counted by Ubuntu's tracker, but the data of Debian or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 0 (and possibly 45 more) | 9 (and possibly 51 more) |
 <!--/table-->
@@ -255,13 +255,13 @@ of their vulnerabilities open in a release: there is no fixed version for it at 
 | What | Debian 12 | Debian 13 |
 |---|---|---|
 | [ffmpeg](https://tracker.debian.org/pkg/ffmpeg) | 5.1.9 of 13.05.2026 | 7.1.6 of 04.12.2026 |
-| [ImageMagick](https://tracker.debian.org/pkg/imagemagick) | 6.9.11-60; no ImageMagick 7 | 7.1.1-43 of 25.11.2026 |
+| [ImageMagick](https://tracker.debian.org/pkg/imagemagick) | 6.9.11-60; no ImageMagick 7 | 7.1.1-43 of 25.11.2026 |
 | Open CVEs by the marks of Debian: `unimportant` | 112 | 88 |
-| - `ignored`: will not be fixed in this release | 20 | 4 |
-| - `postponed` | 103 | 67 |
-| - `no-dsa` | 42 | 142 |
-| - without a mark | 438 | 109 |
-| - with numbers of 2023 and older; the oldest | 81; CVE-2005-0406 | 54; CVE-2005-0406 |
+| — `ignored`: will not be fixed in this release | 20 | 4 |
+| — `postponed` | 103 | 67 |
+| — `no-dsa` | 42 | 142 |
+| — without a mark | 438 | 109 |
+| — with numbers of 2023 and older; the oldest | 81; CVE-2005-0406 | 54; CVE-2005-0406 |
 | Beyond this count: not counted by Debian's tracker, but the data of Ubuntu or the CVE record show this version affected ([our cross-check](facts/cve/extra.tsv)) | 2 (and possibly 32 more) | 3 (and possibly 24 more) |
 <!--/table-->
 

@@ -238,7 +238,7 @@ ffmpeg и&nbsp;ImageMagick со&nbsp;всем, что apt ставит след�
 | Что | Ubuntu 22.04 | Ubuntu 24.04 |
 |---|---|---|
 | [ffmpeg](https://launchpad.net/ubuntu/+source/ffmpeg) | 4.4.2, последнее бесплатное обновление — 19.05.2022 | 6.1.1, с пакета от 05.04.2024 бесплатных обновлений нет |
-| [ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick) | 6.9.11-60, последнее бесплатное обновление — 19.07.2024; ImageMagick 7 нет | 6.9.12-98, с пакета от 31.03.2024 бесплатных обновлений нет; ImageMagick 7 нет |
+| [ImageMagick](https://launchpad.net/ubuntu/+source/imagemagick) | 6.9.11-60, последнее бесплатное обновление — 19.07.2024; ImageMagick 7 нет | 6.9.12-98, с пакета от 31.03.2024 бесплатных обновлений нет; ImageMagick 7 нет |
 | Открытые CVE: исправлены, но только для подписчиков Ubuntu Pro | 438 | 430 |
 | — не исправлены нигде, даже в Pro | 77 | 92 |
 | — какой приоритет им даёт Ubuntu | `medium` 480, `low` 25, `negligible` 9, без приоритета 1 | `medium` 500, `low` 14, `negligible` 7, без приоритета 1 |
@@ -254,7 +254,7 @@ ffmpeg и&nbsp;ImageMagick со&nbsp;всем, что apt ставит след�
 | Что | Debian 12 | Debian 13 |
 |---|---|---|
 | [ffmpeg](https://tracker.debian.org/pkg/ffmpeg) | 5.1.9 от 13.05.2026 | 7.1.6 от 04.12.2026 |
-| [ImageMagick](https://tracker.debian.org/pkg/imagemagick) | 6.9.11-60; ImageMagick 7 нет | 7.1.1-43 от 25.11.2026 |
+| [ImageMagick](https://tracker.debian.org/pkg/imagemagick) | 6.9.11-60; ImageMagick 7 нет | 7.1.1-43 от 25.11.2026 |
 | Открытые CVE по пометкам Debian: `unimportant` | 112 | 88 |
 | — `ignored`: исправлять в этом выпуске не будут | 20 | 4 |
 | — `postponed` | 103 | 67 |

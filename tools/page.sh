@@ -73,7 +73,7 @@ p,ul,pre{margin:0 0 1rem}ul{padding-left:1.2rem}li{margin:.35rem 0}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
 strong{font-weight:600}
 code{font:85% ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--shade);padding:.2em .4em;border-radius:6px}.short{white-space:nowrap}
-pre{background:var(--shade);padding:16px;overflow:auto;border-radius:12px;line-height:1.5}pre code{background:none;padding:0;font-size:85%}
+pre{background:var(--shade);padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;line-height:1.5}pre code{background:none;padding:0;font-size:85%}
 img{display:block;max-width:100%;height:auto}
 /* a picture, and beside it its table, what there is to say and how it was counted: the width of the page is cut at its golden point */
 .pair{display:grid;grid-template-columns:61.8% 1fr;grid-template-rows:auto auto 1fr;column-gap:28px;margin:0 0 20px}.pair>*{grid-column:2}.pair img{grid-column:1;grid-row:1/4;width:100%}
@@ -91,7 +91,7 @@ p:has(>strong:only-child)+p,p:has(>strong:only-child)+p+p,p.how{color:var(--soft
 /* a table of four columns of text is wider than the page of text, in the middle */
 table:has(tr>:nth-child(4)):not(:has([align=right])){--wide:min(62rem,100vw - 2rem);width:var(--wide);max-width:var(--wide);margin-left:calc((100% - var(--wide))/2)}
 @media (min-width:641px){[align=right]{white-space:nowrap}}
-@media (max-width:640px){.pair{display:block}.pair table{margin:20px 0}body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:640px){.pair{display:block}.pair table{margin:20px 0}body{margin-top:1.5rem}h1{font-size:24px}h2{font-size:22px;margin-top:3rem}th,td{padding-right:12px}table{font-size:14px}
 table:has(tr>:nth-child(3)):not(:has([align=right])){--wide:100%;overflow:visible}table:has(tr>:nth-child(3)):not(:has([align=right])) :is(tbody,tr,td){display:block}
 table:has(tr>:nth-child(3)):not(:has([align=right])) thead{display:none}table:has(tr>:nth-child(3)):not(:has([align=right])) tr{border-bottom:1px solid var(--line);padding:10px 0}
 table:has(tr>:nth-child(3)):not(:has([align=right])) tr:last-child{border:0}table:has(tr>:nth-child(3)):not(:has([align=right])) td{border:0;padding:0}
