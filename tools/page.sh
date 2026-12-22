@@ -86,7 +86,7 @@ th{font-size:13px;font-weight:400;color:var(--soft);vertical-align:bottom;paddin
 [align=right]{text-align:right}td[align=right]{font-weight:500;font-variant-numeric:tabular-nums}img+table td[align=right]{color:var(--worse)}td[align=right] strong,img+table td[align=right] strong{font-weight:500;color:var(--better)}
 /* under a question: the line above its picture, the table as wide as the picture, the line below; the two lines after the first */
 table:has(th[align=right]){display:table;width:100%}
-p:has(+.pair),.markdown-heading+p:has(+.markdown-heading),
+p:has(+.pair),.markdown-heading:has(>h2)+p:has(+.markdown-heading>h3),
 p:has(>strong:only-child)+p,p:has(>strong:only-child)+p+p,p.how{color:var(--soft);font-size:14px}
 /* a table of four columns of text is wider than the page of text, in the middle */
 table:has(tr>:nth-child(4)):not(:has([align=right])){--wide:min(62rem,100vw - 2rem);width:var(--wide);max-width:var(--wide);margin-left:calc((100% - var(--wide))/2)}

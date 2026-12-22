@@ -117,8 +117,8 @@ def left(lang):
     first += ". "
     rows = [r for r in facts.table("cve/left") if r["library"] != "glibc"]
     if not rows:
-        return first + said(lang, "Nothing is open in them now: every known CVE of theirs is closed, [with the reason of each](facts/cve/azsupport.tsv).",
-                            "Сейчас в них ничего не открыто: каждая их известная CVE закрыта, [с причиной у каждой](facts/cve/azsupport.tsv).")
+        return first + said(lang, "Nothing is open now, in them or in the programs themselves: every known CVE is closed, [with the reason of each](facts/cve/azsupport.tsv).",
+                            "Сейчас ни в них, ни в самих программах ничего не открыто: каждая известная CVE закрыта, [с причиной у каждой](facts/cve/azsupport.tsv).")
     if len(rows) == 1 and len({rows[0][s] for s in facts.SYSTEMS.values()}) == 1:
         r, n = rows[0], rows[0]["ubuntu-24.04"]
         return first + "%s (%s): %s." % (said(lang, "One is open", "Открыта одна") if n == "1" else said(lang, "%s are open", "Открыто %s") % n, LIBRARY[lang].get(r["library"], r["library"]), r["why_" + lang].rstrip("."))

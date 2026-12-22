@@ -96,7 +96,7 @@ A library is other people's code, and every file sent in passes through it. Ubun
 | Debian 13 | 379 | **6** |
 <!--/table-->
 
-Our programs load the libraries of the system itself alone, the others are inside them ([the&nbsp;list](facts/inside.tsv)).
+Our programs load only libraries of the system itself, the rest are inside them ([the&nbsp;list](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
 
