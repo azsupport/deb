@@ -380,8 +380,18 @@ def numbers():
             x = {r["openssl"].split()[1] for r in e if r["side"] == "manticore-software" and r["name"] == name and r["openssl"]}
             if x:
                 put("theirs_openssl_" + k, " / ".join(sorted(x)))
-        x = {upstream(r["version"]) for r in table("manticore") if r["side"] == "manticore-software"}
-        put("theirs_manticore", " / ".join(sorted(x)))
+        x = {r["version"] for r in table("manticore") if r["side"] == "manticore-software" and r["package"] == "manticore"} or {r["version"] for r in table("manticore") if r["side"] == "manticore-software"}
+        put("theirs_manticore", " / ".join(sorted({upstream(v) for v in x})))
+        # 32.1.3-26112010-9d4cd4df2: the day and the hour of its commit
+        put("theirs_manticore_day", " / ".join(sorted({"%s.%s.20%s" % (m.group(3), m.group(2), m.group(1)) for m in (re.search(r"-(\d\d)(\d\d)(\d\d)\d\d-", v) for v in x) if m})))
+    x = [r["value"].split(":") for r in table("manticore-service") if r["side"] == "manticore-software" and r["what"] == "user"]
+    for key, i in (("uid", 2), ("gid", 3)) if x else ():
+        ids = sorted(int(y[i]) for y in x)
+        put("theirs_" + key, "%d\u2013%d" % (ids[0], ids[-1]) if ids[0] != ids[-1] else str(ids[0]))
+    image = {r["key"]: r["value"] for r in table("manticore-image")}
+    if image:
+        put("image_day", dmy(image["created"]))
+        put("image_size", int(image["bytes"]) / 1e6)
     for r in table("inside"):
         if r["program"] == "manticore32":
             put("v_" + r["name"], r["version"])
@@ -430,8 +440,26 @@ def claims():
         say(all((r["ssp"] == "yes") == (r["system"].startswith("ubuntu") and "/bin/" in r["file"] or "embed" in base(r)) for r in soft if base(r) != "manticore-executor"),
             "of Manticore Software the programs for Ubuntu and the embeddings alone have the stack protector")
         say(all((r["bind_now"] == "yes") == r["system"].startswith("ubuntu") and r["ssp"] == "yes" for r in sphinx), "Sphinx: full RELRO on Ubuntu, not on Debian; the stack protector everywhere")
+        fort = lambda rows_: {int(r["fortify"] or 0) for r in rows_}
+        say(fort(r for r in sphinx if base(r) == "searchd") == {12, 13}, "Sphinx: 12 to 13 _FORTIFY_SOURCE functions in searchd")
+        say(all(fort(r for r in soft if base(r) == "searchd" and r["system"].startswith(d)) == {n} for d, n in (("ubuntu", 2), ("debian", 0))) and
+            fort(r for r in soft if "/bin/" in r["file"] and base(r) not in ("searchd", "manticore-executor")) == {0} and fort(r for r in soft if "embed" in base(r)) == {7},
+            "Manticore Software: 2 _FORTIFY_SOURCE functions in searchd on Ubuntu, 0 on Debian, 0 in the other programs, 7 in the embeddings")
         say(not any(r["cet"] for r in soft) and not any(r["cet"] for r in ours if r["system"].startswith("debian")) and all(r["cet"] for r in ours if r["system"] == "ubuntu-24.04" and "embed" not in base(r)),
             "CET: none of Manticore Software, ours on Ubuntu")
+    v = collections.defaultdict(list)
+    for r in table("manticore-service"):
+        v[(r["side"], r["what"])].append(r["value"])
+    if v:
+        his, mine = (lambda what, s=s: v[(s, what)] or [""] for s in ("manticore-software", "azsupport"))
+        say(all("weekly" in x and "rotate 10;" in x and "copytruncate" in x for x in his("logs")) and all("daily" in x and "rotate 14;" in x and "USR1" in x for x in mine("logs")), "the logs: theirs weekly, 10, copytruncate; ours daily, 14, reopened")
+        say(all(x.endswith(" 644") for x in his("rights of the config")) and all("manticore.conf root:manticore 640" in x for x in mine("rights of the config")), "the rights of the config: 644 and 640")
+        say(all(x.count(" 755") == 2 for x in his("rights of the data and the logs")) and all(x.count(" 750") == 2 for x in mine("rights of the data and the logs")), "the rights of the data and the logs: 755 and 750")
+        say(not any(":312:" in x for x in his("user")) and all(":312:312:" in x for x in mine("user")), "the user manticore: 312 with ours, the ids the system gives with theirs")
+        say(all("vm.max_map_count=262144" in x for x in his("sysctl file")), "Manticore Software sets vm.max_map_count to 262144 on every system")
+    image = {r["key"]: r["value"] for r in table("manticore-image")}
+    if image and m:
+        say(image["package"].split()[1] in {r["version"] for r in table("manticore") if r["side"] == "manticore-software"} and image["system"].startswith("Ubuntu 24.04"), "the Docker image has the same package as the repository, on Ubuntu 24.04")
     if e:
         ours = [r for r in e if r["side"] == "azsupport" and r["kind"] == "program"]
         say(ours and all(r["bind_now"] == "yes" and r["ssp"] == "yes" and r["type"] == "DYN" and int(r["fortify"] or 0) for r in ours), "each of our programs is a PIE with full RELRO, the stack protector and _FORTIFY_SOURCE")

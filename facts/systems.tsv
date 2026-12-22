@@ -48,12 +48,12 @@ ubuntu-22.04	speed	package azsupport-imagemagick7	7.1.2.38-2612201750~ubuntu22.0
 ubuntu-22.04	facts	system	Ubuntu 22.04.5 LTS
 ubuntu-22.04	facts	id	ubuntu22.04
 ubuntu-22.04	facts	image	ubuntu@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
-ubuntu-22.04	facts	measured	2026-12-22 16:55 UTC
-ubuntu-22.04	facts	run	https://github.com/azsupport/deb/actions/runs/51115662654
+ubuntu-22.04	facts	measured	2026-12-22 17:53 UTC
+ubuntu-22.04	facts	run	https://github.com/azsupport/deb/actions/runs/51125548748
 ubuntu-22.04	facts	kernel	7.0.0-1020-azure
-ubuntu-22.04	facts	processor	AMD EPYC 9V45 96-Core Processor
+ubuntu-22.04	facts	processor	Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
 ubuntu-22.04	facts	threads	4
-ubuntu-22.04	facts	memory_kb	16367500
+ubuntu-22.04	facts	memory_kb	16366488
 ubuntu-22.04	facts	level	v3
 ubuntu-22.04	facts	ffmpeg distribution	ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers
 ubuntu-22.04	facts	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
@@ -119,12 +119,12 @@ ubuntu-24.04	speed	package azsupport-imagemagick7	7.1.2.38-2612201754~ubuntu24.0
 ubuntu-24.04	facts	system	Ubuntu 24.04.5 LTS
 ubuntu-24.04	facts	id	ubuntu24.04
 ubuntu-24.04	facts	image	ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
-ubuntu-24.04	facts	measured	2026-12-22 16:56 UTC
-ubuntu-24.04	facts	run	https://github.com/azsupport/deb/actions/runs/51115662654
+ubuntu-24.04	facts	measured	2026-12-22 17:53 UTC
+ubuntu-24.04	facts	run	https://github.com/azsupport/deb/actions/runs/51125548748
 ubuntu-24.04	facts	kernel	7.0.0-1020-azure
-ubuntu-24.04	facts	processor	INTEL(R) XEON(R) PLATINUM 8573C
+ubuntu-24.04	facts	processor	AMD EPYC 9V45 96-Core Processor
 ubuntu-24.04	facts	threads	4
-ubuntu-24.04	facts	memory_kb	16366488
+ubuntu-24.04	facts	memory_kb	16367500
 ubuntu-24.04	facts	level	v3
 ubuntu-24.04	facts	ffmpeg distribution	ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
 ubuntu-24.04	facts	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
@@ -191,8 +191,8 @@ debian-12	speed	package azsupport-imagemagick7	7.1.2.38-2612201748~debian12
 debian-12	facts	system	Debian GNU/Linux 12 (bookworm)
 debian-12	facts	id	debian12
 debian-12	facts	image	debian@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
-debian-12	facts	measured	2026-12-22 16:55 UTC
-debian-12	facts	run	https://github.com/azsupport/deb/actions/runs/51115662654
+debian-12	facts	measured	2026-12-22 17:53 UTC
+debian-12	facts	run	https://github.com/azsupport/deb/actions/runs/51125548748
 debian-12	facts	kernel	7.0.0-1020-azure
 debian-12	facts	processor	AMD EPYC 9V74 80-Core Processor
 debian-12	facts	threads	4
@@ -263,12 +263,12 @@ debian-13	speed	package azsupport-imagemagick7	7.1.2.38-2612201750~debian13
 debian-13	facts	system	Debian GNU/Linux 13 (trixie)
 debian-13	facts	id	debian13
 debian-13	facts	image	debian@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
-debian-13	facts	measured	2026-12-22 16:55 UTC
-debian-13	facts	run	https://github.com/azsupport/deb/actions/runs/51115662654
+debian-13	facts	measured	2026-12-22 17:53 UTC
+debian-13	facts	run	https://github.com/azsupport/deb/actions/runs/51125548748
 debian-13	facts	kernel	7.0.0-1020-azure
-debian-13	facts	processor	AMD EPYC 9V74 80-Core Processor
+debian-13	facts	processor	AMD EPYC 7763 64-Core Processor
 debian-13	facts	threads	4
-debian-13	facts	memory_kb	16367500
+debian-13	facts	memory_kb	16367496
 debian-13	facts	level	v3
 debian-13	facts	ffmpeg distribution	ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
 debian-13	facts	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers

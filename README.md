@@ -184,7 +184,7 @@ configured as they are, do not:
   stands its security team, behind Ubuntu Pro a company.
 - **Fixes for the libraries inside come from here alone.** The `apt upgrade` of the system does not reach them: without a new build there
   is no fix ([what is inside, by version](facts/inside.tsv)).
-- **Fewer formats.** ffmpeg reads <!--n:demuxers_ours-->9<!--/n--> formats against <!--n:demuxers_his-->340–366<!--/n-->, has <!--n:decoders_ours-->27<!--/n--> decoders against <!--n:decoders_his-->507–537<!--/n--> and <!--n:encoders_ours-->11<!--/n--> encoders against <!--n:encoders_his-->209–225<!--/n-->:
+- **Fewer formats.** ffmpeg reads <!--n:demuxers_ours-->9<!--/n--> formats against <!--n:demuxers_his-->340–372<!--/n-->, has <!--n:decoders_ours-->27<!--/n--> decoders against <!--n:decoders_his-->507–537<!--/n--> and <!--n:encoders_ours-->11<!--/n--> encoders against <!--n:encoders_his-->209–225<!--/n-->:
   no HLS, DASH and subtitles, no encoder of VP9, Opus and MP3, and HEVC is encoded by the graphics card alone. ImageMagick opens
   the <!--n:coders_ours-->32<!--/n--> formats a site needs against <!--n:coders_his-->247–271<!--/n-->: no SVG, PDF, TIFF and PSD ([the full lists](facts/formats.tsv)).
 - **JPEG and WebP take longer**, and thumbnails of small photos do not even take less of the processor: the price of mozjpeg and of one thread.
@@ -270,7 +270,7 @@ The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n-
 
 | What | Sphinx of Debian and Ubuntu | Manticore Software (repo.manticoresearch.com) | Here |
 |---|---|---|---|
-| Version | 2.2.11 of 19.07.2016 | <!--n:theirs_manticore-->32.1.3<!--/n--> of 20.11.2026; Ubuntu 24.04 and Debian 13 get the builds for 22.04 and 12 | <!--n:v_manticore32-->32.2.25<!--/n-->, and <!--n:v_manticore14-->14.7.6<!--/n-->, the last release of the line 14; built on each release |
+| Version | 2.2.11 of 19.07.2016 | <!--n:theirs_manticore-->32.1.3<!--/n--> of <!--n:theirs_manticore_day-->20.11.2026<!--/n-->; Ubuntu 24.04 and Debian 13 get the builds for 22.04 and 12 | <!--n:v_manticore32-->32.2.25<!--/n-->, and <!--n:v_manticore14-->14.7.6<!--/n-->, the last release of the line 14; built on each release |
 | OpenSSL | not used | OpenSSL <!--n:theirs_openssl_searchd-->3.6.1<!--/n--> compiled into searchd and <!--n:theirs_openssl_php-->3.5.9<!--/n--> into `manticore-executor` (the PHP of Buddy): the updates of the OpenSSL of the system do not reach them | the system's, for searchd and Galera: its updates reach them |
 | Full RELRO (BIND_NOW) | Ubuntu: yes; Debian: no | none of the 6 programs (searchd, indexer...), nor the columnar, secondary, KNN and Galera libraries | every program and library |
 | Stack protector | every program | Ubuntu: the 6 programs; Debian: none of them; of the libraries only the embeddings one | every program and library |
@@ -279,11 +279,11 @@ The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n-
 | Logs | weekly, 4 kept | weekly, 10 kept, `copytruncate`: what searchd writes between the copy and the truncation is lost | every day at 00:00, 14 kept, searchd reopens them (USR1) |
 | Config | a sample only (`sphinx-min.conf.dist`) | `/etc/manticoresearch/manticore.conf` of the user `manticore`, readable by all (644) | `/usr/local/etc/manticore.conf` of root, read by the group `manticore` (640) |
 | The directories of data and logs | — | open to all (755) | 750 |
-| The user `manticore` | — | the ids the system gives (in the clean containers of the check: the uid 100–101, the gid 101–102) | the uid and gid 312 on every server, as in the FreeBSD packages; 312 taken: the ids of the system and a warning |
+| The user `manticore` | — | the ids the system gives (in the clean containers of the check: the uid <!--n:theirs_uid-->100–102<!--/n-->, the gid <!--n:theirs_gid-->101–102<!--/n-->) | the uid and gid 312 on every server, as in the FreeBSD packages; 312 taken: the ids of the system and a warning |
 | The kernel: `vm.max_map_count` (the memory maps of a process; 65530 in Linux by default) | — | 262144 for the whole machine on every system: the conffile `/etc/sysctl.d/70-manticore.conf`, read at the next boot (the package does not set it at once); on Ubuntu 24.04 and Debian 13, which have 1048576, it lowers it to 262144 | 262144 only where the system has less, now or after a reboot: `/etc/sysctl.d/70-azsupport-manticore.conf` when the sysctl files of the system give less at a boot, a value now less set at once (in a container: a warning to set it on the host); 262144 or more, such as the 1048576 of Ubuntu 24.04 and Debian 13, is left as it is; a purge removes the file when unchanged |
 
-The [Docker image](facts/manticore-image.tsv) `manticoresearch/manticore:latest` of 20.11.2026 holds the same package 32.1.3, with the same
-`readelf` results: 726 MB, Ubuntu 24.04 inside.
+The [Docker image](facts/manticore-image.tsv) `manticoresearch/manticore:latest` of <!--n:image_day-->20.11.2026<!--/n--> holds the same package, with the same `readelf`
+results: <!--n:image_size-->726<!--/n--> MB, Ubuntu 24.04 inside.
 
 ## Manticore Search: what you get
 
@@ -316,7 +316,7 @@ Not packaged, as in the FreeBSD ports:
 The apt repository of azsupport for Ubuntu 24.04 (noble) and 22.04 (jammy) and for Debian 13 (trixie) and 12
 (bookworm), amd64:
 
-- `azsupport-ffmpeg` — FFmpeg 9.1 (`/usr/local/bin/ffmpeg`, `ffprobe`), with the NVIDIA codecs and CUDA filters;
+- `azsupport-ffmpeg` — FFmpeg <!--n:v_ffmpeg-->9.1<!--/n--> (`/usr/local/bin/ffmpeg`, `ffprobe`), with the NVIDIA codecs and CUDA filters;
 - `azsupport-imagemagick7` — ImageMagick 7 (`/usr/local/bin/magick` and `convert`, `identify`…), with a strict policy;
 - `azsupport-manticore32` and `azsupport-manticore14` — Manticore Search 32 (the current line) and 14 (the last release of
   the line 14), one of the two (`/usr/local/bin/searchd`, `indexer`, `indextool`…), with Galera replication, the systemd
