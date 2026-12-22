@@ -498,6 +498,10 @@ def claims():
         ours = [r for r in e if r["side"] == "azsupport" and r["kind"] == "program"]
         say(ours and all(r["bind_now"] == "yes" and r["ssp"] == "yes" and r["type"] == "DYN" and int(r["fortify"] or 0) for r in ours), "each of our programs is a PIE with full RELRO, the stack protector and _FORTIFY_SOURCE")
         say(not any(r["package"].startswith("azsupport") for r in e if r["side"] == "azsupport" and r["kind"] != "program"), "our programs load the libraries of the system alone")
+    i = collections.defaultdict(set)
+    for r in table("inside"):
+        i[(r["program"], r["name"])].add((r["system"], r["version"]))
+    say(all(len({v for _, v in x}) == 1 and len(x) == len(SYSTEMS) for x in i.values()), "the libraries inside our programs are of the same versions on the four systems: the page names one")
     if u:
         say(not any(r["side"] == "azsupport" and r["result"] == "done" for r in u), "our programs refuse every disguised file")
     x = [d for d in speed().values() if d]
