@@ -15,11 +15,12 @@ name: apt
 on:
   schedule:
     - cron: '23 * * * *'
-  # the pages of the site are README.md and README.ru.md (tools/build.sh): a change of them, or of
-  # the script, publishes the site again, as force does
+  # the pages of the site are README.md and README.ru.md with the pictures of charts/ (tools/build.sh, tools/page.sh; the
+  # colours of the tables from tools/charts.py, our name from tools/azbsd-brand.mk): a change of them, or of what makes
+  # them, publishes the site again, as force does
   push:
     branches: [main]
-    paths: ['README.md', 'README.ru.md', 'tools/build.sh']
+    paths: ['README.md', 'README.ru.md', 'charts/**', 'tools/build.sh', 'tools/page.sh', 'tools/charts.py', 'tools/azbsd-brand.*']
   workflow_dispatch:
     inputs:
       force:
