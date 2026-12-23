@@ -431,7 +431,9 @@ echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com 
 sudo apt-get update
 ```
 
-The packages stay as they are; `apt-get upgrade` takes the next ones by the new line.
+The packages stay as they are; `apt-get upgrade` takes the next ones by the new line. `unattended-upgrades` told to take
+them by `"azsupport:noble"` (`Allowed-Origins`) does not see the new line, whose suite is its directory: in
+`Origins-Pattern`, `"origin=azsupport,codename=noble"` matches both.
 
 ## The key
 

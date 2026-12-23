@@ -427,7 +427,9 @@ echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com 
 sudo apt-get update
 ```
 
-Пакеты остаются как есть; следующие `apt-get upgrade` возьмёт уже по новой строке.
+Пакеты остаются как есть; следующие `apt-get upgrade` возьмёт уже по новой строке. `unattended-upgrades`, которому они
+разрешены как `"azsupport:noble"` (`Allowed-Origins`), новой строки не увидит: выпуск (suite) у неё — её каталог. Обеим
+подходит `"origin=azsupport,codename=noble"` в `Origins-Pattern`.
 
 ## Ключ
 
