@@ -218,7 +218,7 @@ configured as they are, do not:
 - **Fewer formats.** ffmpeg reads <!--n:demuxers_ours-->9<!--/n--> formats against <!--n:demuxers_his-->340–372<!--/n-->, has <!--n:decoders_ours-->27<!--/n--> decoders against <!--n:decoders_his-->507–537<!--/n--> and <!--n:encoders_ours-->11<!--/n--> encoders against <!--n:encoders_his-->209–225<!--/n-->:
   no HLS, DASH and subtitles, no encoder of VP9, Opus and MP3, and HEVC is encoded by the graphics card alone. ImageMagick opens
   the <!--n:coders_ours-->32<!--/n--> formats a site needs against <!--n:coders_his-->247–271<!--/n-->: no SVG, PDF, TIFF and PSD ([the full lists](facts/formats.tsv)).
-- **JPEG takes longer, and so does WebP of a large photo**; thumbnails of small photos take no less of the processor either: the price of mozjpeg and of one thread.
+- **JPEG and WebP take longer**, and thumbnails of small photos take no less of the processor either: the price of mozjpeg and of one thread.
 - **AVIF and AV1 weigh more** at the same quality: the price of the speed of SVT-AV1.
 - **ImageMagick needs more memory**: <!--n:photo_rss_ours-->159<!--/n-->&nbsp;MB against <!--n:photo_rss_his-->109<!--/n--> for the same photo on Ubuntu 24.04. ffmpeg needs less: <!--n:x264_rss_ours-->297<!--/n--> against <!--n:x264_rss_his-->355<!--/n-->&nbsp;MB for a video of&nbsp;720p.
 - **Programs alone, no libraries.** The PHP extension imagick, libvips and others need the libraries of the distribution, with all their

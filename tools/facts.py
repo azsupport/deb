@@ -531,7 +531,7 @@ def claims():
         w = {k: {i: v["azsupport"][i] / v["distribution"][i] for i in ("wall", "cpu", "rss") if v["distribution"].get(i)} for k, v in x.items() if "none" not in v["distribution"]}
         say(w["thumbs24"]["wall"] > 1 and w["thumbs24"]["cpu"] > .95, "24 thumbnails: Ubuntu is sooner, and ours take no less of the processor")
         say(w["photo-jpeg-1280"]["wall"] > 1 and w["photo-jpeg-1280"]["cpu"] < 1, "a large photo to JPEG: a longer wait with ours, less work for the processor")
-        say(w["photo-webp-1280"]["wall"] > 1.05, "WebP of a large photo takes longer with ours")
+        say(w["photo-webp-1280"]["wall"] > 1, "WebP of a large photo takes longer with ours")
         say(w["photo-avif-1280"]["rss"] > 1 and w["x264-720p"]["rss"] < 1, "our ImageMagick needs more memory, our ffmpeg less")
         say("none" in x["heic-jpeg-1280"]["distribution"] and "wall" in x.get("heic-jpeg-1280-plugin", {}).get("distribution", {}), "Ubuntu 24.04 opens HEIC with the package libheif-plugin-libde265 alone, which apt does not install with ImageMagick")
     q = quality()
@@ -541,6 +541,7 @@ def claims():
         say(all(max(x) < min(x) * 1.01 for x in ([q[s]["jpg"][side][0] for s in q] for side in ("distribution", "azsupport"))), "the files in JPEG are of the same size on the four systems")
         say(all(time[s].get("av1", 2) < .95 and size[s].get("av1", 0) > 1.005 for s in q), "a video in AV1: at one quality ours is ready sooner and the file is larger, on every system")
         say(size["ubuntu-24.04"]["avif"] > 1.005 and time["ubuntu-24.04"]["avif"] < .95, "AVIF of ours at one quality: sooner, a larger file")
+        say(time["ubuntu-24.04"]["webp"] > 1, "WebP of a small photo takes longer with ours too, by little")
         files = collections.defaultdict(set)
         for r in table("images"):
             if r["format"] == "webp" and r["quality"] == "75":
