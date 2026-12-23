@@ -303,7 +303,7 @@ How much space the line&nbsp;32 takes with its columnar libraries. Ubuntu&nbsp;2
 | Debian 12 | *607* | **380** |
 | Debian 13 | *607* | **391** |
 
-The packages of its authors also hold Buddy and the PHP it runs on, 174 MB of it: ours do not.
+The packages of its authors also hold Buddy and the PHP it runs on, 174 MB in all: ours do not.
 <!--/table-->
 
 <br clear="left">

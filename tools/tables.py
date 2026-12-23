@@ -103,7 +103,7 @@ def space(lang):
 def manticore(lang):
     d = facts.manticore()
     buddy = {r["value"] for r in facts.table("manticore-service") if r["what"].startswith("Buddy and its PHP")}
-    size = said(lang, ", %s MB of it", ", %s МБ") % megabytes(max(map(int, buddy))) if buddy else ""
+    size = said(lang, ", %s MB in all", ", %s МБ") % megabytes(max(map(int, buddy))) if buddy else ""
     return others({s: tuple(d[s][k][1] for k in ("software", "32")) for s in d if "software" in d[s] and "32" in d[s]}, lang, megabytes, first=("theirs", "от авторов")) + "\n\n" + said(
         lang, "The packages of its authors also hold Buddy and the PHP it runs on%s: ours do not.", "В пакетах авторов есть ещё Buddy и PHP для него%s: у нас их нет.") % size
 
