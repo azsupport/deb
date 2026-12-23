@@ -18,13 +18,18 @@ w="$(mktemp -d "${RUNNER_TEMP:-/tmp}/page.XXXXXX")" || exit 1
 copyright="$(sh "$(dirname "$0")/azbsd-brand.sh" DEB CR_FOOT_HTML)" || exit 1
 if [ "$lang" = ru ]; then
     foot="$copyright — аренда, настройка и администрирование выделенных веб-серверов на FreeBSD и Linux с 2004 года."
-    keyl="Ключ: <code>${KEY:-}</code> (${KEY_UID:-}). Собрано ${BUILT:-}:"
+    keyl="Ключ: <code>${KEY:-}</code> (${KEY_UID:-}). Собрано ${BUILT:-}."
+    list="Сборки на сайте"
     miss="README не отрисован: <a href=\"https://github.com/azsupport/deb/blob/main/README.ru.md\">README.ru.md</a>."
 else
     foot="$copyright: lease, setup and administration of FreeBSD and Linux dedicated web servers since 2004."
-    keyl="The key: <code>${KEY:-}</code> (${KEY_UID:-}). Built ${BUILT:-}:"
+    keyl="The key: <code>${KEY:-}</code> (${KEY_UID:-}). Built ${BUILT:-}."
+    list="Builds on the site"
     miss="The README is not drawn: <a href=\"https://github.com/azsupport/deb/blob/main/README.md\">README.md</a>."
 fi
+# the builds of the site are one line that opens on a press, with their number; the id is inside, so that a link to #builds opens it
+builds=""
+[ -z "${VERS:-}" ] || builds="$(printf '<details><summary>%s: %d</summary>\n<p id="builds">%s</p></details>' "$list" "$(printf '%s' "$VERS" | grep -o '<code>' | grep -c .)" "${VERS#'<br>'}")"
 # the two colours of the pictures, for the figures of the tables
 colours="$(python3 -I "$(dirname "$0")/charts.py" --css)" || exit 1
 mkdir -p "$(dirname "$html")" || exit 1
@@ -139,10 +144,10 @@ table:has(tr>:nth-child(3)):not(:has([align=right])){--wide:100%;overflow:visibl
 table:has(tr>:nth-child(3)):not(:has([align=right])) thead{display:none}table:has(tr>:nth-child(3)):not(:has([align=right])) tr{border-bottom:1px solid var(--line);padding:10px 0}
 table:has(tr>:nth-child(3)):not(:has([align=right])) tr:last-child{border:0}table:has(tr>:nth-child(3)):not(:has([align=right])) td{border:0;padding:0}
 table:has(tr>:nth-child(3)):not(:has([align=right])) td:first-child{font-weight:500}table:has(tr>:nth-child(3)):not(:has([align=right])) td+td::before{content:attr(data-label)" ";color:var(--soft)}}
-footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:14px}
+footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:14px}summary{width:max-content;padding:4px 0;cursor:pointer}summary:hover{color:var(--ink)}#builds{margin:.4rem 0 0}
 </style>
 </head><body>
 EOF
     cat "$w/body2.html"
-    printf '<footer>\n<p>%s</p>\n<p>%s%s</p>\n</footer>\n</body></html>\n' "$foot" "$keyl" "${VERS:-}" | code
+    printf '<footer>\n<p>%s</p>\n<p>%s</p>\n%s\n</footer>\n</body></html>\n' "$foot" "$keyl" "$builds" | code
 } > "$html"
