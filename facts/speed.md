@@ -6,14 +6,14 @@ The programs of the distribution against ours, in turn, on one machine of GitHub
 
 | System | Table | Machine | Measured | Run |
 |---|---|---|---|---|
-| Ubuntu 22.04 | the same quality | Intel Xeon 6975P-C, 4 threads | 2026-12-22 20:03 UTC | [51155664971](https://github.com/azsupport/deb/actions/runs/51155664971) |
-| Ubuntu 22.04 | the same command | AMD EPYC 9V74 80-Core Processor, 4 threads | 2026-12-22 20:05 UTC | [51155664971](https://github.com/azsupport/deb/actions/runs/51155664971) |
-| Ubuntu 24.04 | the same quality | AMD EPYC 7763 64-Core Processor, 4 threads | 2026-12-22 20:02 UTC | [51155664971](https://github.com/azsupport/deb/actions/runs/51155664971) |
-| Ubuntu 24.04 | the same command | INTEL XEON PLATINUM 8573C, 4 threads | 2026-12-22 20:02 UTC | [51155664971](https://github.com/azsupport/deb/actions/runs/51155664971) |
-| Debian 12 | the same quality | AMD EPYC 9V74 80-Core Processor, 4 threads | 2026-12-22 20:02 UTC | [51155664971](https://github.com/azsupport/deb/actions/runs/51155664971) |
-| Debian 12 | the same command | AMD EPYC 9V45 96-Core Processor, 4 threads | 2026-12-22 20:02 UTC | [51155664971](https://github.com/azsupport/deb/actions/runs/51155664971) |
-| Debian 13 | the same quality | INTEL XEON PLATINUM 8573C, 4 threads | 2026-12-22 20:03 UTC | [51155664971](https://github.com/azsupport/deb/actions/runs/51155664971) |
-| Debian 13 | the same command | AMD EPYC 7763 64-Core Processor, 4 threads | 2026-12-22 20:02 UTC | [51155664971](https://github.com/azsupport/deb/actions/runs/51155664971) |
+| Ubuntu 22.04 | the same quality | Intel Xeon 6973P-C, 4 threads | 2026-12-23 01:53 UTC | [51219525710](https://github.com/azsupport/deb/actions/runs/51219525710) |
+| Ubuntu 22.04 | the same command | Intel Xeon 6973P-C, 4 threads | 2026-12-23 01:55 UTC | [51219525710](https://github.com/azsupport/deb/actions/runs/51219525710) |
+| Ubuntu 24.04 | the same quality | AMD EPYC 9V45 96-Core Processor, 4 threads | 2026-12-23 01:56 UTC | [51219525710](https://github.com/azsupport/deb/actions/runs/51219525710) |
+| Ubuntu 24.04 | the same command | AMD EPYC 7763 64-Core Processor, 4 threads | 2026-12-23 01:54 UTC | [51219525710](https://github.com/azsupport/deb/actions/runs/51219525710) |
+| Debian 12 | the same quality | AMD EPYC 9V45 96-Core Processor, 4 threads | 2026-12-23 01:55 UTC | [51219525710](https://github.com/azsupport/deb/actions/runs/51219525710) |
+| Debian 12 | the same command | AMD EPYC 9V74 80-Core Processor, 4 threads | 2026-12-23 01:56 UTC | [51219525710](https://github.com/azsupport/deb/actions/runs/51219525710) |
+| Debian 13 | the same quality | AMD EPYC 9V74 80-Core Processor, 4 threads | 2026-12-23 01:55 UTC | [51219525710](https://github.com/azsupport/deb/actions/runs/51219525710) |
+| Debian 13 | the same command | AMD EPYC 7763 64-Core Processor, 4 threads | 2026-12-23 01:53 UTC | [51219525710](https://github.com/azsupport/deb/actions/runs/51219525710) |
 
 ## Time and size at the same quality
 
@@ -26,12 +26,12 @@ The pictures of the page and the last three lines of its table of other work. Bo
 
 | Format | Ubuntu 22.04 | Ubuntu 24.04 | Debian 12 | Debian 13 |
 |---|---|---|---|---|
-| JPEG | 57 KB, 16 ms → 49 KB, 45 ms | 57 KB, 20 ms → 49 KB, 58 ms | 57 KB, 23 ms → 49 KB, 62 ms | 57 KB, 21 ms → 49 KB, 61 ms |
-| WebP | 49 KB, 47 ms → 49 KB, 48 ms | 49 KB, 58 ms → 49 KB, 60 ms | 49 KB, 62 ms → 49 KB, 65 ms | 49 KB, 59 ms → 49 KB, 64 ms |
-| AVIF | 44 KB, 512 ms → 54 KB, 53 ms | 45 KB, 176 ms → 54 KB, 53 ms | 46 KB, 206 ms → 54 KB, 53 ms | 45 KB, 178 ms → 54 KB, 53 ms |
-| H.264, `-preset medium` | 8.3 MB, 19.3 s → 8.3 MB, 19.2 s | 8.3 MB, 23.7 s → 8.3 MB, 23.6 s | 8.3 MB, 24.7 s → 8.3 MB, 24.5 s | 8.3 MB, 25.7 s → 8.3 MB, 25.8 s |
-| AV1 | 6.4 MB, 89.0 s → 6.9 MB, 15.2 s | 5.9 MB, 36.2 s → 6.9 MB, 19.0 s | 5.9 MB, 37.6 s → 6.9 MB, 21.1 s | 6.4 MB, 29.3 s → 6.9 MB, 21.1 s |
-| AV1, ours at `-preset 6` | 6.4 MB, 89.0 s → 6.0 MB, 22.1 s | 5.9 MB, 36.2 s → 6.0 MB, 30.1 s | 5.9 MB, 37.6 s → 6.0 MB, 34.0 s | 6.4 MB, 29.3 s → 6.0 MB, 31.4 s |
+| JPEG | 57 KB, 18 ms → 49 KB, 44 ms | 57 KB, 21 ms → 49 KB, 44 ms | 57 KB, 16 ms → 49 KB, 43 ms | 57 KB, 17 ms → 49 KB, 51 ms |
+| WebP | 49 KB, 46 ms → 49 KB, 48 ms | 49 KB, 46 ms → 49 KB, 49 ms | 49 KB, 42 ms → 49 KB, 45 ms | 49 KB, 47 ms → 49 KB, 50 ms |
+| AVIF | 44 KB, 499 ms → 54 KB, 52 ms | 45 KB, 123 ms → 54 KB, 43 ms | 46 KB, 131 ms → 54 KB, 34 ms | 45 KB, 135 ms → 54 KB, 42 ms |
+| H.264, `-preset medium` | 8.3 MB, 18.9 s → 8.3 MB, 19.1 s | 8.3 MB, 17.0 s → 8.3 MB, 16.8 s | 8.3 MB, 14.9 s | 8.3 MB, 18.3 s → 8.3 MB, 18.8 s |
+| AV1 | 6.4 MB, 87.0 s → 6.9 MB, 15.1 s | 5.9 MB, 24.9 s → 6.9 MB, 13.0 s | 5.9 MB, 23.2 s → 6.9 MB, 13.2 s | 6.4 MB, 23.2 s → 6.9 MB, 16.0 s |
+| AV1, ours at `-preset 6` | 6.4 MB, 87.0 s → 6.0 MB, 22.2 s | 5.9 MB, 24.9 s → 6.0 MB, 18.2 s | 5.9 MB, 23.2 s → 6.0 MB, 19.3 s | 6.4 MB, 23.2 s → 6.0 MB, 24.9 s |
 
 The encoders of the distribution: Ubuntu 22.04 — libx264-163 0.163.3060, libaom3 3.3.0, libwebp7 1.2.2, libjpeg-turbo8 2.1.2; Ubuntu 24.04 — libx264-164 0.164.3108, libsvtav1enc1d1 1.7.0, libaom3 3.8.2, libwebp7 1.3.2, libjpeg-turbo8 2.1.5; Debian 12 — libx264-164 0.164.3095, libsvtav1enc1 1.4.1, libaom3 3.6.0, libwebp7 1.2.4, libjpeg62-turbo 2.1.5; Debian 13 — libx264-164 0.164.3108, libsvtav1enc2 2.3.0, libaom3 3.12.1, libwebp7 1.5.0, libjpeg62-turbo 2.1.5.
 
@@ -47,19 +47,19 @@ From the start of the program to its end, the median of the rounds.
 
 | Task | Ubuntu 22.04 | Ubuntu 24.04 | Debian 12 | Debian 13 |
 |---|---|---|---|---|
-| ffmpeg starts | 35 ms → 1.5 ms | 39 ms → 1.3 ms | 41 ms → 1.2 ms | 64 ms → 1.6 ms |
-| ImageMagick starts | 4.5 ms → 4.1 ms | 3.1 ms | 3.3 ms | 3.3 ms → 4.1 ms |
-| large photo to JPEG, 360 px | 182 ms → 253 ms | 197 ms → 252 ms | 193 ms → 195 ms | 367 ms → 298 ms |
-| large photo to JPEG | 197 ms → 395 ms | 224 ms → 420 ms | 232 ms → 322 ms | 257 ms → 484 ms |
-| large photo to WebP | 257 ms → 369 ms | 300 ms → 391 ms | 289 ms → 306 ms | 332 ms → 451 ms |
-| large photo to AVIF | 1.4 s → 344 ms | 561 ms → 348 ms | 459 ms → 266 ms | 588 ms → 419 ms |
-| photo HEIC to JPEG | 824 ms → 775 ms | does not open it → 869 ms | 752 ms → 632 ms | 770 ms → 942 ms |
-| 24 thumbnails in JPEG | 562 ms → 1.4 s | 463 ms → 1.3 s | 397 ms → 851 ms | 594 ms → 1.4 s |
-| frame of a video to JPEG | 293 ms → 287 ms | 379 ms → 366 ms | 265 ms → 239 ms | 382 ms → 340 ms |
-| video to H.264, 720p | 7.5 s | 9.6 s → 9.5 s | 5.8 s → 5.7 s | 9.5 s |
-| video to H.264, 1080p | 14.3 s → 14.5 s | 18.6 s | 11.0 s | 18.1 s → 18.3 s |
-| video to AV1, 720p | 49.1 s → 5.6 s | 16.8 s → 7.0 s | 11.7 s → 4.8 s | 13.0 s → 8.0 s |
-| the same with `libheif-plugin-libde265` |  | 869 ms → 909 ms |  |  |
+| ffmpeg starts | 24 ms → 0.8 ms | 47 ms → 1.5 ms | 58 ms → 1.5 ms | 61 ms → 1.5 ms |
+| ImageMagick starts | 2.5 ms → 2.0 ms | 4.8 ms → 3.8 ms | 4.8 ms → 3.5 ms | 3.4 ms → 3.5 ms |
+| large photo to JPEG, 360 px | 190 ms → 203 ms | 220 ms → 300 ms | 285 ms → 255 ms | 367 ms → 311 ms |
+| large photo to JPEG | 210 ms → 330 ms | 237 ms → 477 ms | 321 ms → 395 ms | 262 ms → 481 ms |
+| large photo to WebP | 261 ms → 309 ms | 313 ms → 447 ms | 381 ms → 371 ms | 333 ms → 449 ms |
+| large photo to AVIF | 1.3 s → 291 ms | 576 ms → 407 ms | 613 ms → 341 ms | 585 ms → 415 ms |
+| photo HEIC to JPEG | 741 ms → 669 ms | does not open it → 937 ms | 935 ms → 755 ms | 769 ms → 925 ms |
+| 24 thumbnails in JPEG | 385 ms → 871 ms | 532 ms → 1.3 s | 605 ms → 1.1 s | 584 ms → 1.3 s |
+| frame of a video to JPEG | 266 ms → 259 ms | 365 ms → 339 ms | 315 ms → 289 ms | 380 ms → 334 ms |
+| video to H.264, 720p | 7.4 s | 9.5 s | 7.5 s | 9.3 s → 9.4 s |
+| video to H.264, 1080p | 14.7 s → 14.9 s | 18.8 s → 19.0 s | 14.5 s → 14.8 s | 17.8 s → 18.2 s |
+| video to AV1, 720p | 45.5 s → 5.6 s | 19.8 s → 7.3 s | 16.3 s → 6.5 s | 12.9 s → 7.9 s |
+| the same with `libheif-plugin-libde265` |  | 895 ms → 981 ms |  |  |
 
 ### Time of the processor
 
@@ -67,19 +67,19 @@ All threads together: what the work costs a server that has more to do. Our Imag
 
 | Task | Ubuntu 22.04 | Ubuntu 24.04 | Debian 12 | Debian 13 |
 |---|---|---|---|---|
-| ffmpeg starts | 35 ms → 1.4 ms | 39 ms → 1.2 ms | 41 ms → 1.2 ms | 64 ms → 1.5 ms |
-| ImageMagick starts | 4.4 ms → 4.0 ms | 3.1 ms → 3.0 ms | 3.3 ms | 3.3 ms → 4.0 ms |
-| large photo to JPEG, 360 px | 314 ms → 252 ms | 317 ms → 251 ms | 193 ms → 195 ms | 380 ms → 293 ms |
-| large photo to JPEG | 532 ms → 394 ms | 570 ms → 417 ms | 232 ms → 321 ms | 539 ms → 477 ms |
-| large photo to WebP | 592 ms → 366 ms | 644 ms → 386 ms | 288 ms → 305 ms | 612 ms → 444 ms |
-| large photo to AVIF | 4.1 s → 353 ms | 1.3 s → 367 ms | 765 ms → 277 ms | 1.3 s → 436 ms |
-| photo HEIC to JPEG | 1.2 s → 773 ms | does not open it → 871 ms | 752 ms → 637 ms | 1.1 s → 937 ms |
-| 24 thumbnails in JPEG | 1.1 s | 1.1 s | 388 ms → 843 ms | 817 ms → 1.2 s |
-| frame of a video to JPEG | 908 ms → 861 ms | 1.2 s → 1.1 s | 754 ms → 700 ms | 1.1 s → 1.0 s |
-| video to H.264, 720p | 28.0 s → 28.3 s | 36.4 s → 36.1 s | 21.6 s → 21.5 s | 35.9 s → 35.8 s |
-| video to H.264, 1080p | 53.5 s → 54.5 s | 70.4 s → 70.3 s | 40.8 s → 41.0 s | 68.5 s → 69.3 s |
-| video to AV1, 720p | 156.4 s → 18.7 s | 59.0 s → 23.6 s | 41.2 s → 16.0 s | 45.3 s → 27.5 s |
-| the same with `libheif-plugin-libde265` |  | 1.2 s → 873 ms |  |  |
+| ffmpeg starts | 24 ms → 0.8 ms | 47 ms → 1.4 ms | 58 ms → 1.4 ms | 61 ms → 1.4 ms |
+| ImageMagick starts | 2.5 ms → 1.9 ms | 4.7 ms → 3.7 ms | 4.7 ms → 3.4 ms | 3.3 ms → 3.4 ms |
+| large photo to JPEG, 360 px | 286 ms → 202 ms | 376 ms → 297 ms | 285 ms → 254 ms | 381 ms → 311 ms |
+| large photo to JPEG | 476 ms → 330 ms | 637 ms → 471 ms | 320 ms → 394 ms | 549 ms → 479 ms |
+| large photo to WebP | 523 ms → 304 ms | 712 ms → 442 ms | 380 ms → 368 ms | 610 ms → 447 ms |
+| large photo to AVIF | 3.6 s → 300 ms | 1.4 s → 431 ms | 1.0 s → 354 ms | 1.3 s → 440 ms |
+| photo HEIC to JPEG | 1.1 s → 669 ms | does not open it → 940 ms | 935 ms → 761 ms | 1.1 s → 930 ms |
+| 24 thumbnails in JPEG | 854 ms → 811 ms | 1.2 s | 593 ms → 1.0 s | 807 ms → 1.2 s |
+| frame of a video to JPEG | 806 ms → 769 ms | 1.1 s → 1.0 s | 926 ms → 864 ms | 1.1 s → 1.0 s |
+| video to H.264, 720p | 27.8 s → 28.0 s | 36.1 s → 35.8 s | 28.3 s → 28.4 s | 35.4 s → 35.6 s |
+| video to H.264, 1080p | 55.1 s → 56.1 s | 71.1 s → 71.6 s | 54.3 s → 55.2 s | 67.5 s → 68.8 s |
+| video to AV1, 720p | 145.7 s → 18.7 s | 70.7 s → 25.0 s | 58.3 s → 22.0 s | 44.9 s → 27.3 s |
+| the same with `libheif-plugin-libde265` |  | 1.3 s → 944 ms |  |  |
 
 ### Memory
 
@@ -88,18 +88,18 @@ The most the program held at once.
 | Task | Ubuntu 22.04 | Ubuntu 24.04 | Debian 12 | Debian 13 |
 |---|---|---|---|---|
 | ffmpeg starts | 45 MB → 5 MB | 50 MB → 5 MB | 50 MB → 5 MB | 53 MB → 5 MB |
-| ImageMagick starts | 10 MB → 12 MB | 11 MB → 12 MB | 10 MB → 12 MB | 9 MB → 12 MB |
-| large photo to JPEG, 360 px | 89 MB → 131 MB | 90 MB → 131 MB | 89 MB → 131 MB | 68 MB → 130 MB |
-| large photo to JPEG | 109 MB → 160 MB | 109 MB → 160 MB | 108 MB → 160 MB | 83 MB → 160 MB |
-| large photo to WebP | 109 MB → 160 MB | 109 MB → 160 MB | 108 MB → 160 MB | 83 MB → 160 MB |
-| large photo to AVIF | 205 MB → 160 MB | 109 MB → 160 MB | 108 MB → 160 MB | 83 MB → 160 MB |
-| photo HEIC to JPEG | 144 MB → 176 MB | does not open it → 175 MB | 161 MB → 176 MB | 112 MB → 175 MB |
-| 24 thumbnails in JPEG | 17 MB → 24 MB | 18 MB → 23 MB | 17 MB → 24 MB | 15 MB → 23 MB |
-| frame of a video to JPEG | 106 MB → 71 MB | 116 MB → 71 MB | 116 MB → 70 MB | 125 MB → 71 MB |
-| video to H.264, 720p | 345 MB → 305 MB | 361 MB → 304 MB | 356 MB → 304 MB | 386 MB → 297 MB |
-| video to H.264, 1080p | 611 MB → 554 MB | 620 MB → 554 MB | 621 MB → 553 MB | 654 MB → 537 MB |
-| video to AV1, 720p | 355 MB → 485 MB | 617 MB → 489 MB | 470 MB → 497 MB | 673 MB → 464 MB |
-| the same with `libheif-plugin-libde265` |  | 130 MB → 176 MB |  |  |
+| ImageMagick starts | 10 MB → 12 MB | 11 MB | 10 MB → 11 MB | 9 MB → 11 MB |
+| large photo to JPEG, 360 px | 89 MB → 130 MB | 89 MB → 130 MB | 89 MB → 130 MB | 68 MB → 130 MB |
+| large photo to JPEG | 108 MB → 159 MB | 109 MB → 159 MB | 109 MB → 159 MB | 83 MB → 159 MB |
+| large photo to WebP | 109 MB → 159 MB | 109 MB → 159 MB | 108 MB → 159 MB | 83 MB → 159 MB |
+| large photo to AVIF | 205 MB → 159 MB | 109 MB → 159 MB | 108 MB → 159 MB | 83 MB → 159 MB |
+| photo HEIC to JPEG | 144 MB → 175 MB | does not open it → 175 MB | 161 MB → 175 MB | 112 MB → 175 MB |
+| 24 thumbnails in JPEG | 17 MB → 23 MB | 18 MB → 22 MB | 17 MB → 23 MB | 14 MB → 22 MB |
+| frame of a video to JPEG | 105 MB → 71 MB | 116 MB → 71 MB | 115 MB → 71 MB | 130 MB → 71 MB |
+| video to H.264, 720p | 345 MB → 304 MB | 355 MB → 297 MB | 356 MB → 304 MB | 385 MB → 297 MB |
+| video to H.264, 1080p | 611 MB → 553 MB | 603 MB → 537 MB | 621 MB → 554 MB | 654 MB → 536 MB |
+| video to AV1, 720p | 355 MB → 486 MB | 619 MB → 468 MB | 472 MB → 490 MB | 674 MB → 466 MB |
+| the same with `libheif-plugin-libde265` |  | 130 MB → 175 MB |  |  |
 
 ### The spread of the rounds
 
@@ -107,19 +107,19 @@ The longest less the shortest, in % of the median; in brackets how many rounds.
 
 | Task | Ubuntu 22.04 | Ubuntu 24.04 | Debian 12 | Debian 13 |
 |---|---|---|---|---|
-| ffmpeg starts | 7% (30) → 26% (30) | 5% (30) → 28% (30) | 11% (30) → 22% (30) | 8% (30) → 26% (30) |
-| ImageMagick starts | 23% (30) → 24% (30) | 11% (30) → 28% (30) | 29% (30) → 10% (30) | 74% (30) → 11% (30) |
-| large photo to JPEG, 360 px | 28% (9) → 40% (9) | 1% (9) → 2% (9) | 5% (9) → 4% (9) | 2% (9) → 5% (9) |
-| large photo to JPEG | 57% (9) → 33% (9) | 7% (9) → 2% (9) | 22% (9) → 13% (9) | 4% (9) → 2% (9) |
-| large photo to WebP | 2% (9) → 10% (9) | 1% (9) → 1% (9) | 21% (9) → 22% (9) | 3% (9) → 3% (9) |
-| large photo to AVIF | 2% (5) → 2% (5) | 4% (5) → 8% (5) | 1% (5) → 6% (5) | 2% (5) → 3% (5) |
-| photo HEIC to JPEG | 3% (5) → 4% (5) | — → 1% (5) | 3% (5) → 3% (5) | 1% (5) → 1% (5) |
-| 24 thumbnails in JPEG | 53% (9) → 27% (9) | 3% (9) → 8% (9) | 9% (9) → 5% (9) | 4% (9) → 3% (9) |
-| frame of a video to JPEG | 23% (15) → 10% (15) | 5% (15) → 5% (15) | 6% (15) → 10% (15) | 4% (15) → 4% (15) |
-| video to H.264, 720p | 2% (5) → 1% (5) | 1% (5) → 1% (5) | 1% (5) → 2% (5) | 1% (5) → 2% (5) |
-| video to H.264, 1080p | 3% (5) → 3% (5) | 1% (5) → 1% (5) | 3% (5) → 2% (5) | 1% (5) → 1% (5) |
-| video to AV1, 720p | 2% (5) → 2% (5) | 1% (5) → 2% (5) | 1% (5) → 2% (5) | 1% (5) → 1% (5) |
-| the same with `libheif-plugin-libde265` |  | 0% (5) → 0% (5) |  |  |
+| ffmpeg starts | 3% (30) → 12% (30) | 8% (30) → 20% (30) | 5% (30) → 20% (30) | 6% (30) → 24% (30) |
+| ImageMagick starts | 7% (30) → 22% (30) | 14% (30) → 14% (30) | 20% (30) → 15% (30) | 7% (30) → 9% (30) |
+| large photo to JPEG, 360 px | 11% (9) → 11% (9) | 2% (9) → 2% (9) | 1% (9) → 2% (9) | 2% (9) → 4% (9) |
+| large photo to JPEG | 12% (9) → 12% (9) | 12% (9) → 4% (9) | 25% (9) → 36% (9) | 4% (9) → 3% (9) |
+| large photo to WebP | 4% (9) → 24% (9) | 6% (9) → 3% (9) | 3% (9) → 26% (9) | 107% (9) → 1% (9) |
+| large photo to AVIF | 13% (5) → 12% (5) | 2% (5) → 2% (5) | 1% (5) → 2% (5) | 1% (5) → 1% (5) |
+| photo HEIC to JPEG | 2% (5) → 3% (5) | — → 1% (5) | 1% (5) → 1% (5) | 1% (5) → 1% (5) |
+| 24 thumbnails in JPEG | 3% (9) → 3% (9) | 5% (9) → 3% (9) | 82% (9) → 23% (9) | 1% (9) → 4% (9) |
+| frame of a video to JPEG | 25% (15) → 14% (15) | 5% (15) → 7% (15) | 6% (15) → 13% (15) | 8% (15) → 6% (15) |
+| video to H.264, 720p | 4% (5) → 3% (5) | 3% (5) → 1% (5) | 1% (5) → 1% (5) | 1% (5) → 1% (5) |
+| video to H.264, 1080p | 3% (5) → 3% (5) | 1% (5) → 2% (5) | 1% (5) → 2% (5) | 1% (5) → 1% (5) |
+| video to AV1, 720p | 2% (5) → 8% (5) | 3% (5) → 1% (5) | 2% (5) → 1% (5) | 1% (5) → 1% (5) |
+| the same with `libheif-plugin-libde265` |  | 1% (5) → 0% (5) |  |  |
 
 ### The commands
 

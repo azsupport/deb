@@ -66,7 +66,7 @@ team keeps it until 30.06.2028 ([the announcement of Debian](https://www.debian.
 ### What else is open with us
 
 <!--table:left-->
-The other libraries are inside the programs and are renewed with the package. 2,244 CVEs are known of them and of the programs themselves: 2,143 are fixed in our versions, 54 closed by our patches, 46 do not concern this build ([the reason of each](facts/cve/azsupport.tsv)). One is open (ImageMagick): the small picture in the EXIF data of a JPEG stays as it was when the picture is changed; `-strip` takes it out. The authors have no fix; Debian marks it `unimportant`.
+The other libraries are inside the programs and are renewed with the package. 2,245 CVEs are known of them and of the programs themselves: 2,144 are fixed in our versions, 54 closed by our patches, 46 do not concern this build ([the reason of each](facts/cve/azsupport.tsv)). One is open (ImageMagick): the small picture in the EXIF data of a JPEG stays as it was when the picture is changed; `-strip` takes it out. The authors have no fix; Debian marks it `unimportant`.
 <!--/table-->
 
 ## How many libraries of others are inside
@@ -126,10 +126,10 @@ The same photos in JPEG at one quality: with no original beside them the loss is
 <!--table:photo-->
 |  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 24.04 | **20 ms** | *58 ms* |
-| Ubuntu 22.04 | **16 ms** | *45 ms* |
-| Debian 12 | **23 ms** | *62 ms* |
-| Debian 13 | **21 ms** | *61 ms* |
+| Ubuntu 24.04 | **21 ms** | *44 ms* |
+| Ubuntu 22.04 | **18 ms** | *44 ms* |
+| Debian 12 | **16 ms** | *43 ms* |
+| Debian 13 | **17 ms** | *51 ms* |
 <!--/table-->
 
 A photo is compressed once and downloaded by every visitor.
@@ -143,7 +143,7 @@ On the other systems the files are of the same size.
 The same ten seconds of 1080p in AV1 at one quality: 90 of 100 by VMAF, the measure of Netflix ([how&nbsp;it&nbsp;was&nbsp;measured](facts/speed.md#time-and-size-at-the-same-quality)). Ubuntu&nbsp;24.04
 
 <!--chart:video-->
-<img align="left" alt="Ubuntu 24.04: from Ubuntu — 36.2 seconds; from us — 19.0 seconds." src="charts/video-en.svg">
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 24.9 seconds; from us — 13.0 seconds." src="charts/video-en.svg">
 <!--/chart-->
 
 **What it costs: a larger file**
@@ -158,13 +158,13 @@ The same ten seconds of 1080p in AV1 at one quality: 90 of 100 by VMAF, the meas
 <!--/table-->
 
 <!--table:preset-->
-With `-preset 6` the file is only 2% larger than Ubuntu's, and still ready 17% sooner.
+With `-preset 6` the file is only 2% larger than Ubuntu's, and still ready 27% sooner.
 <!--/table-->
 
 <br clear="left">
 
 <!--table:elsewhere-->
-On the other systems, theirs → ours: Ubuntu 22.04 — 89.0 → 15.2 s, Debian 12 — 37.6 → 21.1 s, Debian 13 — 29.3 → 21.1 s. Ubuntu 22.04 has no SVT-AV1: its libaom there, at the fastest of its good mode. With `-preset 6`: Debian 12 — a file 2% larger, 10% sooner; Debian 13 — a file 5% smaller, 7% later.
+On the other systems, theirs → ours: Ubuntu 22.04 — 87.0 → 15.1 s, Debian 12 — 23.2 → 13.2 s, Debian 13 — 23.2 → 16.0 s. Ubuntu 22.04 has no SVT-AV1: its libaom there, at the fastest of its good mode. With `-preset 6`: Debian 12 — a file 2% larger, 17% sooner; Debian 13 — a file 5% smaller, 7% later.
 <!--/table-->
 
 ## Other work
@@ -174,20 +174,20 @@ The same command on one machine, in turn. Ubuntu&nbsp;24.04
 <!--table:work-->
 |  | from Ubuntu | from us |
 |---|--:|--:|
-| ffmpeg starts | *39 ms* | **1.3 ms** |
-| large photo to JPEG | **224 ms** | *420 ms* |
-| 24 thumbnails in JPEG | **463 ms** | *1.3 s* |
-| photo HEIC to JPEG | 869 ms | 909 ms |
-| frame of a video to JPEG | 379 ms | 366 ms |
-| photo to WebP | 58 ms, 49 KB | 60 ms, 49 KB |
-| photo to AVIF | *176 ms*, **45 KB** | **53 ms**, *54 KB* |
-| video to H.264 | 23.7 s, 8.3 MB | 23.6 s, 8.3 MB |
+| ffmpeg starts | *47 ms* | **1.5 ms** |
+| large photo to JPEG | **237 ms** | *477 ms* |
+| 24 thumbnails in JPEG | **532 ms** | *1.3 s* |
+| photo HEIC to JPEG | **895 ms** | *981 ms* |
+| frame of a video to JPEG | *365 ms* | **339 ms** |
+| photo to WebP | **46 ms**, 49 KB | *49 ms*, 49 KB |
+| photo to AVIF | *123 ms*, **45 KB** | **43 ms**, *54 KB* |
+| video to H.264 | 17.0 s, 8.3 MB | 16.8 s, 8.3 MB |
 <!--/table-->
 
 WebP, AVIF and H.264: the time and the file at the same quality, as above. Ubuntu 24.04 opens HEIC with the package `libheif-plugin-libde265` alone, which does
 not come with ImageMagick: measured with it. Whatever `-quality` says, every WebP is compressed at quality&nbsp;75 there.
 
-Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->27%<!--/n--> less work for the processor. AVIF is encoded by SVT-AV1
+Our ImageMagick works in one thread: a large photo to JPEG is a longer wait and <!--n:photo_cpu_less-->26%<!--/n--> less work for the processor. AVIF is encoded by SVT-AV1
 with us: sooner, but the file is larger.
 
 [How it was measured, the other systems, memory](facts/speed.md)
@@ -220,7 +220,7 @@ configured as they are, do not:
   the <!--n:coders_ours-->32<!--/n--> formats a site needs against <!--n:coders_his-->247–271<!--/n-->: no SVG, PDF, TIFF and PSD ([the full lists](facts/formats.tsv)).
 - **JPEG takes longer, and so does WebP of a large photo**; thumbnails of small photos take no less of the processor either: the price of mozjpeg and of one thread.
 - **AVIF and AV1 weigh more** at the same quality: the price of the speed of SVT-AV1.
-- **ImageMagick needs more memory**: <!--n:photo_rss_ours-->160<!--/n-->&nbsp;MB against <!--n:photo_rss_his-->109<!--/n--> for the same photo on Ubuntu 24.04. ffmpeg needs less: <!--n:x264_rss_ours-->304<!--/n--> against <!--n:x264_rss_his-->361<!--/n-->&nbsp;MB for a video of&nbsp;720p.
+- **ImageMagick needs more memory**: <!--n:photo_rss_ours-->159<!--/n-->&nbsp;MB against <!--n:photo_rss_his-->109<!--/n--> for the same photo on Ubuntu 24.04. ffmpeg needs less: <!--n:x264_rss_ours-->297<!--/n--> against <!--n:x264_rss_his-->355<!--/n-->&nbsp;MB for a video of&nbsp;720p.
 - **Programs alone, no libraries.** The PHP extension imagick, libvips and others need the libraries of the distribution, with all their
   vulnerabilities.
 - **FFmpeg with a nonfree part.** It is built with the AAC encoder `libfdk_aac` (`--enable-nonfree`): FFmpeg calls such a build

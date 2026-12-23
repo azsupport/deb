@@ -2,15 +2,15 @@ system	part	key	value
 ubuntu-22.04	encode	system	Ubuntu 22.04.5 LTS
 ubuntu-22.04	encode	id	ubuntu22.04
 ubuntu-22.04	encode	image	ubuntu@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
-ubuntu-22.04	encode	measured	2026-12-22 20:03 UTC
-ubuntu-22.04	encode	run	https://github.com/azsupport/deb/actions/runs/51155664971
-ubuntu-22.04	encode	kernel	7.0.0-1018-aws
-ubuntu-22.04	encode	processor	Intel(R) Xeon(R) 6975P-C
+ubuntu-22.04	encode	measured	2026-12-23 01:53 UTC
+ubuntu-22.04	encode	run	https://github.com/azsupport/deb/actions/runs/51219525710
+ubuntu-22.04	encode	kernel	7.0.0-1020-azure
+ubuntu-22.04	encode	processor	Intel(R) Xeon(R) 6973P-C
 ubuntu-22.04	encode	threads	4
-ubuntu-22.04	encode	memory_kb	16078392
+ubuntu-22.04	encode	memory_kb	16366488
 ubuntu-22.04	encode	level	v3
 ubuntu-22.04	encode	ffmpeg distribution	ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers
-ubuntu-22.04	encode	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
+ubuntu-22.04	encode	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
 ubuntu-22.04	encode	imagemagick distribution	Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org
 ubuntu-22.04	encode	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
 ubuntu-22.04	encode	package ffmpeg	7:4.4.2-0ubuntu0.22.04.1
@@ -20,40 +20,17 @@ ubuntu-22.04	encode	package libx264-163	2:0.163.3060+git5db6aa6-2build1
 ubuntu-22.04	encode	package libaom3	3.3.0-1ubuntu0.1
 ubuntu-22.04	encode	package libwebp7	1.2.2-2ubuntu0.22.04.2
 ubuntu-22.04	encode	package libjpeg-turbo8	2.1.2-0ubuntu1
-ubuntu-22.04	encode	package azsupport-ffmpeg	9.1-2612201750~ubuntu22.04
-ubuntu-22.04	encode	package azsupport-imagemagick7	7.1.2.38-2612201750~ubuntu22.04
-ubuntu-22.04	speed	system	Ubuntu 22.04.5 LTS
-ubuntu-22.04	speed	id	ubuntu22.04
-ubuntu-22.04	speed	image	ubuntu@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
-ubuntu-22.04	speed	measured	2026-12-22 20:05 UTC
-ubuntu-22.04	speed	run	https://github.com/azsupport/deb/actions/runs/51155664971
-ubuntu-22.04	speed	kernel	7.0.0-1020-azure
-ubuntu-22.04	speed	processor	AMD EPYC 9V74 80-Core Processor
-ubuntu-22.04	speed	threads	4
-ubuntu-22.04	speed	memory_kb	16367504
-ubuntu-22.04	speed	level	v3
-ubuntu-22.04	speed	ffmpeg distribution	ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers
-ubuntu-22.04	speed	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
-ubuntu-22.04	speed	imagemagick distribution	Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org
-ubuntu-22.04	speed	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
-ubuntu-22.04	speed	package ffmpeg	7:4.4.2-0ubuntu0.22.04.1
-ubuntu-22.04	speed	package imagemagick	8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5
-ubuntu-22.04	speed	package libheif1	1.12.0-2build1
-ubuntu-22.04	speed	package libx264-163	2:0.163.3060+git5db6aa6-2build1
-ubuntu-22.04	speed	package libaom3	3.3.0-1ubuntu0.1
-ubuntu-22.04	speed	package libwebp7	1.2.2-2ubuntu0.22.04.2
-ubuntu-22.04	speed	package libjpeg-turbo8	2.1.2-0ubuntu1
-ubuntu-22.04	speed	package azsupport-ffmpeg	9.1-2612201750~ubuntu22.04
-ubuntu-22.04	speed	package azsupport-imagemagick7	7.1.2.38-2612201750~ubuntu22.04
+ubuntu-22.04	encode	package azsupport-ffmpeg	9.1-2612222253~ubuntu22.04
+ubuntu-22.04	encode	package azsupport-imagemagick7	7.1.2.38-2612222253~ubuntu22.04
 ubuntu-22.04	facts	system	Ubuntu 22.04.5 LTS
 ubuntu-22.04	facts	id	ubuntu22.04
 ubuntu-22.04	facts	image	ubuntu@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
-ubuntu-22.04	facts	measured	2026-12-23 01:50 UTC
-ubuntu-22.04	facts	run	https://github.com/azsupport/deb/actions/runs/51221286231
-ubuntu-22.04	facts	kernel	7.0.0-1018-aws
-ubuntu-22.04	facts	processor	Intel(R) Xeon(R) 6975P-C
+ubuntu-22.04	facts	measured	2026-12-23 01:53 UTC
+ubuntu-22.04	facts	run	https://github.com/azsupport/deb/actions/runs/51219525710
+ubuntu-22.04	facts	kernel	7.0.0-1020-azure
+ubuntu-22.04	facts	processor	INTEL(R) XEON(R) PLATINUM 8573C
 ubuntu-22.04	facts	threads	4
-ubuntu-22.04	facts	memory_kb	16078396
+ubuntu-22.04	facts	memory_kb	16366488
 ubuntu-22.04	facts	level	v3
 ubuntu-22.04	facts	ffmpeg distribution	ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers
 ubuntu-22.04	facts	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
@@ -68,18 +45,41 @@ ubuntu-22.04	facts	package libwebp7	1.2.2-2ubuntu0.22.04.2
 ubuntu-22.04	facts	package libjpeg-turbo8	2.1.2-0ubuntu1
 ubuntu-22.04	facts	package azsupport-ffmpeg	9.1-2612222253~ubuntu22.04
 ubuntu-22.04	facts	package azsupport-imagemagick7	7.1.2.38-2612222253~ubuntu22.04
+ubuntu-22.04	speed	system	Ubuntu 22.04.5 LTS
+ubuntu-22.04	speed	id	ubuntu22.04
+ubuntu-22.04	speed	image	ubuntu@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
+ubuntu-22.04	speed	measured	2026-12-23 01:55 UTC
+ubuntu-22.04	speed	run	https://github.com/azsupport/deb/actions/runs/51219525710
+ubuntu-22.04	speed	kernel	7.0.0-1020-azure
+ubuntu-22.04	speed	processor	Intel(R) Xeon(R) 6973P-C
+ubuntu-22.04	speed	threads	4
+ubuntu-22.04	speed	memory_kb	16366488
+ubuntu-22.04	speed	level	v3
+ubuntu-22.04	speed	ffmpeg distribution	ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers
+ubuntu-22.04	speed	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
+ubuntu-22.04	speed	imagemagick distribution	Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org
+ubuntu-22.04	speed	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
+ubuntu-22.04	speed	package ffmpeg	7:4.4.2-0ubuntu0.22.04.1
+ubuntu-22.04	speed	package imagemagick	8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5
+ubuntu-22.04	speed	package libheif1	1.12.0-2build1
+ubuntu-22.04	speed	package libx264-163	2:0.163.3060+git5db6aa6-2build1
+ubuntu-22.04	speed	package libaom3	3.3.0-1ubuntu0.1
+ubuntu-22.04	speed	package libwebp7	1.2.2-2ubuntu0.22.04.2
+ubuntu-22.04	speed	package libjpeg-turbo8	2.1.2-0ubuntu1
+ubuntu-22.04	speed	package azsupport-ffmpeg	9.1-2612222253~ubuntu22.04
+ubuntu-22.04	speed	package azsupport-imagemagick7	7.1.2.38-2612222253~ubuntu22.04
 ubuntu-24.04	encode	system	Ubuntu 24.04.5 LTS
 ubuntu-24.04	encode	id	ubuntu24.04
 ubuntu-24.04	encode	image	ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
-ubuntu-24.04	encode	measured	2026-12-22 20:02 UTC
-ubuntu-24.04	encode	run	https://github.com/azsupport/deb/actions/runs/51155664971
+ubuntu-24.04	encode	measured	2026-12-23 01:56 UTC
+ubuntu-24.04	encode	run	https://github.com/azsupport/deb/actions/runs/51219525710
 ubuntu-24.04	encode	kernel	7.0.0-1020-azure
-ubuntu-24.04	encode	processor	AMD EPYC 7763 64-Core Processor
+ubuntu-24.04	encode	processor	AMD EPYC 9V45 96-Core Processor
 ubuntu-24.04	encode	threads	4
 ubuntu-24.04	encode	memory_kb	16367500
 ubuntu-24.04	encode	level	v3
 ubuntu-24.04	encode	ffmpeg distribution	ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
-ubuntu-24.04	encode	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
+ubuntu-24.04	encode	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
 ubuntu-24.04	encode	imagemagick distribution	Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org
 ubuntu-24.04	encode	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
 ubuntu-24.04	encode	package ffmpeg	7:6.1.1-3ubuntu5
@@ -90,41 +90,17 @@ ubuntu-24.04	encode	package libsvtav1enc1d1	1.7.0+dfsg-2build1
 ubuntu-24.04	encode	package libaom3	3.8.2-2ubuntu0.2
 ubuntu-24.04	encode	package libwebp7	1.3.2-0.4build3
 ubuntu-24.04	encode	package libjpeg-turbo8	2.1.5-2ubuntu2
-ubuntu-24.04	encode	package azsupport-ffmpeg	9.1-2612201754~ubuntu24.04
-ubuntu-24.04	encode	package azsupport-imagemagick7	7.1.2.38-2612201754~ubuntu24.04
-ubuntu-24.04	speed	system	Ubuntu 24.04.5 LTS
-ubuntu-24.04	speed	id	ubuntu24.04
-ubuntu-24.04	speed	image	ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
-ubuntu-24.04	speed	measured	2026-12-22 20:02 UTC
-ubuntu-24.04	speed	run	https://github.com/azsupport/deb/actions/runs/51155664971
-ubuntu-24.04	speed	kernel	7.0.0-1020-azure
-ubuntu-24.04	speed	processor	INTEL(R) XEON(R) PLATINUM 8573C
-ubuntu-24.04	speed	threads	4
-ubuntu-24.04	speed	memory_kb	16366484
-ubuntu-24.04	speed	level	v3
-ubuntu-24.04	speed	ffmpeg distribution	ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
-ubuntu-24.04	speed	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
-ubuntu-24.04	speed	imagemagick distribution	Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org
-ubuntu-24.04	speed	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
-ubuntu-24.04	speed	package ffmpeg	7:6.1.1-3ubuntu5
-ubuntu-24.04	speed	package imagemagick	8:6.9.12.98+dfsg1-5.2build2
-ubuntu-24.04	speed	package libheif1	1.17.6-1ubuntu4.11
-ubuntu-24.04	speed	package libx264-164	2:0.164.3108+git31e19f9-1
-ubuntu-24.04	speed	package libsvtav1enc1d1	1.7.0+dfsg-2build1
-ubuntu-24.04	speed	package libaom3	3.8.2-2ubuntu0.2
-ubuntu-24.04	speed	package libwebp7	1.3.2-0.4build3
-ubuntu-24.04	speed	package libjpeg-turbo8	2.1.5-2ubuntu2
-ubuntu-24.04	speed	package azsupport-ffmpeg	9.1-2612201754~ubuntu24.04
-ubuntu-24.04	speed	package azsupport-imagemagick7	7.1.2.38-2612201754~ubuntu24.04
+ubuntu-24.04	encode	package azsupport-ffmpeg	9.1-2612222355~ubuntu24.04
+ubuntu-24.04	encode	package azsupport-imagemagick7	7.1.2.38-2612222355~ubuntu24.04
 ubuntu-24.04	facts	system	Ubuntu 24.04.5 LTS
 ubuntu-24.04	facts	id	ubuntu24.04
 ubuntu-24.04	facts	image	ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
-ubuntu-24.04	facts	measured	2026-12-23 01:52 UTC
-ubuntu-24.04	facts	run	https://github.com/azsupport/deb/actions/runs/51221286231
-ubuntu-24.04	facts	kernel	7.0.0-1020-azure
-ubuntu-24.04	facts	processor	AMD EPYC 9V45 96-Core Processor
+ubuntu-24.04	facts	measured	2026-12-23 01:58 UTC
+ubuntu-24.04	facts	run	https://github.com/azsupport/deb/actions/runs/51219525710
+ubuntu-24.04	facts	kernel	7.0.0-1018-aws
+ubuntu-24.04	facts	processor	Intel(R) Xeon(R) 6975P-C
 ubuntu-24.04	facts	threads	4
-ubuntu-24.04	facts	memory_kb	16367500
+ubuntu-24.04	facts	memory_kb	16078396
 ubuntu-24.04	facts	level	v3
 ubuntu-24.04	facts	ffmpeg distribution	ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
 ubuntu-24.04	facts	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
@@ -140,18 +116,42 @@ ubuntu-24.04	facts	package libwebp7	1.3.2-0.4build3
 ubuntu-24.04	facts	package libjpeg-turbo8	2.1.5-2ubuntu2
 ubuntu-24.04	facts	package azsupport-ffmpeg	9.1-2612222355~ubuntu24.04
 ubuntu-24.04	facts	package azsupport-imagemagick7	7.1.2.38-2612222355~ubuntu24.04
+ubuntu-24.04	speed	system	Ubuntu 24.04.5 LTS
+ubuntu-24.04	speed	id	ubuntu24.04
+ubuntu-24.04	speed	image	ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+ubuntu-24.04	speed	measured	2026-12-23 01:54 UTC
+ubuntu-24.04	speed	run	https://github.com/azsupport/deb/actions/runs/51219525710
+ubuntu-24.04	speed	kernel	7.0.0-1020-azure
+ubuntu-24.04	speed	processor	AMD EPYC 7763 64-Core Processor
+ubuntu-24.04	speed	threads	4
+ubuntu-24.04	speed	memory_kb	16367500
+ubuntu-24.04	speed	level	v3
+ubuntu-24.04	speed	ffmpeg distribution	ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+ubuntu-24.04	speed	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
+ubuntu-24.04	speed	imagemagick distribution	Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org
+ubuntu-24.04	speed	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
+ubuntu-24.04	speed	package ffmpeg	7:6.1.1-3ubuntu5
+ubuntu-24.04	speed	package imagemagick	8:6.9.12.98+dfsg1-5.2build2
+ubuntu-24.04	speed	package libheif1	1.17.6-1ubuntu4.11
+ubuntu-24.04	speed	package libx264-164	2:0.164.3108+git31e19f9-1
+ubuntu-24.04	speed	package libsvtav1enc1d1	1.7.0+dfsg-2build1
+ubuntu-24.04	speed	package libaom3	3.8.2-2ubuntu0.2
+ubuntu-24.04	speed	package libwebp7	1.3.2-0.4build3
+ubuntu-24.04	speed	package libjpeg-turbo8	2.1.5-2ubuntu2
+ubuntu-24.04	speed	package azsupport-ffmpeg	9.1-2612222355~ubuntu24.04
+ubuntu-24.04	speed	package azsupport-imagemagick7	7.1.2.38-2612222355~ubuntu24.04
 debian-12	encode	system	Debian GNU/Linux 12 (bookworm)
 debian-12	encode	id	debian12
 debian-12	encode	image	debian@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
-debian-12	encode	measured	2026-12-22 20:02 UTC
-debian-12	encode	run	https://github.com/azsupport/deb/actions/runs/51155664971
+debian-12	encode	measured	2026-12-23 01:55 UTC
+debian-12	encode	run	https://github.com/azsupport/deb/actions/runs/51219525710
 debian-12	encode	kernel	7.0.0-1020-azure
-debian-12	encode	processor	AMD EPYC 9V74 80-Core Processor
+debian-12	encode	processor	AMD EPYC 9V45 96-Core Processor
 debian-12	encode	threads	4
 debian-12	encode	memory_kb	16367500
 debian-12	encode	level	v3
 debian-12	encode	ffmpeg distribution	ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers
-debian-12	encode	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
+debian-12	encode	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
 debian-12	encode	imagemagick distribution	Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org
 debian-12	encode	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
 debian-12	encode	package ffmpeg	7:5.1.9-0+deb12u1
@@ -162,41 +162,17 @@ debian-12	encode	package libsvtav1enc1	1.4.1+dfsg-1
 debian-12	encode	package libaom3	3.6.0-1+deb12u3
 debian-12	encode	package libwebp7	1.2.4-0.2+deb12u1
 debian-12	encode	package libjpeg62-turbo	1:2.1.5-2
-debian-12	encode	package azsupport-ffmpeg	9.1-2612201748~debian12
-debian-12	encode	package azsupport-imagemagick7	7.1.2.38-2612201748~debian12
-debian-12	speed	system	Debian GNU/Linux 12 (bookworm)
-debian-12	speed	id	debian12
-debian-12	speed	image	debian@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
-debian-12	speed	measured	2026-12-22 20:02 UTC
-debian-12	speed	run	https://github.com/azsupport/deb/actions/runs/51155664971
-debian-12	speed	kernel	7.0.0-1020-azure
-debian-12	speed	processor	AMD EPYC 9V45 96-Core Processor
-debian-12	speed	threads	4
-debian-12	speed	memory_kb	16367500
-debian-12	speed	level	v3
-debian-12	speed	ffmpeg distribution	ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers
-debian-12	speed	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
-debian-12	speed	imagemagick distribution	Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org
-debian-12	speed	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
-debian-12	speed	package ffmpeg	7:5.1.9-0+deb12u1
-debian-12	speed	package imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16
-debian-12	speed	package libheif1	1.15.1-1+deb12u3
-debian-12	speed	package libx264-164	2:0.164.3095+gitbaee400-3
-debian-12	speed	package libsvtav1enc1	1.4.1+dfsg-1
-debian-12	speed	package libaom3	3.6.0-1+deb12u3
-debian-12	speed	package libwebp7	1.2.4-0.2+deb12u1
-debian-12	speed	package libjpeg62-turbo	1:2.1.5-2
-debian-12	speed	package azsupport-ffmpeg	9.1-2612201748~debian12
-debian-12	speed	package azsupport-imagemagick7	7.1.2.38-2612201748~debian12
+debian-12	encode	package azsupport-ffmpeg	9.1-2612222310~debian12
+debian-12	encode	package azsupport-imagemagick7	7.1.2.38-2612222310~debian12
 debian-12	facts	system	Debian GNU/Linux 12 (bookworm)
 debian-12	facts	id	debian12
 debian-12	facts	image	debian@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
-debian-12	facts	measured	2026-12-23 01:51 UTC
-debian-12	facts	run	https://github.com/azsupport/deb/actions/runs/51221286231
-debian-12	facts	kernel	7.0.0-1018-aws
-debian-12	facts	processor	Intel(R) Xeon(R) 6975P-C
+debian-12	facts	measured	2026-12-23 01:53 UTC
+debian-12	facts	run	https://github.com/azsupport/deb/actions/runs/51219525710
+debian-12	facts	kernel	7.0.0-1020-azure
+debian-12	facts	processor	AMD EPYC 7763 64-Core Processor
 debian-12	facts	threads	4
-debian-12	facts	memory_kb	16078396
+debian-12	facts	memory_kb	16367496
 debian-12	facts	level	v3
 debian-12	facts	ffmpeg distribution	ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers
 debian-12	facts	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
@@ -212,18 +188,42 @@ debian-12	facts	package libwebp7	1.2.4-0.2+deb12u1
 debian-12	facts	package libjpeg62-turbo	1:2.1.5-2
 debian-12	facts	package azsupport-ffmpeg	9.1-2612222310~debian12
 debian-12	facts	package azsupport-imagemagick7	7.1.2.38-2612222310~debian12
+debian-12	speed	system	Debian GNU/Linux 12 (bookworm)
+debian-12	speed	id	debian12
+debian-12	speed	image	debian@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
+debian-12	speed	measured	2026-12-23 01:56 UTC
+debian-12	speed	run	https://github.com/azsupport/deb/actions/runs/51219525710
+debian-12	speed	kernel	7.0.0-1020-azure
+debian-12	speed	processor	AMD EPYC 9V74 80-Core Processor
+debian-12	speed	threads	4
+debian-12	speed	memory_kb	16367496
+debian-12	speed	level	v3
+debian-12	speed	ffmpeg distribution	ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers
+debian-12	speed	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
+debian-12	speed	imagemagick distribution	Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org
+debian-12	speed	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
+debian-12	speed	package ffmpeg	7:5.1.9-0+deb12u1
+debian-12	speed	package imagemagick	8:6.9.11.60+dfsg-1.6+deb12u16
+debian-12	speed	package libheif1	1.15.1-1+deb12u3
+debian-12	speed	package libx264-164	2:0.164.3095+gitbaee400-3
+debian-12	speed	package libsvtav1enc1	1.4.1+dfsg-1
+debian-12	speed	package libaom3	3.6.0-1+deb12u3
+debian-12	speed	package libwebp7	1.2.4-0.2+deb12u1
+debian-12	speed	package libjpeg62-turbo	1:2.1.5-2
+debian-12	speed	package azsupport-ffmpeg	9.1-2612222310~debian12
+debian-12	speed	package azsupport-imagemagick7	7.1.2.38-2612222310~debian12
 debian-13	encode	system	Debian GNU/Linux 13 (trixie)
 debian-13	encode	id	debian13
 debian-13	encode	image	debian@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
-debian-13	encode	measured	2026-12-22 20:03 UTC
-debian-13	encode	run	https://github.com/azsupport/deb/actions/runs/51155664971
+debian-13	encode	measured	2026-12-23 01:55 UTC
+debian-13	encode	run	https://github.com/azsupport/deb/actions/runs/51219525710
 debian-13	encode	kernel	7.0.0-1020-azure
-debian-13	encode	processor	INTEL(R) XEON(R) PLATINUM 8573C
+debian-13	encode	processor	AMD EPYC 9V74 80-Core Processor
 debian-13	encode	threads	4
-debian-13	encode	memory_kb	16366480
+debian-13	encode	memory_kb	16367500
 debian-13	encode	level	v3
 debian-13	encode	ffmpeg distribution	ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
-debian-13	encode	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
+debian-13	encode	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
 debian-13	encode	imagemagick distribution	Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org
 debian-13	encode	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
 debian-13	encode	package ffmpeg	7:7.1.6-0+deb13u1
@@ -234,41 +234,17 @@ debian-13	encode	package libsvtav1enc2	2.3.0+dfsg-1
 debian-13	encode	package libaom3	3.12.1-1+deb13u1
 debian-13	encode	package libwebp7	1.5.0-0.1
 debian-13	encode	package libjpeg62-turbo	1:2.1.5-4
-debian-13	encode	package azsupport-ffmpeg	9.1-2612201750~debian13
-debian-13	encode	package azsupport-imagemagick7	7.1.2.38-2612201750~debian13
-debian-13	speed	system	Debian GNU/Linux 13 (trixie)
-debian-13	speed	id	debian13
-debian-13	speed	image	debian@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
-debian-13	speed	measured	2026-12-22 20:02 UTC
-debian-13	speed	run	https://github.com/azsupport/deb/actions/runs/51155664971
-debian-13	speed	kernel	7.0.0-1020-azure
-debian-13	speed	processor	AMD EPYC 7763 64-Core Processor
-debian-13	speed	threads	4
-debian-13	speed	memory_kb	16367500
-debian-13	speed	level	v3
-debian-13	speed	ffmpeg distribution	ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
-debian-13	speed	ffmpeg azsupport	ffmpeg version 9.1-azsupport.com Copyright (c) 2000-2026 the FFmpeg developers
-debian-13	speed	imagemagick distribution	Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org
-debian-13	speed	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
-debian-13	speed	package ffmpeg	7:7.1.6-0+deb13u1
-debian-13	speed	package imagemagick	8:7.1.1.43+dfsg1-1+deb13u15
-debian-13	speed	package libheif1	1.23.7-2~deb13u1
-debian-13	speed	package libx264-164	2:0.164.3108+git31e19f9-2+b1
-debian-13	speed	package libsvtav1enc2	2.3.0+dfsg-1
-debian-13	speed	package libaom3	3.12.1-1+deb13u1
-debian-13	speed	package libwebp7	1.5.0-0.1
-debian-13	speed	package libjpeg62-turbo	1:2.1.5-4
-debian-13	speed	package azsupport-ffmpeg	9.1-2612201750~debian13
-debian-13	speed	package azsupport-imagemagick7	7.1.2.38-2612201750~debian13
+debian-13	encode	package azsupport-ffmpeg	9.1-2612222357~debian13
+debian-13	encode	package azsupport-imagemagick7	7.1.2.38-2612222357~debian13
 debian-13	facts	system	Debian GNU/Linux 13 (trixie)
 debian-13	facts	id	debian13
 debian-13	facts	image	debian@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
-debian-13	facts	measured	2026-12-23 01:50 UTC
-debian-13	facts	run	https://github.com/azsupport/deb/actions/runs/51221286231
+debian-13	facts	measured	2026-12-23 01:53 UTC
+debian-13	facts	run	https://github.com/azsupport/deb/actions/runs/51219525710
 debian-13	facts	kernel	7.0.0-1020-azure
-debian-13	facts	processor	Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+debian-13	facts	processor	AMD EPYC 9V45 96-Core Processor
 debian-13	facts	threads	4
-debian-13	facts	memory_kb	16366488
+debian-13	facts	memory_kb	16367500
 debian-13	facts	level	v3
 debian-13	facts	ffmpeg distribution	ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
 debian-13	facts	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
@@ -284,6 +260,30 @@ debian-13	facts	package libwebp7	1.5.0-0.1
 debian-13	facts	package libjpeg62-turbo	1:2.1.5-4
 debian-13	facts	package azsupport-ffmpeg	9.1-2612222357~debian13
 debian-13	facts	package azsupport-imagemagick7	7.1.2.38-2612222357~debian13
+debian-13	speed	system	Debian GNU/Linux 13 (trixie)
+debian-13	speed	id	debian13
+debian-13	speed	image	debian@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+debian-13	speed	measured	2026-12-23 01:53 UTC
+debian-13	speed	run	https://github.com/azsupport/deb/actions/runs/51219525710
+debian-13	speed	kernel	7.0.0-1020-azure
+debian-13	speed	processor	AMD EPYC 7763 64-Core Processor
+debian-13	speed	threads	4
+debian-13	speed	memory_kb	16367500
+debian-13	speed	level	v3
+debian-13	speed	ffmpeg distribution	ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+debian-13	speed	ffmpeg azsupport	ffmpeg version 9.1-aZsupport Copyright (c) 2000-2026 the FFmpeg developers
+debian-13	speed	imagemagick distribution	Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org
+debian-13	speed	imagemagick azsupport	Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
+debian-13	speed	package ffmpeg	7:7.1.6-0+deb13u1
+debian-13	speed	package imagemagick	8:7.1.1.43+dfsg1-1+deb13u15
+debian-13	speed	package libheif1	1.23.7-2~deb13u1
+debian-13	speed	package libx264-164	2:0.164.3108+git31e19f9-2+b1
+debian-13	speed	package libsvtav1enc2	2.3.0+dfsg-1
+debian-13	speed	package libaom3	3.12.1-1+deb13u1
+debian-13	speed	package libwebp7	1.5.0-0.1
+debian-13	speed	package libjpeg62-turbo	1:2.1.5-4
+debian-13	speed	package azsupport-ffmpeg	9.1-2612222357~debian13
+debian-13	speed	package azsupport-imagemagick7	7.1.2.38-2612222357~debian13
 score	score	package libjxl-devtools	0.11.2-0.1~deb13u3
 score	score	package libjpeg-turbo-progs	1:2.1.5-4
 score	score	package webp	1.5.0-0.1
