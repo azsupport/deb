@@ -3,7 +3,7 @@
 **English** · [Русский](manticore-checks.ru.md)
 
 Each of the eight builds of each line (four systems, two levels of the processor) is installed by apt and run before it is published. Checks of a
-build: <!--n:checks_manticore-->57–63<!--/n-->, [by build](checks.tsv). One that fails, and the build is not published. On Ubuntu the services run under systemd; Debian is a
+build: <!--n:checks_manticore-->61–67<!--/n-->, [by build](checks.tsv). One that fails, and the build is not published. On Ubuntu the services run under systemd; Debian is a
 container without it: searchd is started there as its service starts it, and the services are read by `systemd-analyze verify`.
 
 ## Installing
@@ -14,6 +14,7 @@ container without it: searchd is started there as its service starts it, and the
 - The user `manticore`, 312, and the rights of the config, of `manticore.d`, of the data and of the logs.
 - After the install the service is off, the timer of the logs is on.
 - 312 taken by another user: ids of the system, and the warning.
+- The description of a package says who built it and where; its configuration files have our copyright line.
 
 ## The search
 

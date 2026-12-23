@@ -53,11 +53,6 @@ ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	closedir
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	cos
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	cosf
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	cosh
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	deflate
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	deflateBound
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	deflateEnd
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	deflateInit_
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	deflateReset
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	dlclose
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	dlopen
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	dlsym
@@ -112,11 +107,6 @@ ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	gmtime
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	gmtime_r
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	hypot
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	hypotf
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	inflate
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	inflateEnd
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	inflateInit2_
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	inflateInit_
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	inflateReset
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	isatty
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	ldexp
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	ldexpf
@@ -237,7 +227,6 @@ ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	tcgetattr
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	tcsetattr
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	time
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	trunc
-ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	uncompress
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	unlink
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	utimes
 ubuntu-22.04	azsupport	/usr/local/bin/ffmpeg	write
@@ -294,11 +283,6 @@ ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	closedir
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	cos
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	cosf
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	cosh
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	deflate
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	deflateBound
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	deflateEnd
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	deflateInit_
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	deflateReset
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	dlclose
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	dlopen
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	dlsym
@@ -351,11 +335,6 @@ ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	globfree64
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	gmtime_r
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	hypot
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	hypotf
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	inflate
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	inflateEnd
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	inflateInit2_
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	inflateInit_
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	inflateReset
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	isatty
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	ldexp
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	ldexpf
@@ -468,171 +447,73 @@ ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	tanh
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	tanhf
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	time
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	trunc
-ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	uncompress
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	unlink
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	utimes
 ubuntu-22.04	azsupport	/usr/local/bin/ffprobe	write
-ubuntu-22.04	azsupport	/usr/local/bin/magick	BZ2_bzDecompress
-ubuntu-22.04	azsupport	/usr/local/bin/magick	BZ2_bzDecompressEnd
-ubuntu-22.04	azsupport	/usr/local/bin/magick	BZ2_bzDecompressInit
+ubuntu-22.04	azsupport	/usr/local/bin/magick	_ITM_RU1
+ubuntu-22.04	azsupport	/usr/local/bin/magick	_ITM_RU8
+ubuntu-22.04	azsupport	/usr/local/bin/magick	_ITM_addUserCommitAction
 ubuntu-22.04	azsupport	/usr/local/bin/magick	_ITM_deregisterTMCloneTable
+ubuntu-22.04	azsupport	/usr/local/bin/magick	_ITM_memcpyRnWt
+ubuntu-22.04	azsupport	/usr/local/bin/magick	_ITM_memcpyRtWn
 ubuntu-22.04	azsupport	/usr/local/bin/magick	_ITM_registerTMCloneTable
-ubuntu-22.04	azsupport	/usr/local/bin/magick	_Unwind_Resume
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::str() const &
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::ctype<char>::_M_widen_init() const
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__detail::_Prime_rehash_policy::_M_next_bkt(unsigned long) const
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__detail::_Prime_rehash_policy::_M_need_rehash(unsigned long, unsigned long, unsigned long) const
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::read(char*, long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::seekg(long, std::_Ios_Seekdir)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::tellg()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::write(char const*, long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<bool>(bool)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<double>(double)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<long>(long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<unsigned long>(unsigned long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::operator<<(int)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::operator<<(short)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::logic_error::logic_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::logic_error::logic_error(std::logic_error const&)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__basic_file<char>::~__basic_file()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::bad_weak_ptr::~bad_weak_ptr()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::future_error::~future_error()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__future_base::_Result_base::_Result_base()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__future_base::_Result_base::~_Result_base()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::close()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::~basic_filebuf()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ofstream<char, std::char_traits<char> >::~basic_ofstream()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::_M_release()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::_M_addref()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::exception_ptr(void*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::condition_variable::notify_all()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::condition_variable::notify_one()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::condition_variable::wait(std::unique_lock<std::mutex>&)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::condition_variable::condition_variable()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::condition_variable::~condition_variable()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__atomic_futex_unsigned_base::_M_futex_notify_all(unsigned int*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__atomic_futex_unsigned_base::_M_futex_wait_until(unsigned int*, unsigned int, bool, std::chrono::duration<long, std::ratio<1l, 1l> >, std::chrono::duration<long, std::ratio<1l, 1000000000l> >)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::_V2::generic_category()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::locale::locale()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::locale::~locale()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)())
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::thread::join()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::thread::_State::~_State()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::_M_sync(char*, unsigned long, unsigned long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::basic_stringstream()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_stringstream()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_istringstream()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_ostringstream()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::ios_base::Init::Init()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::ios_base::Init::~Init()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::ios_base::ios_base()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::ios_base::~ios_base()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ios<char, std::char_traits<char> >::init(std::basic_streambuf<char, std::char_traits<char> >*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ios<char, std::char_traits<char> >::clear(std::_Ios_Iostate)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::exception::~exception()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__once_call
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__once_callable
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::future_category()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_bad_cast()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_bad_alloc()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::current_exception()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::rethrow_exception(std::__exception_ptr::exception_ptr)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_increment(std::_Rb_tree_node_base const*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_increment(std::_Rb_tree_node_base*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_logic_error(char const*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_future_error(int)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_length_error(char const*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_system_error(int)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_out_of_range_fmt(char const*, ...)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_bad_function_call()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_rebalance_for_erase(std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::__throw_bad_array_new_length()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::cerr
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::nothrow
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::terminate()
-ubuntu-22.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for __cxxabiv1::__forced_unwind
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for std::__future_base::_Result_base
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for std::thread::_State
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for std::bad_weak_ptr
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for std::future_error
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for std::length_error
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for std::system_error
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for std::bad_alloc
-ubuntu-22.04	azsupport	/usr/local/bin/magick	typeinfo for std::exception
-ubuntu-22.04	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	VTT for std::basic_ifstream<char, std::char_traits<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	VTT for std::basic_ofstream<char, std::char_traits<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__class_type_info
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__si_class_type_info
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__vmi_class_type_info
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::bad_weak_ptr
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::future_error
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::basic_filebuf<char, std::char_traits<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::basic_ifstream<char, std::char_traits<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::basic_ofstream<char, std::char_traits<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::basic_streambuf<char, std::char_traits<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	vtable for std::basic_ios<char, std::char_traits<char> >
-ubuntu-22.04	azsupport	/usr/local/bin/magick	operator delete[](void*)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	operator delete[](void*, unsigned long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	operator delete(void*, unsigned long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	operator new[](unsigned long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	operator new(unsigned long)
-ubuntu-22.04	azsupport	/usr/local/bin/magick	operator new(unsigned long, std::nothrow_t const&)
+ubuntu-22.04	azsupport	/usr/local/bin/magick	transaction clone for operator delete(void*)
+ubuntu-22.04	azsupport	/usr/local/bin/magick	transaction clone for operator new[](unsigned long)
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__assert_fail
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__ctype_b_loc
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__ctype_get_mb_cur_max
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__ctype_toupper_loc
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_allocate_exception
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_atexit
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_begin_catch
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_end_catch
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_finalize
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_init_primary_exception
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_pure_virtual
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_rethrow
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__cxa_throw
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__dynamic_cast
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__duplocale
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__environ
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__errno_location
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__fprintf_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__freelocale
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__gmon_start__
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__gxx_personality_v0
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__isoc99_sscanf
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__isoc99_vsscanf
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__iswctype_l
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__libc_single_threaded
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__libc_start_main
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__longjmp_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__mbsrtowcs_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__memcpy_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__memmove_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__memset_chk
-ubuntu-22.04	azsupport	/usr/local/bin/magick	__once_proxy
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__newlocale
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__nl_langinfo_l
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__open64_2
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__printf_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__read_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__realpath_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__sched_cpucount
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__snprintf_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__sprintf_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__stack_chk_fail
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__strcoll_l
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__strcpy_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__strftime_l
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__strncpy_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__strtod_l
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__strtof_l
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__strxfrm_l
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__sysconf
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__tls_get_addr
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__towlower_l
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__towupper_l
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__uselocale
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__vasprintf_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__vfprintf_chk
 ubuntu-22.04	azsupport	/usr/local/bin/magick	__vsnprintf_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__wcscoll_l
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__wcsftime_l
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__wcsxfrm_l
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__wctype_l
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__wmemcpy_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__wmemmove_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	__wmemset_chk
+ubuntu-22.04	azsupport	/usr/local/bin/magick	_dl_find_object
 ubuntu-22.04	azsupport	/usr/local/bin/magick	_environ
 ubuntu-22.04	azsupport	/usr/local/bin/magick	_exit
 ubuntu-22.04	azsupport	/usr/local/bin/magick	_setjmp
@@ -647,6 +528,9 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	atan
 ubuntu-22.04	azsupport	/usr/local/bin/magick	atan2
 ubuntu-22.04	azsupport	/usr/local/bin/magick	atanh
 ubuntu-22.04	azsupport	/usr/local/bin/magick	bind
+ubuntu-22.04	azsupport	/usr/local/bin/magick	bind_textdomain_codeset
+ubuntu-22.04	azsupport	/usr/local/bin/magick	bindtextdomain
+ubuntu-22.04	azsupport	/usr/local/bin/magick	btowc
 ubuntu-22.04	azsupport	/usr/local/bin/magick	calloc
 ubuntu-22.04	azsupport	/usr/local/bin/magick	cbrt
 ubuntu-22.04	azsupport	/usr/local/bin/magick	ceil
@@ -655,18 +539,10 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	clock
 ubuntu-22.04	azsupport	/usr/local/bin/magick	clock_gettime
 ubuntu-22.04	azsupport	/usr/local/bin/magick	close
 ubuntu-22.04	azsupport	/usr/local/bin/magick	closedir
-ubuntu-22.04	azsupport	/usr/local/bin/magick	compress2
-ubuntu-22.04	azsupport	/usr/local/bin/magick	compressBound
 ubuntu-22.04	azsupport	/usr/local/bin/magick	connect
 ubuntu-22.04	azsupport	/usr/local/bin/magick	cos
 ubuntu-22.04	azsupport	/usr/local/bin/magick	cosh
-ubuntu-22.04	azsupport	/usr/local/bin/magick	crc32
-ubuntu-22.04	azsupport	/usr/local/bin/magick	deflate
-ubuntu-22.04	azsupport	/usr/local/bin/magick	deflateBound
-ubuntu-22.04	azsupport	/usr/local/bin/magick	deflateEnd
-ubuntu-22.04	azsupport	/usr/local/bin/magick	deflateInit2_
-ubuntu-22.04	azsupport	/usr/local/bin/magick	deflateInit_
-ubuntu-22.04	azsupport	/usr/local/bin/magick	deflateReset
+ubuntu-22.04	azsupport	/usr/local/bin/magick	dgettext
 ubuntu-22.04	azsupport	/usr/local/bin/magick	div
 ubuntu-22.04	azsupport	/usr/local/bin/magick	dlsym
 ubuntu-22.04	azsupport	/usr/local/bin/magick	environ
@@ -690,6 +566,7 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	floor
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fmax
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fmod
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fopen
+ubuntu-22.04	azsupport	/usr/local/bin/magick	fopen64
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fork
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fputc
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fputs
@@ -700,14 +577,17 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	freelocale
 ubuntu-22.04	azsupport	/usr/local/bin/magick	frexp
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fseek
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fseeko
+ubuntu-22.04	azsupport	/usr/local/bin/magick	fseeko64
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fstat
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fstat64
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fstatfs64
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fsync
 ubuntu-22.04	azsupport	/usr/local/bin/magick	ftell
 ubuntu-22.04	azsupport	/usr/local/bin/magick	ftello
+ubuntu-22.04	azsupport	/usr/local/bin/magick	ftello64
 ubuntu-22.04	azsupport	/usr/local/bin/magick	fwrite
 ubuntu-22.04	azsupport	/usr/local/bin/magick	gai_strerror
+ubuntu-22.04	azsupport	/usr/local/bin/magick	get_nprocs
 ubuntu-22.04	azsupport	/usr/local/bin/magick	getaddrinfo
 ubuntu-22.04	azsupport	/usr/local/bin/magick	getc
 ubuntu-22.04	azsupport	/usr/local/bin/magick	getcwd
@@ -721,28 +601,15 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	getpwnam_r
 ubuntu-22.04	azsupport	/usr/local/bin/magick	getrlimit
 ubuntu-22.04	azsupport	/usr/local/bin/magick	getrusage
 ubuntu-22.04	azsupport	/usr/local/bin/magick	gettimeofday
+ubuntu-22.04	azsupport	/usr/local/bin/magick	getwc
 ubuntu-22.04	azsupport	/usr/local/bin/magick	gmtime
 ubuntu-22.04	azsupport	/usr/local/bin/magick	gmtime_r
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzclose
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzeof
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzerror
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzflush
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzgetc
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzgets
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzopen
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzputc
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzread
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzseek
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gztell
-ubuntu-22.04	azsupport	/usr/local/bin/magick	gzwrite
 ubuntu-22.04	azsupport	/usr/local/bin/magick	hypot
-ubuntu-22.04	azsupport	/usr/local/bin/magick	inflate
-ubuntu-22.04	azsupport	/usr/local/bin/magick	inflateEnd
-ubuntu-22.04	azsupport	/usr/local/bin/magick	inflateInit2_
-ubuntu-22.04	azsupport	/usr/local/bin/magick	inflateInit_
-ubuntu-22.04	azsupport	/usr/local/bin/magick	inflateReset
-ubuntu-22.04	azsupport	/usr/local/bin/magick	inflateReset2
+ubuntu-22.04	azsupport	/usr/local/bin/magick	iconv
+ubuntu-22.04	azsupport	/usr/local/bin/magick	iconv_close
+ubuntu-22.04	azsupport	/usr/local/bin/magick	iconv_open
 ubuntu-22.04	azsupport	/usr/local/bin/magick	initstate_r
+ubuntu-22.04	azsupport	/usr/local/bin/magick	ioctl
 ubuntu-22.04	azsupport	/usr/local/bin/magick	j0
 ubuntu-22.04	azsupport	/usr/local/bin/magick	j1
 ubuntu-22.04	azsupport	/usr/local/bin/magick	ldexp
@@ -756,9 +623,12 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	log2
 ubuntu-22.04	azsupport	/usr/local/bin/magick	logf
 ubuntu-22.04	azsupport	/usr/local/bin/magick	lroundf
 ubuntu-22.04	azsupport	/usr/local/bin/magick	lseek
+ubuntu-22.04	azsupport	/usr/local/bin/magick	lseek64
 ubuntu-22.04	azsupport	/usr/local/bin/magick	lstat
 ubuntu-22.04	azsupport	/usr/local/bin/magick	lstat64
 ubuntu-22.04	azsupport	/usr/local/bin/magick	malloc
+ubuntu-22.04	azsupport	/usr/local/bin/magick	mbrtowc
+ubuntu-22.04	azsupport	/usr/local/bin/magick	mbsnrtowcs
 ubuntu-22.04	azsupport	/usr/local/bin/magick	memchr
 ubuntu-22.04	azsupport	/usr/local/bin/magick	memcmp
 ubuntu-22.04	azsupport	/usr/local/bin/magick	memcpy
@@ -779,6 +649,7 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	open64
 ubuntu-22.04	azsupport	/usr/local/bin/magick	opendir
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pclose
 ubuntu-22.04	azsupport	/usr/local/bin/magick	perror
+ubuntu-22.04	azsupport	/usr/local/bin/magick	poll
 ubuntu-22.04	azsupport	/usr/local/bin/magick	popen
 ubuntu-22.04	azsupport	/usr/local/bin/magick	posix_fallocate
 ubuntu-22.04	azsupport	/usr/local/bin/magick	posix_memalign
@@ -798,8 +669,12 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_cond_init
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_cond_signal
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_cond_wait
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_create
+ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_detach
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_getaffinity_np
+ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_getspecific
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_join
+ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_key_create
+ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_key_delete
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_mutex_destroy
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_mutex_init
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_mutex_lock
@@ -810,9 +685,11 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_once
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_self
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_setname_np
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_setschedparam
+ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_setspecific
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pthread_sigmask
 ubuntu-22.04	azsupport	/usr/local/bin/magick	putc
 ubuntu-22.04	azsupport	/usr/local/bin/magick	puts
+ubuntu-22.04	azsupport	/usr/local/bin/magick	putwc
 ubuntu-22.04	azsupport	/usr/local/bin/magick	pwrite
 ubuntu-22.04	azsupport	/usr/local/bin/magick	qsort
 ubuntu-22.04	azsupport	/usr/local/bin/magick	raise
@@ -829,6 +706,7 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	rename
 ubuntu-22.04	azsupport	/usr/local/bin/magick	rmdir
 ubuntu-22.04	azsupport	/usr/local/bin/magick	round
 ubuntu-22.04	azsupport	/usr/local/bin/magick	roundf
+ubuntu-22.04	azsupport	/usr/local/bin/magick	secure_getenv
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sem_destroy
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sem_init
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sem_post
@@ -844,6 +722,7 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	sigemptyset
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sin
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sincos
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sinh
+ubuntu-22.04	azsupport	/usr/local/bin/magick	snprintf
 ubuntu-22.04	azsupport	/usr/local/bin/magick	socket
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sqrt
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sqrtf
@@ -876,10 +755,12 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	strtod
 ubuntu-22.04	azsupport	/usr/local/bin/magick	strtod_l
 ubuntu-22.04	azsupport	/usr/local/bin/magick	strtol
 ubuntu-22.04	azsupport	/usr/local/bin/magick	strtold
+ubuntu-22.04	azsupport	/usr/local/bin/magick	strtold_l
 ubuntu-22.04	azsupport	/usr/local/bin/magick	strtoll
 ubuntu-22.04	azsupport	/usr/local/bin/magick	strtoul
 ubuntu-22.04	azsupport	/usr/local/bin/magick	strtoull
 ubuntu-22.04	azsupport	/usr/local/bin/magick	symlink
+ubuntu-22.04	azsupport	/usr/local/bin/magick	syscall
 ubuntu-22.04	azsupport	/usr/local/bin/magick	sysconf
 ubuntu-22.04	azsupport	/usr/local/bin/magick	system
 ubuntu-22.04	azsupport	/usr/local/bin/magick	tan
@@ -887,15 +768,25 @@ ubuntu-22.04	azsupport	/usr/local/bin/magick	tanh
 ubuntu-22.04	azsupport	/usr/local/bin/magick	time
 ubuntu-22.04	azsupport	/usr/local/bin/magick	times
 ubuntu-22.04	azsupport	/usr/local/bin/magick	umask
-ubuntu-22.04	azsupport	/usr/local/bin/magick	uncompress
 ubuntu-22.04	azsupport	/usr/local/bin/magick	ungetc
+ubuntu-22.04	azsupport	/usr/local/bin/magick	ungetwc
 ubuntu-22.04	azsupport	/usr/local/bin/magick	unlink
 ubuntu-22.04	azsupport	/usr/local/bin/magick	uselocale
 ubuntu-22.04	azsupport	/usr/local/bin/magick	utimensat
 ubuntu-22.04	azsupport	/usr/local/bin/magick	utimes
+ubuntu-22.04	azsupport	/usr/local/bin/magick	vsnprintf
 ubuntu-22.04	azsupport	/usr/local/bin/magick	waitpid
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wcrtomb
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wcscmp
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wcslen
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wcsnrtombs
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wctob
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wmemchr
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wmemcmp
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wmemcpy
+ubuntu-22.04	azsupport	/usr/local/bin/magick	wmemmove
 ubuntu-22.04	azsupport	/usr/local/bin/magick	write
-ubuntu-22.04	azsupport	/usr/local/bin/magick	zlibVersion
+ubuntu-22.04	azsupport	/usr/local/bin/magick	writev
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	_ITM_deregisterTMCloneTable
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	_ITM_registerTMCloneTable
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	__assert_fail
@@ -951,11 +842,6 @@ ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	closedir
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	cos
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	cosf
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	cosh
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	deflate
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	deflateBound
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	deflateEnd
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	deflateInit_
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	deflateReset
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	dlclose
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	dlopen
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	dlsym
@@ -1006,11 +892,6 @@ ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	gmtime
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	gmtime_r
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	hypot
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	hypotf
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	inflate
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	inflateEnd
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	inflateInit2_
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	inflateInit_
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	inflateReset
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	isatty
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	ldexp
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	ldexpf
@@ -1131,7 +1012,6 @@ ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	tcgetattr
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	tcsetattr
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	time
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	trunc
-ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	uncompress
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	unlink
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	utimes
 ubuntu-24.04	azsupport	/usr/local/bin/ffmpeg	write
@@ -1189,11 +1069,6 @@ ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	closedir
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	cos
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	cosf
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	cosh
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	deflate
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	deflateBound
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	deflateEnd
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	deflateInit_
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	deflateReset
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	dlclose
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	dlopen
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	dlsym
@@ -1242,11 +1117,6 @@ ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	globfree64
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	gmtime_r
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	hypot
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	hypotf
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	inflate
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	inflateEnd
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	inflateInit2_
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	inflateInit_
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	inflateReset
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	isatty
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	ldexp
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	ldexpf
@@ -1359,162 +1229,46 @@ ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	tanh
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	tanhf
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	time
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	trunc
-ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	uncompress
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	unlink
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	utimes
 ubuntu-24.04	azsupport	/usr/local/bin/ffprobe	write
-ubuntu-24.04	azsupport	/usr/local/bin/magick	BZ2_bzDecompress
-ubuntu-24.04	azsupport	/usr/local/bin/magick	BZ2_bzDecompressEnd
-ubuntu-24.04	azsupport	/usr/local/bin/magick	BZ2_bzDecompressInit
+ubuntu-24.04	azsupport	/usr/local/bin/magick	_ITM_RU1
+ubuntu-24.04	azsupport	/usr/local/bin/magick	_ITM_RU8
+ubuntu-24.04	azsupport	/usr/local/bin/magick	_ITM_addUserCommitAction
 ubuntu-24.04	azsupport	/usr/local/bin/magick	_ITM_deregisterTMCloneTable
+ubuntu-24.04	azsupport	/usr/local/bin/magick	_ITM_memcpyRnWt
+ubuntu-24.04	azsupport	/usr/local/bin/magick	_ITM_memcpyRtWn
 ubuntu-24.04	azsupport	/usr/local/bin/magick	_ITM_registerTMCloneTable
-ubuntu-24.04	azsupport	/usr/local/bin/magick	_Unwind_Resume
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::str() const &
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::ctype<char>::_M_widen_init() const
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__detail::_Prime_rehash_policy::_M_next_bkt(unsigned long) const
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__detail::_Prime_rehash_policy::_M_need_rehash(unsigned long, unsigned long, unsigned long) const
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::read(char*, long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::seekg(long, std::_Ios_Seekdir)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::tellg()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::put(char)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::write(char const*, long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<bool>(bool)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<double>(double)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<long>(long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<unsigned long>(unsigned long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::operator<<(int)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::operator<<(short)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::logic_error::logic_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::logic_error::logic_error(std::logic_error const&)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__basic_file<char>::~__basic_file()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::bad_weak_ptr::~bad_weak_ptr()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::future_error::~future_error()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__future_base::_Result_base::_Result_base()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__future_base::_Result_base::~_Result_base()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::close()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::~basic_filebuf()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ofstream<char, std::char_traits<char> >::~basic_ofstream()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::_M_release()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::_M_addref()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::exception_ptr(void*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::condition_variable::notify_all()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::condition_variable::notify_one()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::condition_variable::wait(std::unique_lock<std::mutex>&)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::condition_variable::condition_variable()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::condition_variable::~condition_variable()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__atomic_futex_unsigned_base::_M_futex_notify_all(unsigned int*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__atomic_futex_unsigned_base::_M_futex_wait_until(unsigned int*, unsigned int, bool, std::chrono::duration<long, std::ratio<1l, 1l> >, std::chrono::duration<long, std::ratio<1l, 1000000000l> >)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::_V2::generic_category()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::locale::locale()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::locale::~locale()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)())
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::thread::join()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::thread::_State::~_State()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_cold(char*, unsigned long, char const*, unsigned long, unsigned long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::_M_sync(char*, unsigned long, unsigned long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::basic_stringstream()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_stringstream()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_istringstream()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_ostringstream()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::ios_base::ios_base()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::ios_base::~ios_base()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ios<char, std::char_traits<char> >::init(std::basic_streambuf<char, std::char_traits<char> >*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ios<char, std::char_traits<char> >::clear(std::_Ios_Iostate)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::exception::~exception()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__once_call
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__once_callable
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::future_category()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_bad_cast()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_bad_alloc()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::current_exception()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::rethrow_exception(std::__exception_ptr::exception_ptr)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_increment(std::_Rb_tree_node_base const*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_increment(std::_Rb_tree_node_base*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_logic_error(char const*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_future_error(int)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_length_error(char const*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_system_error(int)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::ios_base_library_init()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_out_of_range_fmt(char const*, ...)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_bad_function_call()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_rebalance_for_erase(std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::__throw_bad_array_new_length()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::cerr
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::nothrow
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::terminate()
-ubuntu-24.04	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for __cxxabiv1::__forced_unwind
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for std::__future_base::_Result_base
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for std::thread::_State
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for std::bad_weak_ptr
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for std::future_error
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for std::length_error
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for std::system_error
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for std::bad_alloc
-ubuntu-24.04	azsupport	/usr/local/bin/magick	typeinfo for std::exception
-ubuntu-24.04	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	VTT for std::basic_ifstream<char, std::char_traits<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	VTT for std::basic_ofstream<char, std::char_traits<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__class_type_info
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__si_class_type_info
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__vmi_class_type_info
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::bad_weak_ptr
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::future_error
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::basic_filebuf<char, std::char_traits<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::basic_ifstream<char, std::char_traits<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::basic_ofstream<char, std::char_traits<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::basic_streambuf<char, std::char_traits<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	vtable for std::basic_ios<char, std::char_traits<char> >
-ubuntu-24.04	azsupport	/usr/local/bin/magick	operator delete[](void*)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	operator delete[](void*, unsigned long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	operator delete(void*, unsigned long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	operator new[](unsigned long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	operator new(unsigned long)
-ubuntu-24.04	azsupport	/usr/local/bin/magick	operator new(unsigned long, std::nothrow_t const&)
+ubuntu-24.04	azsupport	/usr/local/bin/magick	transaction clone for operator delete(void*)
+ubuntu-24.04	azsupport	/usr/local/bin/magick	transaction clone for operator new[](unsigned long)
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__assert_fail
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__ctype_b_loc
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__ctype_get_mb_cur_max
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__ctype_toupper_loc
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_allocate_exception
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_atexit
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_begin_catch
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_end_catch
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_finalize
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_init_primary_exception
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_pure_virtual
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_rethrow
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__cxa_throw
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__dynamic_cast
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__duplocale
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__environ
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__errno_location
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__fprintf_chk
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__freelocale
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__gmon_start__
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__gxx_personality_v0
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__isoc23_sscanf
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__isoc23_strtol
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__isoc23_strtoul
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__isoc23_strtoull
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__isoc23_vsscanf
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__isoc99_sscanf
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__iswctype_l
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__libc_single_threaded
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__libc_start_main
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__longjmp_chk
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__mbsrtowcs_chk
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__memcpy_chk
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__memmove_chk
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__memset_chk
-ubuntu-24.04	azsupport	/usr/local/bin/magick	__once_proxy
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__newlocale
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__nl_langinfo_l
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__open64_2
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__printf_chk
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__read_chk
@@ -1526,13 +1280,28 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	__snprintf_chk
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__sprintf_chk
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__stack_chk_fail
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__strcat_chk
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__strcoll_l
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__strcpy_chk
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__strftime_l
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__strncpy_chk
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__strtod_l
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__strtof_l
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__strxfrm_l
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__sysconf
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__tls_get_addr
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__towlower_l
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__towupper_l
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__uselocale
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__vasprintf_chk
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__vfprintf_chk
 ubuntu-24.04	azsupport	/usr/local/bin/magick	__vsnprintf_chk
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__wcscoll_l
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__wcsftime_l
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__wcsxfrm_l
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__wctype_l
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__wmemcpy_chk
+ubuntu-24.04	azsupport	/usr/local/bin/magick	__wmemset_chk
+ubuntu-24.04	azsupport	/usr/local/bin/magick	_dl_find_object
 ubuntu-24.04	azsupport	/usr/local/bin/magick	_exit
 ubuntu-24.04	azsupport	/usr/local/bin/magick	_setjmp
 ubuntu-24.04	azsupport	/usr/local/bin/magick	abort
@@ -1540,6 +1309,7 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	accept
 ubuntu-24.04	azsupport	/usr/local/bin/magick	access
 ubuntu-24.04	azsupport	/usr/local/bin/magick	acos
 ubuntu-24.04	azsupport	/usr/local/bin/magick	acosh
+ubuntu-24.04	azsupport	/usr/local/bin/magick	arc4random
 ubuntu-24.04	azsupport	/usr/local/bin/magick	arc4random_buf
 ubuntu-24.04	azsupport	/usr/local/bin/magick	asin
 ubuntu-24.04	azsupport	/usr/local/bin/magick	asinh
@@ -1547,6 +1317,9 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	atan
 ubuntu-24.04	azsupport	/usr/local/bin/magick	atan2
 ubuntu-24.04	azsupport	/usr/local/bin/magick	atanh
 ubuntu-24.04	azsupport	/usr/local/bin/magick	bind
+ubuntu-24.04	azsupport	/usr/local/bin/magick	bind_textdomain_codeset
+ubuntu-24.04	azsupport	/usr/local/bin/magick	bindtextdomain
+ubuntu-24.04	azsupport	/usr/local/bin/magick	btowc
 ubuntu-24.04	azsupport	/usr/local/bin/magick	calloc
 ubuntu-24.04	azsupport	/usr/local/bin/magick	cbrt
 ubuntu-24.04	azsupport	/usr/local/bin/magick	ceil
@@ -1555,18 +1328,10 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	clock
 ubuntu-24.04	azsupport	/usr/local/bin/magick	clock_gettime
 ubuntu-24.04	azsupport	/usr/local/bin/magick	close
 ubuntu-24.04	azsupport	/usr/local/bin/magick	closedir
-ubuntu-24.04	azsupport	/usr/local/bin/magick	compress2
-ubuntu-24.04	azsupport	/usr/local/bin/magick	compressBound
 ubuntu-24.04	azsupport	/usr/local/bin/magick	connect
 ubuntu-24.04	azsupport	/usr/local/bin/magick	cos
 ubuntu-24.04	azsupport	/usr/local/bin/magick	cosh
-ubuntu-24.04	azsupport	/usr/local/bin/magick	crc32
-ubuntu-24.04	azsupport	/usr/local/bin/magick	deflate
-ubuntu-24.04	azsupport	/usr/local/bin/magick	deflateBound
-ubuntu-24.04	azsupport	/usr/local/bin/magick	deflateEnd
-ubuntu-24.04	azsupport	/usr/local/bin/magick	deflateInit2_
-ubuntu-24.04	azsupport	/usr/local/bin/magick	deflateInit_
-ubuntu-24.04	azsupport	/usr/local/bin/magick	deflateReset
+ubuntu-24.04	azsupport	/usr/local/bin/magick	dgettext
 ubuntu-24.04	azsupport	/usr/local/bin/magick	div
 ubuntu-24.04	azsupport	/usr/local/bin/magick	dlsym
 ubuntu-24.04	azsupport	/usr/local/bin/magick	environ
@@ -1590,6 +1355,7 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	floor
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fmax
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fmod
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fopen
+ubuntu-24.04	azsupport	/usr/local/bin/magick	fopen64
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fork
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fputc
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fputs
@@ -1600,14 +1366,17 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	freelocale
 ubuntu-24.04	azsupport	/usr/local/bin/magick	frexp
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fseek
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fseeko
+ubuntu-24.04	azsupport	/usr/local/bin/magick	fseeko64
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fstat
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fstat64
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fstatfs64
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fsync
 ubuntu-24.04	azsupport	/usr/local/bin/magick	ftell
 ubuntu-24.04	azsupport	/usr/local/bin/magick	ftello
+ubuntu-24.04	azsupport	/usr/local/bin/magick	ftello64
 ubuntu-24.04	azsupport	/usr/local/bin/magick	fwrite
 ubuntu-24.04	azsupport	/usr/local/bin/magick	gai_strerror
+ubuntu-24.04	azsupport	/usr/local/bin/magick	get_nprocs
 ubuntu-24.04	azsupport	/usr/local/bin/magick	getaddrinfo
 ubuntu-24.04	azsupport	/usr/local/bin/magick	getc
 ubuntu-24.04	azsupport	/usr/local/bin/magick	getcwd
@@ -1621,28 +1390,15 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	getpwnam_r
 ubuntu-24.04	azsupport	/usr/local/bin/magick	getrlimit
 ubuntu-24.04	azsupport	/usr/local/bin/magick	getrusage
 ubuntu-24.04	azsupport	/usr/local/bin/magick	gettimeofday
+ubuntu-24.04	azsupport	/usr/local/bin/magick	getwc
 ubuntu-24.04	azsupport	/usr/local/bin/magick	gmtime
 ubuntu-24.04	azsupport	/usr/local/bin/magick	gmtime_r
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzclose
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzeof
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzerror
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzflush
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzgetc
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzgets
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzopen
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzputc
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzread
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzseek
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gztell
-ubuntu-24.04	azsupport	/usr/local/bin/magick	gzwrite
 ubuntu-24.04	azsupport	/usr/local/bin/magick	hypot
-ubuntu-24.04	azsupport	/usr/local/bin/magick	inflate
-ubuntu-24.04	azsupport	/usr/local/bin/magick	inflateEnd
-ubuntu-24.04	azsupport	/usr/local/bin/magick	inflateInit2_
-ubuntu-24.04	azsupport	/usr/local/bin/magick	inflateInit_
-ubuntu-24.04	azsupport	/usr/local/bin/magick	inflateReset
-ubuntu-24.04	azsupport	/usr/local/bin/magick	inflateReset2
+ubuntu-24.04	azsupport	/usr/local/bin/magick	iconv
+ubuntu-24.04	azsupport	/usr/local/bin/magick	iconv_close
+ubuntu-24.04	azsupport	/usr/local/bin/magick	iconv_open
 ubuntu-24.04	azsupport	/usr/local/bin/magick	initstate_r
+ubuntu-24.04	azsupport	/usr/local/bin/magick	ioctl
 ubuntu-24.04	azsupport	/usr/local/bin/magick	j0
 ubuntu-24.04	azsupport	/usr/local/bin/magick	j1
 ubuntu-24.04	azsupport	/usr/local/bin/magick	ldexp
@@ -1656,9 +1412,12 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	log2
 ubuntu-24.04	azsupport	/usr/local/bin/magick	logf
 ubuntu-24.04	azsupport	/usr/local/bin/magick	lroundf
 ubuntu-24.04	azsupport	/usr/local/bin/magick	lseek
+ubuntu-24.04	azsupport	/usr/local/bin/magick	lseek64
 ubuntu-24.04	azsupport	/usr/local/bin/magick	lstat
 ubuntu-24.04	azsupport	/usr/local/bin/magick	lstat64
 ubuntu-24.04	azsupport	/usr/local/bin/magick	malloc
+ubuntu-24.04	azsupport	/usr/local/bin/magick	mbrtowc
+ubuntu-24.04	azsupport	/usr/local/bin/magick	mbsnrtowcs
 ubuntu-24.04	azsupport	/usr/local/bin/magick	memchr
 ubuntu-24.04	azsupport	/usr/local/bin/magick	memcmp
 ubuntu-24.04	azsupport	/usr/local/bin/magick	memcpy
@@ -1679,6 +1438,7 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	open64
 ubuntu-24.04	azsupport	/usr/local/bin/magick	opendir
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pclose
 ubuntu-24.04	azsupport	/usr/local/bin/magick	perror
+ubuntu-24.04	azsupport	/usr/local/bin/magick	poll
 ubuntu-24.04	azsupport	/usr/local/bin/magick	popen
 ubuntu-24.04	azsupport	/usr/local/bin/magick	posix_fallocate
 ubuntu-24.04	azsupport	/usr/local/bin/magick	posix_memalign
@@ -1698,8 +1458,12 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_cond_init
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_cond_signal
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_cond_wait
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_create
+ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_detach
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_getaffinity_np
+ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_getspecific
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_join
+ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_key_create
+ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_key_delete
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_mutex_destroy
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_mutex_init
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_mutex_lock
@@ -1710,9 +1474,11 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_once
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_self
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_setname_np
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_setschedparam
+ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_setspecific
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pthread_sigmask
 ubuntu-24.04	azsupport	/usr/local/bin/magick	putc
 ubuntu-24.04	azsupport	/usr/local/bin/magick	puts
+ubuntu-24.04	azsupport	/usr/local/bin/magick	putwc
 ubuntu-24.04	azsupport	/usr/local/bin/magick	pwrite
 ubuntu-24.04	azsupport	/usr/local/bin/magick	qsort
 ubuntu-24.04	azsupport	/usr/local/bin/magick	raise
@@ -1729,6 +1495,7 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	rename
 ubuntu-24.04	azsupport	/usr/local/bin/magick	rmdir
 ubuntu-24.04	azsupport	/usr/local/bin/magick	round
 ubuntu-24.04	azsupport	/usr/local/bin/magick	roundf
+ubuntu-24.04	azsupport	/usr/local/bin/magick	secure_getenv
 ubuntu-24.04	azsupport	/usr/local/bin/magick	sem_destroy
 ubuntu-24.04	azsupport	/usr/local/bin/magick	sem_init
 ubuntu-24.04	azsupport	/usr/local/bin/magick	sem_post
@@ -1776,10 +1543,12 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	strtod
 ubuntu-24.04	azsupport	/usr/local/bin/magick	strtod_l
 ubuntu-24.04	azsupport	/usr/local/bin/magick	strtol
 ubuntu-24.04	azsupport	/usr/local/bin/magick	strtold
+ubuntu-24.04	azsupport	/usr/local/bin/magick	strtold_l
 ubuntu-24.04	azsupport	/usr/local/bin/magick	strtoll
 ubuntu-24.04	azsupport	/usr/local/bin/magick	strtoul
 ubuntu-24.04	azsupport	/usr/local/bin/magick	strtoull
 ubuntu-24.04	azsupport	/usr/local/bin/magick	symlink
+ubuntu-24.04	azsupport	/usr/local/bin/magick	syscall
 ubuntu-24.04	azsupport	/usr/local/bin/magick	sysconf
 ubuntu-24.04	azsupport	/usr/local/bin/magick	system
 ubuntu-24.04	azsupport	/usr/local/bin/magick	tan
@@ -1787,15 +1556,26 @@ ubuntu-24.04	azsupport	/usr/local/bin/magick	tanh
 ubuntu-24.04	azsupport	/usr/local/bin/magick	time
 ubuntu-24.04	azsupport	/usr/local/bin/magick	times
 ubuntu-24.04	azsupport	/usr/local/bin/magick	umask
-ubuntu-24.04	azsupport	/usr/local/bin/magick	uncompress
 ubuntu-24.04	azsupport	/usr/local/bin/magick	ungetc
+ubuntu-24.04	azsupport	/usr/local/bin/magick	ungetwc
 ubuntu-24.04	azsupport	/usr/local/bin/magick	unlink
 ubuntu-24.04	azsupport	/usr/local/bin/magick	uselocale
 ubuntu-24.04	azsupport	/usr/local/bin/magick	utimensat
 ubuntu-24.04	azsupport	/usr/local/bin/magick	utimes
+ubuntu-24.04	azsupport	/usr/local/bin/magick	vsnprintf
 ubuntu-24.04	azsupport	/usr/local/bin/magick	waitpid
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wcrtomb
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wcscmp
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wcslen
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wcsnrtombs
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wctob
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wmemchr
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wmemcmp
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wmemcpy
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wmemmove
+ubuntu-24.04	azsupport	/usr/local/bin/magick	wmemset
 ubuntu-24.04	azsupport	/usr/local/bin/magick	write
-ubuntu-24.04	azsupport	/usr/local/bin/magick	zlibVersion
+ubuntu-24.04	azsupport	/usr/local/bin/magick	writev
 debian-12	azsupport	/usr/local/bin/ffmpeg	_ITM_deregisterTMCloneTable
 debian-12	azsupport	/usr/local/bin/ffmpeg	_ITM_registerTMCloneTable
 debian-12	azsupport	/usr/local/bin/ffmpeg	__assert_fail
@@ -1850,11 +1630,6 @@ debian-12	azsupport	/usr/local/bin/ffmpeg	closedir
 debian-12	azsupport	/usr/local/bin/ffmpeg	cos
 debian-12	azsupport	/usr/local/bin/ffmpeg	cosf
 debian-12	azsupport	/usr/local/bin/ffmpeg	cosh
-debian-12	azsupport	/usr/local/bin/ffmpeg	deflate
-debian-12	azsupport	/usr/local/bin/ffmpeg	deflateBound
-debian-12	azsupport	/usr/local/bin/ffmpeg	deflateEnd
-debian-12	azsupport	/usr/local/bin/ffmpeg	deflateInit_
-debian-12	azsupport	/usr/local/bin/ffmpeg	deflateReset
 debian-12	azsupport	/usr/local/bin/ffmpeg	dlclose
 debian-12	azsupport	/usr/local/bin/ffmpeg	dlopen
 debian-12	azsupport	/usr/local/bin/ffmpeg	dlsym
@@ -1908,11 +1683,6 @@ debian-12	azsupport	/usr/local/bin/ffmpeg	gmtime
 debian-12	azsupport	/usr/local/bin/ffmpeg	gmtime_r
 debian-12	azsupport	/usr/local/bin/ffmpeg	hypot
 debian-12	azsupport	/usr/local/bin/ffmpeg	hypotf
-debian-12	azsupport	/usr/local/bin/ffmpeg	inflate
-debian-12	azsupport	/usr/local/bin/ffmpeg	inflateEnd
-debian-12	azsupport	/usr/local/bin/ffmpeg	inflateInit2_
-debian-12	azsupport	/usr/local/bin/ffmpeg	inflateInit_
-debian-12	azsupport	/usr/local/bin/ffmpeg	inflateReset
 debian-12	azsupport	/usr/local/bin/ffmpeg	isatty
 debian-12	azsupport	/usr/local/bin/ffmpeg	ldexp
 debian-12	azsupport	/usr/local/bin/ffmpeg	ldexpf
@@ -2033,7 +1803,6 @@ debian-12	azsupport	/usr/local/bin/ffmpeg	tcgetattr
 debian-12	azsupport	/usr/local/bin/ffmpeg	tcsetattr
 debian-12	azsupport	/usr/local/bin/ffmpeg	time
 debian-12	azsupport	/usr/local/bin/ffmpeg	trunc
-debian-12	azsupport	/usr/local/bin/ffmpeg	uncompress
 debian-12	azsupport	/usr/local/bin/ffmpeg	unlink
 debian-12	azsupport	/usr/local/bin/ffmpeg	utimes
 debian-12	azsupport	/usr/local/bin/ffmpeg	write
@@ -2090,11 +1859,6 @@ debian-12	azsupport	/usr/local/bin/ffprobe	closedir
 debian-12	azsupport	/usr/local/bin/ffprobe	cos
 debian-12	azsupport	/usr/local/bin/ffprobe	cosf
 debian-12	azsupport	/usr/local/bin/ffprobe	cosh
-debian-12	azsupport	/usr/local/bin/ffprobe	deflate
-debian-12	azsupport	/usr/local/bin/ffprobe	deflateBound
-debian-12	azsupport	/usr/local/bin/ffprobe	deflateEnd
-debian-12	azsupport	/usr/local/bin/ffprobe	deflateInit_
-debian-12	azsupport	/usr/local/bin/ffprobe	deflateReset
 debian-12	azsupport	/usr/local/bin/ffprobe	dlclose
 debian-12	azsupport	/usr/local/bin/ffprobe	dlopen
 debian-12	azsupport	/usr/local/bin/ffprobe	dlsym
@@ -2146,11 +1910,6 @@ debian-12	azsupport	/usr/local/bin/ffprobe	globfree64
 debian-12	azsupport	/usr/local/bin/ffprobe	gmtime_r
 debian-12	azsupport	/usr/local/bin/ffprobe	hypot
 debian-12	azsupport	/usr/local/bin/ffprobe	hypotf
-debian-12	azsupport	/usr/local/bin/ffprobe	inflate
-debian-12	azsupport	/usr/local/bin/ffprobe	inflateEnd
-debian-12	azsupport	/usr/local/bin/ffprobe	inflateInit2_
-debian-12	azsupport	/usr/local/bin/ffprobe	inflateInit_
-debian-12	azsupport	/usr/local/bin/ffprobe	inflateReset
 debian-12	azsupport	/usr/local/bin/ffprobe	isatty
 debian-12	azsupport	/usr/local/bin/ffprobe	ldexp
 debian-12	azsupport	/usr/local/bin/ffprobe	ldexpf
@@ -2263,158 +2022,42 @@ debian-12	azsupport	/usr/local/bin/ffprobe	tanh
 debian-12	azsupport	/usr/local/bin/ffprobe	tanhf
 debian-12	azsupport	/usr/local/bin/ffprobe	time
 debian-12	azsupport	/usr/local/bin/ffprobe	trunc
-debian-12	azsupport	/usr/local/bin/ffprobe	uncompress
 debian-12	azsupport	/usr/local/bin/ffprobe	unlink
 debian-12	azsupport	/usr/local/bin/ffprobe	utimes
 debian-12	azsupport	/usr/local/bin/ffprobe	write
-debian-12	azsupport	/usr/local/bin/magick	BZ2_bzDecompress
-debian-12	azsupport	/usr/local/bin/magick	BZ2_bzDecompressEnd
-debian-12	azsupport	/usr/local/bin/magick	BZ2_bzDecompressInit
+debian-12	azsupport	/usr/local/bin/magick	_ITM_RU1
+debian-12	azsupport	/usr/local/bin/magick	_ITM_RU8
+debian-12	azsupport	/usr/local/bin/magick	_ITM_addUserCommitAction
 debian-12	azsupport	/usr/local/bin/magick	_ITM_deregisterTMCloneTable
+debian-12	azsupport	/usr/local/bin/magick	_ITM_memcpyRnWt
+debian-12	azsupport	/usr/local/bin/magick	_ITM_memcpyRtWn
 debian-12	azsupport	/usr/local/bin/magick	_ITM_registerTMCloneTable
-debian-12	azsupport	/usr/local/bin/magick	_Unwind_Resume
-debian-12	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::str() const &
-debian-12	azsupport	/usr/local/bin/magick	std::ctype<char>::_M_widen_init() const
-debian-12	azsupport	/usr/local/bin/magick	std::__detail::_Prime_rehash_policy::_M_next_bkt(unsigned long) const
-debian-12	azsupport	/usr/local/bin/magick	std::__detail::_Prime_rehash_policy::_M_need_rehash(unsigned long, unsigned long, unsigned long) const
-debian-12	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::read(char*, long)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::seekg(long, std::_Ios_Seekdir)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::tellg()
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::put(char)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::write(char const*, long)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<bool>(bool)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<double>(double)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<long>(long)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<unsigned long>(unsigned long)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::operator<<(int)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::operator<<(short)
-debian-12	azsupport	/usr/local/bin/magick	std::logic_error::logic_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-debian-12	azsupport	/usr/local/bin/magick	std::logic_error::logic_error(std::logic_error const&)
-debian-12	azsupport	/usr/local/bin/magick	std::__basic_file<char>::~__basic_file()
-debian-12	azsupport	/usr/local/bin/magick	std::bad_weak_ptr::~bad_weak_ptr()
-debian-12	azsupport	/usr/local/bin/magick	std::future_error::~future_error()
-debian-12	azsupport	/usr/local/bin/magick	std::__future_base::_Result_base::_Result_base()
-debian-12	azsupport	/usr/local/bin/magick	std::__future_base::_Result_base::~_Result_base()
-debian-12	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::close()
-debian-12	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf()
-debian-12	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::~basic_filebuf()
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ofstream<char, std::char_traits<char> >::~basic_ofstream()
-debian-12	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::_M_release()
-debian-12	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::_M_addref()
-debian-12	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::exception_ptr(void*)
-debian-12	azsupport	/usr/local/bin/magick	std::condition_variable::notify_all()
-debian-12	azsupport	/usr/local/bin/magick	std::condition_variable::notify_one()
-debian-12	azsupport	/usr/local/bin/magick	std::condition_variable::wait(std::unique_lock<std::mutex>&)
-debian-12	azsupport	/usr/local/bin/magick	std::condition_variable::condition_variable()
-debian-12	azsupport	/usr/local/bin/magick	std::condition_variable::~condition_variable()
-debian-12	azsupport	/usr/local/bin/magick	std::__atomic_futex_unsigned_base::_M_futex_notify_all(unsigned int*)
-debian-12	azsupport	/usr/local/bin/magick	std::__atomic_futex_unsigned_base::_M_futex_wait_until(unsigned int*, unsigned int, bool, std::chrono::duration<long, std::ratio<1l, 1l> >, std::chrono::duration<long, std::ratio<1l, 1000000000l> >)
-debian-12	azsupport	/usr/local/bin/magick	std::_V2::generic_category()
-debian-12	azsupport	/usr/local/bin/magick	std::locale::locale()
-debian-12	azsupport	/usr/local/bin/magick	std::locale::~locale()
-debian-12	azsupport	/usr/local/bin/magick	std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)())
-debian-12	azsupport	/usr/local/bin/magick	std::thread::join()
-debian-12	azsupport	/usr/local/bin/magick	std::thread::_State::~_State()
-debian-12	azsupport	/usr/local/bin/magick	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)
-debian-12	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::_M_sync(char*, unsigned long, unsigned long)
-debian-12	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::basic_stringstream()
-debian-12	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_stringstream()
-debian-12	azsupport	/usr/local/bin/magick	std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_istringstream()
-debian-12	azsupport	/usr/local/bin/magick	std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_ostringstream()
-debian-12	azsupport	/usr/local/bin/magick	std::ios_base::Init::Init()
-debian-12	azsupport	/usr/local/bin/magick	std::ios_base::Init::~Init()
-debian-12	azsupport	/usr/local/bin/magick	std::ios_base::ios_base()
-debian-12	azsupport	/usr/local/bin/magick	std::ios_base::~ios_base()
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ios<char, std::char_traits<char> >::init(std::basic_streambuf<char, std::char_traits<char> >*)
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ios<char, std::char_traits<char> >::clear(std::_Ios_Iostate)
-debian-12	azsupport	/usr/local/bin/magick	std::exception::~exception()
-debian-12	azsupport	/usr/local/bin/magick	std::__once_call
-debian-12	azsupport	/usr/local/bin/magick	std::__once_callable
-debian-12	azsupport	/usr/local/bin/magick	std::future_category()
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_bad_cast()
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_bad_alloc()
-debian-12	azsupport	/usr/local/bin/magick	std::current_exception()
-debian-12	azsupport	/usr/local/bin/magick	std::rethrow_exception(std::__exception_ptr::exception_ptr)
-debian-12	azsupport	/usr/local/bin/magick	std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
-debian-12	azsupport	/usr/local/bin/magick	std::_Rb_tree_increment(std::_Rb_tree_node_base const*)
-debian-12	azsupport	/usr/local/bin/magick	std::_Rb_tree_increment(std::_Rb_tree_node_base*)
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_logic_error(char const*)
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_future_error(int)
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_length_error(char const*)
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_system_error(int)
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_out_of_range_fmt(char const*, ...)
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_bad_function_call()
-debian-12	azsupport	/usr/local/bin/magick	std::_Rb_tree_rebalance_for_erase(std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
-debian-12	azsupport	/usr/local/bin/magick	std::__throw_bad_array_new_length()
-debian-12	azsupport	/usr/local/bin/magick	std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
-debian-12	azsupport	/usr/local/bin/magick	std::cerr
-debian-12	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char)
-debian-12	azsupport	/usr/local/bin/magick	std::nothrow
-debian-12	azsupport	/usr/local/bin/magick	std::terminate()
-debian-12	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for __cxxabiv1::__forced_unwind
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for std::__future_base::_Result_base
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for std::thread::_State
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for std::bad_weak_ptr
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for std::future_error
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for std::length_error
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for std::system_error
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for std::bad_alloc
-debian-12	azsupport	/usr/local/bin/magick	typeinfo for std::exception
-debian-12	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-12	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-12	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-12	azsupport	/usr/local/bin/magick	VTT for std::basic_ifstream<char, std::char_traits<char> >
-debian-12	azsupport	/usr/local/bin/magick	VTT for std::basic_ofstream<char, std::char_traits<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__class_type_info
-debian-12	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__si_class_type_info
-debian-12	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__vmi_class_type_info
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::bad_weak_ptr
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::future_error
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::basic_filebuf<char, std::char_traits<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::basic_ifstream<char, std::char_traits<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::basic_ofstream<char, std::char_traits<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::basic_streambuf<char, std::char_traits<char> >
-debian-12	azsupport	/usr/local/bin/magick	vtable for std::basic_ios<char, std::char_traits<char> >
-debian-12	azsupport	/usr/local/bin/magick	operator delete[](void*)
-debian-12	azsupport	/usr/local/bin/magick	operator delete[](void*, unsigned long)
-debian-12	azsupport	/usr/local/bin/magick	operator delete(void*, unsigned long)
-debian-12	azsupport	/usr/local/bin/magick	operator new[](unsigned long)
-debian-12	azsupport	/usr/local/bin/magick	operator new(unsigned long)
-debian-12	azsupport	/usr/local/bin/magick	operator new(unsigned long, std::nothrow_t const&)
+debian-12	azsupport	/usr/local/bin/magick	transaction clone for operator delete(void*)
+debian-12	azsupport	/usr/local/bin/magick	transaction clone for operator new[](unsigned long)
 debian-12	azsupport	/usr/local/bin/magick	__assert_fail
 debian-12	azsupport	/usr/local/bin/magick	__ctype_b_loc
+debian-12	azsupport	/usr/local/bin/magick	__ctype_get_mb_cur_max
 debian-12	azsupport	/usr/local/bin/magick	__ctype_toupper_loc
-debian-12	azsupport	/usr/local/bin/magick	__cxa_allocate_exception
 debian-12	azsupport	/usr/local/bin/magick	__cxa_atexit
-debian-12	azsupport	/usr/local/bin/magick	__cxa_begin_catch
-debian-12	azsupport	/usr/local/bin/magick	__cxa_end_catch
 debian-12	azsupport	/usr/local/bin/magick	__cxa_finalize
-debian-12	azsupport	/usr/local/bin/magick	__cxa_init_primary_exception
-debian-12	azsupport	/usr/local/bin/magick	__cxa_pure_virtual
-debian-12	azsupport	/usr/local/bin/magick	__cxa_rethrow
-debian-12	azsupport	/usr/local/bin/magick	__cxa_throw
-debian-12	azsupport	/usr/local/bin/magick	__dynamic_cast
+debian-12	azsupport	/usr/local/bin/magick	__duplocale
 debian-12	azsupport	/usr/local/bin/magick	__environ
 debian-12	azsupport	/usr/local/bin/magick	__errno_location
 debian-12	azsupport	/usr/local/bin/magick	__fprintf_chk
+debian-12	azsupport	/usr/local/bin/magick	__freelocale
 debian-12	azsupport	/usr/local/bin/magick	__gmon_start__
-debian-12	azsupport	/usr/local/bin/magick	__gxx_personality_v0
 debian-12	azsupport	/usr/local/bin/magick	__isoc99_sscanf
 debian-12	azsupport	/usr/local/bin/magick	__isoc99_vsscanf
+debian-12	azsupport	/usr/local/bin/magick	__iswctype_l
 debian-12	azsupport	/usr/local/bin/magick	__libc_single_threaded
 debian-12	azsupport	/usr/local/bin/magick	__libc_start_main
 debian-12	azsupport	/usr/local/bin/magick	__longjmp_chk
+debian-12	azsupport	/usr/local/bin/magick	__mbsrtowcs_chk
 debian-12	azsupport	/usr/local/bin/magick	__memcpy_chk
 debian-12	azsupport	/usr/local/bin/magick	__memmove_chk
 debian-12	azsupport	/usr/local/bin/magick	__memset_chk
-debian-12	azsupport	/usr/local/bin/magick	__once_proxy
+debian-12	azsupport	/usr/local/bin/magick	__newlocale
+debian-12	azsupport	/usr/local/bin/magick	__nl_langinfo_l
 debian-12	azsupport	/usr/local/bin/magick	__open64_2
 debian-12	azsupport	/usr/local/bin/magick	__printf_chk
 debian-12	azsupport	/usr/local/bin/magick	__read_chk
@@ -2426,13 +2069,28 @@ debian-12	azsupport	/usr/local/bin/magick	__snprintf_chk
 debian-12	azsupport	/usr/local/bin/magick	__sprintf_chk
 debian-12	azsupport	/usr/local/bin/magick	__stack_chk_fail
 debian-12	azsupport	/usr/local/bin/magick	__strcat_chk
+debian-12	azsupport	/usr/local/bin/magick	__strcoll_l
 debian-12	azsupport	/usr/local/bin/magick	__strcpy_chk
+debian-12	azsupport	/usr/local/bin/magick	__strftime_l
 debian-12	azsupport	/usr/local/bin/magick	__strncpy_chk
+debian-12	azsupport	/usr/local/bin/magick	__strtod_l
+debian-12	azsupport	/usr/local/bin/magick	__strtof_l
+debian-12	azsupport	/usr/local/bin/magick	__strxfrm_l
 debian-12	azsupport	/usr/local/bin/magick	__sysconf
 debian-12	azsupport	/usr/local/bin/magick	__tls_get_addr
+debian-12	azsupport	/usr/local/bin/magick	__towlower_l
+debian-12	azsupport	/usr/local/bin/magick	__towupper_l
+debian-12	azsupport	/usr/local/bin/magick	__uselocale
 debian-12	azsupport	/usr/local/bin/magick	__vasprintf_chk
 debian-12	azsupport	/usr/local/bin/magick	__vfprintf_chk
 debian-12	azsupport	/usr/local/bin/magick	__vsnprintf_chk
+debian-12	azsupport	/usr/local/bin/magick	__wcscoll_l
+debian-12	azsupport	/usr/local/bin/magick	__wcsftime_l
+debian-12	azsupport	/usr/local/bin/magick	__wcsxfrm_l
+debian-12	azsupport	/usr/local/bin/magick	__wctype_l
+debian-12	azsupport	/usr/local/bin/magick	__wmemcpy_chk
+debian-12	azsupport	/usr/local/bin/magick	__wmemset_chk
+debian-12	azsupport	/usr/local/bin/magick	_dl_find_object
 debian-12	azsupport	/usr/local/bin/magick	_exit
 debian-12	azsupport	/usr/local/bin/magick	_setjmp
 debian-12	azsupport	/usr/local/bin/magick	abort
@@ -2440,6 +2098,7 @@ debian-12	azsupport	/usr/local/bin/magick	accept
 debian-12	azsupport	/usr/local/bin/magick	access
 debian-12	azsupport	/usr/local/bin/magick	acos
 debian-12	azsupport	/usr/local/bin/magick	acosh
+debian-12	azsupport	/usr/local/bin/magick	arc4random
 debian-12	azsupport	/usr/local/bin/magick	arc4random_buf
 debian-12	azsupport	/usr/local/bin/magick	asin
 debian-12	azsupport	/usr/local/bin/magick	asinh
@@ -2447,6 +2106,9 @@ debian-12	azsupport	/usr/local/bin/magick	atan
 debian-12	azsupport	/usr/local/bin/magick	atan2
 debian-12	azsupport	/usr/local/bin/magick	atanh
 debian-12	azsupport	/usr/local/bin/magick	bind
+debian-12	azsupport	/usr/local/bin/magick	bind_textdomain_codeset
+debian-12	azsupport	/usr/local/bin/magick	bindtextdomain
+debian-12	azsupport	/usr/local/bin/magick	btowc
 debian-12	azsupport	/usr/local/bin/magick	calloc
 debian-12	azsupport	/usr/local/bin/magick	cbrt
 debian-12	azsupport	/usr/local/bin/magick	ceil
@@ -2455,18 +2117,10 @@ debian-12	azsupport	/usr/local/bin/magick	clock
 debian-12	azsupport	/usr/local/bin/magick	clock_gettime
 debian-12	azsupport	/usr/local/bin/magick	close
 debian-12	azsupport	/usr/local/bin/magick	closedir
-debian-12	azsupport	/usr/local/bin/magick	compress2
-debian-12	azsupport	/usr/local/bin/magick	compressBound
 debian-12	azsupport	/usr/local/bin/magick	connect
 debian-12	azsupport	/usr/local/bin/magick	cos
 debian-12	azsupport	/usr/local/bin/magick	cosh
-debian-12	azsupport	/usr/local/bin/magick	crc32
-debian-12	azsupport	/usr/local/bin/magick	deflate
-debian-12	azsupport	/usr/local/bin/magick	deflateBound
-debian-12	azsupport	/usr/local/bin/magick	deflateEnd
-debian-12	azsupport	/usr/local/bin/magick	deflateInit2_
-debian-12	azsupport	/usr/local/bin/magick	deflateInit_
-debian-12	azsupport	/usr/local/bin/magick	deflateReset
+debian-12	azsupport	/usr/local/bin/magick	dgettext
 debian-12	azsupport	/usr/local/bin/magick	div
 debian-12	azsupport	/usr/local/bin/magick	dlsym
 debian-12	azsupport	/usr/local/bin/magick	environ
@@ -2490,6 +2144,7 @@ debian-12	azsupport	/usr/local/bin/magick	floor
 debian-12	azsupport	/usr/local/bin/magick	fmax
 debian-12	azsupport	/usr/local/bin/magick	fmod
 debian-12	azsupport	/usr/local/bin/magick	fopen
+debian-12	azsupport	/usr/local/bin/magick	fopen64
 debian-12	azsupport	/usr/local/bin/magick	fork
 debian-12	azsupport	/usr/local/bin/magick	fputc
 debian-12	azsupport	/usr/local/bin/magick	fputs
@@ -2500,14 +2155,17 @@ debian-12	azsupport	/usr/local/bin/magick	freelocale
 debian-12	azsupport	/usr/local/bin/magick	frexp
 debian-12	azsupport	/usr/local/bin/magick	fseek
 debian-12	azsupport	/usr/local/bin/magick	fseeko
+debian-12	azsupport	/usr/local/bin/magick	fseeko64
 debian-12	azsupport	/usr/local/bin/magick	fstat
 debian-12	azsupport	/usr/local/bin/magick	fstat64
 debian-12	azsupport	/usr/local/bin/magick	fstatfs64
 debian-12	azsupport	/usr/local/bin/magick	fsync
 debian-12	azsupport	/usr/local/bin/magick	ftell
 debian-12	azsupport	/usr/local/bin/magick	ftello
+debian-12	azsupport	/usr/local/bin/magick	ftello64
 debian-12	azsupport	/usr/local/bin/magick	fwrite
 debian-12	azsupport	/usr/local/bin/magick	gai_strerror
+debian-12	azsupport	/usr/local/bin/magick	get_nprocs
 debian-12	azsupport	/usr/local/bin/magick	getaddrinfo
 debian-12	azsupport	/usr/local/bin/magick	getc
 debian-12	azsupport	/usr/local/bin/magick	getcwd
@@ -2521,28 +2179,15 @@ debian-12	azsupport	/usr/local/bin/magick	getpwnam_r
 debian-12	azsupport	/usr/local/bin/magick	getrlimit
 debian-12	azsupport	/usr/local/bin/magick	getrusage
 debian-12	azsupport	/usr/local/bin/magick	gettimeofday
+debian-12	azsupport	/usr/local/bin/magick	getwc
 debian-12	azsupport	/usr/local/bin/magick	gmtime
 debian-12	azsupport	/usr/local/bin/magick	gmtime_r
-debian-12	azsupport	/usr/local/bin/magick	gzclose
-debian-12	azsupport	/usr/local/bin/magick	gzeof
-debian-12	azsupport	/usr/local/bin/magick	gzerror
-debian-12	azsupport	/usr/local/bin/magick	gzflush
-debian-12	azsupport	/usr/local/bin/magick	gzgetc
-debian-12	azsupport	/usr/local/bin/magick	gzgets
-debian-12	azsupport	/usr/local/bin/magick	gzopen
-debian-12	azsupport	/usr/local/bin/magick	gzputc
-debian-12	azsupport	/usr/local/bin/magick	gzread
-debian-12	azsupport	/usr/local/bin/magick	gzseek
-debian-12	azsupport	/usr/local/bin/magick	gztell
-debian-12	azsupport	/usr/local/bin/magick	gzwrite
 debian-12	azsupport	/usr/local/bin/magick	hypot
-debian-12	azsupport	/usr/local/bin/magick	inflate
-debian-12	azsupport	/usr/local/bin/magick	inflateEnd
-debian-12	azsupport	/usr/local/bin/magick	inflateInit2_
-debian-12	azsupport	/usr/local/bin/magick	inflateInit_
-debian-12	azsupport	/usr/local/bin/magick	inflateReset
-debian-12	azsupport	/usr/local/bin/magick	inflateReset2
+debian-12	azsupport	/usr/local/bin/magick	iconv
+debian-12	azsupport	/usr/local/bin/magick	iconv_close
+debian-12	azsupport	/usr/local/bin/magick	iconv_open
 debian-12	azsupport	/usr/local/bin/magick	initstate_r
+debian-12	azsupport	/usr/local/bin/magick	ioctl
 debian-12	azsupport	/usr/local/bin/magick	j0
 debian-12	azsupport	/usr/local/bin/magick	j1
 debian-12	azsupport	/usr/local/bin/magick	ldexp
@@ -2556,9 +2201,12 @@ debian-12	azsupport	/usr/local/bin/magick	log2
 debian-12	azsupport	/usr/local/bin/magick	logf
 debian-12	azsupport	/usr/local/bin/magick	lroundf
 debian-12	azsupport	/usr/local/bin/magick	lseek
+debian-12	azsupport	/usr/local/bin/magick	lseek64
 debian-12	azsupport	/usr/local/bin/magick	lstat
 debian-12	azsupport	/usr/local/bin/magick	lstat64
 debian-12	azsupport	/usr/local/bin/magick	malloc
+debian-12	azsupport	/usr/local/bin/magick	mbrtowc
+debian-12	azsupport	/usr/local/bin/magick	mbsnrtowcs
 debian-12	azsupport	/usr/local/bin/magick	memchr
 debian-12	azsupport	/usr/local/bin/magick	memcmp
 debian-12	azsupport	/usr/local/bin/magick	memcpy
@@ -2579,6 +2227,7 @@ debian-12	azsupport	/usr/local/bin/magick	open64
 debian-12	azsupport	/usr/local/bin/magick	opendir
 debian-12	azsupport	/usr/local/bin/magick	pclose
 debian-12	azsupport	/usr/local/bin/magick	perror
+debian-12	azsupport	/usr/local/bin/magick	poll
 debian-12	azsupport	/usr/local/bin/magick	popen
 debian-12	azsupport	/usr/local/bin/magick	posix_fallocate
 debian-12	azsupport	/usr/local/bin/magick	posix_memalign
@@ -2598,8 +2247,12 @@ debian-12	azsupport	/usr/local/bin/magick	pthread_cond_init
 debian-12	azsupport	/usr/local/bin/magick	pthread_cond_signal
 debian-12	azsupport	/usr/local/bin/magick	pthread_cond_wait
 debian-12	azsupport	/usr/local/bin/magick	pthread_create
+debian-12	azsupport	/usr/local/bin/magick	pthread_detach
 debian-12	azsupport	/usr/local/bin/magick	pthread_getaffinity_np
+debian-12	azsupport	/usr/local/bin/magick	pthread_getspecific
 debian-12	azsupport	/usr/local/bin/magick	pthread_join
+debian-12	azsupport	/usr/local/bin/magick	pthread_key_create
+debian-12	azsupport	/usr/local/bin/magick	pthread_key_delete
 debian-12	azsupport	/usr/local/bin/magick	pthread_mutex_destroy
 debian-12	azsupport	/usr/local/bin/magick	pthread_mutex_init
 debian-12	azsupport	/usr/local/bin/magick	pthread_mutex_lock
@@ -2610,9 +2263,11 @@ debian-12	azsupport	/usr/local/bin/magick	pthread_once
 debian-12	azsupport	/usr/local/bin/magick	pthread_self
 debian-12	azsupport	/usr/local/bin/magick	pthread_setname_np
 debian-12	azsupport	/usr/local/bin/magick	pthread_setschedparam
+debian-12	azsupport	/usr/local/bin/magick	pthread_setspecific
 debian-12	azsupport	/usr/local/bin/magick	pthread_sigmask
 debian-12	azsupport	/usr/local/bin/magick	putc
 debian-12	azsupport	/usr/local/bin/magick	puts
+debian-12	azsupport	/usr/local/bin/magick	putwc
 debian-12	azsupport	/usr/local/bin/magick	pwrite
 debian-12	azsupport	/usr/local/bin/magick	qsort
 debian-12	azsupport	/usr/local/bin/magick	raise
@@ -2629,6 +2284,7 @@ debian-12	azsupport	/usr/local/bin/magick	rename
 debian-12	azsupport	/usr/local/bin/magick	rmdir
 debian-12	azsupport	/usr/local/bin/magick	round
 debian-12	azsupport	/usr/local/bin/magick	roundf
+debian-12	azsupport	/usr/local/bin/magick	secure_getenv
 debian-12	azsupport	/usr/local/bin/magick	sem_destroy
 debian-12	azsupport	/usr/local/bin/magick	sem_init
 debian-12	azsupport	/usr/local/bin/magick	sem_post
@@ -2676,10 +2332,12 @@ debian-12	azsupport	/usr/local/bin/magick	strtod
 debian-12	azsupport	/usr/local/bin/magick	strtod_l
 debian-12	azsupport	/usr/local/bin/magick	strtol
 debian-12	azsupport	/usr/local/bin/magick	strtold
+debian-12	azsupport	/usr/local/bin/magick	strtold_l
 debian-12	azsupport	/usr/local/bin/magick	strtoll
 debian-12	azsupport	/usr/local/bin/magick	strtoul
 debian-12	azsupport	/usr/local/bin/magick	strtoull
 debian-12	azsupport	/usr/local/bin/magick	symlink
+debian-12	azsupport	/usr/local/bin/magick	syscall
 debian-12	azsupport	/usr/local/bin/magick	sysconf
 debian-12	azsupport	/usr/local/bin/magick	system
 debian-12	azsupport	/usr/local/bin/magick	tan
@@ -2687,15 +2345,26 @@ debian-12	azsupport	/usr/local/bin/magick	tanh
 debian-12	azsupport	/usr/local/bin/magick	time
 debian-12	azsupport	/usr/local/bin/magick	times
 debian-12	azsupport	/usr/local/bin/magick	umask
-debian-12	azsupport	/usr/local/bin/magick	uncompress
 debian-12	azsupport	/usr/local/bin/magick	ungetc
+debian-12	azsupport	/usr/local/bin/magick	ungetwc
 debian-12	azsupport	/usr/local/bin/magick	unlink
 debian-12	azsupport	/usr/local/bin/magick	uselocale
 debian-12	azsupport	/usr/local/bin/magick	utimensat
 debian-12	azsupport	/usr/local/bin/magick	utimes
+debian-12	azsupport	/usr/local/bin/magick	vsnprintf
 debian-12	azsupport	/usr/local/bin/magick	waitpid
+debian-12	azsupport	/usr/local/bin/magick	wcrtomb
+debian-12	azsupport	/usr/local/bin/magick	wcscmp
+debian-12	azsupport	/usr/local/bin/magick	wcslen
+debian-12	azsupport	/usr/local/bin/magick	wcsnrtombs
+debian-12	azsupport	/usr/local/bin/magick	wctob
+debian-12	azsupport	/usr/local/bin/magick	wmemchr
+debian-12	azsupport	/usr/local/bin/magick	wmemcmp
+debian-12	azsupport	/usr/local/bin/magick	wmemcpy
+debian-12	azsupport	/usr/local/bin/magick	wmemmove
+debian-12	azsupport	/usr/local/bin/magick	wmemset
 debian-12	azsupport	/usr/local/bin/magick	write
-debian-12	azsupport	/usr/local/bin/magick	zlibVersion
+debian-12	azsupport	/usr/local/bin/magick	writev
 debian-13	azsupport	/usr/local/bin/ffmpeg	_ITM_deregisterTMCloneTable
 debian-13	azsupport	/usr/local/bin/ffmpeg	_ITM_registerTMCloneTable
 debian-13	azsupport	/usr/local/bin/ffmpeg	__assert_fail
@@ -2751,11 +2420,6 @@ debian-13	azsupport	/usr/local/bin/ffmpeg	closedir
 debian-13	azsupport	/usr/local/bin/ffmpeg	cos
 debian-13	azsupport	/usr/local/bin/ffmpeg	cosf
 debian-13	azsupport	/usr/local/bin/ffmpeg	cosh
-debian-13	azsupport	/usr/local/bin/ffmpeg	deflate
-debian-13	azsupport	/usr/local/bin/ffmpeg	deflateBound
-debian-13	azsupport	/usr/local/bin/ffmpeg	deflateEnd
-debian-13	azsupport	/usr/local/bin/ffmpeg	deflateInit_
-debian-13	azsupport	/usr/local/bin/ffmpeg	deflateReset
 debian-13	azsupport	/usr/local/bin/ffmpeg	dlclose
 debian-13	azsupport	/usr/local/bin/ffmpeg	dlopen
 debian-13	azsupport	/usr/local/bin/ffmpeg	dlsym
@@ -2806,11 +2470,6 @@ debian-13	azsupport	/usr/local/bin/ffmpeg	gmtime
 debian-13	azsupport	/usr/local/bin/ffmpeg	gmtime_r
 debian-13	azsupport	/usr/local/bin/ffmpeg	hypot
 debian-13	azsupport	/usr/local/bin/ffmpeg	hypotf
-debian-13	azsupport	/usr/local/bin/ffmpeg	inflate
-debian-13	azsupport	/usr/local/bin/ffmpeg	inflateEnd
-debian-13	azsupport	/usr/local/bin/ffmpeg	inflateInit2_
-debian-13	azsupport	/usr/local/bin/ffmpeg	inflateInit_
-debian-13	azsupport	/usr/local/bin/ffmpeg	inflateReset
 debian-13	azsupport	/usr/local/bin/ffmpeg	isatty
 debian-13	azsupport	/usr/local/bin/ffmpeg	ldexp
 debian-13	azsupport	/usr/local/bin/ffmpeg	ldexpf
@@ -2931,7 +2590,6 @@ debian-13	azsupport	/usr/local/bin/ffmpeg	tcgetattr
 debian-13	azsupport	/usr/local/bin/ffmpeg	tcsetattr
 debian-13	azsupport	/usr/local/bin/ffmpeg	time
 debian-13	azsupport	/usr/local/bin/ffmpeg	trunc
-debian-13	azsupport	/usr/local/bin/ffmpeg	uncompress
 debian-13	azsupport	/usr/local/bin/ffmpeg	unlink
 debian-13	azsupport	/usr/local/bin/ffmpeg	utimes
 debian-13	azsupport	/usr/local/bin/ffmpeg	write
@@ -2989,11 +2647,6 @@ debian-13	azsupport	/usr/local/bin/ffprobe	closedir
 debian-13	azsupport	/usr/local/bin/ffprobe	cos
 debian-13	azsupport	/usr/local/bin/ffprobe	cosf
 debian-13	azsupport	/usr/local/bin/ffprobe	cosh
-debian-13	azsupport	/usr/local/bin/ffprobe	deflate
-debian-13	azsupport	/usr/local/bin/ffprobe	deflateBound
-debian-13	azsupport	/usr/local/bin/ffprobe	deflateEnd
-debian-13	azsupport	/usr/local/bin/ffprobe	deflateInit_
-debian-13	azsupport	/usr/local/bin/ffprobe	deflateReset
 debian-13	azsupport	/usr/local/bin/ffprobe	dlclose
 debian-13	azsupport	/usr/local/bin/ffprobe	dlopen
 debian-13	azsupport	/usr/local/bin/ffprobe	dlsym
@@ -3042,11 +2695,6 @@ debian-13	azsupport	/usr/local/bin/ffprobe	globfree64
 debian-13	azsupport	/usr/local/bin/ffprobe	gmtime_r
 debian-13	azsupport	/usr/local/bin/ffprobe	hypot
 debian-13	azsupport	/usr/local/bin/ffprobe	hypotf
-debian-13	azsupport	/usr/local/bin/ffprobe	inflate
-debian-13	azsupport	/usr/local/bin/ffprobe	inflateEnd
-debian-13	azsupport	/usr/local/bin/ffprobe	inflateInit2_
-debian-13	azsupport	/usr/local/bin/ffprobe	inflateInit_
-debian-13	azsupport	/usr/local/bin/ffprobe	inflateReset
 debian-13	azsupport	/usr/local/bin/ffprobe	isatty
 debian-13	azsupport	/usr/local/bin/ffprobe	ldexp
 debian-13	azsupport	/usr/local/bin/ffprobe	ldexpf
@@ -3159,161 +2807,46 @@ debian-13	azsupport	/usr/local/bin/ffprobe	tanh
 debian-13	azsupport	/usr/local/bin/ffprobe	tanhf
 debian-13	azsupport	/usr/local/bin/ffprobe	time
 debian-13	azsupport	/usr/local/bin/ffprobe	trunc
-debian-13	azsupport	/usr/local/bin/ffprobe	uncompress
 debian-13	azsupport	/usr/local/bin/ffprobe	unlink
 debian-13	azsupport	/usr/local/bin/ffprobe	utimes
 debian-13	azsupport	/usr/local/bin/ffprobe	write
-debian-13	azsupport	/usr/local/bin/magick	BZ2_bzDecompress
-debian-13	azsupport	/usr/local/bin/magick	BZ2_bzDecompressEnd
-debian-13	azsupport	/usr/local/bin/magick	BZ2_bzDecompressInit
+debian-13	azsupport	/usr/local/bin/magick	_ITM_RU1
+debian-13	azsupport	/usr/local/bin/magick	_ITM_RU8
+debian-13	azsupport	/usr/local/bin/magick	_ITM_addUserCommitAction
 debian-13	azsupport	/usr/local/bin/magick	_ITM_deregisterTMCloneTable
+debian-13	azsupport	/usr/local/bin/magick	_ITM_memcpyRnWt
+debian-13	azsupport	/usr/local/bin/magick	_ITM_memcpyRtWn
 debian-13	azsupport	/usr/local/bin/magick	_ITM_registerTMCloneTable
-debian-13	azsupport	/usr/local/bin/magick	_Unwind_Resume
-debian-13	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::str() const &
-debian-13	azsupport	/usr/local/bin/magick	std::ctype<char>::_M_widen_init() const
-debian-13	azsupport	/usr/local/bin/magick	std::__detail::_Prime_rehash_policy::_M_next_bkt(unsigned long) const
-debian-13	azsupport	/usr/local/bin/magick	std::__detail::_Prime_rehash_policy::_M_need_rehash(unsigned long, unsigned long, unsigned long) const
-debian-13	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::read(char*, long)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::seekg(long, std::_Ios_Seekdir)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >::tellg()
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::put(char)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::write(char const*, long)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<bool>(bool)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<double>(double)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<long>(long)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::_M_insert<unsigned long>(unsigned long)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::operator<<(int)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >::operator<<(short)
-debian-13	azsupport	/usr/local/bin/magick	std::logic_error::logic_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-debian-13	azsupport	/usr/local/bin/magick	std::logic_error::logic_error(std::logic_error const&)
-debian-13	azsupport	/usr/local/bin/magick	std::__basic_file<char>::~__basic_file()
-debian-13	azsupport	/usr/local/bin/magick	std::bad_weak_ptr::~bad_weak_ptr()
-debian-13	azsupport	/usr/local/bin/magick	std::future_error::~future_error()
-debian-13	azsupport	/usr/local/bin/magick	std::__future_base::_Result_base::_Result_base()
-debian-13	azsupport	/usr/local/bin/magick	std::__future_base::_Result_base::~_Result_base()
-debian-13	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::close()
-debian-13	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf()
-debian-13	azsupport	/usr/local/bin/magick	std::basic_filebuf<char, std::char_traits<char> >::~basic_filebuf()
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ofstream<char, std::char_traits<char> >::~basic_ofstream()
-debian-13	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::_M_release()
-debian-13	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::_M_addref()
-debian-13	azsupport	/usr/local/bin/magick	std::__exception_ptr::exception_ptr::exception_ptr(void*)
-debian-13	azsupport	/usr/local/bin/magick	std::condition_variable::notify_all()
-debian-13	azsupport	/usr/local/bin/magick	std::condition_variable::notify_one()
-debian-13	azsupport	/usr/local/bin/magick	std::condition_variable::wait(std::unique_lock<std::mutex>&)
-debian-13	azsupport	/usr/local/bin/magick	std::condition_variable::condition_variable()
-debian-13	azsupport	/usr/local/bin/magick	std::condition_variable::~condition_variable()
-debian-13	azsupport	/usr/local/bin/magick	std::__atomic_futex_unsigned_base::_M_futex_notify_all(unsigned int*)
-debian-13	azsupport	/usr/local/bin/magick	std::__atomic_futex_unsigned_base::_M_futex_wait_until(unsigned int*, unsigned int, bool, std::chrono::duration<long, std::ratio<1l, 1l> >, std::chrono::duration<long, std::ratio<1l, 1000000000l> >)
-debian-13	azsupport	/usr/local/bin/magick	std::_V2::generic_category()
-debian-13	azsupport	/usr/local/bin/magick	std::locale::locale()
-debian-13	azsupport	/usr/local/bin/magick	std::locale::~locale()
-debian-13	azsupport	/usr/local/bin/magick	std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)())
-debian-13	azsupport	/usr/local/bin/magick	std::thread::join()
-debian-13	azsupport	/usr/local/bin/magick	std::thread::_State::~_State()
-debian-13	azsupport	/usr/local/bin/magick	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_cold(char*, unsigned long, char const*, unsigned long, unsigned long)
-debian-13	azsupport	/usr/local/bin/magick	std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)
-debian-13	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::_M_sync(char*, unsigned long, unsigned long)
-debian-13	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::basic_stringstream()
-debian-13	azsupport	/usr/local/bin/magick	std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_stringstream()
-debian-13	azsupport	/usr/local/bin/magick	std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_istringstream()
-debian-13	azsupport	/usr/local/bin/magick	std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_ostringstream()
-debian-13	azsupport	/usr/local/bin/magick	std::ios_base::ios_base()
-debian-13	azsupport	/usr/local/bin/magick	std::ios_base::~ios_base()
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ios<char, std::char_traits<char> >::init(std::basic_streambuf<char, std::char_traits<char> >*)
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ios<char, std::char_traits<char> >::clear(std::_Ios_Iostate)
-debian-13	azsupport	/usr/local/bin/magick	std::exception::~exception()
-debian-13	azsupport	/usr/local/bin/magick	std::__once_call
-debian-13	azsupport	/usr/local/bin/magick	std::__once_callable
-debian-13	azsupport	/usr/local/bin/magick	std::future_category()
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_bad_cast()
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_bad_alloc()
-debian-13	azsupport	/usr/local/bin/magick	std::current_exception()
-debian-13	azsupport	/usr/local/bin/magick	std::rethrow_exception(std::__exception_ptr::exception_ptr)
-debian-13	azsupport	/usr/local/bin/magick	std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
-debian-13	azsupport	/usr/local/bin/magick	std::_Rb_tree_increment(std::_Rb_tree_node_base const*)
-debian-13	azsupport	/usr/local/bin/magick	std::_Rb_tree_increment(std::_Rb_tree_node_base*)
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_logic_error(char const*)
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_future_error(int)
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_length_error(char const*)
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_system_error(int)
-debian-13	azsupport	/usr/local/bin/magick	std::ios_base_library_init()
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_out_of_range_fmt(char const*, ...)
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_bad_function_call()
-debian-13	azsupport	/usr/local/bin/magick	std::_Rb_tree_rebalance_for_erase(std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
-debian-13	azsupport	/usr/local/bin/magick	std::__throw_bad_array_new_length()
-debian-13	azsupport	/usr/local/bin/magick	std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
-debian-13	azsupport	/usr/local/bin/magick	std::cerr
-debian-13	azsupport	/usr/local/bin/magick	std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char)
-debian-13	azsupport	/usr/local/bin/magick	std::terminate()
-debian-13	azsupport	/usr/local/bin/magick	std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for __cxxabiv1::__forced_unwind
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for std::__future_base::_Result_base
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for std::thread::_State
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for std::bad_weak_ptr
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for std::future_error
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for std::length_error
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for std::system_error
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for std::bad_alloc
-debian-13	azsupport	/usr/local/bin/magick	typeinfo for std::exception
-debian-13	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-13	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-13	azsupport	/usr/local/bin/magick	VTT for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-13	azsupport	/usr/local/bin/magick	VTT for std::basic_ifstream<char, std::char_traits<char> >
-debian-13	azsupport	/usr/local/bin/magick	VTT for std::basic_ofstream<char, std::char_traits<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__class_type_info
-debian-13	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__si_class_type_info
-debian-13	azsupport	/usr/local/bin/magick	vtable for __cxxabiv1::__vmi_class_type_info
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::bad_weak_ptr
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::future_error
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::basic_filebuf<char, std::char_traits<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::basic_ifstream<char, std::char_traits<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::basic_ofstream<char, std::char_traits<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::basic_streambuf<char, std::char_traits<char> >
-debian-13	azsupport	/usr/local/bin/magick	vtable for std::basic_ios<char, std::char_traits<char> >
-debian-13	azsupport	/usr/local/bin/magick	operator delete[](void*)
-debian-13	azsupport	/usr/local/bin/magick	operator delete[](void*, unsigned long)
-debian-13	azsupport	/usr/local/bin/magick	operator delete(void*, unsigned long)
-debian-13	azsupport	/usr/local/bin/magick	operator new[](unsigned long)
-debian-13	azsupport	/usr/local/bin/magick	operator new(unsigned long)
-debian-13	azsupport	/usr/local/bin/magick	operator new(unsigned long, std::nothrow_t const&)
+debian-13	azsupport	/usr/local/bin/magick	transaction clone for operator delete(void*)
+debian-13	azsupport	/usr/local/bin/magick	transaction clone for operator new[](unsigned long)
 debian-13	azsupport	/usr/local/bin/magick	__assert_fail
 debian-13	azsupport	/usr/local/bin/magick	__ctype_b_loc
+debian-13	azsupport	/usr/local/bin/magick	__ctype_get_mb_cur_max
 debian-13	azsupport	/usr/local/bin/magick	__ctype_toupper_loc
-debian-13	azsupport	/usr/local/bin/magick	__cxa_allocate_exception
 debian-13	azsupport	/usr/local/bin/magick	__cxa_atexit
-debian-13	azsupport	/usr/local/bin/magick	__cxa_begin_catch
-debian-13	azsupport	/usr/local/bin/magick	__cxa_end_catch
 debian-13	azsupport	/usr/local/bin/magick	__cxa_finalize
-debian-13	azsupport	/usr/local/bin/magick	__cxa_init_primary_exception
-debian-13	azsupport	/usr/local/bin/magick	__cxa_pure_virtual
-debian-13	azsupport	/usr/local/bin/magick	__cxa_rethrow
-debian-13	azsupport	/usr/local/bin/magick	__cxa_throw
-debian-13	azsupport	/usr/local/bin/magick	__dynamic_cast
+debian-13	azsupport	/usr/local/bin/magick	__duplocale
 debian-13	azsupport	/usr/local/bin/magick	__environ
 debian-13	azsupport	/usr/local/bin/magick	__errno_location
 debian-13	azsupport	/usr/local/bin/magick	__fprintf_chk
+debian-13	azsupport	/usr/local/bin/magick	__freelocale
 debian-13	azsupport	/usr/local/bin/magick	__gmon_start__
-debian-13	azsupport	/usr/local/bin/magick	__gxx_personality_v0
 debian-13	azsupport	/usr/local/bin/magick	__isoc23_sscanf
 debian-13	azsupport	/usr/local/bin/magick	__isoc23_strtol
 debian-13	azsupport	/usr/local/bin/magick	__isoc23_strtoul
 debian-13	azsupport	/usr/local/bin/magick	__isoc23_strtoull
 debian-13	azsupport	/usr/local/bin/magick	__isoc23_vsscanf
 debian-13	azsupport	/usr/local/bin/magick	__isoc99_sscanf
+debian-13	azsupport	/usr/local/bin/magick	__iswctype_l
 debian-13	azsupport	/usr/local/bin/magick	__libc_single_threaded
 debian-13	azsupport	/usr/local/bin/magick	__libc_start_main
 debian-13	azsupport	/usr/local/bin/magick	__longjmp_chk
+debian-13	azsupport	/usr/local/bin/magick	__mbsrtowcs_chk
 debian-13	azsupport	/usr/local/bin/magick	__memcpy_chk
 debian-13	azsupport	/usr/local/bin/magick	__memmove_chk
 debian-13	azsupport	/usr/local/bin/magick	__memset_chk
-debian-13	azsupport	/usr/local/bin/magick	__once_proxy
+debian-13	azsupport	/usr/local/bin/magick	__newlocale
+debian-13	azsupport	/usr/local/bin/magick	__nl_langinfo_l
 debian-13	azsupport	/usr/local/bin/magick	__open64_2
 debian-13	azsupport	/usr/local/bin/magick	__printf_chk
 debian-13	azsupport	/usr/local/bin/magick	__read_chk
@@ -3325,13 +2858,28 @@ debian-13	azsupport	/usr/local/bin/magick	__snprintf_chk
 debian-13	azsupport	/usr/local/bin/magick	__sprintf_chk
 debian-13	azsupport	/usr/local/bin/magick	__stack_chk_fail
 debian-13	azsupport	/usr/local/bin/magick	__strcat_chk
+debian-13	azsupport	/usr/local/bin/magick	__strcoll_l
 debian-13	azsupport	/usr/local/bin/magick	__strcpy_chk
+debian-13	azsupport	/usr/local/bin/magick	__strftime_l
 debian-13	azsupport	/usr/local/bin/magick	__strncpy_chk
+debian-13	azsupport	/usr/local/bin/magick	__strtod_l
+debian-13	azsupport	/usr/local/bin/magick	__strtof_l
+debian-13	azsupport	/usr/local/bin/magick	__strxfrm_l
 debian-13	azsupport	/usr/local/bin/magick	__sysconf
 debian-13	azsupport	/usr/local/bin/magick	__tls_get_addr
+debian-13	azsupport	/usr/local/bin/magick	__towlower_l
+debian-13	azsupport	/usr/local/bin/magick	__towupper_l
+debian-13	azsupport	/usr/local/bin/magick	__uselocale
 debian-13	azsupport	/usr/local/bin/magick	__vasprintf_chk
 debian-13	azsupport	/usr/local/bin/magick	__vfprintf_chk
 debian-13	azsupport	/usr/local/bin/magick	__vsnprintf_chk
+debian-13	azsupport	/usr/local/bin/magick	__wcscoll_l
+debian-13	azsupport	/usr/local/bin/magick	__wcsftime_l
+debian-13	azsupport	/usr/local/bin/magick	__wcsxfrm_l
+debian-13	azsupport	/usr/local/bin/magick	__wctype_l
+debian-13	azsupport	/usr/local/bin/magick	__wmemcpy_chk
+debian-13	azsupport	/usr/local/bin/magick	__wmemset_chk
+debian-13	azsupport	/usr/local/bin/magick	_dl_find_object
 debian-13	azsupport	/usr/local/bin/magick	_exit
 debian-13	azsupport	/usr/local/bin/magick	_setjmp
 debian-13	azsupport	/usr/local/bin/magick	abort
@@ -3339,6 +2887,7 @@ debian-13	azsupport	/usr/local/bin/magick	accept
 debian-13	azsupport	/usr/local/bin/magick	access
 debian-13	azsupport	/usr/local/bin/magick	acos
 debian-13	azsupport	/usr/local/bin/magick	acosh
+debian-13	azsupport	/usr/local/bin/magick	arc4random
 debian-13	azsupport	/usr/local/bin/magick	arc4random_buf
 debian-13	azsupport	/usr/local/bin/magick	asin
 debian-13	azsupport	/usr/local/bin/magick	asinh
@@ -3346,6 +2895,9 @@ debian-13	azsupport	/usr/local/bin/magick	atan
 debian-13	azsupport	/usr/local/bin/magick	atan2
 debian-13	azsupport	/usr/local/bin/magick	atanh
 debian-13	azsupport	/usr/local/bin/magick	bind
+debian-13	azsupport	/usr/local/bin/magick	bind_textdomain_codeset
+debian-13	azsupport	/usr/local/bin/magick	bindtextdomain
+debian-13	azsupport	/usr/local/bin/magick	btowc
 debian-13	azsupport	/usr/local/bin/magick	calloc
 debian-13	azsupport	/usr/local/bin/magick	cbrt
 debian-13	azsupport	/usr/local/bin/magick	ceil
@@ -3354,18 +2906,10 @@ debian-13	azsupport	/usr/local/bin/magick	clock
 debian-13	azsupport	/usr/local/bin/magick	clock_gettime
 debian-13	azsupport	/usr/local/bin/magick	close
 debian-13	azsupport	/usr/local/bin/magick	closedir
-debian-13	azsupport	/usr/local/bin/magick	compress2
-debian-13	azsupport	/usr/local/bin/magick	compressBound
 debian-13	azsupport	/usr/local/bin/magick	connect
 debian-13	azsupport	/usr/local/bin/magick	cos
 debian-13	azsupport	/usr/local/bin/magick	cosh
-debian-13	azsupport	/usr/local/bin/magick	crc32
-debian-13	azsupport	/usr/local/bin/magick	deflate
-debian-13	azsupport	/usr/local/bin/magick	deflateBound
-debian-13	azsupport	/usr/local/bin/magick	deflateEnd
-debian-13	azsupport	/usr/local/bin/magick	deflateInit2_
-debian-13	azsupport	/usr/local/bin/magick	deflateInit_
-debian-13	azsupport	/usr/local/bin/magick	deflateReset
+debian-13	azsupport	/usr/local/bin/magick	dgettext
 debian-13	azsupport	/usr/local/bin/magick	div
 debian-13	azsupport	/usr/local/bin/magick	dlsym
 debian-13	azsupport	/usr/local/bin/magick	environ
@@ -3389,6 +2933,7 @@ debian-13	azsupport	/usr/local/bin/magick	floor
 debian-13	azsupport	/usr/local/bin/magick	fmax
 debian-13	azsupport	/usr/local/bin/magick	fmod
 debian-13	azsupport	/usr/local/bin/magick	fopen
+debian-13	azsupport	/usr/local/bin/magick	fopen64
 debian-13	azsupport	/usr/local/bin/magick	fork
 debian-13	azsupport	/usr/local/bin/magick	fputc
 debian-13	azsupport	/usr/local/bin/magick	fputs
@@ -3399,14 +2944,17 @@ debian-13	azsupport	/usr/local/bin/magick	freelocale
 debian-13	azsupport	/usr/local/bin/magick	frexp
 debian-13	azsupport	/usr/local/bin/magick	fseek
 debian-13	azsupport	/usr/local/bin/magick	fseeko
+debian-13	azsupport	/usr/local/bin/magick	fseeko64
 debian-13	azsupport	/usr/local/bin/magick	fstat
 debian-13	azsupport	/usr/local/bin/magick	fstat64
 debian-13	azsupport	/usr/local/bin/magick	fstatfs64
 debian-13	azsupport	/usr/local/bin/magick	fsync
 debian-13	azsupport	/usr/local/bin/magick	ftell
 debian-13	azsupport	/usr/local/bin/magick	ftello
+debian-13	azsupport	/usr/local/bin/magick	ftello64
 debian-13	azsupport	/usr/local/bin/magick	fwrite
 debian-13	azsupport	/usr/local/bin/magick	gai_strerror
+debian-13	azsupport	/usr/local/bin/magick	get_nprocs
 debian-13	azsupport	/usr/local/bin/magick	getaddrinfo
 debian-13	azsupport	/usr/local/bin/magick	getc
 debian-13	azsupport	/usr/local/bin/magick	getcwd
@@ -3420,28 +2968,15 @@ debian-13	azsupport	/usr/local/bin/magick	getpwnam_r
 debian-13	azsupport	/usr/local/bin/magick	getrlimit
 debian-13	azsupport	/usr/local/bin/magick	getrusage
 debian-13	azsupport	/usr/local/bin/magick	gettimeofday
+debian-13	azsupport	/usr/local/bin/magick	getwc
 debian-13	azsupport	/usr/local/bin/magick	gmtime
 debian-13	azsupport	/usr/local/bin/magick	gmtime_r
-debian-13	azsupport	/usr/local/bin/magick	gzclose
-debian-13	azsupport	/usr/local/bin/magick	gzeof
-debian-13	azsupport	/usr/local/bin/magick	gzerror
-debian-13	azsupport	/usr/local/bin/magick	gzflush
-debian-13	azsupport	/usr/local/bin/magick	gzgetc
-debian-13	azsupport	/usr/local/bin/magick	gzgets
-debian-13	azsupport	/usr/local/bin/magick	gzopen
-debian-13	azsupport	/usr/local/bin/magick	gzputc
-debian-13	azsupport	/usr/local/bin/magick	gzread
-debian-13	azsupport	/usr/local/bin/magick	gzseek
-debian-13	azsupport	/usr/local/bin/magick	gztell
-debian-13	azsupport	/usr/local/bin/magick	gzwrite
 debian-13	azsupport	/usr/local/bin/magick	hypot
-debian-13	azsupport	/usr/local/bin/magick	inflate
-debian-13	azsupport	/usr/local/bin/magick	inflateEnd
-debian-13	azsupport	/usr/local/bin/magick	inflateInit2_
-debian-13	azsupport	/usr/local/bin/magick	inflateInit_
-debian-13	azsupport	/usr/local/bin/magick	inflateReset
-debian-13	azsupport	/usr/local/bin/magick	inflateReset2
+debian-13	azsupport	/usr/local/bin/magick	iconv
+debian-13	azsupport	/usr/local/bin/magick	iconv_close
+debian-13	azsupport	/usr/local/bin/magick	iconv_open
 debian-13	azsupport	/usr/local/bin/magick	initstate_r
+debian-13	azsupport	/usr/local/bin/magick	ioctl
 debian-13	azsupport	/usr/local/bin/magick	j0
 debian-13	azsupport	/usr/local/bin/magick	j1
 debian-13	azsupport	/usr/local/bin/magick	ldexp
@@ -3455,9 +2990,12 @@ debian-13	azsupport	/usr/local/bin/magick	log2
 debian-13	azsupport	/usr/local/bin/magick	logf
 debian-13	azsupport	/usr/local/bin/magick	lroundf
 debian-13	azsupport	/usr/local/bin/magick	lseek
+debian-13	azsupport	/usr/local/bin/magick	lseek64
 debian-13	azsupport	/usr/local/bin/magick	lstat
 debian-13	azsupport	/usr/local/bin/magick	lstat64
 debian-13	azsupport	/usr/local/bin/magick	malloc
+debian-13	azsupport	/usr/local/bin/magick	mbrtowc
+debian-13	azsupport	/usr/local/bin/magick	mbsnrtowcs
 debian-13	azsupport	/usr/local/bin/magick	memchr
 debian-13	azsupport	/usr/local/bin/magick	memcmp
 debian-13	azsupport	/usr/local/bin/magick	memcpy
@@ -3478,6 +3016,7 @@ debian-13	azsupport	/usr/local/bin/magick	open64
 debian-13	azsupport	/usr/local/bin/magick	opendir
 debian-13	azsupport	/usr/local/bin/magick	pclose
 debian-13	azsupport	/usr/local/bin/magick	perror
+debian-13	azsupport	/usr/local/bin/magick	poll
 debian-13	azsupport	/usr/local/bin/magick	popen
 debian-13	azsupport	/usr/local/bin/magick	posix_fallocate
 debian-13	azsupport	/usr/local/bin/magick	posix_memalign
@@ -3497,8 +3036,12 @@ debian-13	azsupport	/usr/local/bin/magick	pthread_cond_init
 debian-13	azsupport	/usr/local/bin/magick	pthread_cond_signal
 debian-13	azsupport	/usr/local/bin/magick	pthread_cond_wait
 debian-13	azsupport	/usr/local/bin/magick	pthread_create
+debian-13	azsupport	/usr/local/bin/magick	pthread_detach
 debian-13	azsupport	/usr/local/bin/magick	pthread_getaffinity_np
+debian-13	azsupport	/usr/local/bin/magick	pthread_getspecific
 debian-13	azsupport	/usr/local/bin/magick	pthread_join
+debian-13	azsupport	/usr/local/bin/magick	pthread_key_create
+debian-13	azsupport	/usr/local/bin/magick	pthread_key_delete
 debian-13	azsupport	/usr/local/bin/magick	pthread_mutex_destroy
 debian-13	azsupport	/usr/local/bin/magick	pthread_mutex_init
 debian-13	azsupport	/usr/local/bin/magick	pthread_mutex_lock
@@ -3509,9 +3052,11 @@ debian-13	azsupport	/usr/local/bin/magick	pthread_once
 debian-13	azsupport	/usr/local/bin/magick	pthread_self
 debian-13	azsupport	/usr/local/bin/magick	pthread_setname_np
 debian-13	azsupport	/usr/local/bin/magick	pthread_setschedparam
+debian-13	azsupport	/usr/local/bin/magick	pthread_setspecific
 debian-13	azsupport	/usr/local/bin/magick	pthread_sigmask
 debian-13	azsupport	/usr/local/bin/magick	putc
 debian-13	azsupport	/usr/local/bin/magick	puts
+debian-13	azsupport	/usr/local/bin/magick	putwc
 debian-13	azsupport	/usr/local/bin/magick	pwrite
 debian-13	azsupport	/usr/local/bin/magick	qsort
 debian-13	azsupport	/usr/local/bin/magick	raise
@@ -3528,6 +3073,7 @@ debian-13	azsupport	/usr/local/bin/magick	rename
 debian-13	azsupport	/usr/local/bin/magick	rmdir
 debian-13	azsupport	/usr/local/bin/magick	round
 debian-13	azsupport	/usr/local/bin/magick	roundf
+debian-13	azsupport	/usr/local/bin/magick	secure_getenv
 debian-13	azsupport	/usr/local/bin/magick	sem_destroy
 debian-13	azsupport	/usr/local/bin/magick	sem_init
 debian-13	azsupport	/usr/local/bin/magick	sem_post
@@ -3575,10 +3121,12 @@ debian-13	azsupport	/usr/local/bin/magick	strtod
 debian-13	azsupport	/usr/local/bin/magick	strtod_l
 debian-13	azsupport	/usr/local/bin/magick	strtol
 debian-13	azsupport	/usr/local/bin/magick	strtold
+debian-13	azsupport	/usr/local/bin/magick	strtold_l
 debian-13	azsupport	/usr/local/bin/magick	strtoll
 debian-13	azsupport	/usr/local/bin/magick	strtoul
 debian-13	azsupport	/usr/local/bin/magick	strtoull
 debian-13	azsupport	/usr/local/bin/magick	symlink
+debian-13	azsupport	/usr/local/bin/magick	syscall
 debian-13	azsupport	/usr/local/bin/magick	sysconf
 debian-13	azsupport	/usr/local/bin/magick	system
 debian-13	azsupport	/usr/local/bin/magick	tan
@@ -3586,12 +3134,23 @@ debian-13	azsupport	/usr/local/bin/magick	tanh
 debian-13	azsupport	/usr/local/bin/magick	time
 debian-13	azsupport	/usr/local/bin/magick	times
 debian-13	azsupport	/usr/local/bin/magick	umask
-debian-13	azsupport	/usr/local/bin/magick	uncompress
 debian-13	azsupport	/usr/local/bin/magick	ungetc
+debian-13	azsupport	/usr/local/bin/magick	ungetwc
 debian-13	azsupport	/usr/local/bin/magick	unlink
 debian-13	azsupport	/usr/local/bin/magick	uselocale
 debian-13	azsupport	/usr/local/bin/magick	utimensat
 debian-13	azsupport	/usr/local/bin/magick	utimes
+debian-13	azsupport	/usr/local/bin/magick	vsnprintf
 debian-13	azsupport	/usr/local/bin/magick	waitpid
+debian-13	azsupport	/usr/local/bin/magick	wcrtomb
+debian-13	azsupport	/usr/local/bin/magick	wcscmp
+debian-13	azsupport	/usr/local/bin/magick	wcslen
+debian-13	azsupport	/usr/local/bin/magick	wcsnrtombs
+debian-13	azsupport	/usr/local/bin/magick	wctob
+debian-13	azsupport	/usr/local/bin/magick	wmemchr
+debian-13	azsupport	/usr/local/bin/magick	wmemcmp
+debian-13	azsupport	/usr/local/bin/magick	wmemcpy
+debian-13	azsupport	/usr/local/bin/magick	wmemmove
+debian-13	azsupport	/usr/local/bin/magick	wmemset
 debian-13	azsupport	/usr/local/bin/magick	write
-debian-13	azsupport	/usr/local/bin/magick	zlibVersion
+debian-13	azsupport	/usr/local/bin/magick	writev

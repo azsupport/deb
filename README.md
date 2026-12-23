@@ -21,15 +21,15 @@ Every number below is counted by scripts from open tables: [the sources, the com
 Known to everybody and not closed yet, the libraries of the programs included. Ubuntu&nbsp;24.04 [without&nbsp;a&nbsp;Pro&nbsp;subscription](#ubuntu-and-debian-in-detail)
 
 <!--chart:holes-->
-<img align="left" alt="Ubuntu 24.04: from Ubuntu — 522 holes are open; from us — 53, the rest are closed." src="charts/holes-en.svg">
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 522 holes are open; from us — 1, the rest are closed." src="charts/holes-en.svg">
 <!--/chart-->
 
 <!--table:holes-->
 |  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 22.04 | *515* | **49** |
-| Debian 12 | *603* | **57** |
-| Debian 13 | *322* | **56** |
+| Ubuntu 22.04 | *515* | **1** |
+| Debian 12 | *603* | **1** |
+| Debian 13 | *322* | **1** |
 <!--/table-->
 
 The counts of Ubuntu and Debian are their own. The holes of the system itself are not counted: they are the same wherever the programs come from.
@@ -66,18 +66,7 @@ team keeps it until 30.06.2028 ([the announcement of Debian](https://www.debian.
 ### What else is open with us
 
 <!--table:left-->
-The other libraries are inside the programs and are renewed with the package; the C++ library (GCC), bzip2 and zlib still come from the system. 2,211 CVEs are known of them and of the programs themselves: 2,121 are fixed in our versions, 1 closed by our patches, 41 do not concern this build ([the reason of each](facts/cve/azsupport.tsv)).
-
-How much is open in each, and whether it could be built in; one number is the same on all four systems:
-
-| Library | Open | Could it be built in? |
-|---|---|---|
-| the C++ library (GCC) | Ubuntu 22.04 — 1, 24.04 — 5, Debian — 7 | yes: the C++ library, used by ImageMagick alone; inside the program from the next build on |
-| bzip2 | Debian — 1 | yes: inside the programs from the next build on |
-| zlib | Debian 12 — 1 | yes: inside the programs from the next build on |
-| FFmpeg | 44 | inside the programs already; the fixes are ours or of the authors and come with the next build |
-| expat | 3 | inside the programs already; the fixes are ours or of the authors and come with the next build |
-| ImageMagick | 1 | the small picture in the EXIF data of a JPEG stays as it was when the picture is changed; `-strip` takes it out. The authors have no fix; Debian marks it `unimportant` |
+The other libraries are inside the programs and are renewed with the package. 2,244 CVEs are known of them and of the programs themselves: 2,143 are fixed in our versions, 54 closed by our patches, 46 do not concern this build ([the reason of each](facts/cve/azsupport.tsv)). One is open (ImageMagick): the small picture in the EXIF data of a JPEG stays as it was when the picture is changed; `-strip` takes it out. The authors have no fix; Debian marks it `unimportant`.
 <!--/table-->
 
 ## How many libraries of others are inside
@@ -96,7 +85,7 @@ A hole in a library is a hole in the program. Those built in count too. Ubuntu&n
 | Debian 13 | *173* | **17** |
 <!--/table-->
 
-From the system: <!--n:system_libs-->glibc, the C++ library (GCC), bzip2 and zlib<!--/n-->; the others are inside the programs ([the&nbsp;list](facts/inside.tsv)).
+From the system: <!--n:system_libs-->glibc alone<!--/n-->; the others are inside the programs ([the&nbsp;list](facts/inside.tsv)).
 
 [How it was counted](facts/README.md#the-measurements)
 
@@ -107,15 +96,15 @@ From the system: <!--n:system_libs-->glibc, the C++ library (GCC), bzip2 and zli
 ffmpeg and ImageMagick with everything apt installs along with them by default. Ubuntu&nbsp;24.04
 
 <!--chart:space-->
-<img align="left" alt="Ubuntu 24.04: from Ubuntu — 822 MB, 321 packages; from us — 91 MB, 5 packages." src="charts/space-en.svg">
+<img align="left" alt="Ubuntu 24.04: from Ubuntu — 822 MB, 321 packages; from us — 93 MB, 5 packages." src="charts/space-en.svg">
 <!--/chart-->
 
 <!--table:space-->
 |  | theirs | ours |
 |---|--:|--:|
-| Ubuntu 22.04 | *591* | **80** |
-| Debian 12 | *726* | **81** |
-| Debian 13 | *813* | **92** |
+| Ubuntu 22.04 | *591* | **83** |
+| Debian 12 | *726* | **83** |
+| Debian 13 | *813* | **95** |
 
 Without the packages that apt only recommends: 467 MB, 204 packages; ours do not change.
 <!--/table-->
@@ -286,13 +275,13 @@ versions, or sources that disagree.
 
 | What | In detail |
 |---|---|
-| **Current** | FFmpeg <!--n:v_ffmpeg-->9.1<!--/n-->, ImageMagick <!--n:v_imagemagick-->7.1.2<!--/n--> and current releases of their libraries inside them ([files and sums](facts/inside.tsv)).<br>In both: <!--n:inside_both-->SVT-AV1 4.3.1, dav1d 1.5.5, mozjpeg 4.1.5, libwebp 1.6.0<!--/n-->.<br>In ffmpeg: <!--n:inside_ffmpeg-->x264 0.165.3223, fdk-aac 3.0.0<!--/n-->.<br>In ImageMagick: <!--n:inside_imagemagick-->libheif 1.23.7, libde265 1.1.3, libpng 1.6.59, FreeType 2.15.0, Fontconfig 2.18.4, Expat 2.11.0, Little CMS 2.20<!--/n-->.<br>From the system: <!--n:system_libs-->glibc, the C++ library (GCC), bzip2 and zlib<!--/n--> |
+| **Current** | FFmpeg <!--n:v_ffmpeg-->9.1<!--/n-->, ImageMagick <!--n:v_imagemagick-->7.1.2<!--/n--> and current releases of their libraries inside them ([files and sums](facts/inside.tsv)).<br>In both: <!--n:inside_both-->SVT-AV1 4.3.1, dav1d 1.5.5, mozjpeg 4.1.5, libwebp 1.6.0, zlib 1.4<!--/n-->.<br>In ffmpeg: <!--n:inside_ffmpeg-->x264 0.165.3223, fdk-aac 3.0.0<!--/n-->.<br>In ImageMagick: <!--n:inside_imagemagick-->libheif 1.23.7, libde265 1.1.3, libpng 1.6.59, FreeType 2.15.0, Fontconfig 2.18.4, Expat 2.11.0, Little CMS 2.20, bzip2 1.0.8, the C++ library of GCC 16.2.0<!--/n-->.<br>From the system: <!--n:system_libs-->glibc alone<!--/n--> |
 | **Hardened** | PIE, full RELRO (BIND_NOW), `_FORTIFY_SOURCE`, the stack protector and the stack clash protection in every program ([readelf](facts/elf.tsv)) |
 | **Only what a site needs** | ffmpeg: a short list of formats and decoders, the protocols `file` and `pipe` only; ImageMagick: JPEG, PNG, WebP, GIF, BMP, HEIC and AVIF, and a policy that refuses the rest (SVG, PDF, PostScript, MSL, TIFF, `text:`, URLs, `@` files) |
 | **Lighter JPEG** | ImageMagick and an own JPEG encoder of ffmpeg on mozjpeg; the accurate DCT at any quality; a thumbnail straight from the frame of a video, compressed once and in its colours |
 | **Plays everywhere** | H.264 always 8-bit 4:2:0 in the limited range, which phones and Safari play, also from a 10-bit or 4:2:2 source; without `-pix_fmt` the ffmpeg of the distributions leaves such a source as it is, and it does not play there ([the check](facts/playback.tsv)) |
 | **NVIDIA** | NVENC (H.264, HEVC, AV1), NVDEC and the CUDA filters with a driver 530.41 or newer; without a GPU ffmpeg works as usual |
-| **Tested** | each of the eight builds (four systems, two levels of the processor) passes the tests of the FreeBSD packages of [azsupport/ports](https://github.com/azsupport/ports) before it is published; checks: ffmpeg <!--n:checks_ffmpeg-->208<!--/n-->, ImageMagick <!--n:checks_imagemagick-->88–89<!--/n--> ([by build](facts/checks.tsv)) |
+| **Tested** | each of the eight builds (four systems, two levels of the processor) passes the tests of the FreeBSD packages of [azsupport/ports](https://github.com/azsupport/ports) before it is published; checks: ffmpeg <!--n:checks_ffmpeg-->208<!--/n-->, ImageMagick <!--n:checks_imagemagick-->95–96<!--/n--> ([by build](facts/checks.tsv)) |
 | **Updated by apt** | the repository is made anew right after each build and comes with `apt upgrade`; the version before the newest stays in the pool for a way back |
 
 ## Manticore Search: why
@@ -314,17 +303,17 @@ How much space the line&nbsp;32 takes with its columnar libraries. Ubuntu&nbsp;2
 | Debian 12 | *607* | **380** |
 | Debian 13 | *607* | **391** |
 
-The packages of its authors also hold Buddy and the PHP it runs on: ours do not.
+The packages of its authors also hold Buddy and the PHP it runs on, 174 MB of it: ours do not.
 <!--/table-->
 
 <br clear="left">
 
-The line 14 with its columnar libraries: <!--n:manticore14_down-->50–51<!--/n--> MB to download, <!--n:manticore14_disk-->327–335<!--/n--> MB on the disk. On the four systems: [the versions and the sizes from apt](facts/manticore.tsv),
+The line 14 with its columnar libraries: <!--n:manticore14_down-->37–38<!--/n--> MB to download, <!--n:manticore14_disk-->327–335<!--/n--> MB on the disk. On the four systems: [the versions and the sizes from apt](facts/manticore.tsv),
 [`readelf` of every program and library](facts/manticore-elf.tsv), [the service: rights, logs, kernel](facts/manticore-service.tsv):
 
 | What | Sphinx of Debian and Ubuntu | Manticore Software (repo.manticoresearch.com) | Here |
 |---|---|---|---|
-| Version | 2.2.11 of 19.07.2016 | <!--n:theirs_manticore-->32.1.3<!--/n--> of <!--n:theirs_manticore_day-->20.11.2026<!--/n-->; Ubuntu 24.04 and Debian 13 get the builds for 22.04 and 12 | <!--n:v_manticore32-->32.2.25<!--/n-->, and <!--n:v_manticore14-->14.7.6<!--/n-->, the last release of the line 14; built on each release |
+| Version | 2.2.11 of 19.07.2016 | <!--n:theirs_manticore-->32.1.3<!--/n--> of <!--n:theirs_manticore_day-->20.11.2026<!--/n-->; Ubuntu 24.04 and Debian 13 get the builds for 22.04 and 12 | <!--n:v_manticore32-->32.2.27<!--/n-->, and <!--n:v_manticore14-->14.7.6<!--/n-->, the last release of the line 14; built on each release |
 | OpenSSL | not used | OpenSSL <!--n:theirs_openssl_searchd-->3.6.1<!--/n--> compiled into searchd and <!--n:theirs_openssl_php-->3.5.9<!--/n--> into `manticore-executor` (the PHP of Buddy): the updates of the OpenSSL of the system do not reach them | the system's, for searchd and Galera: its updates reach them |
 | Full RELRO (BIND_NOW) | Ubuntu: yes; Debian: no | none of the 6 programs (searchd, indexer...), nor the columnar, secondary, KNN and Galera libraries | every program and library |
 | Stack protector | every program | Ubuntu: the 6 programs; Debian: none of them; of the libraries only the embeddings one | every program and library |
@@ -343,7 +332,7 @@ results: <!--n:image_size-->726<!--/n--> MB, Ubuntu 24.04 inside.
 
 | What | In detail |
 |---|---|
-| **Current, two lines** | Manticore Search <!--n:v_manticore32-->32.2.25<!--/n-->, the current line, and <!--n:v_manticore14-->14.7.6<!--/n-->, the last release of the line 14, one of the two; their columnar libraries <!--n:v_columnar32-->14.5.10<!--/n--> and <!--n:v_columnar14-->9.0.0<!--/n-->; the versions, patches and options of their FreeBSD packages in [azsupport/ports](https://github.com/azsupport/ports) |
+| **Current, two lines** | Manticore Search <!--n:v_manticore32-->32.2.27<!--/n-->, the current line, and <!--n:v_manticore14-->14.7.6<!--/n-->, the last release of the line 14, one of the two; their columnar libraries <!--n:v_columnar32-->14.5.10<!--/n--> and <!--n:v_columnar14-->9.0.0<!--/n-->; the versions, patches and options of their FreeBSD packages in [azsupport/ports](https://github.com/azsupport/ports) |
 | **Hardened** | PIE, full RELRO (BIND_NOW), the stack protector and `_FORTIFY_SOURCE` in every program and library, the stack clash protection, CET marks on Ubuntu; OpenSSL, zlib and the C++ runtime of the system; ICU <!--n:v_icu-->79.1<!--/n-->, RE2, zstd <!--n:v_zstd-->1.6.0<!--/n-->, expat <!--n:v_expat-->2.11.0<!--/n-->, xxHash <!--n:v_xxhash-->0.8.4<!--/n--> and Oniguruma <!--n:v_oniguruma-->6.9.10<!--/n--> inside, the symbols of ICU, zstd and expat not exported (they do not stand in for those of the system) |
 | **Replication** | Galera (`CREATE CLUSTER`), its module in the package |
 | **Columnar, by the processor** | the columnar storage, the secondary indexes and the KNN library, each built for the level of the package (v3, v2), for AVX2 and, in 32, for AVX-512 (F and VPOPCNTDQ): searchd takes the one the processor runs; which one it took is checked on every build, and that the builds for AVX2 and for the level hold no instruction of AVX-512 |
@@ -353,7 +342,7 @@ results: <!--n:image_size-->726<!--/n--> MB, Ubuntu 24.04 inside.
 | **The kernel** | `vm.max_map_count` 262144, which searchd needs for many or large tables (it maps their files into memory), only where the system has less, now or after a reboot: `/etc/sysctl.d/70-azsupport-manticore.conf` when the sysctl files of the system give less at a boot (read as systemd-sysctl reads them), a value now less set at once; 262144 or more is left as it is; a purge removes the file when unchanged |
 | **Logs** | every day at 00:00 by its own timer `manticore-logrotate.timer` (also after a boot that missed it), 14 kept, compressed; searchd reopens its logs, no line lost |
 | **systemd** | `manticore.service`, and `manticore@<name>.service` for more searchd, each with its config, ports, data and pid file; a config whose `pid_file` is not that of its unit is refused at once; not enabled on install; an upgrade restarts the searchd that run |
-| **Tested** | before it is published each build is installed by apt and put to work: search, dictionaries, a cluster, an upgrade; checks: <!--n:checks_manticore-->57–63<!--/n--> ([which](facts/manticore-checks.md), [by build](facts/checks.tsv)) |
+| **Tested** | before it is published each build is installed by apt and put to work: search, dictionaries, a cluster, an upgrade; checks: <!--n:checks_manticore-->61–67<!--/n--> ([which](facts/manticore-checks.md), [by build](facts/checks.tsv)) |
 | **Updated by apt** | as FFmpeg and ImageMagick: a new build comes with `apt upgrade` |
 
 Not packaged, as in the FreeBSD ports:

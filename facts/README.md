@@ -35,7 +35,7 @@ ours, or it does not concern this build. One that nobody has looked at yet count
 
 The two counts differ in one thing. That of a distribution is its own, by the source package: neither it nor we have looked whether each of
 those CVEs can be reached through `ffmpeg` or ImageMagick. Of ours each has been looked at. Without that judgement - with every CVE of
-which we say that it does not concern this build counted as open - ours on Ubuntu 24.04 would be <!--n:ours_unjudged-->94<!--/n--> and not <!--n:ours_2404-->53<!--/n-->, against <!--n:theirs_2404-->522<!--/n-->.
+which we say that it does not concern this build counted as open - ours on Ubuntu 24.04 would be <!--n:ours_unjudged-->47<!--/n--> and not <!--n:ours_2404-->1<!--/n-->, against <!--n:theirs_2404-->522<!--/n-->.
 
 The first picture of the page and the table under it count without glibc, the library of the system that both sides load: the same file with the
 same open CVEs, [one by one](cve/glibc.md). "The rest are closed" stands there only as long as every known CVE of what our packages hold or bring has

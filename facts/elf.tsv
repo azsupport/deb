@@ -437,18 +437,13 @@ ubuntu-22.04	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libresolv.so
 ubuntu-22.04	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libsystemd.so.0	libsystemd0	systemd	249.11-0ubuntu3.23	807936	DYN	yes	yes	yes	9	IBT, SHSTK	no	
 ubuntu-22.04	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libtasn1.so.6	libtasn1-6	libtasn1-6	4.18.0-4ubuntu0.2	92312	DYN	yes	yes	yes	5	IBT, SHSTK	no	
 ubuntu-22.04	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libunistring.so.2	libunistring2	libunistring	1.0-1	1743016	DYN	yes	yes	yes	3	IBT, SHSTK	no	
-ubuntu-22.04	azsupport	ffmpeg	program	/usr/local/bin/ffmpeg	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612201750~ubuntu22.04	27540600	DYN	yes	yes	yes	13		no	
-ubuntu-22.04	azsupport	ffmpeg	program	/usr/local/bin/ffprobe	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612201750~ubuntu22.04	27262008	DYN	yes	yes	yes	13		no	
+ubuntu-22.04	azsupport	ffmpeg	program	/usr/local/bin/ffmpeg	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612222253~ubuntu22.04	27659408	DYN	yes	yes	yes	13		no	
+ubuntu-22.04	azsupport	ffmpeg	program	/usr/local/bin/ffprobe	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612222253~ubuntu22.04	27405392	DYN	yes	yes	yes	13		no	
 ubuntu-22.04	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libc.so.6	libc6	glibc	2.35-0ubuntu3.19	2220400	DYN	yes	no	no	0	IBT, SHSTK	no	
 ubuntu-22.04	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libm.so.6	libc6	glibc	2.35-0ubuntu3.19	940560	DYN	yes	no	yes	0	IBT, SHSTK	no	
-ubuntu-22.04	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libz.so.1	zlib1g	zlib	1:1.2.11.dfsg-2ubuntu9.2	108936	DYN	yes	no	yes	2	IBT, SHSTK	no	
-ubuntu-22.04	azsupport	imagemagick	program	/usr/local/bin/magick	azsupport-imagemagick7	azsupport-imagemagick7	7.1.2.38-2612201750~ubuntu22.04	20784488	DYN	yes	yes	yes	14		no	
-ubuntu-22.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libbz2.so.1.0	libbz2-1.0	bzip2	1.0.8-5ubuntu0.1	74848	DYN	yes	yes	yes	1	IBT, SHSTK	no	
+ubuntu-22.04	azsupport	imagemagick	program	/usr/local/bin/magick	azsupport-imagemagick7	azsupport-imagemagick7	7.1.2.38-2612222253~ubuntu22.04	22926040	DYN	yes	yes	yes	19		no	
 ubuntu-22.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libc.so.6	libc6	glibc	2.35-0ubuntu3.19	2220400	DYN	yes	no	no	0	IBT, SHSTK	no	
-ubuntu-22.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libgcc_s.so.1	libgcc-s1	gcc-12	12.3.0-1ubuntu1~22.04.5	125488	DYN	yes	no	no	0	IBT, SHSTK	no	
 ubuntu-22.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libm.so.6	libc6	glibc	2.35-0ubuntu3.19	940560	DYN	yes	no	yes	0	IBT, SHSTK	no	
-ubuntu-22.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libstdc++.so.6	libstdc++6	gcc-12	12.3.0-1ubuntu1~22.04.5	2264392	DYN	yes	no	yes	7	IBT, SHSTK	no	
-ubuntu-22.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libz.so.1	zlib1g	zlib	1:1.2.11.dfsg-2ubuntu9.2	108936	DYN	yes	no	yes	2	IBT, SHSTK	no	
 ubuntu-24.04	distribution	ffmpeg	program	/usr/bin/ffmpeg	ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	342488	DYN	yes	yes	yes	5	IBT, SHSTK	no	
 ubuntu-24.04	distribution	ffmpeg	program	/usr/bin/ffprobe	ffmpeg	ffmpeg	7:6.1.1-3ubuntu5	191888	DYN	yes	yes	yes	4	IBT, SHSTK	no	
 ubuntu-24.04	distribution	ffmpeg	library	/lib/x86_64-linux-gnu/libFLAC.so.12	libflac12t64	flac	1.4.3+ds-2.1ubuntu2	407648	DYN	yes	yes	yes	4	IBT, SHSTK	no	
@@ -896,18 +891,13 @@ ubuntu-24.04	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libsystemd.s
 ubuntu-24.04	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libtasn1.so.6	libtasn1-6	libtasn1-6	4.19.0-3ubuntu0.24.04.2	88216	DYN	yes	yes	yes	5	IBT, SHSTK	no	
 ubuntu-24.04	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libunistring.so.5	libunistring5	libunistring	1.1-2build1.1	1755312	DYN	yes	yes	yes	4	IBT, SHSTK	no	
 ubuntu-24.04	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libuuid.so.1	libuuid1	util-linux	2.39.3-9ubuntu6.7	35032	DYN	yes	yes	yes	3	IBT, SHSTK	no	
-ubuntu-24.04	azsupport	ffmpeg	program	/usr/local/bin/ffmpeg	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612201754~ubuntu24.04	32357496	DYN	yes	yes	yes	13		no	
-ubuntu-24.04	azsupport	ffmpeg	program	/usr/local/bin/ffprobe	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612201754~ubuntu24.04	32115768	DYN	yes	yes	yes	13		no	
+ubuntu-24.04	azsupport	ffmpeg	program	/usr/local/bin/ffmpeg	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612222355~ubuntu24.04	32525456	DYN	yes	yes	yes	13		no	
+ubuntu-24.04	azsupport	ffmpeg	program	/usr/local/bin/ffprobe	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612222355~ubuntu24.04	32255056	DYN	yes	yes	yes	13		no	
 ubuntu-24.04	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libc.so.6	libc6	glibc	2.39-0ubuntu8.13	2125328	DYN	yes	yes	no	0	IBT, SHSTK	no	
 ubuntu-24.04	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libm.so.6	libc6	glibc	2.39-0ubuntu8.13	952616	DYN	yes	yes	yes	0	IBT, SHSTK	no	
-ubuntu-24.04	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libz.so.1	zlib1g	zlib	1:1.3.dfsg-3.1ubuntu2.3	113000	DYN	yes	no	yes	2	IBT, SHSTK	no	
-ubuntu-24.04	azsupport	imagemagick	program	/usr/local/bin/magick	azsupport-imagemagick7	azsupport-imagemagick7	7.1.2.38-2612201754~ubuntu24.04	21226824	DYN	yes	yes	yes	18		no	
-ubuntu-24.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libbz2.so.1.0	libbz2-1.0	bzip2	1.0.8-5.1ubuntu0.1	78944	DYN	yes	yes	yes	1	IBT, SHSTK	no	
+ubuntu-24.04	azsupport	imagemagick	program	/usr/local/bin/magick	azsupport-imagemagick7	azsupport-imagemagick7	7.1.2.38-2612222355~ubuntu24.04	23220952	DYN	yes	yes	yes	21		no	
 ubuntu-24.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libc.so.6	libc6	glibc	2.39-0ubuntu8.13	2125328	DYN	yes	yes	no	0	IBT, SHSTK	no	
-ubuntu-24.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libgcc_s.so.1	libgcc-s1	gcc-14	14.2.0-4ubuntu2~24.04.2	183024	DYN	yes	no	no	1	IBT, SHSTK	no	
 ubuntu-24.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libm.so.6	libc6	glibc	2.39-0ubuntu8.13	952616	DYN	yes	yes	yes	0	IBT, SHSTK	no	
-ubuntu-24.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libstdc++.so.6	libstdc++6	gcc-14	14.2.0-4ubuntu2~24.04.2	2592224	DYN	yes	no	yes	10	IBT, SHSTK	no	
-ubuntu-24.04	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libz.so.1	zlib1g	zlib	1:1.3.dfsg-3.1ubuntu2.3	113000	DYN	yes	no	yes	2	IBT, SHSTK	no	
 debian-12	distribution	ffmpeg	program	/usr/bin/ffmpeg	ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	293288	DYN	yes	yes	yes	5		no	
 debian-12	distribution	ffmpeg	program	/usr/bin/ffprobe	ffmpeg	ffmpeg	7:5.1.9-0+deb12u1	187336	DYN	yes	yes	yes	4		no	
 debian-12	distribution	ffmpeg	library	/lib/x86_64-linux-gnu/libFLAC.so.12	libflac12	flac	1.4.2+ds-2	407488	DYN	yes	yes	yes	3		no	
@@ -1356,18 +1346,13 @@ debian-12	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libsystemd.so.0
 debian-12	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libtasn1.so.6	libtasn1-6	libtasn1-6	4.19.0-2+deb12u1	83968	DYN	yes	yes	yes	5		no	
 debian-12	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libunistring.so.2	libunistring2	libunistring	1.0-2	1792040	DYN	yes	yes	yes	3		no	
 debian-12	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libuuid.so.1	libuuid1	util-linux	2.38.1-5+deb12u4	34872	DYN	yes	yes	yes	1		no	
-debian-12	azsupport	ffmpeg	program	/usr/local/bin/ffmpeg	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612201748~debian12	27626608	DYN	yes	yes	yes	13		no	
-debian-12	azsupport	ffmpeg	program	/usr/local/bin/ffprobe	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612201748~debian12	27376688	DYN	yes	yes	yes	13		no	
+debian-12	azsupport	ffmpeg	program	/usr/local/bin/ffmpeg	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612222310~debian12	27778192	DYN	yes	yes	yes	13		no	
+debian-12	azsupport	ffmpeg	program	/usr/local/bin/ffprobe	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612222310~debian12	27532368	DYN	yes	yes	yes	13		no	
 debian-12	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libc.so.6	libc6	glibc	2.36-9+deb12u15	1922136	DYN	yes	no	no	0		no	
 debian-12	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libm.so.6	libc6	glibc	2.36-9+deb12u15	911904	DYN	yes	no	yes	0		no	
-debian-12	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libz.so.1	zlib1g	zlib	1:1.2.13.dfsg-1+deb12u1	121280	DYN	yes	no	yes	2		no	
-debian-12	azsupport	imagemagick	program	/usr/local/bin/magick	azsupport-imagemagick7	azsupport-imagemagick7	7.1.2.38-2612201748~debian12	21079392	DYN	yes	yes	yes	18		no	
-debian-12	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libbz2.so.1.0	libbz2-1.0	bzip2	1.0.8-5+b1	74688	DYN	yes	yes	yes	1		no	
+debian-12	azsupport	imagemagick	program	/usr/local/bin/magick	azsupport-imagemagick7	azsupport-imagemagick7	7.1.2.38-2612222310~debian12	23126744	DYN	yes	yes	yes	21		no	
 debian-12	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libc.so.6	libc6	glibc	2.36-9+deb12u15	1922136	DYN	yes	no	no	0		no	
-debian-12	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libgcc_s.so.1	libgcc-s1	gcc-12	12.2.0-14+deb12u1	125312	DYN	yes	no	no	0		no	
 debian-12	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libm.so.6	libc6	glibc	2.36-9+deb12u15	911904	DYN	yes	no	yes	0		no	
-debian-12	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libstdc++.so.6	libstdc++6	gcc-12	12.2.0-14+deb12u1	2190440	DYN	yes	no	no	0		no	
-debian-12	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libz.so.1	zlib1g	zlib	1:1.2.13.dfsg-1+deb12u1	121280	DYN	yes	no	yes	2		no	
 debian-13	distribution	ffmpeg	program	/usr/bin/ffmpeg	ffmpeg	ffmpeg	7:7.1.6-0+deb13u1	371080	DYN	yes	yes	yes	5		no	
 debian-13	distribution	ffmpeg	program	/usr/bin/ffprobe	ffmpeg	ffmpeg	7:7.1.6-0+deb13u1	206504	DYN	yes	yes	yes	4		no	
 debian-13	distribution	ffmpeg	library	/lib/x86_64-linux-gnu/libFLAC.so.14	libflac14	flac	1.5.0+ds-2	427968	DYN	yes	yes	yes	4		no	
@@ -1825,15 +1810,10 @@ debian-13	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libsystemd.so.0
 debian-13	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libtasn1.so.6	libtasn1-6	libtasn1-6	4.20.0-2+deb13u1	88064	DYN	yes	yes	yes	5		no	
 debian-13	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libunistring.so.5	libunistring5	libunistring	1.3-2	1996840	DYN	yes	yes	yes	3		no	
 debian-13	distribution	imagemagick	library	/lib/x86_64-linux-gnu/libuuid.so.1	libuuid1	util-linux	2.41.5-0+deb13u1	39048	DYN	yes	yes	yes	2		no	
-debian-13	azsupport	ffmpeg	program	/usr/local/bin/ffmpeg	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612201750~debian13	32717928	DYN	yes	yes	yes	13		no	
-debian-13	azsupport	ffmpeg	program	/usr/local/bin/ffprobe	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612201750~debian13	32472104	DYN	yes	yes	yes	13		no	
+debian-13	azsupport	ffmpeg	program	/usr/local/bin/ffmpeg	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612222357~debian13	32873608	DYN	yes	yes	yes	13		no	
+debian-13	azsupport	ffmpeg	program	/usr/local/bin/ffprobe	azsupport-ffmpeg	azsupport-ffmpeg	9.1-2612222357~debian13	32627784	DYN	yes	yes	yes	13		no	
 debian-13	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libc.so.6	libc6	glibc	2.41-12+deb13u6	1995216	DYN	yes	yes	no	0		no	
 debian-13	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libm.so.6	libc6	glibc	2.41-12+deb13u6	977112	DYN	yes	yes	yes	0		no	
-debian-13	azsupport	ffmpeg	library	/lib/x86_64-linux-gnu/libz.so.1	zlib1g	zlib	1:1.3.dfsg+really1.3.1-1+deb13u1	125376	DYN	yes	no	yes	2		no	
-debian-13	azsupport	imagemagick	program	/usr/local/bin/magick	azsupport-imagemagick7	azsupport-imagemagick7	7.1.2.38-2612201750~debian13	21771544	DYN	yes	yes	yes	18		no	
-debian-13	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libbz2.so.1.0	libbz2-1.0	bzip2	1.0.8-6	74688	DYN	yes	yes	yes	1		no	
+debian-13	azsupport	imagemagick	program	/usr/local/bin/magick	azsupport-imagemagick7	azsupport-imagemagick7	7.1.2.38-2612222357~debian13	23663312	DYN	yes	yes	yes	21		no	
 debian-13	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libc.so.6	libc6	glibc	2.41-12+deb13u6	1995216	DYN	yes	yes	no	0		no	
-debian-13	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libgcc_s.so.1	libgcc-s1	gcc-14	14.2.0-19	182856	DYN	yes	no	no	0		no	
 debian-13	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libm.so.6	libc6	glibc	2.41-12+deb13u6	977112	DYN	yes	yes	yes	0		no	
-debian-13	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libstdc++.so.6	libstdc++6	gcc-14	14.2.0-19	2497768	DYN	yes	no	no	0		no	
-debian-13	azsupport	imagemagick	library	/lib/x86_64-linux-gnu/libz.so.1	zlib1g	zlib	1:1.3.dfsg+really1.3.1-1+deb13u1	125376	DYN	yes	no	yes	2		no	

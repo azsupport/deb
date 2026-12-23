@@ -2,48 +2,48 @@ system	side	what	recommended	packages	download_bytes	installed_kb	command
 ubuntu-22.04	distribution	ffmpeg	yes	203	157183706	483032	ffmpeg
 ubuntu-22.04	distribution	imagemagick	yes	92	50191770	178367	imagemagick
 ubuntu-22.04	distribution	both	yes	243	184338156	576741	ffmpeg imagemagick
-ubuntu-22.04	azsupport	ffmpeg	yes	1	16803848	53720	azsupport-ffmpeg
-ubuntu-22.04	azsupport	imagemagick	yes	4	7993608	24386	azsupport-imagemagick7
-ubuntu-22.04	azsupport	both	yes	5	24797456	78106	azsupport-ffmpeg azsupport-imagemagick7
+ubuntu-22.04	azsupport	ffmpeg	yes	1	10495410	54072	azsupport-ffmpeg
+ubuntu-22.04	azsupport	imagemagick	yes	4	9274308	26554	azsupport-imagemagick7
+ubuntu-22.04	azsupport	both	yes	5	19769718	80626	azsupport-ffmpeg azsupport-imagemagick7
 ubuntu-22.04	distribution	ffmpeg	no	184	114231952	388581	ffmpeg
 ubuntu-22.04	distribution	imagemagick	no	44	23977386	88697	imagemagick
 ubuntu-22.04	distribution	both	no	197	118158106	402709	ffmpeg imagemagick
-ubuntu-22.04	azsupport	ffmpeg	no	1	16803848	53720	azsupport-ffmpeg
-ubuntu-22.04	azsupport	imagemagick	no	4	7993608	24386	azsupport-imagemagick7
-ubuntu-22.04	azsupport	both	no	5	24797456	78106	azsupport-ffmpeg azsupport-imagemagick7
+ubuntu-22.04	azsupport	ffmpeg	no	1	10495410	54072	azsupport-ffmpeg
+ubuntu-22.04	azsupport	imagemagick	no	4	9274308	26554	azsupport-imagemagick7
+ubuntu-22.04	azsupport	both	no	5	19769718	80626	azsupport-ffmpeg azsupport-imagemagick7
 ubuntu-24.04	distribution	ffmpeg	yes	279	204448712	705845	ffmpeg
 ubuntu-24.04	distribution	imagemagick	yes	105	52710292	171684	imagemagick
 ubuntu-24.04	distribution	both	yes	321	232959430	802393	ffmpeg imagemagick
-ubuntu-24.04	azsupport	ffmpeg	yes	1	19854420	63164	azsupport-ffmpeg
-ubuntu-24.04	azsupport	imagemagick	yes	4	8522286	25272	azsupport-imagemagick7
-ubuntu-24.04	azsupport	both	yes	5	28376706	88436	azsupport-ffmpeg azsupport-imagemagick7
+ubuntu-24.04	azsupport	ffmpeg	yes	1	12195234	63560	azsupport-ffmpeg
+ubuntu-24.04	azsupport	imagemagick	yes	4	9718574	27296	azsupport-imagemagick7
+ubuntu-24.04	azsupport	both	yes	5	21913808	90856	azsupport-ffmpeg azsupport-imagemagick7
 ubuntu-24.04	distribution	ffmpeg	no	192	132299668	443123	ffmpeg
 ubuntu-24.04	distribution	imagemagick	no	43	23657900	75926	imagemagick
 ubuntu-24.04	distribution	both	no	204	135530620	456444	ffmpeg imagemagick
-ubuntu-24.04	azsupport	ffmpeg	no	1	19854420	63164	azsupport-ffmpeg
-ubuntu-24.04	azsupport	imagemagick	no	4	8522286	25272	azsupport-imagemagick7
-ubuntu-24.04	azsupport	both	no	5	28376706	88436	azsupport-ffmpeg azsupport-imagemagick7
+ubuntu-24.04	azsupport	ffmpeg	no	1	12195234	63560	azsupport-ffmpeg
+ubuntu-24.04	azsupport	imagemagick	no	4	9718574	27296	azsupport-imagemagick7
+ubuntu-24.04	azsupport	both	no	5	21913808	90856	azsupport-ffmpeg azsupport-imagemagick7
 debian-12	distribution	ffmpeg	yes	233	181851920	611776	ffmpeg
 debian-12	distribution	imagemagick	yes	104	56532636	201181	imagemagick
 debian-12	distribution	both	yes	281	210301592	708957	ffmpeg imagemagick
-debian-12	azsupport	ffmpeg	yes	1	17163332	53916	azsupport-ffmpeg
-debian-12	azsupport	imagemagick	yes	3	8428484	24803	azsupport-imagemagick7
-debian-12	azsupport	both	yes	4	25591816	78719	azsupport-ffmpeg azsupport-imagemagick7
+debian-12	azsupport	ffmpeg	yes	1	10710392	54312	azsupport-ffmpeg
+debian-12	azsupport	imagemagick	yes	3	9663668	26879	azsupport-imagemagick7
+debian-12	azsupport	both	yes	4	20374060	81191	azsupport-ffmpeg azsupport-imagemagick7
 debian-12	distribution	ffmpeg	no	193	130996328	461343	ffmpeg
 debian-12	distribution	imagemagick	no	42	25208524	93381	imagemagick
 debian-12	distribution	both	no	205	135635272	475267	ffmpeg imagemagick
-debian-12	azsupport	ffmpeg	no	1	17163332	53916	azsupport-ffmpeg
-debian-12	azsupport	imagemagick	no	3	8428484	24803	azsupport-imagemagick7
-debian-12	azsupport	both	no	4	25591816	78719	azsupport-ffmpeg azsupport-imagemagick7
+debian-12	azsupport	ffmpeg	no	1	10710392	54312	azsupport-ffmpeg
+debian-12	azsupport	imagemagick	no	3	9663668	26879	azsupport-imagemagick7
+debian-12	azsupport	both	no	4	20374060	81191	azsupport-ffmpeg azsupport-imagemagick7
 debian-13	distribution	ffmpeg	yes	267	194602996	693312	ffmpeg
 debian-13	distribution	imagemagick	yes	109	47684820	174485	imagemagick
 debian-13	distribution	both	yes	312	223166484	793681	ffmpeg imagemagick
-debian-13	azsupport	ffmpeg	yes	1	20003376	63864	azsupport-ffmpeg
-debian-13	azsupport	imagemagick	yes	4	8894124	26098	azsupport-imagemagick7
-debian-13	azsupport	both	yes	5	28897500	89962	azsupport-ffmpeg azsupport-imagemagick7
+debian-13	azsupport	ffmpeg	yes	1	12279954	64264	azsupport-ffmpeg
+debian-13	azsupport	imagemagick	yes	4	10049802	28022	azsupport-imagemagick7
+debian-13	azsupport	both	yes	5	22329756	92286	azsupport-ffmpeg azsupport-imagemagick7
 debian-13	distribution	ffmpeg	no	194	130161940	445288	ffmpeg
 debian-13	distribution	imagemagick	no	43	14865684	42664	imagemagick
 debian-13	distribution	both	no	208	135317968	462682	ffmpeg imagemagick
-debian-13	azsupport	ffmpeg	no	1	20003376	63864	azsupport-ffmpeg
-debian-13	azsupport	imagemagick	no	4	8894124	26098	azsupport-imagemagick7
-debian-13	azsupport	both	no	5	28897500	89962	azsupport-ffmpeg azsupport-imagemagick7
+debian-13	azsupport	ffmpeg	no	1	12279954	64264	azsupport-ffmpeg
+debian-13	azsupport	imagemagick	no	4	10049802	28022	azsupport-imagemagick7
+debian-13	azsupport	both	no	5	22329756	92286	azsupport-ffmpeg azsupport-imagemagick7
