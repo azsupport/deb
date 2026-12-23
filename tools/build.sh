@@ -52,7 +52,7 @@
 # 18:16: «подпись пусть будет не APT , а aZ рекламируя меня»), SITE_URL (the site as it is;
 # default https://deb.azsupport.dev; apt.yml gives the address of the Pages of the repository),
 # OLD_LAYOUT (1: the suites too; 0: not), FORCE=1 (a new site even when no package
-# changed). GITHUB_OUTPUT: changed=yes|no, suites=<suite>/<level>... (those of the site made:
+# changed), FIRST_SITE=1 (there is no site yet: without it a site with no package fails the run). GITHUB_OUTPUT: changed=yes|no, suites=<suite>/<level>... (those of the site made:
 # the check of apt.yml at the address), new=<suite>/<level>/<package>=<version>... (the versions
 # built into the site: that check compares what apt takes with them), old_layout=yes|no.
 # Exit status: 0 done, 1 failed (nothing to publish then).
@@ -258,6 +258,9 @@ for sv in $suites; do
 done
 
 [ -n "$made" ] || err "nothing published in azsupport/ports: no suite"
+# not one package read from the site as it is: no first site but one that does not answer by this name (GitHub Pages: 404 for
+# every file while the domain of the site is changed), and its versions before would be left out
+[ -n "$old" ] || [ "${FIRST_SITE:-}" = 1 ] || err "no package of the site as it is was read at $live: nothing published (FIRST_SITE=1 for the first site)"
 # apt reads each system and level of the new site (file:), by the line of its directory and by that of the
 # suite, and takes the new versions
 for sv in $suites; do
