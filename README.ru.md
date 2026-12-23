@@ -1,4 +1,4 @@
-# deb.azsupport.dev
+# deb.azsupport.com
 
 [English](README.md) · **Русский**
 
@@ -12,8 +12,8 @@
 [Дыры](#сколько-дыр-в-ffmpeg-и-imagemagick)&nbsp;· [Библиотеки](#сколько-чужих-библиотек-внутри)&nbsp;· [Место](#сколько-места-займёт)&nbsp;· [Фото](#фото-весит-меньше)&nbsp;·
 [Видео](#видео-готово-быстрее)&nbsp;· [Другая&nbsp;работа](#другая-работа)&nbsp;· [Чужие&nbsp;файлы](#что-будет-если-вместо-картинки-прислать-не-картинку)&nbsp;·
 [Что&nbsp;хуже](#что-здесь-хуже)&nbsp;· [Ubuntu&nbsp;и&nbsp;Debian](#ubuntu-и-debian-подробно)&nbsp;· [Что&nbsp;внутри](#что-вы-получаете)&nbsp;·
-[Manticore&nbsp;Search](#manticore-search-зачем)&nbsp;· [Пакеты](#пакеты)&nbsp;· [Установка](#установка)&nbsp;· [Ключ](#ключ)&nbsp;·
-[Раскладка](#раскладка)&nbsp;· [Лицензии](#авторы-и-лицензии)
+[Manticore&nbsp;Search](#manticore-search-зачем)&nbsp;· [Пакеты](#пакеты)&nbsp;· [Установка](#установка)&nbsp;· [Прежняя&nbsp;строка](#сервер-с-прежней-строкой)&nbsp;·
+[Ключ](#ключ)&nbsp;· [Раскладка](#раскладка)&nbsp;· [Лицензии](#авторы-и-лицензии)
 
 ## Сколько дыр в ffmpeg и ImageMagick
 
@@ -383,18 +383,21 @@ CVE List эту версию включает. «Возможно» — те, ч
 /lib64/ld-linux-x86-64.so.2 --help | grep supported
 ```
 
-`x86-64-v3` (или `x86-64-v4`) — компонент `v3`; только `x86-64-v2` — `v2`. Пакет не того уровня не встанет.
+`x86-64-v3` (или `x86-64-v4`) — `v3` в конце строки ниже; только `x86-64-v2` — `v2`. Пакет не того уровня не встанет.
 
 ```
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.dev/azsupport.gpg
-echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev $(. /etc/os-release && echo $VERSION_CODENAME) v3" | sudo tee /etc/apt/sources.list.d/azsupport.list
+sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.com/azsupport.gpg
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $(. /etc/os-release && echo "$ID${VERSION_ID%%.*}")/\$(ARCH)v3/" | sudo tee /etc/apt/sources.list.d/azsupport.list
 sudo apt-get update
 sudo apt-get install -y azsupport-ffmpeg azsupport-imagemagick7
 ```
 
-Выпуск (`noble`, `jammy`, `trixie`, `bookworm`) — из `/etc/os-release`. От root, где `sudo` не установлен (Debian с
-паролем root), — те же строки без `sudo`; где нет `curl` — сначала `apt-get install -y curl ca-certificates`.
+Каталог системы (`ubuntu24`, `ubuntu22`, `debian13`, `debian12`) складывается из `ID` и `VERSION_ID` файла
+`/etc/os-release`, а на место `$(ARCH)` apt подставляет архитектуру (`amd64`): на Ubuntu 24.04 строка —
+`deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com ubuntu24/$(ARCH)v3/`.
+От root, где `sudo` не установлен (Debian с паролем root), — те же строки без `sudo`; где нет `curl` — сначала
+`apt-get install -y curl ca-certificates`.
 
 Manticore Search 32 (вместо пакетов Manticore Software, `manticore-server` и других, с которыми он конфликтует: та же
 служба, порты и каталог данных `/var/lib/manticore`; линия 14 —
@@ -411,6 +414,20 @@ sudo systemctl enable --now manticore
 Обновления приходят с `apt-get upgrade`. Удалить: `sudo apt-get remove -y azsupport-ffmpeg azsupport-imagemagick7`
 (и `azsupport-manticore32-columnar azsupport-manticore32` или пакеты линии 14, и `azsupport-manticore-lemmatizer`; данные
 в `/var/lib/manticore` остаются).
+
+## Сервер с прежней строкой
+
+Строка `deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev noble v3`
+(выпуски `noble`, `jammy`, `trixie` и `bookworm`, компоненты `v3` и `v2`) работает и дальше: deb.azsupport.dev отправляет
+на deb.azsupport.com, а в выпусках лежат те же пакеты. Нынешняя строка на её место, того же уровня, ключ тот же:
+
+```
+l="$(sed -n -E 's/.*[ )](v[23])\/?$/\1/p' /etc/apt/sources.list.d/azsupport.list)"
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $(. /etc/os-release && echo "$ID${VERSION_ID%%.*}")/\$(ARCH)${l:-v3}/" | sudo tee /etc/apt/sources.list.d/azsupport.list
+sudo apt-get update
+```
+
+Пакеты остаются как есть; следующие `apt-get upgrade` возьмёт уже по новой строке.
 
 ## Ключ
 
@@ -431,10 +448,11 @@ azsupport.gpg, azsupport.asc
 ```
 
 Файлы обоих уровней системы лежат рядом, уровень — в имени (`_all<v3|v2>` у словарей лемматизаторов, Architecture
-`all`). К одним и тем же файлам ведут два пути: плоский репозиторий apt на каждую систему и уровень и выпуски (`noble`,
-`jammy`…) с компонентами `v3` и `v2`. Версия перед самой новой остаётся рядом с ней и в `Packages` до следующей. Файлы
-каждой системы — её собственные сборки (версии кончаются на `~ubuntu24.04`, `~ubuntu22.04`, `~debian13`, `~debian12`).
-Система и уровень, которые ports ещё не опубликовал и которых нет и на сайте, пропускаются с предупреждением.
+`all`). У каждой системы и уровня — плоский репозиторий apt, его и читает строка выше; выпуски (`noble`, `jammy`…) с
+компонентами `v3` и `v2` — для [серверов с прежней строкой](#сервер-с-прежней-строкой), ведут они к тем же файлам. Версия
+перед самой новой остаётся рядом с ней и в `Packages` до следующей. Файлы каждой системы — её собственные сборки
+(версии кончаются на `~ubuntu24.04`, `~ubuntu22.04`, `~debian13`, `~debian12`). Система и уровень, которые ports ещё не
+опубликовал и которых нет и на сайте, пропускаются с предупреждением.
 
 ## Авторы и лицензии
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
-# tools/page.sh <README> <output> <en|ru> - a page of https://deb.azsupport.dev from README.md or README.ru.md: drawn by the
+# tools/page.sh <README> <output> <en|ru> - a page of https://deb.azsupport.com from README.md or README.ru.md: drawn by the
 # markdown API of GitHub in its mode markdown, as it draws a README (the mode gfm of the comments makes every line break of the
 # text a <br>: 04.12.2026; GH_TOKEN of the run), with our copyright, the key and the builds of the site. The
 # charts of the page are charts/ of this repository, which tools/build.sh copies to /charts/ of the site; the page is light or
@@ -38,7 +38,7 @@ if [ -n "${BODY:-}" ]; then
 elif ! gh api -X POST markdown -F "text=@$md" -f mode=markdown -f context=azsupport/deb > "$w/body.html" 2> "$w/body.err" ||
         ! grep -q '<h1' "$w/body.html"; then
     echo "::warning title=apt::$md not drawn: $(head -c 200 "$w/body.err")"
-    printf '<h1>deb.azsupport.dev</h1>\n<p>%s</p>\n' "$miss" > "$w/body.html"
+    printf '<h1>deb.azsupport.com</h1>\n<p>%s</p>\n' "$miss" > "$w/body.html"
 fi
 # the links of the README: the other language, the charts of the site, the files of this repository on GitHub; the anchors
 # of the headings without the prefix GitHub gives them in its pages, on the heading itself: the API
@@ -103,7 +103,7 @@ n="$(grep -c 'class="anchor"' "$w/body2.html")"
 {
     cat <<EOF
 <!DOCTYPE html>
-<html lang="$lang"><head><meta charset="utf-8"><title>deb.azsupport.dev</title>
+<html lang="$lang"><head><meta charset="utf-8"><title>deb.azsupport.com</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <style>

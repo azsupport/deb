@@ -2,7 +2,7 @@
 # Copyright (c) aZsupport.com (https://azsupport.com). BSD-2-Clause.
 # system.sh <facts|speed|encode> <inputs> <results> - the measurements on one system: Ubuntu 24.04 or 22.04, Debian 13 or 12,
 # as root in a clean container of it, with every update of its archive (docker run --rm -v ... ubuntu:24.04 sh
-# tools/measure/system.sh facts /in /out). Our packages come from https://deb.azsupport.dev by the lines of the README, those
+# tools/measure/system.sh facts /in /out). Our packages come from https://deb.azsupport.com by the lines of the README, those
 # of the distribution from its archive, with what apt installs beside them by default.
 #
 #   facts   install.tsv  what apt installs for each package on the clean system: how many packages, bytes to download, KB on
@@ -33,10 +33,10 @@ quiet apt-get update -q
 quiet apt-get -y -q dist-upgrade
 quiet apt-get install -y -q --no-install-recommends ca-certificates curl
 install -d -m 0755 /etc/apt/keyrings
-curl -fsSL --retry 5 -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.dev/azsupport.gpg || die "the key of deb.azsupport.dev"
+curl -fsSL --retry 5 -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.com/azsupport.gpg || die "the key of deb.azsupport.com"
 level=v3
 grep -q -w avx2 /proc/cpuinfo || level=v2
-echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev $VERSION_CODENAME $level" > /etc/apt/sources.list.d/azsupport.list
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $ID${VERSION_ID%%.*}/\$(ARCH)$level/" > /etc/apt/sources.list.d/azsupport.list
 quiet apt-get update -q
 
 # plan <side> <what> <yes|no: the recommended packages> <package>...: what apt would install now

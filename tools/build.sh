@@ -1,9 +1,10 @@
 #!/bin/sh
-# tools/build.sh <site> - the apt repository https://deb.azsupport.dev (aZ, 25.11.2026:
+# tools/build.sh <site> - the apt repository https://deb.azsupport.com (aZ, 25.11.2026:
 # «давай тогда уж и свой репозиторий убунты сделаем? чтобы по apt и ставилось и
 # обновлялось?», «а может репозиторий уже не ports делать? а apt?»; apt.azsupport.com
 # until 17:51 that day: «может зря назвали домен apt ? может надо было .deb раз файлы там
-# deb?»; deb.azsupport.com until 18:36: «пакеты на azsupport.dev ... делаем так»): the Debian packages
+# deb?»; deb.azsupport.com until 18:36: «пакеты на azsupport.dev ... делаем так»; and deb.azsupport.com
+# again, aZ 08.12.2026 12:29: «deb. для осталяем (на .com)»): the Debian packages
 # that the workflow ubuntu.yml of azsupport/ports publishes in its releases
 # azsupport-<ubuntu24|ubuntu22|debian13|debian12>-amd64<v3|v2> (azsupport-<...>-amd64-<v3|v2> before
 # 07.12.2026, read until the first publish of the new name). A flat repository of apt per system
@@ -16,7 +17,7 @@
 #   azsupport.gpg, azsupport.asc                          the public key (signed-by)
 #   index.html, ru/index.html, charts/                    README.md and README.ru.md, for people
 #
-# A server reads it by the line "deb [signed-by=...] <the address> ubuntu24/$(ARCH)v3/":
+# A server reads it by the line "deb [signed-by=...] https://deb.azsupport.com ubuntu24/$(ARCH)v3/":
 # apt takes a suite ending in / as the directory of a flat repository (the URI, the suite, then
 # InRelease and Packages) and a Filename from the URI, and puts the architecture in the place of
 # $(ARCH) (apt-pkg/deb/debmetaindex.cc, constructMetaIndexURI and ArchiveURI; sources.list(5)).
@@ -25,7 +26,8 @@
 # release of the system in Codename (noble).
 #
 # The layout with suites and components stays beside it (OLD_LAYOUT=1, by default), for the servers
-# that have its line "deb [signed-by=...] https://deb.azsupport.dev noble v3":
+# that have its line "deb [signed-by=...] https://deb.azsupport.dev noble v3" (deb.azsupport.dev sends to
+# deb.azsupport.com):
 #
 #   dists/<suite>/<v3|v2>/binary-amd64/Packages, Packages.gz, Packages.xz   the same Packages,
 #                                                         so the same files: no copy of a package
@@ -50,7 +52,7 @@
 # Environment: APT_SIGNING_KEY (OpenPGP, armoured, without a passphrase; made by aZ, the
 # key 066D1CFEC0E3E3FA2CBA4B64261ACA1444125709 "aZ <github@azsupport.com>", since 25.11.2026
 # 18:16: «подпись пусть будет не APT , а aZ рекламируя меня»), SITE_URL (the site as it is;
-# default https://deb.azsupport.dev; apt.yml gives the address of the Pages of the repository),
+# default https://deb.azsupport.com; apt.yml gives the address of the Pages of the repository),
 # OLD_LAYOUT (1: the suites too; 0: not), FORCE=1 (a new site even when no package
 # changed), FIRST_SITE=1 (there is no site yet: without it a site with no package fails the run). GITHUB_OUTPUT: changed=yes|no, suites=<suite>/<level>... (those of the site made:
 # the check of apt.yml at the address), new=<suite>/<level>/<package>=<version>... (the versions
@@ -60,7 +62,7 @@
 
 set -u
 site="${1:?usage: sh tools/build.sh <site directory>}"
-live="${SITE_URL:-https://deb.azsupport.dev}"
+live="${SITE_URL:-https://deb.azsupport.com}"
 live="${live%/}"
 old_layout="${OLD_LAYOUT:-1}"
 src="https://github.com/azsupport/ports/releases/download"

@@ -1,6 +1,6 @@
 name: measure
 
-# The measurements of the page of deb.azsupport.dev (facts/, charts/): the packages of Ubuntu 24.04 and 22.04 and of Debian
+# The measurements of the page of deb.azsupport.com (facts/, charts/): the packages of Ubuntu 24.04 and 22.04 and of Debian
 # 13 and 12 against ours, on machines of GitHub, each system in a clean container of it (tools/measure/). Nothing is
 # published: every job prints its results into its log, packed (tar.xz, base64) between two lines, and keeps them as an
 # artifact; tools/facts.py takes them from there into facts/.

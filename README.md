@@ -1,4 +1,4 @@
-# deb.azsupport.dev
+# deb.azsupport.com
 
 **English** · [Русский](README.ru.md)
 
@@ -13,8 +13,8 @@ Every number below is counted by scripts from open tables: [the sources, the com
 [Space](#how-much-space-it-takes)&nbsp;· [Photo](#a-photo-weighs-less)&nbsp;· [Video](#a-video-is-ready-sooner)&nbsp;· [Other&nbsp;work](#other-work)&nbsp;·
 [Files&nbsp;of&nbsp;strangers](#what-if-the-picture-is-not-a-picture)&nbsp;· [What&nbsp;is&nbsp;worse](#what-is-worse-here)&nbsp;·
 [Ubuntu&nbsp;and&nbsp;Debian](#ubuntu-and-debian-in-detail)&nbsp;· [What&nbsp;is&nbsp;inside](#what-you-get)&nbsp;·
-[Manticore&nbsp;Search](#manticore-search-why)&nbsp;· [Packages](#the-packages)&nbsp;· [Install](#install)&nbsp;· [The&nbsp;key](#the-key)&nbsp;·
-[Layout](#layout)&nbsp;· [Licenses](#credits-and-licenses)
+[Manticore&nbsp;Search](#manticore-search-why)&nbsp;· [Packages](#the-packages)&nbsp;· [Install](#install)&nbsp;· [The&nbsp;line&nbsp;of&nbsp;before](#a-server-with-the-line-of-before)&nbsp;·
+[The&nbsp;key](#the-key)&nbsp;· [Layout](#layout)&nbsp;· [Licenses](#credits-and-licenses)
 
 ## How many holes in ffmpeg and ImageMagick
 
@@ -385,20 +385,22 @@ The level of the processor:
 /lib64/ld-linux-x86-64.so.2 --help | grep supported
 ```
 
-`x86-64-v3` (or `x86-64-v4`) — the component `v3`; only `x86-64-v2` — `v2`. A package of the wrong level refuses to
-install.
+`x86-64-v3` (or `x86-64-v4`) — `v3` at the end of the line below; only `x86-64-v2` — `v2`. A package of the wrong level
+refuses to install.
 
 ```
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.dev/azsupport.gpg
-echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev $(. /etc/os-release && echo $VERSION_CODENAME) v3" | sudo tee /etc/apt/sources.list.d/azsupport.list
+sudo curl -fsSL -o /etc/apt/keyrings/azsupport.gpg https://deb.azsupport.com/azsupport.gpg
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $(. /etc/os-release && echo "$ID${VERSION_ID%%.*}")/\$(ARCH)v3/" | sudo tee /etc/apt/sources.list.d/azsupport.list
 sudo apt-get update
 sudo apt-get install -y azsupport-ffmpeg azsupport-imagemagick7
 ```
 
-The release (`noble`, `jammy`, `trixie`, `bookworm`) is that of `/etc/os-release`. As root where `sudo` is not installed
-(Debian with a root password): the same lines without `sudo`; where `curl` is missing,
-`apt-get install -y curl ca-certificates` first.
+The directory of the system (`ubuntu24`, `ubuntu22`, `debian13`, `debian12`) is made of `ID` and `VERSION_ID` of
+`/etc/os-release`, and apt puts the architecture (`amd64`) in the place of `$(ARCH)`: on Ubuntu 24.04 the line is
+`deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com ubuntu24/$(ARCH)v3/`.
+As root where `sudo` is not installed (Debian with a root password): the same lines without `sudo`; where `curl` is
+missing, `apt-get install -y curl ca-certificates` first.
 
 Manticore Search 32 (in the place of the packages of Manticore Software, `manticore-server` and the others, which it
 conflicts with: the same service, ports and data directory `/var/lib/manticore`; the line 14:
@@ -415,6 +417,21 @@ The dictionaries of the lemmatizers (`lemmatize_en`, `lemmatize_ru`, `lemmatize_
 The updates come with `apt-get upgrade`. To remove: `sudo apt-get remove -y azsupport-ffmpeg azsupport-imagemagick7`
 (and `azsupport-manticore32-columnar azsupport-manticore32`, or those of 14, and `azsupport-manticore-lemmatizer`; the data in
 `/var/lib/manticore` stays).
+
+## A server with the line of before
+
+The line `deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.dev noble v3`
+(the suites `noble`, `jammy`, `trixie` and `bookworm`, the components `v3` and `v2`) keeps working: deb.azsupport.dev
+sends to deb.azsupport.com, and the suites hold the same packages. The line of now in its place, at the same level, the
+key the same:
+
+```
+l="$(sed -n -E 's/.*[ )](v[23])\/?$/\1/p' /etc/apt/sources.list.d/azsupport.list)"
+echo "deb [signed-by=/etc/apt/keyrings/azsupport.gpg] https://deb.azsupport.com $(. /etc/os-release && echo "$ID${VERSION_ID%%.*}")/\$(ARCH)${l:-v3}/" | sudo tee /etc/apt/sources.list.d/azsupport.list
+sudo apt-get update
+```
+
+The packages stay as they are; `apt-get upgrade` takes the next ones by the new line.
 
 ## The key
 
@@ -435,11 +452,11 @@ azsupport.gpg, azsupport.asc
 ```
 
 The files of both levels of a system lie side by side, the level in their names (`_all<v3|v2>` for the dictionaries of
-the lemmatizers, Architecture `all`). Two ways lead to the same files: a flat repository of apt for each system and
-level, and the suites with the components `v3` and `v2`. The version before the newest stays beside it and in
-`Packages` until the next one. The files of each system are its own builds (the versions end in `~ubuntu24.04`,
-`~ubuntu22.04`, `~debian13`, `~debian12`). A system and level that ports has not published yet, and the site has not
-either, is left out with a warning.
+the lemmatizers, Architecture `all`). Each system and level has a flat repository of apt, which the line above reads; the
+suites with the components `v3` and `v2`, for [the servers with the line of before](#a-server-with-the-line-of-before),
+lead to the same files. The version before the newest stays beside it and in `Packages` until the next one. The files of each
+system are its own builds (the versions end in `~ubuntu24.04`, `~ubuntu22.04`, `~debian13`, `~debian12`). A system and
+level that ports has not published yet, and the site has not either, is left out with a warning.
 
 ## Credits and licenses
 
