@@ -282,7 +282,7 @@ versions, or sources that disagree.
 | **Plays everywhere** | H.264 always 8-bit 4:2:0 in the limited range, which phones and Safari play, also from a 10-bit or 4:2:2 source; without `-pix_fmt` the ffmpeg of the distributions leaves such a source as it is, and it does not play there ([the check](facts/playback.tsv)) |
 | **NVIDIA** | NVENC (H.264, HEVC, AV1), NVDEC and the CUDA filters with a driver 530.41 or newer; without a GPU ffmpeg works as usual |
 | **Tested** | each of the eight builds (four systems, two levels of the processor) passes the tests of the FreeBSD packages of [azsupport/ports](https://github.com/azsupport/ports) before it is published; checks: ffmpeg <!--n:checks_ffmpeg-->208<!--/n-->, ImageMagick <!--n:checks_imagemagick-->95–96<!--/n--> ([by build](facts/checks.tsv)) |
-| **Updated by apt** | the repository is made anew right after each build and comes with `apt upgrade`; the version before the newest stays in the pool for a way back |
+| **Updated by apt** | the repository is made anew right after each build and comes with `apt upgrade`; the version before the newest stays beside it for a way back |
 
 ## Manticore Search: why
 
@@ -427,15 +427,19 @@ gpg --show-keys /etc/apt/keyrings/azsupport.gpg
 ## Layout
 
 ```
-pool/<v3|v2>/a/<package>/<package>_<version>_amd64.deb
+<ubuntu24|ubuntu22|debian13|debian12>/<package>_<version>_amd64<v3|v2>.deb
+<ubuntu24|ubuntu22|debian13|debian12>/amd64<v3|v2>/Packages(.gz, .xz), Release, InRelease, Release.gpg
 dists/<noble|jammy|trixie|bookworm>/<v3|v2>/binary-amd64/Packages(.gz, .xz)
 dists/<noble|jammy|trixie|bookworm>/Release, InRelease, Release.gpg
 azsupport.gpg, azsupport.asc
 ```
 
-The version before the newest stays in the pool and in `Packages` until the next one. The files of each suite are
-its own builds (the versions end in `~ubuntu24.04`, `~ubuntu22.04`, `~debian13`, `~debian12`). A suite and level
-that ports has not published yet, and the site has not either, is left out with a warning.
+The files of both levels of a system lie side by side, the level in their names (`_all<v3|v2>` for the dictionaries of
+the lemmatizers, Architecture `all`). Two ways lead to the same files: a flat repository of apt for each system and
+level, and the suites with the components `v3` and `v2`. The version before the newest stays beside it and in
+`Packages` until the next one. The files of each system are its own builds (the versions end in `~ubuntu24.04`,
+`~ubuntu22.04`, `~debian13`, `~debian12`). A system and level that ports has not published yet, and the site has not
+either, is left out with a warning.
 
 ## Credits and licenses
 
