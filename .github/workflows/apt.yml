@@ -15,8 +15,7 @@ name: apt
 # (tools/check-local.sh) and apt of Ubuntu 24.04 and 22.04 and Debian 13 and 12 installs from it in containers.
 
 on:
-  schedule:
-    - cron: '23 * * * *'
+  # the hourly schedule ('23 * * * *') is off: run by hand after a build, until the releases it reads are open again
   # the pages of the site are README.md and README.ru.md with the pictures of charts/ (tools/build.sh, tools/page.sh; the
   # colours of the tables from tools/charts.py, our name from tools/azbsd-brand.mk): a change of them, or of what makes
   # them, publishes the site again, as force does
